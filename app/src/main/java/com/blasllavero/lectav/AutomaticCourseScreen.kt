@@ -221,6 +221,7 @@ internal fun AutomaticCourseScreen(
         }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
         models.isNotEmpty()
     var autoStarted by remember { mutableStateOf(false) }
+    var batchEpoch by remember { mutableIntStateOf(0) }
     val startQueue: () -> Unit = {
         if(!active && canGenerate) {
             autoStarted=true
@@ -388,9 +389,16 @@ internal fun AutomaticCourseScreen(
                             exportRevision++
                             completed++
                         }
-                        progress=if(tasks.size>queued.size)
-                            "Bloc completat. Torna a iniciar per continuar amb els pendents."
-                        else "Cua PDF completada. Multimèdia pendent."
+                        val moreBatches=tasks.size>queued.size
+                        progress=if(moreBatches)
+                            "Bloc completat. Continuen automàticament els materials pendents."
+                        else "Cua de materials completada. Els vídeos d'avatar encara no es generen."
+                        if(moreBatches) {
+                            // Schedule the next independently capped block only after
+                            // the previous block has successfully saved its outputs.
+                            autoStarted=false
+                            batchEpoch++
+                        }
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
@@ -408,7 +416,7 @@ internal fun AutomaticCourseScreen(
     }
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
-    LaunchedEffect(canGenerate,models) {
+    LaunchedEffect(canGenerate,models,batchEpoch) {
         if(canGenerate && !active && !autoStarted) startQueue()
     }
     if(invalid) Text("Cal seleccionar models disponibles per a tots els tipus " +
