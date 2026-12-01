@@ -60,6 +60,7 @@ internal fun ModelChoice(
 internal fun AutomaticCourseScreen(
     courses: List<SavedCourse>,
     plans: List<CoursePlan>,
+    planningRepository: CoursePlanningRepository,
     files: List<LocalMaterial>,
     library: MaterialLibrary,
     usageGuard: ChatGPTUsageGuard,
@@ -105,6 +106,42 @@ internal fun AutomaticCourseScreen(
         }
     }
     DisposableEffect(Unit) { onDispose { runningJob?.cancel() } }
+    var syllabusReady by remember { mutableStateOf(false) }
+    var syllabusError by remember { mutableStateOf("") }
+    // Build missing trimester indices first, sequentially, before material tasks.
+    // The effect is intentionally not keyed to 'plans': saving a trimester
+    // must not cancel generation of the next one.
+    LaunchedEffect(models,courses,connected,inferenceAllowed,startupModelReady) {
+        syllabusReady=false
+        syllabusError=""
+        if (!connected || !inferenceAllowed || !startupModelReady ||
+            models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
+                context,accountEmail)) return@LaunchedEffect
+        try {
+            for(course in courses.filter { it.role=="teacher" }) {
+                for(term in 1..3) {
+                    currentCoroutineContext().ensureActive()
+                    val current=planningRepository.plans.first()
+                        .firstOrNull { it.courseKey==courseKey(course) }
+                    if(current?.topics?.any { it.trimester==term }==true) continue
+                    progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
+                    AutoGenerationConfig.recordProgress(context,progress)
+                    val proposed=AutomaticIndexGenerator.generate(
+                        context,course,term,models,usageGuard)
+                    planningRepository.saveTrimesterProposal(
+                        course,term,proposed,reviewed=false)
+                }
+            }
+            syllabusReady=true
+        } catch(e: CancellationException) {
+            throw e
+        } catch(e: Exception) {
+            syllabusError=e.localizedMessage ?: "Error generant l'índex."
+            progress="No s'ha pogut completar l'índex: "+syllabusError
+            AutoGenerationConfig.recordProgress(context,progress)
+        }
+    }
+
 
     val voiceAvailable=EmbeddedSpeech.installed(context).isNotEmpty()
     val tasks=remember(courses,plans,files,voiceAvailable) {
@@ -154,6 +191,7 @@ internal fun AutomaticCourseScreen(
     }
     if(loading || !startupModelReady) LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
     if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error)
+    if(syllabusError.isNotBlank()) Text(syllabusError,color=MaterialTheme.colorScheme.error)
     if(refresh == -1) Text("Model actualitzat")
     Text("Materials pendents (PDF i WAV): "+tasks.size,style=MaterialTheme.typography.titleMedium)
     Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
@@ -180,7 +218,7 @@ internal fun AutomaticCourseScreen(
     val canGenerate=authorized &&
         (queued.isNotEmpty() || files.any {
             it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
-        }) && !invalid && !loading && startupModelReady && connected && inferenceAllowed &&
+        }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
         models.isNotEmpty()
     var autoStarted by remember { mutableStateOf(false) }
     val startQueue: () -> Unit = {
