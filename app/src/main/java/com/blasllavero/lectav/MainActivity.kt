@@ -128,15 +128,16 @@ private fun LectavApp() {
     val subjects = catalogueSubjectsFor(course)
     // The automatic switch only starts work after the three selectors are valid.
     // Save the selected course before opening its queue. No click on Start needed.
-    LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole) {
+    LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole,
+        chatGPTStatus.connected,chatGPTStatus.inferenceAllowed,
+        chatGPTStatus.email) {
         if (screen=="home" && homeMode=="automatic" &&
             saved?.activeRole=="teacher" && pathway.isNotBlank() &&
             course.isNotBlank() && subject.isNotBlank() &&
             catalogueSubjectsFor(course).any { it.id==subject } &&
-            ChatGPTAuth.state.value.connected &&
-            ChatGPTAuth.state.value.inferenceAllowed &&
+            chatGPTStatus.connected && chatGPTStatus.inferenceAllowed &&
             AutoGenerationConfig.isChatGPTAuthorized(
-                context,ChatGPTAuth.state.value.email)) {
+                context,chatGPTStatus.email)) {
             repository.saveCurrentCourse()
             screen="automatic"
         }
