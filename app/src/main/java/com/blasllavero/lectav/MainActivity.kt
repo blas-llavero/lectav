@@ -578,10 +578,7 @@ private fun LectavApp() {
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text(
-                                if(homeMode=="automatic") stringResource(R.string.automatic_mode)
-                                else stringResource(R.string.manual_mode)
-                            )
+                            Text(stringResource(R.string.manual_mode))
                             Switch(
                                 checked = homeMode=="automatic",
                                 onCheckedChange = { enabled ->
@@ -590,6 +587,7 @@ private fun LectavApp() {
                                     homeMode=selected
                                 }
                             )
+                            Text(stringResource(R.string.automatic_mode))
                         }
                         Text(stringResource(R.string.work_mode_explanation),
                             style=MaterialTheme.typography.bodySmall)
