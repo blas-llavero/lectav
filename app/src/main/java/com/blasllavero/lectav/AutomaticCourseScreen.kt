@@ -235,6 +235,7 @@ internal fun AutomaticCourseScreen(
                         !AutomaticExportFolder.wasExported(context,it)
                 }
                 runningJob=scope.launch {
+                    var continueBatches=false
                     try {
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
@@ -393,12 +394,7 @@ internal fun AutomaticCourseScreen(
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
                         else "Cua de materials completada. Els vídeos d'avatar encara no es generen."
-                        if(moreBatches) {
-                            // Schedule the next independently capped block only after
-                            // the previous block has successfully saved its outputs.
-                            autoStarted=false
-                            batchEpoch++
-                        }
+                        continueBatches=moreBatches
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
@@ -409,6 +405,11 @@ internal fun AutomaticCourseScreen(
                         active=false
                         paused=false
                         runningJob=null
+                        if(continueBatches) {
+                            // Next block starts only after successful completion.
+                            autoStarted=false
+                            batchEpoch++
+                        }
                     }
                 }
 
