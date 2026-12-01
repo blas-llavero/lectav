@@ -126,6 +126,21 @@ private fun LectavApp() {
     val subject = saved?.subject ?: ""
     val courses = coursesFor(pathway)
     val subjects = catalogueSubjectsFor(course)
+    // The automatic switch only starts work after the three selectors are valid.
+    // Save the selected course before opening its queue. No click on Start needed.
+    LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole) {
+        if (screen=="home" && homeMode=="automatic" &&
+            saved?.activeRole=="teacher" && pathway.isNotBlank() &&
+            course.isNotBlank() && subject.isNotBlank() &&
+            catalogueSubjectsFor(course).any { it.id==subject } &&
+            ChatGPTAuth.state.value.connected &&
+            ChatGPTAuth.state.value.inferenceAllowed &&
+            AutoGenerationConfig.isChatGPTAuthorized(
+                context,ChatGPTAuth.state.value.email)) {
+            repository.saveCurrentCourse()
+            screen="automatic"
+        }
+    }
 
     MaterialTheme {
         Scaffold(
@@ -557,25 +572,23 @@ private fun LectavApp() {
                         )
                         Text(stringResource(R.string.introduction))
                         Text(stringResource(R.string.work_mode),style=MaterialTheme.typography.titleMedium)
-                        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                            if(homeMode=="manual") Button(onClick={
-                                AutoGenerationConfig.saveHomeMode(context,"manual")
-                                homeMode="manual"
-                            },modifier=Modifier.weight(1f)) { Text(stringResource(R.string.manual_mode)) }
-                            else OutlinedButton(onClick={
-                                AutoGenerationConfig.saveHomeMode(context,"manual")
-                                homeMode="manual"
-                            },modifier=Modifier.weight(1f)) { Text(stringResource(R.string.manual_mode)) }
-                            if(homeMode=="automatic") Button(onClick={
-                                AutoGenerationConfig.saveHomeMode(context,"automatic")
-                                homeMode="automatic"
-                                screen="automatic"
-                            },modifier=Modifier.weight(1f)) { Text(stringResource(R.string.automatic_mode)) }
-                            else OutlinedButton(onClick={
-                                AutoGenerationConfig.saveHomeMode(context,"automatic")
-                                homeMode="automatic"
-                                screen="automatic"
-                            },modifier=Modifier.weight(1f)) { Text(stringResource(R.string.automatic_mode)) }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(
+                                if(homeMode=="automatic") stringResource(R.string.automatic_mode)
+                                else stringResource(R.string.manual_mode)
+                            )
+                            Switch(
+                                checked = homeMode=="automatic",
+                                onCheckedChange = { enabled ->
+                                    val selected = if(enabled) "automatic" else "manual"
+                                    AutoGenerationConfig.saveHomeMode(context,selected)
+                                    homeMode=selected
+                                }
+                            )
                         }
                         Text(stringResource(R.string.work_mode_explanation),
                             style=MaterialTheme.typography.bodySmall)
