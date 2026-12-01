@@ -513,6 +513,7 @@ private fun LectavApp() {
                         AutomaticCourseScreen(
                             courses=snapshot.savedCourses,
                             plans=allPlans,
+                            planningRepository=planningRepository,
                             files=files,
                             library=fileRepository,
                             usageGuard=chatGPTGuard,
