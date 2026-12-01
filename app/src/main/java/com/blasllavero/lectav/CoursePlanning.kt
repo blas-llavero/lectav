@@ -167,7 +167,8 @@ internal class CoursePlanningRepository(context: Context) {
     suspend fun saveTrimesterProposal(
         course: SavedCourse,
         trimester: Int,
-        proposed: List<TopicPlan>
+        proposed: List<TopicPlan>,
+        reviewed: Boolean = true
     ) {
         require(course.role == "teacher")
         require(trimester in 1..3)
@@ -194,7 +195,7 @@ internal class CoursePlanningRepository(context: Context) {
                         id = "t${trimester}-u${index+1}-" +
                             java.util.UUID.randomUUID().toString().take(8),
                         completedSessions = emptySet(),
-                        source = "ai-reviewed"
+                        source = if (reviewed) "ai-reviewed" else "ai-generated-unreviewed"
                     )
                 }
             val ordered = combined.sortedWith(
