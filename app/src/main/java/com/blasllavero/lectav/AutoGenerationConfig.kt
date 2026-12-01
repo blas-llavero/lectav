@@ -177,7 +177,7 @@ internal object AutoGenerationConfig {
     }
 
     fun maxRequests(context: Context): Int =
-        (prefs(context).getString("autoMaxRequests","20")?.toIntOrNull() ?: 20)
+        (prefs(context).getString("autoMaxRequests","200")?.toIntOrNull() ?: 200)
             .coerceIn(1,500)
 
     fun setMaxRequests(context: Context, n: Int) {
