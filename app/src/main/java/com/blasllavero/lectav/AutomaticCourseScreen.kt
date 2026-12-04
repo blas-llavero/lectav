@@ -158,7 +158,7 @@ internal fun AutomaticCourseScreen(
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
                         val stem=MaterialFileNames.sessionStem(unitIndex+1,offset+n,topic)
                         val kinds=AutoGenerationConfig.automaticPdfTypes +
-                            if(voiceAvailable) listOf("audio") else emptyList()
+                            if(voiceAvailable) listOf("audio","video") else emptyList()
                         kinds.forEach { kind ->
                             if(files.none { it.courseKey==courseKey(c) &&
                                 it.sessionKey==sessionId && it.type==kind })
@@ -183,7 +183,7 @@ internal fun AutomaticCourseScreen(
     Text(if(voiceAvailable) "Motor lliure d'àudio instal·lat: àudio inclòs a la cua."
         else "Per activar els WAV automàtics, descarrega primer una veu " +
             "des de Genera àudio de qualsevol sessió. " +
-            "Els vídeos d'avatar i els podcasts continuen pendents.",
+            "Els vídeos d'avatar requereixen aquesta veu local. Els podcasts continuen pendents.",
         style=MaterialTheme.typography.bodySmall)
     if(!connected || !inferenceAllowed) {
         Text("Connecta i autoritza ChatGPT.",color=MaterialTheme.colorScheme.error)
@@ -193,7 +193,7 @@ internal fun AutomaticCourseScreen(
     if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error)
     if(syllabusError.isNotBlank()) Text(syllabusError,color=MaterialTheme.colorScheme.error)
     if(refresh == -1) Text("Model actualitzat")
-    Text("Materials pendents (PDF i WAV): "+tasks.size,style=MaterialTheme.typography.titleMedium)
+    Text("Materials pendents (PDF, WAV i MP4): "+tasks.size,style=MaterialTheme.typography.titleMedium)
     Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
     if(!authorized) Text(
@@ -203,13 +203,13 @@ internal fun AutomaticCourseScreen(
     val queued=buildList {
         var chatgptCalls=0
         for(task in tasks) {
-            if(task.kind!="audio" && chatgptCalls>=cap) break
+            if(task.kind!="audio" && task.kind!="video" && chatgptCalls>=cap) break
             add(task)
-            if(task.kind!="audio") chatgptCalls++
+            if(task.kind!="audio" && task.kind!="video") chatgptCalls++
         }
     }
     val invalid=queued.any { task ->
-        if(task.kind=="audio") false else {
+        if(task.kind=="audio" || task.kind=="video") false else {
         val model=AutoGenerationConfig.resolvedModel(context,
             courseKey(task.course),task.sessionId,task.kind)
         model.isNotBlank() && models.none { it.slug==model }
@@ -288,6 +288,28 @@ internal fun AutomaticCourseScreen(
                                         context,library,existing,courses,plans)
                                     exportRevision++
                                 }
+                                completed++
+                                continue
+                            }
+                            if(task.kind=="video") {
+                                val audio=library.files.first().lastOrNull {
+                                    it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type=="audio"
+                                } ?: error("Cal generar primer l'àudio WAV de "+jobName)
+                                val filename=MaterialFileNames.forSessionStem(
+                                    task.stem,"video")
+                                val uri=AvatarVideoRenderer.render(context,audio.uri)
+                                check(library.add(task.course,uri,filename,"video",
+                                    "generated",task.sessionId)) {
+                                    "No s'ha pogut indexar el vídeo d'avatar de "+jobName
+                                }
+                                val generated=library.files.first().lastOrNull {
+                                    it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type=="video"
+                                } ?: error("El vídeo no s'ha indexat.")
+                                AutomaticExportFolder.exportIndexed(context,library,generated,
+                                    courses,plans)
+                                exportRevision++
                                 completed++
                                 continue
                             }
@@ -393,7 +415,7 @@ internal fun AutomaticCourseScreen(
                         val moreBatches=tasks.size>queued.size
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
-                        else "Cua de materials completada. Els vídeos d'avatar encara no es generen."
+                        else "Cua de materials completada. Documents i multimèdia disponibles."
                         continueBatches=moreBatches
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
@@ -480,7 +502,7 @@ internal fun AutomaticCourseScreen(
                 val exported=saved?.let {
                     AutomaticExportFolder.wasExported(context,it)
                 } ?:false
-                val unsupported=kind=="video" || kind=="podcast"
+                val unsupported=kind=="podcast"
                 val status=when {
                     generated && exported -> context.getString(R.string.auto_generated_exported)
                     generated -> context.getString(R.string.auto_generated_pending_export)
