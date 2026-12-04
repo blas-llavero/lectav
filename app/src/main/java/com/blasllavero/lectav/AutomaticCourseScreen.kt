@@ -298,7 +298,19 @@ internal fun AutomaticCourseScreen(
                                 } ?: error("Cal generar primer l'àudio WAV de "+jobName)
                                 val filename=MaterialFileNames.forSessionStem(
                                     task.stem,"video")
-                                val uri=AvatarVideoRenderer.render(context,audio.uri)
+                                val uri=try {
+                                    AvatarVideoRenderer.render(context,audio.uri)
+                                } catch(e: CancellationException) {
+                                    throw e
+                                } catch(e: Exception) {
+                                    // Hardware codecs differ across Android devices.
+                                    // Keep this video pending and continue with subsequent
+                                    // lessons instead of blocking the entire course.
+                                    progress="Avatar MP4 pendent per a "+jobName+": "+
+                                        (e.localizedMessage ?: "Codificador no disponible")
+                                    AutoGenerationConfig.recordProgress(context,progress)
+                                    continue
+                                }
                                 check(library.add(task.course,uri,filename,"video",
                                     "generated",task.sessionId)) {
                                     "No s'ha pogut indexar el vídeo d'avatar de "+jobName
