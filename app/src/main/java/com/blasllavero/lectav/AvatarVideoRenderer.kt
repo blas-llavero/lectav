@@ -101,7 +101,7 @@ internal object AvatarVideoRenderer {
 
     private data class Sample(val data: ByteArray, val pts: Long, val flags: Int)
 
-    private fun encodeAudio(wav: Wav): Pair<MediaFormat, List<Sample>> {
+    private fun encodeAudio(wav: Wav, checkpoint: () -> Unit): Pair<MediaFormat, List<Sample>> {
         val format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, wav.rate, 1)
         format.setInteger(MediaFormat.KEY_AAC_PROFILE,
             MediaCodecInfo.CodecProfileLevel.AACObjectLC)
@@ -119,6 +119,7 @@ internal object AvatarVideoRenderer {
             val info = MediaCodec.BufferInfo()
             var noProgress = 0
             while (!finished) {
+                checkpoint()
                 if (!eof) {
                     val i = codec.dequeueInputBuffer(10000)
                     if (i >= 0) {
@@ -270,7 +271,8 @@ internal object AvatarVideoRenderer {
         withContext(Dispatchers.IO) {
             val wav = readWav(context, wavUri)
             currentCoroutineContext().ensureActive()
-            val (aacFormat, audioPackets) = encodeAudio(wav)
+            val coroutine = currentCoroutineContext()
+            val (aacFormat, audioPackets) = encodeAudio(wav) { coroutine.ensureActive() }
             val dir = File(context.filesDir, "generated")
             check(dir.isDirectory || dir.mkdirs())
             val file = File(dir, "avatar_" + UUID.randomUUID() + ".mp4")
