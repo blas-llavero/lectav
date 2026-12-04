@@ -29,7 +29,7 @@ internal class MaterialLibrary(context: Context) {
     private val key = stringPreferencesKey("files_json")
     private fun decode(json: String): List<LocalMaterial> = runCatching {
         val arr = JSONArray(json)
-        (0 until minOf(arr.length(), 500)).mapNotNull { i ->
+        (0 until minOf(arr.length(), 5000)).mapNotNull { i ->
             val j = arr.optJSONObject(i) ?: return@mapNotNull null
             val uri = j.optString("uri")
             if (!uri.startsWith("content://")) return@mapNotNull null
@@ -59,7 +59,7 @@ internal class MaterialLibrary(context: Context) {
     val files = store.data.map { decode(it[key] ?: "[]") }
     /** Merge imported selected items; leave all other course materials intact. */
     suspend fun mergeBackup(items: List<LocalMaterial>) {
-        require(items.size <= 500)
+        require(items.size <= 5000)
         require(items.all {
             it.id.isNotBlank() && it.courseKey.length in 1..200 &&
                 it.uri.startsWith("content://") && it.name.length in 1..160 &&
@@ -72,13 +72,13 @@ internal class MaterialLibrary(context: Context) {
             val merged=LinkedHashMap<String,LocalMaterial>()
             existing.forEach { merged[it.id]=it }
             items.forEach { merged[it.id]=it }
-            require(merged.size<=500) { "La biblioteca supera els 500 materials." }
+            require(merged.size<=5000) { "La biblioteca supera els 5000 materials." }
             p[key]=encode(merged.values.toList())
         }
     }
 
     suspend fun restoreBackup(items: List<LocalMaterial>) {
-        require(items.size <= 500)
+        require(items.size <= 5000)
         require(items.all {
             it.id.isNotBlank() && it.courseKey.length in 1..200 &&
                 it.uri.startsWith("content://") &&
@@ -95,7 +95,7 @@ internal class MaterialLibrary(context: Context) {
     /**
      * True only if this import created a new library entry. Import callers
      * use this result to avoid showing a false success message for duplicate
-     * items or when the 500-material limit is reached.
+     * items or when the 5000-material limit is reached.
      */
     suspend fun add(course: SavedCourse, uri: String, name: String, type: String,
         origin: String = "imported", sessionKey: String = ""): Boolean {
@@ -106,7 +106,7 @@ internal class MaterialLibrary(context: Context) {
         var added = false
         store.edit { p ->
             val items=decode(p[key] ?: "[]")
-            if(items.size >= 500 || items.any {
+            if(items.size >= 5000 || items.any {
                 it.courseKey==courseKey(course) && it.uri==uri && it.type==type
             }) return@edit
             p[key]=encode(items+LocalMaterial(UUID.randomUUID().toString(),
