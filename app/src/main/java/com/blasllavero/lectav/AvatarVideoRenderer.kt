@@ -39,7 +39,7 @@ import kotlin.math.sin
 
 internal object AvatarVideoRenderer {
     private const val WIDTH = 640
-    private const val HEIGHT = 360
+    private const val HEIGHT = 368
     private const val FPS = 10
 
     private data class Wav(val pcm: ByteArray, val rate: Int) {
