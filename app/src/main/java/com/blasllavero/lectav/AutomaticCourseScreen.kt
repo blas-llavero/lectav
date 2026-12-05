@@ -186,10 +186,16 @@ internal fun AutomaticCourseScreen(
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
                 context,course,term,models,usageGuard)
+            AutomaticRunControl.report("Desant índex PDF: "+
+                course.course+" · "+course.subject+" · T$term")
             AutomaticExportFolder.exportTrimesterIndex(
                 context,course,term,proposed)
+            AutomaticRunControl.report("Desant sessions del trimestre: "+
+                course.course+" · "+course.subject+" · T$term")
             planningRepository.saveTrimesterProposal(
                 course,term,proposed,reviewed=false)
+            AutomaticRunControl.report("Índex i sessions desats: "+
+                course.course+" · "+course.subject+" · T$term")
             syllabusReady=true
         } catch(e: CancellationException) {
             throw e
