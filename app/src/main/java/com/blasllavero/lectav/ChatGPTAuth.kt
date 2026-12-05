@@ -247,7 +247,7 @@ internal object ChatGPTAuth {
                                 reply(incoming, 400, "No s'ha completat l'autorització.")
                                 null
                             } else {
-                                reply(incoming, 200, "Autorització rebuda. Torna a LECTAV.")
+                                reply(incoming, 200, "Autorització rebuda. Tornant a LECTAV…", returnToApp=true)
                                 Callback(code, actualClient)
                             }
                         }
@@ -259,10 +259,20 @@ internal object ChatGPTAuth {
         error("La connexió ha caducat. Torna-ho a provar des de LECTAV.")
     }
 
-    private fun reply(client: Socket, status: Int, message: String) {
+    private fun reply(client: Socket, status: Int, message: String,
+        returnToApp: Boolean = false) {
+        // Use a non-sensitive app deep link. OAuth code, state and tokens never
+        // travel in this URI; validation happens on the loopback socket.
+        val returnLink = if(returnToApp) {
+            "<meta http-equiv='refresh' content='0;url=lectav://auth-complete'>" +
+                "<p><a href='lectav://auth-complete'>Obre LECTAV</a></p>" +
+                "<p>Si Android impedeix el retorn automàtic, prem " +
+                "<strong>Obre LECTAV</strong> per continuar.</p>"
+        } else ""
         val body = ("<!doctype html><html lang='ca'><meta charset='utf-8'>" +
             "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
-            "<title>LECTAV</title><body><h2>LECTAV</h2><p>" +
+            "<title>LECTAV</title>" + returnLink +
+            "<body><h2>LECTAV</h2><p>" +
             message + "</p></body></html>").toByteArray(Charsets.UTF_8)
         val headers = "HTTP/1.1 $status ${if(status==200) "OK" else "Error"}\r\n" +
             "Content-Type: text/html; charset=utf-8\r\n" +
