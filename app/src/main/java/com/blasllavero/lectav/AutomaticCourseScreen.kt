@@ -73,7 +73,6 @@ internal fun AutomaticCourseScreen(
     onConnect: () -> Unit
 ) {
     val context=LocalContext.current
-    val scope=rememberCoroutineScope()
     var models by remember { mutableStateOf(emptyList<ChatGPTModel>()) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
@@ -83,7 +82,6 @@ internal fun AutomaticCourseScreen(
     var exporting by remember { mutableStateOf(false) }
     var exportError by remember { mutableStateOf("") }
     var exportRevision by remember { mutableIntStateOf(0) }
-    val runningJob=AutomaticRunControl.job
     var progress by remember { mutableStateOf(AutoGenerationConfig.lastProgress(context)) }
     var completed by remember { mutableIntStateOf(0) }
     var batchSize by remember { mutableIntStateOf(0) }
@@ -273,7 +271,7 @@ internal fun AutomaticCourseScreen(
     var autoStarted by remember { mutableStateOf(false) }
     var batchEpoch by remember { mutableIntStateOf(0) }
     val startQueue: () -> Unit = {
-        if(!AutomaticRunControl.running && canGenerate) {
+        if(!AutomaticRunControl.running && !AutomaticRunControl.stoppedByUser && canGenerate) {
             autoStarted=true
                 AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                 AutoGenerationConfig.setMaxRequests(context,cap)
@@ -547,7 +545,8 @@ internal fun AutomaticCourseScreen(
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
     LaunchedEffect(canGenerate,models,batchEpoch) {
-        if(canGenerate && !active && !autoStarted) startQueue()
+        if(canGenerate && !active && !autoStarted &&
+            !AutomaticRunControl.stoppedByUser) startQueue()
     }
     if(invalid) Text("Cal seleccionar models disponibles per a tots els tipus " +
         "de contingut abans d'iniciar la cua.",color=MaterialTheme.colorScheme.error)
