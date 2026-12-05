@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">Erreur inconnue</string>
     <string name="auto_orphan_notice">Ancien lien de séance ignoré pour %1$s ; le fichier est conservé.</string>
     <string name="chatgpt_persistent_consent_explanation">L\'autorisation persistante de ChatGPT peut être activée dans Paramètres et désactivée à tout moment. Consultez l\'utilisation et les crédits disponibles dans votre compte ChatGPT ; LECTAV ne peut pas accéder directement au solde. Votre confirmation est nécessaire.</string>
+    <string name="chatgpt_persistent_checkbox">J\'ai vérifié l\'utilisation et les crédits de mon compte et j\'autorise la création de contenu avec ChatGPT. Cette option conserve l\'autorisation de ChatGPT sur cet appareil.</string>
+    <string name="auto_material_types_heading">Documents automatiques pour toutes les séances</string>
+    <string name="auto_material_types_description">Choisissez une seule fois les documents à générer automatiquement pour toutes les séances et tous les cours.</string>
+    <string name="auto_type_theory">Théorie</string>
+    <string name="auto_type_exercises">Exercices</string>
+    <string name="auto_type_solutions">Solutions</string>
+    <string name="auto_type_transcript">Transcription</string>
+    <string name="auto_type_audio">Audio</string>
+    <string name="auto_type_avatar">Avatar MP4</string>
+    <string name="auto_type_podcast">Podcast</string>
+    <string name="auto_podcast_unavailable">La génération automatique de podcasts n\'est pas encore disponible. La sélectionner ne valide aucun podcast.</string>
 </resources>
