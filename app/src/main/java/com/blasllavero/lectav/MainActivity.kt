@@ -1092,6 +1092,28 @@ private fun SettingsScreen(
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.automatic_storage_info))
+    Text("Carpeta on es desarà el contingut",style=MaterialTheme.typography.titleSmall)
+    val selectedExportFolder=AutomaticExportFolder.selectedTree(context)
+    Text(
+        selectedExportFolder?.let { "Carpeta seleccionada: "+it.lastPathSegment.orEmpty() }
+            ?: "Carpeta interna de LECTAV (per defecte)",
+        style=MaterialTheme.typography.bodySmall
+    )
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick={autoFolderPicker.launch(null)}) {
+            Text("Selecciona carpeta")
+        }
+        if(selectedExportFolder!=null) {
+            OutlinedButton(onClick={
+                AutomaticExportFolder.clear(context)
+                exportFolderRevision++
+            }) { Text("Utilitza la carpeta predeterminada") }
+        }
+    }
+    if(exportFolderRevision==-1)Text("")
+    if(exportFolderError.isNotBlank())Text(exportFolderError,
+        color=MaterialTheme.colorScheme.error)
+
     Text(stringResource(R.string.auto_material_types_heading),
         style=MaterialTheme.typography.titleSmall)
     Text(stringResource(R.string.auto_material_types_description),
