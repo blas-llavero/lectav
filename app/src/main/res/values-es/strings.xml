@@ -149,4 +149,15 @@
     <string name="auto_unknown_error">Error desconocido</string>
     <string name="auto_orphan_notice">Se ha omitido un vínculo de sesión obsoleto de %1$s; el archivo se conserva.</string>
     <string name="chatgpt_persistent_consent_explanation">La autorización persistente de ChatGPT se puede activar en Configuración y desactivar cuando quieras. Puedes revisar el uso y los créditos disponibles en tu cuenta de ChatGPT; LECTAV no puede consultar directamente ese saldo. La autorización requiere tu confirmación.</string>
+    <string name="chatgpt_persistent_checkbox">He revisado la configuración de uso y créditos de mi cuenta y autorizo la creación de contenido con ChatGPT. Esta opción mantiene persistente la autorización de ChatGPT en este dispositivo.</string>
+    <string name="auto_material_types_heading">Materiales automáticos para todas las sesiones</string>
+    <string name="auto_material_types_description">Selecciona una vez los materiales que se generarán automáticamente para todas las sesiones y cursos.</string>
+    <string name="auto_type_theory">Teoría</string>
+    <string name="auto_type_exercises">Ejercicios</string>
+    <string name="auto_type_solutions">Soluciones</string>
+    <string name="auto_type_transcript">Transcripción</string>
+    <string name="auto_type_audio">Audio</string>
+    <string name="auto_type_avatar">Avatar MP4</string>
+    <string name="auto_type_podcast">Pódcast</string>
+    <string name="auto_podcast_unavailable">La generación automática de pódcast aún no está disponible. Seleccionarla no marca ningún pódcast como generado.</string>
 </resources>
