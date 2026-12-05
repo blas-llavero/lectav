@@ -150,5 +150,5 @@
     <string name="auto_type_audio">ऑडियो</string>
     <string name="auto_type_avatar">अवतार MP4</string>
     <string name="auto_type_podcast">पॉडकास्ट</string>
-    <string name="auto_podcast_unavailable">स्वचालित पॉडकास्ट निर्माण अभी उपलब्ध नहीं है। इसे चुनने से पॉडकास्ट पूर्ण नहीं माना जाएगा।</string>
+    <string name="auto_podcast_unavailable">पॉडकास्ट के लिए दो अलग-अलग स्थानीय आवाज़ें इंस्टॉल होनी चाहिए। तब LECTAV स्वचालित रूप से दो-आवाज़ वाला WAV बना सकता है।</string>
 </resources>
