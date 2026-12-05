@@ -21,6 +21,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
@@ -122,6 +124,7 @@ private fun LectavApp() {
     // Keep Home visible so users can choose and save a course. Automatic mode
     // is the default selection but the screen doesn't unexpectedly navigate.
     var homeMode by remember { mutableStateOf(AutoGenerationConfig.homeMode(context)) }
+    var focusPersistentConsent by remember { mutableStateOf(false) }
     val pathway = saved?.pathway ?: ""
     val course = saved?.course ?: ""
     val subject = saved?.subject ?: ""
@@ -548,6 +551,7 @@ private fun LectavApp() {
                             startupModelReady=startupModelReady,
                             onSettings={
                                 settingsReturnScreen="automatic"
+                                focusPersistentConsent=true
                                 screen="settings"
                             },
                             onConnect={
@@ -567,6 +571,7 @@ private fun LectavApp() {
                             settings = it,
                             chatGPTStatus=chatGPTStatus,
                             startupModelReady=startupModelReady,
+                            focusPersistentConsent=focusPersistentConsent,
                             onClear = { scope.launch { repository.clearSelection() } },
                             onCalibration = { screen = "calibration" },
                             onChatGPT = {
@@ -949,6 +954,7 @@ private fun SettingsScreen(
     settings: SavedSettings,
     chatGPTStatus: ChatGPTAuthState,
     startupModelReady: Boolean,
+    focusPersistentConsent: Boolean,
     onClear: () -> Unit,
     onCalibration: () -> Unit,
     onChatGPT: () -> Unit,
@@ -1038,8 +1044,16 @@ private fun SettingsScreen(
         Text("Compte ChatGPT · connexió opcional")
     }
     HorizontalDivider()
+    val authorizationRequester=remember { BringIntoViewRequester() }
+    LaunchedEffect(focusPersistentConsent) {
+        if(focusPersistentConsent) authorizationRequester.bringIntoView()
+    }
     Text("Autorització d'ús de ChatGPT",style=MaterialTheme.typography.titleMedium)
-    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+    Row(
+        modifier=Modifier.bringIntoViewRequester(authorizationRequester),
+        horizontalArrangement=Arrangement.spacedBy(8.dp),
+        verticalAlignment=Alignment.CenterVertically
+    ) {
         Checkbox(
             checked=chatGPTApproved,
             enabled=chatGPTStatus.connected && chatGPTStatus.inferenceAllowed,
