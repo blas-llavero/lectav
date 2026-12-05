@@ -17,6 +17,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
@@ -558,29 +559,7 @@ private fun LectavApp() {
                                 !chatGPTStatus.inferenceAllowed) },
                         onSignOut = { ChatGPTAuth.signOut() }
                     )
-                    "automatic" -> saved?.let { snapshot ->
-                        AutomaticCourseScreen(
-                            courses=snapshot.savedCourses,
-                            plans=allPlans,
-                            planningRepository=planningRepository,
-                            files=files,
-                            library=fileRepository,
-                            usageGuard=chatGPTGuard,
-                            connected=chatGPTStatus.connected,
-                            accountEmail=chatGPTStatus.email,
-                            inferenceAllowed=chatGPTStatus.inferenceAllowed,
-                            startupModelReady=startupModelReady,
-                            onSettings={
-                                settingsReturnScreen="automatic"
-                                focusPersistentConsent=true
-                                screen="settings"
-                            },
-                            onConnect={
-                                authReturnScreen="automatic"
-                                screen="chatgpt"
-                            }
-                        )
-                    }
+                    "automatic" -> Unit
                     "backup" -> BackupScreen(
                         settingsRepo = repository,
                         plansRepo = planningRepository,
@@ -750,6 +729,38 @@ private fun LectavApp() {
                         }
                         Text(stringResource(R.string.not_yet_available), style = MaterialTheme.typography.bodySmall)
                         Text(stringResource(R.string.saved_selection_message), style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+                // A single, stable composition keeps the automatic state machine
+                // mounted while the user visits other app screens.
+                if(screen=="automatic" || AutomaticRunControl.keepAlive) {
+                    saved?.let { snapshot ->
+                        Box(
+                            modifier=if(screen=="automatic") Modifier.fillMaxWidth()
+                                else Modifier.size(0.dp).clipToBounds()
+                        ) {
+                            AutomaticCourseScreen(
+                                courses=snapshot.savedCourses,
+                                plans=allPlans,
+                                planningRepository=planningRepository,
+                                files=files,
+                                library=fileRepository,
+                                usageGuard=chatGPTGuard,
+                                connected=chatGPTStatus.connected,
+                                accountEmail=chatGPTStatus.email,
+                                inferenceAllowed=chatGPTStatus.inferenceAllowed,
+                                startupModelReady=startupModelReady,
+                                onSettings={
+                                    settingsReturnScreen="automatic"
+                                    focusPersistentConsent=true
+                                    screen="settings"
+                                },
+                                onConnect={
+                                    authReturnScreen="automatic"
+                                    screen="chatgpt"
+                                }
+                            )
                         }
                     }
                 }
