@@ -126,6 +126,7 @@ private fun LectavApp() {
     // is the default selection but the screen doesn't unexpectedly navigate.
     var homeMode by remember { mutableStateOf(AutoGenerationConfig.homeMode(context)) }
     var focusPersistentConsent by remember { mutableStateOf(false) }
+    var playError by remember { mutableStateOf("") }
     val pathway = saved?.pathway ?: ""
     val course = saved?.course ?: ""
     val subject = saved?.subject ?: ""
@@ -157,68 +158,102 @@ private fun LectavApp() {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
                     actions = {
-                        TextButton(onClick={
-                            AutomaticRunControl.play()
-                            if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
-                                screen="automatic"
-                        }) { Text("▶ Play") }
-                        TextButton(
-                            enabled=(AutomaticRunControl.running || AutomaticRunControl.planning) &&
-                                !AutomaticRunControl.paused,
-                            onClick={AutomaticRunControl.pause()}
-                        ) { Text("Ⅱ Pausa") }
-                        TextButton(
-                            enabled=AutomaticRunControl.running || AutomaticRunControl.planning,
-                            onClick={AutomaticRunControl.stop()}
-                        ) { Text("■ Stop") }
-                        if (screen != "home") {
-                            TextButton(onClick = {
-                                screen = when(screen) {
-                                    "viewer" -> viewerBackScreen
-                                    "chatgpt" -> authReturnScreen
-                                    "backup", "calibration" -> "settings"
-                                    "settings" -> settingsReturnScreen
-                                    "generator" -> generatorBackScreen
-                                    "session-speech" -> "course-plan"
-                                    "course-plan" -> "library"
-                                    "term-plan" -> "course-plan"
-                                    "curriculum" -> "course-plan"
-                                    "materials" -> "library"
-                                    else -> "home"
-                                }
-                            }) {
-                                Text(stringResource(R.string.back))
+                        if(screen!="home") TextButton(onClick={
+                            screen=when(screen) {
+                                "viewer" -> viewerBackScreen
+                                "chatgpt" -> authReturnScreen
+                                "backup","calibration" -> "settings"
+                                "settings" -> settingsReturnScreen
+                                "generator" -> generatorBackScreen
+                                "session-speech" -> "course-plan"
+                                "course-plan" -> "library"
+                                "term-plan","curriculum" -> "course-plan"
+                                "materials" -> "library"
+                                else -> "home"
                             }
-                        }
+                        }) { Text(stringResource(R.string.back)) }
                     }
                 )
-                if (screen == "home") {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        TextButton(onClick = { screen = "library" }) {
-                            Text(stringResource(R.string.library_title))
-                        }
-                        Row(
-                            modifier = Modifier.weight(1f, fill = false)
-                                .horizontalScroll(rememberScrollState()),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            TextButton(onClick = { screen = "about" }) {
-                                Text(stringResource(R.string.about))
-                            }
-                            TextButton(onClick = { screen = "help" }) {
-                                Text(stringResource(R.string.help))
-                            }
-                            TextButton(onClick = {
-                                settingsReturnScreen = "home"
-                                screen = "settings"
-                            }) { Text(stringResource(R.string.settings)) }
-                        }
+                // Navigation first, generation controls directly below it.
+                Row(
+                    modifier=Modifier.fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal=8.dp),
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    TextButton(onClick={screen="library"}) {
+                        Text(stringResource(R.string.library_title))
                     }
+                    TextButton(onClick={screen="about"}) {
+                        Text(stringResource(R.string.about))
+                    }
+                    TextButton(onClick={screen="help"}) {
+                        Text(stringResource(R.string.help))
+                    }
+                    TextButton(onClick={
+                        settingsReturnScreen=screen
+                        screen="settings"
+                    }) { Text(stringResource(R.string.settings)) }
                 }
+                Row(
+                    modifier=Modifier.fillMaxWidth()
+                        .padding(horizontal=12.dp),
+                    horizontalArrangement=Arrangement.spacedBy(12.dp),
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    TextButton(onClick={
+                        val hasSelection=saved?.activeRole=="teacher" &&
+                            pathway.isNotBlank() && course.isNotBlank() &&
+                            subject.isNotBlank() &&
+                            catalogueSubjectsFor(course).any { it.id==subject }
+                        val hasSavedCourse=saved?.savedCourses.orEmpty().any {
+                            it.role=="teacher" && it.pathway.isNotBlank() &&
+                                it.course.isNotBlank() && it.subject.isNotBlank()
+                        }
+                        when {
+                            homeMode!="automatic" -> playError=
+                                "Activa primer el mode automàtic."
+                            !hasSelection && !hasSavedCourse -> {
+                                playError="Selecciona primer l'itinerari, el curs i " +
+                                    "la matèria, i desa el curs."
+                                screen="home"
+                            }
+                            !chatGPTStatus.connected ||
+                                !chatGPTStatus.inferenceAllowed -> {
+                                playError="Connecta ChatGPT des de Configuració."
+                            }
+                            !AutoGenerationConfig.isChatGPTAuthorized(
+                                context,chatGPTStatus.email) -> {
+                                playError="Autoritza la generació persistent de " +
+                                    "ChatGPT des de Configuració."
+                            }
+                            else -> {
+                                playError=""
+                                AutomaticRunControl.play()
+                                if(!AutomaticRunControl.running &&
+                                    !AutomaticRunControl.planning)
+                                    screen="automatic"
+                            }
+                        }
+                    }) { Text("▶ Play") }
+                    TextButton(
+                        enabled=(AutomaticRunControl.running ||
+                            AutomaticRunControl.planning) &&
+                            !AutomaticRunControl.paused,
+                        onClick={AutomaticRunControl.pause()}
+                    ) { Text("Ⅱ Pausa") }
+                    TextButton(
+                        enabled=AutomaticRunControl.running ||
+                            AutomaticRunControl.planning,
+                        onClick={AutomaticRunControl.stop()}
+                    ) { Text("■ Stop") }
+                }
+                if(playError.isNotBlank()) Text(
+                    playError,
+                    modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp),
+                    color=MaterialTheme.colorScheme.error,
+                    style=MaterialTheme.typography.bodySmall
+                )
                 }
             }
         ) { innerPadding ->
@@ -748,6 +783,12 @@ private fun LectavApp() {
                             modifier=if(screen=="automatic") Modifier.fillMaxWidth()
                                 else Modifier.size(0.dp).clipToBounds()
                         ) {
+                            // Without a Column, Compose places all emitted Text
+                            // components at the same origin (the overlap in the screenshot).
+                            Column(
+                                modifier=Modifier.fillMaxWidth(),
+                                verticalArrangement=Arrangement.spacedBy(12.dp)
+                            ) {
                             AutomaticCourseScreen(
                                 courses=snapshot.savedCourses,
                                 plans=allPlans,
@@ -769,6 +810,7 @@ private fun LectavApp() {
                                     screen="chatgpt"
                                 }
                             )
+                            }
                         }
                     }
                 }
