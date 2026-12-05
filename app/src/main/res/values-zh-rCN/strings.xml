@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">未知错误</string>
     <string name="auto_orphan_notice">已跳过 %1$s 的旧课时链接；文件已保留。</string>
     <string name="chatgpt_persistent_consent_explanation">可在设置中启用 ChatGPT 持续授权，也可随时关闭。你可以在 ChatGPT 账户中查看使用情况和可用额度；LECTAV 无法直接读取余额。启用前需要你的确认。</string>
+    <string name="chatgpt_persistent_checkbox">我已检查账户的使用情况和额度，并授权 ChatGPT 生成内容。此选项会在本设备上保留 ChatGPT 授权。</string>
+    <string name="auto_material_types_heading">所有课时的自动生成材料</string>
+    <string name="auto_material_types_description">只需选择一次，即可为所有课程和课时自动生成所选材料。</string>
+    <string name="auto_type_theory">理论</string>
+    <string name="auto_type_exercises">练习</string>
+    <string name="auto_type_solutions">答案</string>
+    <string name="auto_type_transcript">文字稿</string>
+    <string name="auto_type_audio">音频</string>
+    <string name="auto_type_avatar">虚拟教师 MP4</string>
+    <string name="auto_type_podcast">播客</string>
+    <string name="auto_podcast_unavailable">自动播客生成功能尚不可用。选择此项不会将播客标记为已生成。</string>
 </resources>
