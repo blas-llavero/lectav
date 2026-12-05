@@ -6,7 +6,9 @@ package com.blasllavero.lectav
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -17,6 +19,12 @@ internal fun ChatGPTAccountScreen(
     onSignIn: () -> Unit,
     onSignOut: () -> Unit
 ) {
+    val context=LocalContext.current
+    var consentRevision by remember { mutableIntStateOf(0) }
+    var consentError by remember { mutableStateOf("") }
+    val authorized=remember(status.email,status.inferenceAllowed,consentRevision) {
+        AutoGenerationConfig.isChatGPTAuthorized(context,status.email)
+    }
     ChatGPTUsageControls(usageGuard)
     Text("Compte ChatGPT", style = MaterialTheme.typography.titleLarge)
     Text(
@@ -64,10 +72,51 @@ internal fun ChatGPTAccountScreen(
             onClick = onSignOut
         ) { Text("Desconnecta ChatGPT") }
     }
+    HorizontalDivider()
+    Text("Autorització persistent de ChatGPT",
+        style=MaterialTheme.typography.titleMedium)
+    Row(
+        modifier=Modifier.fillMaxWidth(),
+        verticalAlignment=androidx.compose.ui.Alignment.CenterVertically
+    ) {
+        Checkbox(
+            checked=authorized,
+            enabled=status.connected && status.inferenceAllowed,
+            onCheckedChange={ checked ->
+                runCatching {
+                    AutoGenerationConfig.setChatGPTAuthorized(
+                        context,status.email,checked)
+                }.onSuccess {
+                    consentRevision++
+                    consentError=""
+                }.onFailure {
+                    consentError=it.localizedMessage
+                        ?: "No s'ha pogut desar l'autorització."
+                }
+            }
+        )
+        Text(stringResource(R.string.chatgpt_persistent_checkbox),
+            modifier=Modifier.weight(1f))
+    }
+    Text(stringResource(R.string.chatgpt_persistent_consent_explanation),
+        style=MaterialTheme.typography.bodySmall)
+    Text(
+        "Aquesta autorització només es conserva en aquest dispositiu, " +
+        "per al compte connectat i els modes manual i automàtic. " +
+        "Es pot desactivar quan vulguis. " +
+        "LECTAV no pot consultar el saldo real dels crèdits.",
+        style=MaterialTheme.typography.bodySmall
+    )
+    if(!status.connected || !status.inferenceAllowed) Text(
+        "Connecta i habilita ChatGPT abans d'autoritzar la generació persistent.",
+        color=MaterialTheme.colorScheme.error)
+    if(consentError.isNotBlank()) Text(consentError,
+        color=MaterialTheme.colorScheme.error)
     if (status.busy) {
         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         Text(
-            "Completa el procés al navegador. Quan acabis, torna a LECTAV.",
+            "Completa el procés al navegador. LECTAV intentarà recuperar el focus; " +
+            "si Android no ho permet, utilitza el botó de retorn.",
             style = MaterialTheme.typography.bodySmall
         )
     }
