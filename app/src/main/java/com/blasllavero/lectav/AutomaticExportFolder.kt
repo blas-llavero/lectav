@@ -97,7 +97,9 @@ internal object AutomaticExportFolder {
         withContext(Dispatchers.IO) {
             val digest=MessageDigest.getInstance("SHA-256")
             var length=0L
-            val input=ctx.contentResolver.openInputStream(uri)
+            val input=if(uri.scheme=="file") {
+                File(uri.path ?: throw IOException("Missing local file path.")).inputStream()
+            } else ctx.contentResolver.openInputStream(uri)
                 ?:throw IOException("A material is no longer readable.")
             input.use {
                 val bytes=ByteArray(65536)
@@ -180,6 +182,105 @@ internal object AutomaticExportFolder {
         library.recordExport(material.id,uri.toString())
         check(prefs(ctx).edit().putString("saved_"+material.id,uri.toString()).commit())
         return uri
+    }
+
+    /** Save a verified PDF copy of the automatically generated trimester index. */
+    suspend fun exportTrimesterIndex(
+        ctx: Context, course: SavedCourse, term: Int, units: List<TopicPlan>
+    ): Uri {
+        require(term in 1..3 && units.isNotEmpty())
+        val markdown=buildString {
+            appendLine("# Índex didàctic — Trimestre $term")
+            appendLine()
+            appendLine("Curs: ${course.course}")
+            appendLine()
+            appendLine("Matèria: ${course.subject}")
+            appendLine()
+            appendLine("Programació generada automàticament; revisió docent recomanada.")
+            appendLine()
+            units.forEachIndexed { index, unit ->
+                appendLine("## Unitat ${index+1}: ${unit.title}")
+                appendLine()
+                unit.sessionTitles.forEachIndexed { n,title ->
+                    appendLine("${n+1}. $title")
+                }
+                appendLine()
+            }
+        }
+        val source=TypesetPdfExporter.save(ctx,
+            "Index_${course.course}_T$term",markdown)
+        return withContext(Dispatchers.IO) {
+            val checksum=hash(ctx,source)
+            val path=listOf(
+                when(course.pathway) {
+                    "eso"->"ESO"; "batx"->"Batxillerat"
+                    else -> safeSegment(course.pathway)
+                },
+                safeSegment(course.course),safeSegment(course.subject),
+                "Trimester_$term"
+            )
+            val tree=selectedTree(ctx)
+            if(tree==null) {
+                var folder=File(ctx.filesDir,"automatic_exports")
+                path.forEach {
+                    folder=File(folder,it)
+                    require(folder.isDirectory || folder.mkdirs())
+                }
+                var target=File(folder,"Index_Trimestre_$term.pdf")
+                var revision=2
+                while(target.exists()) {
+                    val current=hash(ctx,Uri.fromFile(target))
+                    if(current.first==checksum.first &&
+                        current.second.contentEquals(checksum.second)) {
+                        return@withContext Uri.fromFile(target)
+                    }
+                    require(revision<=99)
+                    target=File(folder,"Index_Trimestre_${term}_revision_${revision++}.pdf")
+                }
+                val temp=File.createTempFile("lectav_index_",".part",folder)
+                try {
+                    ctx.contentResolver.openInputStream(source)?.use { input ->
+                        temp.outputStream().use { out -> input.copyTo(out) }
+                    } ?: error("No es pot llegir el PDF de l'índex.")
+                    val verified=hash(ctx,Uri.fromFile(temp))
+                    check(verified.first==checksum.first &&
+                        verified.second.contentEquals(checksum.second))
+                    check(temp.renameTo(target))
+                } finally { temp.delete() }
+                Uri.fromFile(target)
+            } else {
+                var folder=DocumentFile.fromTreeUri(ctx,tree)
+                    ?: error("La carpeta de destinació no està disponible.")
+                for(segment in path) folder=ensureFolder(folder,segment)
+                var name="Index_Trimestre_$term.pdf"
+                var revision=2
+                while(true) {
+                    val existing=folder.findFile(name) ?: break
+                    val current=hash(ctx,existing.uri)
+                    if(current.first==checksum.first &&
+                        current.second.contentEquals(checksum.second)) {
+                        return@withContext existing.uri
+                    }
+                    require(revision<=99)
+                    name="Index_Trimestre_${term}_revision_${revision++}.pdf"
+                }
+                val target=folder.createFile("application/pdf",name)
+                    ?: error("No es pot crear el PDF a la carpeta seleccionada.")
+                var verified=false
+                try {
+                    ctx.contentResolver.openInputStream(source)?.use { input ->
+                        ctx.contentResolver.openOutputStream(target.uri,"wt")?.use { out ->
+                            input.copyTo(out)
+                        } ?: error("No es pot escriure el PDF de l'índex.")
+                    } ?: error("No es pot llegir el PDF de l'índex.")
+                    val result=hash(ctx,target.uri)
+                    check(result.first==checksum.first &&
+                        result.second.contentEquals(checksum.second))
+                    verified=true
+                    target.uri
+                } finally { if(!verified) target.delete() }
+            }
+        }
     }
 
     suspend fun exportIndexed(ctx:Context,library:MaterialLibrary,item:LocalMaterial,
