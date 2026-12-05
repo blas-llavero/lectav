@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">خطأ غير معروف</string>
     <string name="auto_orphan_notice">تم تخطي رابط جلسة قديم للملف %1$s؛ وتم الاحتفاظ بالملف.</string>
     <string name="chatgpt_persistent_consent_explanation">يمكن تفعيل إذن ChatGPT المستمر من الإعدادات وإيقافه في أي وقت. يمكنك مراجعة الاستخدام والرصيد المتاح في حساب ChatGPT؛ لا يستطيع LECTAV قراءة الرصيد مباشرة. يلزم تأكيدك.</string>
+    <string name="chatgpt_persistent_checkbox">راجعت استخدام حسابي ورصيده وأوافق على إنشاء المحتوى باستخدام ChatGPT. يحفظ هذا الخيار تفويض ChatGPT بشكل مستمر على هذا الجهاز.</string>
+    <string name="auto_material_types_heading">المواد التلقائية لجميع الجلسات</string>
+    <string name="auto_material_types_description">حدد مرة واحدة المواد التي ستُنشأ تلقائيًا لجميع الجلسات والدورات.</string>
+    <string name="auto_type_theory">النظرية</string>
+    <string name="auto_type_exercises">التمارين</string>
+    <string name="auto_type_solutions">الحلول</string>
+    <string name="auto_type_transcript">النص المكتوب</string>
+    <string name="auto_type_audio">الصوت</string>
+    <string name="auto_type_avatar">الأفاتار MP4</string>
+    <string name="auto_type_podcast">البودكاست</string>
+    <string name="auto_podcast_unavailable">إنشاء البودكاست تلقائيًا غير متاح بعد. لا يعني اختياره اكتمال أي بودكاست.</string>
 </resources>
