@@ -151,4 +151,8 @@
     <string name="auto_type_avatar">الأفاتار MP4</string>
     <string name="auto_type_podcast">البودكاست</string>
     <string name="auto_podcast_unavailable">تحتاج ملفات البودكاست إلى صوتين محليين مختلفين مثبتين. عندها يمكن لـ LECTAV إنشاء ملف WAV بصوتين تلقائيًا.</string>
+    <string name="auto_trimester_review_heading">مراجعة الفصول الدراسية</string>
+    <string name="auto_trimester_review_help">محدد: متابعة هذا الفصل دون مراجعة يدوية مع حفظ المواد تلقائيًا. غير محدد: إبقاء الفصل للمراجعة والمتابعة في الفصول الأخرى.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · الفصل %3$d: متابعة دون مراجعة</string>
+    <string name="auto_persistent_consent_needed">يلزم تفويض ChatGPT المستمر. افتح الإعدادات لتكوينه.</string>
 </resources>
