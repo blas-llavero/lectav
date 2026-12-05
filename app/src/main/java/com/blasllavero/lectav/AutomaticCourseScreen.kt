@@ -182,6 +182,7 @@ internal fun AutomaticCourseScreen(
             currentCoroutineContext().ensureActive()
             if(AutomaticRunControl.stoppedByUser) return@LaunchedEffect
             progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
+            AutomaticRunControl.report(progress)
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
                 context,course,term,models,usageGuard)
@@ -195,6 +196,7 @@ internal fun AutomaticCourseScreen(
         } catch(e: Exception) {
             syllabusError=e.localizedMessage ?: "Error generant l'índex."
             progress="No s'ha pogut completar l'índex: "+syllabusError
+            AutomaticRunControl.fail(syllabusError)
             AutoGenerationConfig.recordProgress(context,progress)
         } finally {
             AutomaticRunControl.planning=false
@@ -368,6 +370,7 @@ internal fun AutomaticCourseScreen(
                                 currentCoroutineContext().ensureActive()
                             }
                             progress=context.getString(R.string.auto_exporting_existing,item.name)
+                            AutomaticRunControl.report("Exportant material pendent: "+item.name)
                             AutoGenerationConfig.recordProgress(context,progress)
                             val linkedPlan=plans.firstOrNull { it.courseKey==item.courseKey }
                             val parts=item.sessionKey.split('|')
@@ -382,6 +385,7 @@ internal fun AutomaticCourseScreen(
                                 AutoGenerationConfig.recordProgress(context,progress)
                                 continue
                             }
+                            AutomaticRunControl.report("Verificant exportació: "+item.name)
                             AutomaticExportFolder.exportIndexed(context,library,item,courses,plans)
                             completed++
                             exportRevision++
@@ -396,6 +400,9 @@ internal fun AutomaticCourseScreen(
                             val jobName=task.course.course+" · "+task.topic+" · "+
                                 AutoGenerationConfig.title(task.kind)
                             progress="Generant "+jobName
+                            val stepPrefix=task.course.course+" · "+task.stem+
+                                " · "+AutoGenerationConfig.title(task.kind)
+                            AutomaticRunControl.report("Generant "+stepPrefix)
                             AutoGenerationConfig.recordProgress(context,progress)
                             val existing=library.files.first().firstOrNull {
                                 it.courseKey==courseKey(task.course) &&
@@ -411,6 +418,7 @@ internal fun AutomaticCourseScreen(
                                 continue
                             }
                             if(task.kind=="podcast") {
+                                AutomaticRunControl.report("Preparant podcast: "+stepPrefix)
                                 val source=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="lesson"
@@ -420,6 +428,7 @@ internal fun AutomaticCourseScreen(
                                 val dialogue=SessionSpeech.dialogueDraft(theory.take(6000))
                                 val voices=EmbeddedSpeech.installed(context)
                                 if(voices.size<2) continue
+                                AutomaticRunControl.report("Sintetitzant podcast: "+stepPrefix)
                                 val uri=try {
                                     EmbeddedSpeech.synthesizeDialogue(
                                         context,dialogue,voices[0].id,voices[1].id)
@@ -428,6 +437,7 @@ internal fun AutomaticCourseScreen(
                                 } catch(e: Exception) {
                                     progress="Podcast pendent per a "+jobName+": "+
                                         (e.localizedMessage ?: "Veus incompatibles")
+                                    AutomaticRunControl.fail(progress)
                                     AutoGenerationConfig.recordProgress(context,progress)
                                     continue
                                 }
@@ -448,12 +458,14 @@ internal fun AutomaticCourseScreen(
                                 continue
                             }
                             if(task.kind=="video") {
+                                AutomaticRunControl.report("Preparant avatar: "+stepPrefix)
                                 val audio=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="audio"
                                 } ?: error("Cal generar primer l'àudio WAV de "+jobName)
                                 val filename=MaterialFileNames.forSessionStem(
                                     task.stem,"video")
+                                AutomaticRunControl.report("Generant MP4: "+stepPrefix)
                                 val uri=try {
                                     AvatarVideoRenderer.render(context,audio.uri)
                                 } catch(e: CancellationException) {
@@ -464,6 +476,7 @@ internal fun AutomaticCourseScreen(
                                     // lessons instead of blocking the entire course.
                                     progress="Avatar MP4 pendent per a "+jobName+": "+
                                         (e.localizedMessage ?: "Codificador no disponible")
+                                    AutomaticRunControl.fail(progress)
                                     AutoGenerationConfig.recordProgress(context,progress)
                                     continue
                                 }
@@ -482,6 +495,7 @@ internal fun AutomaticCourseScreen(
                                 continue
                             }
                             if(task.kind=="audio") {
+                                AutomaticRunControl.report("Preparant àudio: "+stepPrefix)
                                 val source=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId &&
@@ -500,6 +514,7 @@ internal fun AutomaticCourseScreen(
                                     .firstOrNull { it.id==preferred }
                                     ?: EmbeddedSpeech.installed(context).firstOrNull()
                                     ?: error("No hi ha cap veu integrada instal·lada.")
+                                AutomaticRunControl.report("Sintetitzant WAV: "+stepPrefix)
                                 val uri=EmbeddedSpeech.synthesize(context,text,voice.id)
                                 val filename=MaterialFileNames.forSessionStem(
                                     task.stem,"audio").removeSuffix(".mp3")+".wav"
@@ -563,6 +578,7 @@ internal fun AutomaticCourseScreen(
                                     "No afirmis que el document està validat. "+
                                     "\n\nMATERIAL PREVI:\n"+reviewedSource.take(12000))
                             } else null
+                            AutomaticRunControl.report("Consultant ChatGPT: "+stepPrefix)
                             val generatedText=ChatGPTInference.generate(
                                 selected,
                                 DraftRequest(task.course.course,subject,task.topic,
@@ -573,8 +589,10 @@ internal fun AutomaticCourseScreen(
                                 "El material generat és massa curt per crear-ne el PDF."
                             }
                             val filename=MaterialFileNames.forSessionStem(task.stem,task.kind)
+                            AutomaticRunControl.report("Convertint a PDF: "+stepPrefix)
                             val uri=TypesetPdfExporter.save(context,
                                 filename.removeSuffix(".pdf"),generatedText)
+                            AutomaticRunControl.report("Desant PDF: "+stepPrefix)
                             check(library.add(task.course,uri.toString(),filename,
                                 task.kind,"generated",task.sessionId)) {
                                 "No s'ha pogut indexar "+jobName
@@ -585,10 +603,12 @@ internal fun AutomaticCourseScreen(
                             } ?: error("PDF was not indexed for export.")
                             AutomaticExportFolder.exportIndexed(context,library,generated,
                                 courses,plans)
+                            AutomaticRunControl.report("Desat i verificat: "+stepPrefix)
                             exportRevision++
                             completed++
                         }
                         val moreBatches=tasks.size>queued.size
+                        AutomaticRunControl.report("Bloc acabat. Comprovant següent sessió o trimestre.")
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
                         else "Cua de materials completada. Documents i multimèdia disponibles."
@@ -596,6 +616,8 @@ internal fun AutomaticCourseScreen(
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
+                        AutomaticRunControl.fail(
+                            e.localizedMessage ?: context.getString(R.string.auto_unknown_error))
                         progress=context.getString(R.string.auto_stopped,
                             e.localizedMessage ?: context.getString(R.string.auto_unknown_error))
                     } finally {
