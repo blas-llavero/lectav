@@ -259,17 +259,14 @@ private fun LectavApp() {
                         onClick={AutomaticRunControl.stop()}
                     ) { Text("■ Stop") }
                 }
-                if(AutomaticRunControl.running || AutomaticRunControl.planning ||
-                    AutomaticRunControl.lastError.isNotBlank()) {
-                    Text("Procés: "+AutomaticRunControl.currentStage,
-                        modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
-                        style=MaterialTheme.typography.bodySmall)
-                    if(AutomaticRunControl.lastError.isNotBlank()) Text(
-                        AutomaticRunControl.lastError,
-                        modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
-                        color=MaterialTheme.colorScheme.error,
-                        style=MaterialTheme.typography.bodySmall)
-                }
+                Text("Procés: "+AutomaticRunControl.currentStage,
+                    modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
+                    style=MaterialTheme.typography.bodySmall)
+                if(AutomaticRunControl.lastError.isNotBlank()) Text(
+                    AutomaticRunControl.lastError,
+                    modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
+                    color=MaterialTheme.colorScheme.error,
+                    style=MaterialTheme.typography.bodySmall)
                 if(playError.isNotBlank()) Text(
                     playError,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp),
