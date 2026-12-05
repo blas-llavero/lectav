@@ -410,6 +410,8 @@ internal fun AutomaticCourseScreen(
                             }
                             if(existing!=null) {
                                 if(!AutomaticExportFolder.wasExported(context,existing)) {
+                                    AutomaticRunControl.report(
+                                        "Desant material existent: "+stepPrefix)
                                     AutomaticExportFolder.exportIndexed(
                                         context,library,existing,courses,plans)
                                     exportRevision++
@@ -451,8 +453,11 @@ internal fun AutomaticCourseScreen(
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="podcast"
                                 } ?: error("El podcast no s'ha indexat.")
+                                AutomaticRunControl.report("Desant i verificant "+
+                                    AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
+                                AutomaticRunControl.report("Desat: "+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
@@ -488,8 +493,11 @@ internal fun AutomaticCourseScreen(
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="video"
                                 } ?: error("El vídeo no s'ha indexat.")
+                                AutomaticRunControl.report("Desant i verificant "+
+                                    AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
+                                AutomaticRunControl.report("Desat: "+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
@@ -526,8 +534,11 @@ internal fun AutomaticCourseScreen(
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="audio"
                                 } ?: error("Audio was not indexed for export.")
+                                AutomaticRunControl.report("Desant i verificant "+
+                                    AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
+                                AutomaticRunControl.report("Desat: "+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
