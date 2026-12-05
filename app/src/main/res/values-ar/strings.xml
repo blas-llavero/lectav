@@ -150,5 +150,5 @@
     <string name="auto_type_audio">الصوت</string>
     <string name="auto_type_avatar">الأفاتار MP4</string>
     <string name="auto_type_podcast">البودكاست</string>
-    <string name="auto_podcast_unavailable">إنشاء البودكاست تلقائيًا غير متاح بعد. لا يعني اختياره اكتمال أي بودكاست.</string>
+    <string name="auto_podcast_unavailable">تحتاج ملفات البودكاست إلى صوتين محليين مختلفين مثبتين. عندها يمكن لـ LECTAV إنشاء ملف WAV بصوتين تلقائيًا.</string>
 </resources>
