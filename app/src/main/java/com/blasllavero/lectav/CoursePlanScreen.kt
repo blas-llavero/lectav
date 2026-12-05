@@ -202,8 +202,8 @@ internal fun CoursePlanScreen(
                                         "Teoria ${attached.count { it.type=="lesson" }}",
                                         "Exercicis ${attached.count { it.type=="exercise" }}",
                                         "Solucions ${attached.count { it.type=="solutions" }}",
-                                        "Avatar ${attached.count { it.type=="video" }}",
                                         "Àudio ${attached.count { it.type=="audio" }}",
+                                        "Avatar ${attached.count { it.type=="video" }}",
                                         "Podcast ${attached.count { it.type=="podcast" }}",
                                         "Transcripció ${attached.count { it.type=="transcript" }}"
                                     ).joinToString(" · "),
@@ -229,8 +229,8 @@ internal fun CoursePlanScreen(
                                     "lesson" to "Teoria",
                                     "exercise" to "Exercicis",
                                     "solutions" to "Solucions",
-                                    "video" to "Avatar",
                                     "audio" to "Àudio",
+                                    "video" to "Avatar",
                                     "podcast" to "Podcast",
                                     "transcript" to "Transcripció"
                                 ).forEach { (type, label) ->
