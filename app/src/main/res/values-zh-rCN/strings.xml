@@ -151,4 +151,8 @@
     <string name="auto_type_avatar">虚拟教师 MP4</string>
     <string name="auto_type_podcast">播客</string>
     <string name="auto_podcast_unavailable">播客需要安装两种不同的本地语音。随后 LECTAV 可自动生成双人语音 WAV 文件。</string>
+    <string name="auto_trimester_review_heading">学期审核</string>
+    <string name="auto_trimester_review_help">勾选：无需人工审核本学期，自动生成并保存材料。取消勾选：暂缓本学期，等待审核并继续处理其他已启用的学期。</string>
+    <string name="auto_no_review_term">%1$s · %2$s · 第 %3$d 学期：无需审核继续</string>
+    <string name="auto_persistent_consent_needed">需要 ChatGPT 持续授权。请打开设置进行配置。</string>
 </resources>
