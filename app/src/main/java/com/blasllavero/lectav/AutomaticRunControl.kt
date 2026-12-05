@@ -1,0 +1,29 @@
+/*
+ * LECTAV — process-local automatic course controls.
+ * Copyright (C) 2026 Blas Llavero
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+package com.blasllavero.lectav
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+
+/**
+ * One shared queue controller across screens. Jobs survive navigation
+ * within the same process, but Android may still kill the app.
+ * Generated files are checkpointed after each completed material.
+ */
+internal object AutomaticRunControl {
+    val scope=CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
+    var running by mutableStateOf(false)
+    var paused by mutableStateOf(false)
+    var job: Job? = null
+    fun play() { paused=false }
+    fun pause() { if(running) paused=true }
+    fun stop() { job?.cancel(); paused=false }
+}
