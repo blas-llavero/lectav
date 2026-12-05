@@ -444,6 +444,8 @@ private fun LectavApp() {
                                 },
                                 onAutoSaveAndContinue = { trimester, units ->
                                     if(trimester in 1..3) {
+                                        AutomaticExportFolder.exportTrimesterIndex(
+                                            context,selected,trimester,units)
                                         planningRepository.saveTrimesterProposal(
                                             selected,trimester,units,reviewed=false)
                                     }
