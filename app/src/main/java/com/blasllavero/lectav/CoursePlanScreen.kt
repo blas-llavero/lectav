@@ -93,13 +93,9 @@ internal fun CoursePlanScreen(
     if(currentModelVersion == -1) Text("Model anterior")
     Text("Programació didàctica · Índex de sessions",
         style = MaterialTheme.typography.titleLarge)
-    Text(
-        "Pas 1: genera i revisa la programació trimestral. " +
-        "Pas 2: per a cada sessió, crea teoria, exercicis i solucions " +
-        "amb el mateix títol; els documents queden vinculats " +
-        "a la sessió. També hi pots associar un vídeo MP4. " +
-        "Pots generar l'avatar MP4 a partir de l'àudio WAV desat de cada sessió. " +
-        "En mode automàtic es crea després de la narració.",
+    if(!automaticMode) Text(
+        "Per a cada sessió pots crear teoria, exercicis, solucions i " +
+        "àudio, i després un avatar MP4 a partir del WAV.",
         style = MaterialTheme.typography.bodySmall
     )
     if(automaticMode) Text(
@@ -113,7 +109,7 @@ internal fun CoursePlanScreen(
     if(avatarError.isNotBlank()) Text(
         avatarError, color=MaterialTheme.colorScheme.error
     )
-    if (course.role == "teacher") {
+    if (course.role == "teacher" && !automaticMode) {
         Button(onClick = onAiProgramme, modifier = Modifier.fillMaxWidth()) {
             Text("Genera una programació trimestral amb ChatGPT")
         }
