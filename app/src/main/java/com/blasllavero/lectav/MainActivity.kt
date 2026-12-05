@@ -692,7 +692,8 @@ private fun LectavApp() {
                                 }) {
                                     Text(stringResource(R.string.catalogue_source_button))
                                 }
-                                if (saved?.activeRole == "teacher") {
+                                if (saved?.activeRole == "teacher" &&
+                                    homeMode=="manual") {
                                     Button(
                                         modifier = Modifier.fillMaxWidth(),
                                         onClick = {
@@ -710,9 +711,14 @@ private fun LectavApp() {
                                         Text(stringResource(R.string.generate_trimester_plan))
                                     }
                                     Text(
-                                        "No es consumirà cap petició de ChatGPT fins que " +
-                                        "escullis el trimestre, premis Genera i " +
-                                        "confirmis l'ús del teu compte.",
+                                        "En mode manual pots revisar l'índex abans de desar-lo.",
+                                        style=MaterialTheme.typography.bodySmall
+                                    )
+                                } else if(saved?.activeRole=="teacher" &&
+                                    homeMode=="automatic") {
+                                    Text(
+                                        "Mode automàtic: LECTAV crea l'índex, les sessions " +
+                                        "i els PDF sense haver de prémer Genera.",
                                         style=MaterialTheme.typography.bodySmall
                                     )
                                 }
