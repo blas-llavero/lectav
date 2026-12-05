@@ -143,9 +143,11 @@ internal fun AutomaticCourseScreen(
     }
 
 
-    val voiceAvailable=EmbeddedSpeech.installed(context).isNotEmpty()
+    val installedVoices=EmbeddedSpeech.installed(context)
+    val voiceAvailable=installedVoices.isNotEmpty()
+    val podcastAvailable=installedVoices.size>=2
     val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    val tasks=remember(courses,plans,files,voiceAvailable,selectedKinds) {
+    val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,selectedKinds) {
         buildList {
             courses.filter { it.role=="teacher" }.forEach { c ->
                 val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
@@ -161,8 +163,7 @@ internal fun AutomaticCourseScreen(
                         val kinds=selectedKinds.filter { kind ->
                             when(kind) {
                                 "audio", "video" -> voiceAvailable
-                                // Podcast needs a distinct verified generation pipeline.
-                                "podcast" -> false
+                                "podcast" -> podcastAvailable
                                 else -> true
                             }
                         }
@@ -190,7 +191,7 @@ internal fun AutomaticCourseScreen(
     Text(if(voiceAvailable) "Motor lliure d'àudio instal·lat: àudio inclòs a la cua."
         else "Per activar els WAV automàtics, descarrega primer una veu " +
             "des de Genera àudio de qualsevol sessió. " +
-            "Els vídeos d'avatar requereixen aquesta veu local. Els podcasts continuen pendents.",
+            "Els vídeos d'avatar requereixen aquesta veu local. Els podcasts requereixen dues veus.",
         style=MaterialTheme.typography.bodySmall)
     if(!connected || !inferenceAllowed) {
         Text("Connecta i autoritza ChatGPT.",color=MaterialTheme.colorScheme.error)
@@ -202,9 +203,9 @@ internal fun AutomaticCourseScreen(
     if(refresh == -1) Text("Model actualitzat")
     Text("Materials pendents (PDF, WAV i MP4): "+tasks.size,style=MaterialTheme.typography.titleMedium)
     Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
-    if("podcast" in selectedKinds) Text(
-        "Els podcasts estan seleccionats però el generador automàtic encara " +
-        "no està implementat. No es marcaran com a completats.",
+    if("podcast" in selectedKinds && !podcastAvailable) Text(
+        "Per generar podcasts automàtics necessites dues veus locals diferents " +
+        "instal·lades a LECTAV. Els podcasts quedaran pendents fins aleshores.",
         style=MaterialTheme.typography.bodySmall
     )
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
@@ -215,13 +216,13 @@ internal fun AutomaticCourseScreen(
     val queued=buildList {
         var chatgptCalls=0
         for(task in tasks) {
-            if(task.kind!="audio" && task.kind!="video" && chatgptCalls>=cap) break
+            if(task.kind !in setOf("audio","video","podcast") && chatgptCalls>=cap) break
             add(task)
-            if(task.kind!="audio" && task.kind!="video") chatgptCalls++
+            if(task.kind !in setOf("audio","video","podcast")) chatgptCalls++
         }
     }
     val invalid=queued.any { task ->
-        if(task.kind=="audio" || task.kind=="video") false else {
+        if(task.kind in setOf("audio","video","podcast")) false else {
         val model=AutoGenerationConfig.resolvedModel(context,
             courseKey(task.course),task.sessionId,task.kind)
         model.isNotBlank() && models.none { it.slug==model }
@@ -300,6 +301,43 @@ internal fun AutomaticCourseScreen(
                                         context,library,existing,courses,plans)
                                     exportRevision++
                                 }
+                                completed++
+                                continue
+                            }
+                            if(task.kind=="podcast") {
+                                val source=library.files.first().lastOrNull {
+                                    it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type=="lesson"
+                                } ?: error("Falta la teoria PDF per al podcast de "+jobName)
+                                val theory=LocalPdfSource.readForMaterial(context,source)
+                                    ?: error("No es pot llegir la teoria del podcast.")
+                                val dialogue=SessionSpeech.dialogueDraft(theory.take(6000))
+                                val voices=EmbeddedSpeech.installed(context)
+                                if(voices.size<2) continue
+                                val uri=try {
+                                    EmbeddedSpeech.synthesizeDialogue(
+                                        context,dialogue,voices[0].id,voices[1].id)
+                                } catch(e: CancellationException) {
+                                    throw e
+                                } catch(e: Exception) {
+                                    progress="Podcast pendent per a "+jobName+": "+
+                                        (e.localizedMessage ?: "Veus incompatibles")
+                                    AutoGenerationConfig.recordProgress(context,progress)
+                                    continue
+                                }
+                                val filename=MaterialFileNames.forSessionStem(
+                                    task.stem,"podcast").removeSuffix(".mp3")+".wav"
+                                check(library.add(task.course,uri,filename,"podcast",
+                                    "generated",task.sessionId)) {
+                                    "No s'ha pogut indexar el podcast de "+jobName
+                                }
+                                val generated=library.files.first().lastOrNull {
+                                    it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type=="podcast"
+                                } ?: error("El podcast no s'ha indexat.")
+                                AutomaticExportFolder.exportIndexed(context,library,generated,
+                                    courses,plans)
+                                exportRevision++
                                 completed++
                                 continue
                             }
@@ -529,11 +567,11 @@ internal fun AutomaticCourseScreen(
                 val exported=saved?.let {
                     AutomaticExportFolder.wasExported(context,it)
                 } ?:false
-                val unsupported=kind=="podcast"
+                val unsupported=false
                 val status=when {
                     generated && exported -> context.getString(R.string.auto_generated_exported)
                     generated -> context.getString(R.string.auto_generated_pending_export)
-                    unsupported -> context.getString(R.string.auto_not_implemented)
+                    kind=="podcast" && !podcastAvailable -> context.getString(R.string.auto_install_voice)
                     kind=="audio" && !voiceAvailable ->
                         context.getString(R.string.auto_install_voice)
                     else -> context.getString(R.string.auto_pending)
