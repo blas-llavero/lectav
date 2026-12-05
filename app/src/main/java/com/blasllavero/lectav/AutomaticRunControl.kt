@@ -28,7 +28,13 @@ internal object AutomaticRunControl {
     var runRequest by mutableStateOf(0)
     var keepAlive by mutableStateOf(false)
     var job: Job? = null
-    fun play() { stoppedByUser=false; paused=false; keepAlive=true; runRequest++ }
+    fun play() {
+        val restarting=stoppedByUser || (!running && !planning)
+        stoppedByUser=false
+        paused=false
+        keepAlive=true
+        if(restarting) runRequest++
+    }
     fun pause() { if(running || planning) paused=true }
     fun stop() {
         stoppedByUser=true
