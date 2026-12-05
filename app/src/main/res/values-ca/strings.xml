@@ -149,4 +149,15 @@
     <string name="auto_unknown_error">Error desconegut</string>
     <string name="auto_orphan_notice">S\'ha omès un enllaç de sessió antic de %1$s; el fitxer es conserva.</string>
     <string name="chatgpt_persistent_consent_explanation">L\'autorització persistent de ChatGPT es pot activar a Configuració i desactivar quan vulguis. Pots revisar l\'ús i els crèdits disponibles al teu compte de ChatGPT; LECTAV no pot consultar directament aquest saldo. L\'autorització requereix la teva confirmació.</string>
+    <string name="chatgpt_persistent_checkbox">He revisat la configuració d\'ús i crèdits del meu compte i autoritzo la creació de contingut amb ChatGPT. Aquesta opció fa que la configuració d\'autorització de ChatGPT quedi persistent en aquest dispositiu.</string>
+    <string name="auto_material_types_heading">Materials automàtics de totes les sessions</string>
+    <string name="auto_material_types_description">Selecciona una sola vegada els materials que es generaran automàticament per a totes les sessions i cursos.</string>
+    <string name="auto_type_theory">Teoria</string>
+    <string name="auto_type_exercises">Exercicis</string>
+    <string name="auto_type_solutions">Solucions</string>
+    <string name="auto_type_transcript">Transcripció</string>
+    <string name="auto_type_audio">Àudio</string>
+    <string name="auto_type_avatar">Avatar MP4</string>
+    <string name="auto_type_podcast">Podcast</string>
+    <string name="auto_podcast_unavailable">El generador automàtic de podcasts encara no està disponible. Seleccionar-lo no marca cap podcast com a generat.</string>
 </resources>
