@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">不明なエラー</string>
     <string name="auto_orphan_notice">%1$s の古い授業リンクをスキップしました。ファイルは保持されています。</string>
     <string name="chatgpt_persistent_consent_explanation">ChatGPT の継続的な許可は設定で有効にし、いつでも解除できます。利用状況と利用可能なクレジットは ChatGPT アカウントで確認してください。LECTAV は残高を直接取得できません。承認には確認が必要です。</string>
+    <string name="chatgpt_persistent_checkbox">アカウントの使用状況とクレジットを確認し、ChatGPT による教材生成を許可します。この設定は、この端末に ChatGPT の許可を保持します。</string>
+    <string name="auto_material_types_heading">すべての授業の自動生成教材</string>
+    <string name="auto_material_types_description">すべての授業とコースで自動生成する教材を一度だけ選びます。</string>
+    <string name="auto_type_theory">理論</string>
+    <string name="auto_type_exercises">演習</string>
+    <string name="auto_type_solutions">解答</string>
+    <string name="auto_type_transcript">文字起こし</string>
+    <string name="auto_type_audio">音声</string>
+    <string name="auto_type_avatar">アバター MP4</string>
+    <string name="auto_type_podcast">ポッドキャスト</string>
+    <string name="auto_podcast_unavailable">ポッドキャストの自動生成はまだ利用できません。選択しても生成済みにはなりません。</string>
 </resources>
