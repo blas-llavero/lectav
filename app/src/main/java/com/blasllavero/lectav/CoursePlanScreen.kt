@@ -36,6 +36,7 @@ internal fun CoursePlanScreen(
     onAiProgramme: () -> Unit
 ) {
     val context = LocalContext.current
+    val automaticMode=AutoGenerationConfig.homeMode(context)=="automatic"
     val scope = rememberCoroutineScope()
     var generatingAvatarKey by remember { mutableStateOf("") }
     var avatarError by remember { mutableStateOf("") }
@@ -100,6 +101,11 @@ internal fun CoursePlanScreen(
         "Pots generar l'avatar MP4 a partir de l'àudio WAV desat de cada sessió. " +
         "En mode automàtic es crea després de la narració.",
         style = MaterialTheme.typography.bodySmall
+    )
+    if(automaticMode) Text(
+        "Mode automàtic: LECTAV genera i desa els materials seleccionats a Configuració " +
+            "sense haver de triar el model ni prémer Genera a cada sessió.",
+        style=MaterialTheme.typography.bodySmall
     )
     if(importError.isNotBlank()) Text(
         importError, color=MaterialTheme.colorScheme.error
@@ -247,7 +253,7 @@ internal fun CoursePlanScreen(
                                                 Text("Obre")
                                             }
                                         }
-                                        if(course.role=="teacher") {
+                                        if(course.role=="teacher" && !automaticMode) {
                                             var expandedModel by remember(sessionId,type) {
                                                 mutableStateOf(false)
                                             }
@@ -288,19 +294,19 @@ internal fun CoursePlanScreen(
                                                 }
                                             }
                                         }
-                                        if(type=="lesson" || type=="exercise" || type=="solutions" || type=="transcript") {
+                                        if(!automaticMode && (type=="lesson" || type=="exercise" || type=="solutions" || type=="transcript")) {
                                             OutlinedButton(onClick={
                                                 onGenerateMaterial(sessionId,sessionTopic,type)
                                             }) {
                                                 Text(if(latest==null) "Genera" else "Nou")
                                             }
-                                        } else if(type in setOf("audio","podcast") && course.role=="teacher") {
+                                        } else if(!automaticMode && type in setOf("audio","podcast") && course.role=="teacher") {
                                             OutlinedButton(onClick={
                                                 onGenerateSpeech(sessionId,fileStem,sessionTopic,type)
                                             }) {
                                                 Text(if(latest==null) "Genera" else "Nou")
                                             }
-                                        } else if(type=="video" && course.role=="teacher") {
+                                        } else if(!automaticMode && type=="video" && course.role=="teacher") {
                                             val wavReady=attached.any {
                                                 it.type=="audio" && it.name.endsWith(".wav",true)
                                             }
@@ -330,7 +336,7 @@ internal fun CoursePlanScreen(
                                             if(!wavReady) Text(
                                                 "Cal generar primer l'àudio WAV.",
                                                 style=MaterialTheme.typography.bodySmall)
-                                        } else if(latest==null) {
+                                        } else if(latest==null && !automaticMode) {
                                             Text("Pendent",style=MaterialTheme.typography.bodySmall)
                                         }
                                     }
