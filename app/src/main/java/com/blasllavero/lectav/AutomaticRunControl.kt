@@ -22,8 +22,9 @@ internal object AutomaticRunControl {
     val scope=CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     var running by mutableStateOf(false)
     var paused by mutableStateOf(false)
+    var stoppedByUser by mutableStateOf(false)
     var job: Job? = null
-    fun play() { paused=false }
+    fun play() { stoppedByUser=false; paused=false }
     fun pause() { if(running) paused=true }
-    fun stop() { job?.cancel(); paused=false }
+    fun stop() { stoppedByUser=true; job?.cancel(); paused=false }
 }
