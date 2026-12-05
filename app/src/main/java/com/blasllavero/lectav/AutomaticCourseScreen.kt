@@ -144,7 +144,8 @@ internal fun AutomaticCourseScreen(
 
 
     val voiceAvailable=EmbeddedSpeech.installed(context).isNotEmpty()
-    val tasks=remember(courses,plans,files,voiceAvailable) {
+    val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
+    val tasks=remember(courses,plans,files,voiceAvailable,selectedKinds) {
         buildList {
             courses.filter { it.role=="teacher" }.forEach { c ->
                 val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
@@ -157,8 +158,14 @@ internal fun AutomaticCourseScreen(
                         if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
                         val stem=MaterialFileNames.sessionStem(unitIndex+1,offset+n,topic)
-                        val kinds=AutoGenerationConfig.automaticPdfTypes +
-                            if(voiceAvailable) listOf("audio","video") else emptyList()
+                        val kinds=selectedKinds.filter { kind ->
+                            when(kind) {
+                                "audio", "video" -> voiceAvailable
+                                // Podcast needs a distinct verified generation pipeline.
+                                "podcast" -> false
+                                else -> true
+                            }
+                        }
                         kinds.forEach { kind ->
                             if(files.none { it.courseKey==courseKey(c) &&
                                 it.sessionKey==sessionId && it.type==kind })
@@ -195,6 +202,11 @@ internal fun AutomaticCourseScreen(
     if(refresh == -1) Text("Model actualitzat")
     Text("Materials pendents (PDF, WAV i MP4): "+tasks.size,style=MaterialTheme.typography.titleMedium)
     Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
+    if("podcast" in selectedKinds) Text(
+        "Els podcasts estan seleccionats però el generador automàtic encara " +
+        "no està implementat. No es marcaran com a completats.",
+        style=MaterialTheme.typography.bodySmall
+    )
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
     if(!authorized) Text(
         "Abans d'iniciar una cua, autoritza la creació de contingut amb " +
@@ -330,7 +342,10 @@ internal fun AutomaticCourseScreen(
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId &&
                                     it.type=="transcript"
-                                } ?: error("Falta el guió PDF per a "+jobName)
+                                } ?: library.files.first().lastOrNull {
+                                    it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type=="lesson"
+                                } ?: error("Falta la teoria o el guió PDF per a "+jobName)
                                 val text=LocalPdfSource.readForMaterial(context,source)
                                     ?: error("No s'ha recuperat el guió de narració.")
                                 require(text.length in 10..50000) {
