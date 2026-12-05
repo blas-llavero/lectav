@@ -160,4 +160,8 @@
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
     <string name="auto_podcast_unavailable">Els podcasts necessiten dues veus locals diferents instal·lades. LECTAV podrà generar automàticament un WAV amb dues veus.</string>
+    <string name="auto_trimester_review_heading">Revisió dels trimestres</string>
+    <string name="auto_trimester_review_help">Marcat: continua sense revisar aquest trimestre i desa els materials automàticament. Desmarcat: deixa el trimestre pendent de revisió i continua amb els altres trimestres habilitats.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · Trimestre %3$d: continua sense revisió</string>
+    <string name="auto_persistent_consent_needed">Cal autorització persistent de ChatGPT. Obre Configuració per activar-la.</string>
 </resources>
