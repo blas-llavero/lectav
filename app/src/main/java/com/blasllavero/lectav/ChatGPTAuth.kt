@@ -263,17 +263,20 @@ internal object ChatGPTAuth {
         returnToApp: Boolean = false) {
         // Use a non-sensitive app deep link. OAuth code, state and tokens never
         // travel in this URI; validation happens on the loopback socket.
-        val returnLink = if(returnToApp) {
-            "<meta http-equiv='refresh' content='0;url=lectav://auth-complete'>" +
-                "<p><a href='lectav://auth-complete'>Obre LECTAV</a></p>" +
+        val autoReturn = if(returnToApp)
+            "<meta http-equiv='refresh' content='0;url=lectav://auth-complete'>"
+            else ""
+        val fallback = if(returnToApp)
+            "<p><a href='lectav://auth-complete'>Obre LECTAV</a></p>" +
                 "<p>Si Android impedeix el retorn automàtic, prem " +
                 "<strong>Obre LECTAV</strong> per continuar.</p>"
-        } else ""
-        val body = ("<!doctype html><html lang='ca'><meta charset='utf-8'>" +
+            else ""
+        val body = ("<!doctype html><html lang='ca'><head>" +
+            "<meta charset='utf-8'>" +
             "<meta name='viewport' content='width=device-width,initial-scale=1'>" +
-            "<title>LECTAV</title>" + returnLink +
+            "<title>LECTAV</title>" + autoReturn + "</head>" +
             "<body><h2>LECTAV</h2><p>" +
-            message + "</p></body></html>").toByteArray(Charsets.UTF_8)
+            message + "</p>" + fallback + "</body></html>").toByteArray(Charsets.UTF_8)
         val headers = "HTTP/1.1 $status ${if(status==200) "OK" else "Error"}\r\n" +
             "Content-Type: text/html; charset=utf-8\r\n" +
             "Content-Security-Policy: default-src 'none'\r\n" +
