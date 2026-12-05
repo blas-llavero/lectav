@@ -170,6 +170,7 @@ internal fun AutomaticCourseScreen(
             syllabusReady=true
             return@LaunchedEffect
         }
+        AutomaticRunControl.keepAlive=true
         AutomaticRunControl.planning=true
         AutomaticRunControl.planningJob=currentCoroutineContext()[Job]
         try {
