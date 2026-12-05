@@ -18,7 +18,26 @@ internal object AutoGenerationConfig {
     private const val PREFS = "lectav_generator"
     val materialTypes = listOf("lesson", "exercise", "solutions", "video",
         "audio", "podcast", "transcript")
-    val automaticPdfTypes = listOf("lesson", "exercise", "solutions", "transcript")
+    // One choice per material type applies to every session in every course.
+    // Podcast creation remains opt-in until the on-device generator is ready.
+    val automaticOrder = listOf(
+        "lesson", "exercise", "solutions", "transcript", "audio", "video", "podcast"
+    )
+    private val defaultAutomaticTypes = setOf(
+        "lesson", "exercise", "solutions", "transcript", "audio", "video"
+    )
+    fun automaticTypeEnabled(context: Context, kind: String): Boolean {
+        require(kind in materialTypes)
+        return prefs(context).getBoolean(
+            "automaticType_$kind", kind in defaultAutomaticTypes
+        )
+    }
+    fun setAutomaticTypeEnabled(context: Context, kind: String, enabled: Boolean) {
+        require(kind in materialTypes)
+        check(prefs(context).edit().putBoolean("automaticType_$kind", enabled).commit())
+    }
+    fun requestedAutomaticTypes(context: Context): List<String> =
+        automaticOrder.filter { automaticTypeEnabled(context, it) }
 
     fun title(kind: String): String = when(kind) {
         "lesson" -> "Teoria"
@@ -205,5 +224,6 @@ internal object AutoGenerationConfig {
         "language","kind","mode","endpoint","ollamaModel","chatgptModel",
         "homeMode","autoGlobalModel","autoMaxRequests","autoOverrides",
         "autoLastProgress"
-    ) + materialTypes.map { "autoKind_$it" }
+    ) + materialTypes.map { "autoKind_$it" } +
+        materialTypes.map { "automaticType_$it" }
 }
