@@ -14,6 +14,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 
 @Composable
 internal fun CoursePlanScreen(
@@ -29,10 +31,14 @@ internal fun CoursePlanScreen(
     onImportVideo: (String, String, String) -> Unit,
     onImportAudio: (String, String, String, String) -> Unit,
     onGenerateSpeech: (String, String, String, String) -> Unit,
+    onGenerateAvatar: suspend (String, String) -> Unit,
     onCurriculum: () -> Unit,
     onAiProgramme: () -> Unit
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var generatingAvatarKey by remember { mutableStateOf("") }
+    var avatarError by remember { mutableStateOf("") }
     var pendingVideoKey by remember { mutableStateOf("") }
     var pendingVideoName by remember { mutableStateOf("") }
     var pendingAudioKey by remember { mutableStateOf("") }
@@ -91,11 +97,15 @@ internal fun CoursePlanScreen(
         "Pas 2: per a cada sessió, crea teoria, exercicis i solucions " +
         "amb el mateix títol; els documents queden vinculats " +
         "a la sessió. També hi pots associar un vídeo MP4. " +
-        "La generació automàtica de l'avatar encara està pendent.",
+        "Pots generar l'avatar MP4 a partir de l'àudio WAV desat de cada sessió. " +
+        "En mode automàtic es crea després de la narració.",
         style = MaterialTheme.typography.bodySmall
     )
     if(importError.isNotBlank()) Text(
         importError, color=MaterialTheme.colorScheme.error
+    )
+    if(avatarError.isNotBlank()) Text(
+        avatarError, color=MaterialTheme.colorScheme.error
     )
     if (course.role == "teacher") {
         Button(onClick = onAiProgramme, modifier = Modifier.fillMaxWidth()) {
@@ -290,6 +300,36 @@ internal fun CoursePlanScreen(
                                             }) {
                                                 Text(if(latest==null) "Genera" else "Nou")
                                             }
+                                        } else if(type=="video" && course.role=="teacher") {
+                                            val wavReady=attached.any {
+                                                it.type=="audio" && it.name.endsWith(".wav",true)
+                                            }
+                                            OutlinedButton(
+                                                enabled=generatingAvatarKey.isBlank() && wavReady,
+                                                onClick={
+                                                    generatingAvatarKey=sessionId
+                                                    avatarError=""
+                                                    scope.launch {
+                                                        try {
+                                                            onGenerateAvatar(sessionId,fileStem)
+                                                        } catch(e: CancellationException) {
+                                                            throw e
+                                                        } catch(e: Exception) {
+                                                            avatarError=e.localizedMessage
+                                                                ?: "No s'ha pogut generar l'avatar MP4."
+                                                        } finally {
+                                                            generatingAvatarKey=""
+                                                        }
+                                                    }
+                                                }
+                                            ) {
+                                                Text(if(generatingAvatarKey==sessionId)
+                                                    "Generant MP4…" else
+                                                    if(latest==null) "Genera" else "Nou")
+                                            }
+                                            if(!wavReady) Text(
+                                                "Cal generar primer l'àudio WAV.",
+                                                style=MaterialTheme.typography.bodySmall)
                                         } else if(latest==null) {
                                             Text("Pendent",style=MaterialTheme.typography.bodySmall)
                                         }
@@ -351,10 +391,7 @@ internal fun CoursePlanScreen(
                                         ) { Text("Importa un $label (MP3/WAV)") }
                                     }
                                 }
-                                OutlinedButton(
-                                    enabled=false, onClick={},
-                                    modifier=Modifier.fillMaxWidth()
-                                ) { Text("Genera el vídeo de l'avatar (fase futura)") }
+
                                 if (course.role == "teacher" && editing) {
                                     OutlinedTextField(
                                         value = edited,
