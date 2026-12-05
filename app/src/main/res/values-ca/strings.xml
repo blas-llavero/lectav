@@ -159,5 +159,5 @@
     <string name="auto_type_audio">Àudio</string>
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
-    <string name="auto_podcast_unavailable">El generador automàtic de podcasts encara no està disponible. Seleccionar-lo no marca cap podcast com a generat.</string>
+    <string name="auto_podcast_unavailable">Els podcasts necessiten dues veus locals diferents instal·lades. LECTAV podrà generar automàticament un WAV amb dues veus.</string>
 </resources>
