@@ -26,11 +26,13 @@ internal object AutomaticRunControl {
     var paused by mutableStateOf(false)
     var stoppedByUser by mutableStateOf(false)
     var runRequest by mutableStateOf(0)
+    var keepAlive by mutableStateOf(false)
     var job: Job? = null
-    fun play() { stoppedByUser=false; paused=false; runRequest++ }
+    fun play() { stoppedByUser=false; paused=false; keepAlive=true; runRequest++ }
     fun pause() { if(running || planning) paused=true }
     fun stop() {
         stoppedByUser=true
+        keepAlive=false
         job?.cancel()
         planningJob?.cancel()
         paused=false
