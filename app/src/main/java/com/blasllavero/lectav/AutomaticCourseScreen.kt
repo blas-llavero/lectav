@@ -147,12 +147,40 @@ internal fun AutomaticCourseScreen(
     val voiceAvailable=installedVoices.isNotEmpty()
     val podcastAvailable=installedVoices.size>=2
     val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,selectedKinds) {
+    var trimesterRevision by remember { mutableIntStateOf(0) }
+    Text(stringResource(R.string.auto_trimester_review_heading),
+        style=MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.auto_trimester_review_help),
+        style=MaterialTheme.typography.bodySmall)
+    courses.filter { it.role=="teacher" }.forEach { currentCourse ->
+        for (term in 1..3) {
+            key(courseKey(currentCourse),term) {
+                Row(verticalAlignment=Alignment.CenterVertically) {
+                    Checkbox(
+                        checked=AutoGenerationConfig.skipTrimesterReview(
+                            context,courseKey(currentCourse),term),
+                        onCheckedChange={ checked ->
+                            AutoGenerationConfig.setSkipTrimesterReview(
+                                context,courseKey(currentCourse),term,checked)
+                            trimesterRevision++
+                        }
+                    )
+                    Text(stringResource(R.string.auto_no_review_term,
+                        currentCourse.course, currentCourse.subject, term))
+                }
+            }
+        }
+    }
+    val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
+        selectedKinds,trimesterRevision) {
         buildList {
             courses.filter { it.role=="teacher" }.forEach { c ->
                 val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
                     ?: return@forEach
                 plan.topics.forEachIndexed { unitIndex,unit ->
+                    // A trimester awaiting review is held back, never discarded.
+                    if(!AutoGenerationConfig.skipTrimesterReview(
+                        context,courseKey(c),unit.trimester)) return@forEachIndexed
                     val termUnits=plan.topics.filter { it.trimester==unit.trimester }
                     val offset=termUnits.takeWhile { it.id!=unit.id }.sumOf { it.sessions }
                     for(n in 1..unit.sessions) {
@@ -209,10 +237,17 @@ internal fun AutomaticCourseScreen(
         style=MaterialTheme.typography.bodySmall
     )
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
-    if(!authorized) Text(
-        "Abans d'iniciar una cua, autoritza la creació de contingut amb " +
-            "ChatGPT a Configuració. No hauràs de repetir-ho en cada execució.",
-        color=MaterialTheme.colorScheme.error)
+    if(!authorized) Row(
+        modifier=Modifier.fillMaxWidth(),
+        verticalAlignment=Alignment.CenterVertically,
+        horizontalArrangement=Arrangement.spacedBy(8.dp)
+    ) {
+        Text(stringResource(R.string.auto_persistent_consent_needed),
+            modifier=Modifier.weight(1f),color=MaterialTheme.colorScheme.error)
+        OutlinedButton(onClick=onSettings) {
+            Text(stringResource(R.string.settings))
+        }
+    }
     val queued=buildList {
         var chatgptCalls=0
         for(task in tasks) {
