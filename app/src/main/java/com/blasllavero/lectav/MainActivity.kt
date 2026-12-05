@@ -206,14 +206,14 @@ private fun LectavApp() {
                             pathway.isNotBlank() && course.isNotBlank() &&
                             subject.isNotBlank() &&
                             catalogueSubjectsFor(course).any { it.id==subject }
-                        val hasSavedCourse=saved?.savedCourses.orEmpty().any {
-                            it.role=="teacher" && it.pathway.isNotBlank() &&
-                                it.course.isNotBlank() && it.subject.isNotBlank()
-                        }
+                        val hasSelectedSavedCourse=selectedCourseId.isNotBlank() &&
+                            saved?.savedCourses.orEmpty().any {
+                                it.id==selectedCourseId && it.role=="teacher"
+                            }
                         when {
                             homeMode!="automatic" -> playError=
                                 "Activa primer el mode automàtic."
-                            !hasSelection && !hasSavedCourse -> {
+                            !hasSelection && !hasSelectedSavedCourse -> {
                                 playError="Selecciona primer l'itinerari, el curs i " +
                                     "la matèria, i desa el curs."
                                 screen="home"
