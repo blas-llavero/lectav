@@ -151,4 +151,8 @@
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
     <string name="auto_podcast_unavailable">Les podcasts nécessitent deux voix locales différentes installées. LECTAV pourra alors générer automatiquement un WAV à deux voix.</string>
+    <string name="auto_trimester_review_heading">Révision des trimestres</string>
+    <string name="auto_trimester_review_help">Coché : continuer sans réviser ce trimestre et enregistrer les documents automatiquement. Décoché : conserver ce trimestre en attente de révision et continuer les autres.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · Trimestre %3$d : continuer sans révision</string>
+    <string name="auto_persistent_consent_needed">L’autorisation persistante de ChatGPT est requise. Ouvrez les paramètres pour la configurer.</string>
 </resources>
