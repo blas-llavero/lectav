@@ -150,5 +150,5 @@
     <string name="auto_type_audio">音声</string>
     <string name="auto_type_avatar">アバター MP4</string>
     <string name="auto_type_podcast">ポッドキャスト</string>
-    <string name="auto_podcast_unavailable">ポッドキャストの自動生成はまだ利用できません。選択しても生成済みにはなりません。</string>
+    <string name="auto_podcast_unavailable">ポッドキャストには、異なる2種類のローカル音声が必要です。インストール後、LECTAV は2音声の WAV を自動生成できます。</string>
 </resources>
