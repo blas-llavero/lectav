@@ -1135,9 +1135,6 @@ private fun SettingsScreen(
         Text("Compte ChatGPT · connexió opcional")
     }
     HorizontalDivider()
-    Text("L'autorització persistent de ChatGPT es gestiona des de Compte ChatGPT.",
-        style=MaterialTheme.typography.bodySmall)
-    HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.automatic_storage_info))
     Text("Carpeta on es desarà el contingut",style=MaterialTheme.typography.titleSmall)
