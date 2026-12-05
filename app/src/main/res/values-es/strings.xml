@@ -160,4 +160,8 @@
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Pódcast</string>
     <string name="auto_podcast_unavailable">Los pódcast necesitan dos voces locales diferentes instaladas. LECTAV podrá generar automáticamente un WAV con dos voces.</string>
+    <string name="auto_trimester_review_heading">Revisión de los trimestres</string>
+    <string name="auto_trimester_review_help">Marcado: continúa sin revisar este trimestre y guarda automáticamente sus materiales. Desmarcado: deja el trimestre pendiente de revisión y continúa con los otros habilitados.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · Trimestre %3$d: continuar sin revisión</string>
+    <string name="auto_persistent_consent_needed">Se necesita autorización persistente de ChatGPT. Abre Configuración para activarla.</string>
 </resources>
