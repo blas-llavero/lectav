@@ -185,6 +185,8 @@ internal fun AutomaticCourseScreen(
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
                 context,course,term,models,usageGuard)
+            AutomaticExportFolder.exportTrimesterIndex(
+                context,course,term,proposed)
             planningRepository.saveTrimesterProposal(
                 course,term,proposed,reviewed=false)
             syllabusReady=true
