@@ -159,5 +159,5 @@
     <string name="auto_type_audio">Audio</string>
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Pódcast</string>
-    <string name="auto_podcast_unavailable">La generación automática de pódcast aún no está disponible. Seleccionarla no marca ningún pódcast como generado.</string>
+    <string name="auto_podcast_unavailable">Los pódcast necesitan dos voces locales diferentes instaladas. LECTAV podrá generar automáticamente un WAV con dos voces.</string>
 </resources>
