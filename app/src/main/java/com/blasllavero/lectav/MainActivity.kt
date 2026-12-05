@@ -1055,8 +1055,7 @@ private fun SettingsScreen(
                 }
             }
         )
-        Text("He revisat la configuració d'ús i crèdits del meu compte " +
-            "i autoritzo la creació de contingut amb ChatGPT",
+        Text(stringResource(R.string.chatgpt_persistent_checkbox),
             modifier=Modifier.weight(1f))
     }
     Text(stringResource(R.string.chatgpt_persistent_consent_explanation),
@@ -1076,6 +1075,42 @@ private fun SettingsScreen(
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.automatic_storage_info))
+    Text(stringResource(R.string.auto_material_types_heading),
+        style=MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.auto_material_types_description),
+        style=MaterialTheme.typography.bodySmall)
+    var selectedMaterialRevision by remember { mutableIntStateOf(0) }
+    if(selectedMaterialRevision == -1) Text("")
+    listOf(
+        "lesson" to R.string.auto_type_theory,
+        "exercise" to R.string.auto_type_exercises,
+        "solutions" to R.string.auto_type_solutions,
+        "transcript" to R.string.auto_type_transcript,
+        "audio" to R.string.auto_type_audio,
+        "video" to R.string.auto_type_avatar,
+        "podcast" to R.string.auto_type_podcast
+    ).chunked(2).forEach { pair ->
+        Row(modifier=Modifier.fillMaxWidth(),
+            horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            pair.forEach { (kind,label) ->
+                Row(
+                    modifier=Modifier.weight(1f),
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    Checkbox(
+                        checked=AutoGenerationConfig.automaticTypeEnabled(context,kind),
+                        onCheckedChange={ checked ->
+                            AutoGenerationConfig.setAutomaticTypeEnabled(context,kind,checked)
+                            selectedMaterialRevision++
+                        }
+                    )
+                    Text(stringResource(label),style=MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+    }
+    Text(stringResource(R.string.auto_podcast_unavailable),
+        style=MaterialTheme.typography.bodySmall)
 
     Text("Selecciona el model per defecte de tots els cursos. " +
         "Els models per tipus o sessió tenen prioritat. " +
