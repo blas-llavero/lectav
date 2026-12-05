@@ -158,7 +158,8 @@ internal fun AutomaticCourseScreen(
     } ?: false
 
     LaunchedEffect(stage?.first?.id,stage?.second,stageHasIndex,
-        models,connected,inferenceAllowed,startupModelReady) {
+        models,connected,inferenceAllowed,startupModelReady,
+        AutomaticRunControl.stoppedByUser,AutomaticRunControl.runRequest) {
         syllabusReady=false
         syllabusError=""
         if (!connected || !inferenceAllowed || !startupModelReady ||
@@ -323,6 +324,10 @@ internal fun AutomaticCourseScreen(
         }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
         models.isNotEmpty()
     var autoStarted by remember { mutableStateOf(false) }
+    LaunchedEffect(AutomaticRunControl.runRequest) {
+        if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
+            autoStarted=false
+    }
     var batchEpoch by remember { mutableIntStateOf(0) }
     val startQueue: () -> Unit = {
         if(!AutomaticRunControl.running && !AutomaticRunControl.stoppedByUser && canGenerate) {
@@ -598,7 +603,8 @@ internal fun AutomaticCourseScreen(
     }
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
-    LaunchedEffect(canGenerate,models,batchEpoch) {
+    LaunchedEffect(canGenerate,models,batchEpoch,
+        AutomaticRunControl.runRequest,AutomaticRunControl.running) {
         if(canGenerate && !active && !autoStarted &&
             !AutomaticRunControl.stoppedByUser) startQueue()
     }
