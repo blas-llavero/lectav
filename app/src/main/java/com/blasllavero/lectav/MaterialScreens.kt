@@ -262,17 +262,28 @@ internal fun MaterialViewer(file: LocalMaterial, plan: CoursePlan? = null, onExp
         if(error) Text(stringResource(R.string.material_open_error),color=MaterialTheme.colorScheme.error)
         else if(image==null) CircularProgressIndicator()
         else {
-            Text(stringResource(R.string.material_page_count,pageIndex+1,totalPages))
-            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(enabled=pageIndex>0,onClick={pageIndex--}) {
-                    Text(stringResource(R.string.material_prev))
-                }
-                OutlinedButton(enabled=pageIndex<totalPages-1,onClick={pageIndex++}) {
-                    Text(stringResource(R.string.material_next))
+            @Composable
+            fun PageNavigation() {
+                Row(
+                    modifier=Modifier.fillMaxWidth(),
+                    horizontalArrangement=Arrangement.SpaceBetween,
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    OutlinedButton(enabled=pageIndex>0,onClick={pageIndex--}) {
+                        Text(stringResource(R.string.material_prev))
+                    }
+                    Text(stringResource(R.string.material_page_count,
+                        pageIndex+1,totalPages))
+                    OutlinedButton(enabled=pageIndex<totalPages-1,
+                        onClick={pageIndex++}) {
+                        Text(stringResource(R.string.material_next))
+                    }
                 }
             }
+            PageNavigation()
             Image(bitmap=image!!.asImageBitmap(),contentDescription=null,
                 modifier=Modifier.fillMaxWidth())
+            PageNavigation()
         }
     }
 }
