@@ -426,6 +426,13 @@ private fun LectavApp() {
                                         )
                                         screen = "course-plan"
                                     }
+                                },
+                                onAutoSaveAndContinue = { trimester, units ->
+                                    if(trimester in 1..3) {
+                                        planningRepository.saveTrimesterProposal(
+                                            selected,trimester,units,reviewed=false)
+                                    }
+                                    screen="automatic"
                                 }
                             )
                         }
