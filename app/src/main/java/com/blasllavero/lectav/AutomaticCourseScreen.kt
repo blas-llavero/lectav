@@ -157,6 +157,7 @@ internal fun AutomaticCourseScreen(
             key(courseKey(currentCourse),term) {
                 Row(verticalAlignment=Alignment.CenterVertically) {
                     Checkbox(
+                        enabled=!active && !exporting,
                         checked=AutoGenerationConfig.skipTrimesterReview(
                             context,courseKey(currentCourse),term),
                         onCheckedChange={ checked ->
