@@ -101,6 +101,24 @@ private fun LectavApp() {
     var selectedCourseId by rememberSaveable { mutableStateOf("") }
     var selectedFileId by rememberSaveable { mutableStateOf("") }
     var screen by rememberSaveable { mutableStateOf("home") }
+    val screenHistory=remember { mutableStateListOf("home") }
+    LaunchedEffect(screen) {
+        if(screen=="home") {
+            screenHistory.clear()
+            screenHistory.add("home")
+        } else if(screenHistory.lastOrNull()!=screen) {
+            // Navigation history is captured for every screen transition.
+            screenHistory.add(screen)
+        }
+    }
+    fun navigateBack() {
+        if(screenHistory.size>1) {
+            screenHistory.removeAt(screenHistory.lastIndex)
+            screen=screenHistory.last()
+        } else {
+            screen="home"
+        }
+    }
     var authReturnScreen by rememberSaveable { mutableStateOf("settings") }
     var settingsReturnScreen by rememberSaveable { mutableStateOf("home") }
     // Refresh the global default once per app launch or authenticated account.
@@ -158,20 +176,9 @@ private fun LectavApp() {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
                     actions = {
-                        if(screen!="home") TextButton(onClick={
-                            screen=when(screen) {
-                                "viewer" -> viewerBackScreen
-                                "chatgpt" -> authReturnScreen
-                                "backup","calibration" -> "settings"
-                                "settings" -> settingsReturnScreen
-                                "generator" -> generatorBackScreen
-                                "session-speech" -> "course-plan"
-                                "course-plan" -> "library"
-                                "term-plan","curriculum" -> "course-plan"
-                                "materials" -> "library"
-                                else -> "home"
-                            }
-                        }) { Text(stringResource(R.string.back)) }
+                        if(screen!="home") TextButton(onClick={navigateBack()}) {
+                            Text(stringResource(R.string.back))
+                        }
                     }
                 )
                 // Navigation first, generation controls directly below it.
@@ -247,6 +254,17 @@ private fun LectavApp() {
                             AutomaticRunControl.planning,
                         onClick={AutomaticRunControl.stop()}
                     ) { Text("■ Stop") }
+                }
+                if(AutomaticRunControl.running || AutomaticRunControl.planning ||
+                    AutomaticRunControl.lastError.isNotBlank()) {
+                    Text("Procés: "+AutomaticRunControl.currentStage,
+                        modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
+                        style=MaterialTheme.typography.bodySmall)
+                    if(AutomaticRunControl.lastError.isNotBlank()) Text(
+                        AutomaticRunControl.lastError,
+                        modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
+                        color=MaterialTheme.colorScheme.error,
+                        style=MaterialTheme.typography.bodySmall)
                 }
                 if(playError.isNotBlank()) Text(
                     playError,
