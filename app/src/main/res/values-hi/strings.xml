@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">अज्ञात त्रुटि</string>
     <string name="auto_orphan_notice">%1$s का पुराना सत्र लिंक छोड़ा गया; फ़ाइल सुरक्षित है।</string>
     <string name="chatgpt_persistent_consent_explanation">ChatGPT की स्थायी अनुमति सेटिंग्स में चालू की जा सकती है और कभी भी बंद की जा सकती है। उपयोग और उपलब्ध क्रेडिट अपने ChatGPT खाते में देखें; LECTAV सीधे बैलेंस नहीं पढ़ सकता। आपकी पुष्टि आवश्यक है।</string>
+    <string name="chatgpt_persistent_checkbox">मैंने अपने खाते के उपयोग और क्रेडिट की जाँच की है और ChatGPT से सामग्री बनाने की अनुमति देता हूँ। यह विकल्प इस डिवाइस पर ChatGPT की अनुमति स्थायी रखता है।</string>
+    <string name="auto_material_types_heading">सभी सत्रों की स्वचालित सामग्री</string>
+    <string name="auto_material_types_description">सभी सत्रों और पाठ्यक्रमों के लिए बनने वाली सामग्री एक बार चुनें।</string>
+    <string name="auto_type_theory">सिद्धांत</string>
+    <string name="auto_type_exercises">अभ्यास</string>
+    <string name="auto_type_solutions">समाधान</string>
+    <string name="auto_type_transcript">प्रतिलेख</string>
+    <string name="auto_type_audio">ऑडियो</string>
+    <string name="auto_type_avatar">अवतार MP4</string>
+    <string name="auto_type_podcast">पॉडकास्ट</string>
+    <string name="auto_podcast_unavailable">स्वचालित पॉडकास्ट निर्माण अभी उपलब्ध नहीं है। इसे चुनने से पॉडकास्ट पूर्ण नहीं माना जाएगा।</string>
 </resources>
