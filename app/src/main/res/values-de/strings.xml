@@ -150,5 +150,5 @@
     <string name="auto_type_audio">Audio</string>
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
-    <string name="auto_podcast_unavailable">Die automatische Podcast-Erstellung ist noch nicht verfügbar. Die Auswahl markiert keinen Podcast als erstellt.</string>
+    <string name="auto_podcast_unavailable">Podcasts benötigen zwei installierte unterschiedliche lokale Stimmen. LECTAV kann dann automatisch eine WAV-Datei mit zwei Stimmen erstellen.</string>
 </resources>
