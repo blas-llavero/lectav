@@ -336,6 +336,29 @@ private fun LectavApp() {
                                     )
                                 }
                             },
+                            onGenerateAvatar={ sessionId, filenameStem ->
+                                val audio=fileRepository.files.first().lastOrNull {
+                                    it.courseKey==courseKey(selected) &&
+                                    it.sessionKey==sessionId &&
+                                    it.type=="audio" && it.name.endsWith(".wav",true)
+                                } ?: error("Genera primer l'àudio WAV d'aquesta sessió.")
+                                val mp4Uri=AvatarVideoRenderer.render(context,audio.uri)
+                                val name=MaterialFileNames.forSessionStem(filenameStem,"video")
+                                check(fileRepository.add(
+                                    selected,mp4Uri,name,"video","generated",sessionId
+                                )) { "No s'ha pogut registrar el vídeo de l'avatar." }
+                                val newVideo=fileRepository.files.first().lastOrNull {
+                                    it.courseKey==courseKey(selected) &&
+                                    it.sessionKey==sessionId && it.type=="video" &&
+                                    it.uri==mp4Uri
+                                } ?: error("No s'ha trobat l'avatar generat a la biblioteca.")
+                                AutomaticExportFolder.exportIndexed(
+                                    context,fileRepository,newVideo,
+                                    repository.settings.first().savedCourses,
+                                    planningRepository.plans.first()
+                                )
+                            },
+
                             onCurriculum={ screen="curriculum" },
                             onAiProgramme={ screen="term-plan" }
                         )
