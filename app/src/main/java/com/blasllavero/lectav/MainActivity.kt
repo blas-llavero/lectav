@@ -22,8 +22,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
@@ -143,7 +141,6 @@ private fun LectavApp() {
     // Keep Home visible so users can choose and save a course. Automatic mode
     // is the default selection but the screen doesn't unexpectedly navigate.
     var homeMode by remember { mutableStateOf(AutoGenerationConfig.homeMode(context)) }
-    var focusPersistentConsent by remember { mutableStateOf(false) }
     var playError by remember { mutableStateOf("") }
     var lastAutoSelection by remember { mutableStateOf("") }
     val pathway = saved?.pathway ?: ""
@@ -627,7 +624,6 @@ private fun LectavApp() {
                             settings = it,
                             chatGPTStatus=chatGPTStatus,
                             startupModelReady=startupModelReady,
-                            focusPersistentConsent=focusPersistentConsent,
                             onClear = { scope.launch { repository.clearSelection() } },
                             onCalibration = { screen = "calibration" },
                             onChatGPT = {
@@ -821,8 +817,8 @@ private fun LectavApp() {
                                 startupModelReady=startupModelReady,
                                 onSettings={
                                     settingsReturnScreen="automatic"
-                                    focusPersistentConsent=true
-                                    screen="settings"
+                                    authReturnScreen="automatic"
+                                    screen="chatgpt"
                                 },
                                 onConnect={
                                     authReturnScreen="automatic"
@@ -1055,7 +1051,6 @@ private fun SettingsScreen(
     settings: SavedSettings,
     chatGPTStatus: ChatGPTAuthState,
     startupModelReady: Boolean,
-    focusPersistentConsent: Boolean,
     onClear: () -> Unit,
     onCalibration: () -> Unit,
     onChatGPT: () -> Unit,
@@ -1077,11 +1072,6 @@ private fun SettingsScreen(
     var requestLimitInput by rememberSaveable { mutableStateOf(savedRequestLimit.toString()) }
     val requestedLimit = requestLimitInput.toIntOrNull()
     val validRequestLimit = requestedLimit != null && requestedLimit in 1..500
-    var chatGPTApproved by remember(chatGPTStatus.email) {
-        mutableStateOf(AutoGenerationConfig.isChatGPTAuthorized(
-            context,chatGPTStatus.email))
-    }
-    var approvalError by remember { mutableStateOf("") }
     var exportFolderRevision by remember { mutableIntStateOf(0) }
     var exportFolderError by remember { mutableStateOf("") }
     val autoFolderPicker=rememberLauncherForActivityResult(
@@ -1145,51 +1135,8 @@ private fun SettingsScreen(
         Text("Compte ChatGPT · connexió opcional")
     }
     HorizontalDivider()
-    val authorizationRequester=remember { BringIntoViewRequester() }
-    LaunchedEffect(focusPersistentConsent) {
-        if(focusPersistentConsent) authorizationRequester.bringIntoView()
-    }
-    Text("Autorització d'ús de ChatGPT",style=MaterialTheme.typography.titleMedium)
-    Row(
-        modifier=Modifier.bringIntoViewRequester(authorizationRequester),
-        horizontalArrangement=Arrangement.spacedBy(8.dp),
-        verticalAlignment=Alignment.CenterVertically
-    ) {
-        Checkbox(
-            checked=chatGPTApproved,
-            enabled=chatGPTStatus.connected && chatGPTStatus.inferenceAllowed,
-            onCheckedChange={ checked ->
-                runCatching {
-                    AutoGenerationConfig.setChatGPTAuthorized(
-                        context,chatGPTStatus.email,checked)
-                }.onSuccess {
-                    chatGPTApproved=checked
-                    approvalError=""
-                }.onFailure {
-                    approvalError=it.localizedMessage ?: "No s'ha pogut desar l'autorització."
-                }
-            }
-        )
-        Text(stringResource(R.string.chatgpt_persistent_checkbox),
-            modifier=Modifier.weight(1f))
-        OutlinedButton(onClick=onChatGPT) {
-            Text(stringResource(R.string.settings))
-        }
-    }
-    Text(stringResource(R.string.chatgpt_persistent_consent_explanation),
+    Text("L'autorització persistent de ChatGPT es gestiona des de Compte ChatGPT.",
         style=MaterialTheme.typography.bodySmall)
-    Text(
-        "Aquesta autorització es desa només en aquest dispositiu, " +
-        "per al compte connectat i per als modes manual i automàtic. " +
-        "Pots desmarcar-la quan vulguis. ChatGPT continua aplicant " +
-        "els límits del teu compte; LECTAV no pot consultar-ne el saldo real.",
-        style=MaterialTheme.typography.bodySmall
-    )
-    if(!chatGPTStatus.connected || !chatGPTStatus.inferenceAllowed) {
-        Text("Connecta i habilita ChatGPT per poder marcar aquesta opció.",
-            color=MaterialTheme.colorScheme.error)
-    }
-    if(approvalError.isNotBlank()) Text(approvalError,color=MaterialTheme.colorScheme.error)
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.automatic_storage_info))
