@@ -158,17 +158,18 @@ private fun LectavApp() {
                     actions = {
                         TextButton(onClick={
                             AutomaticRunControl.play()
-                            if(!AutomaticRunControl.running) screen="automatic"
-                        }) { Text("▶") }
+                            if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
+                                screen="automatic"
+                        }) { Text("▶ Play") }
                         TextButton(
-                            enabled=AutomaticRunControl.running &&
+                            enabled=(AutomaticRunControl.running || AutomaticRunControl.planning) &&
                                 !AutomaticRunControl.paused,
                             onClick={AutomaticRunControl.pause()}
-                        ) { Text("Ⅱ") }
+                        ) { Text("Ⅱ Pausa") }
                         TextButton(
-                            enabled=AutomaticRunControl.running,
+                            enabled=AutomaticRunControl.running || AutomaticRunControl.planning,
                             onClick={AutomaticRunControl.stop()}
-                        ) { Text("■") }
+                        ) { Text("■ Stop") }
                         if (screen != "home") {
                             TextButton(onClick = {
                                 screen = when(screen) {
