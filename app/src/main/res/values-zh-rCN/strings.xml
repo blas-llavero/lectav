@@ -150,5 +150,5 @@
     <string name="auto_type_audio">音频</string>
     <string name="auto_type_avatar">虚拟教师 MP4</string>
     <string name="auto_type_podcast">播客</string>
-    <string name="auto_podcast_unavailable">自动播客生成功能尚不可用。选择此项不会将播客标记为已生成。</string>
+    <string name="auto_podcast_unavailable">播客需要安装两种不同的本地语音。随后 LECTAV 可自动生成双人语音 WAV 文件。</string>
 </resources>
