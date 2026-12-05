@@ -140,4 +140,15 @@
     <string name="auto_unknown_error">Unbekannter Fehler</string>
     <string name="auto_orphan_notice">Veraltete Sitzungsverknüpfung für %1$s übersprungen; Datei bleibt erhalten.</string>
     <string name="chatgpt_persistent_consent_explanation">Die dauerhafte ChatGPT-Berechtigung kann in den Einstellungen aktiviert und jederzeit widerrufen werden. Nutzung und verfügbare Guthaben können Sie in Ihrem ChatGPT-Konto prüfen; LECTAV kann den Kontostand nicht direkt abrufen. Ihre Zustimmung ist erforderlich.</string>
+    <string name="chatgpt_persistent_checkbox">Ich habe Nutzung und Guthaben meines Kontos überprüft und erlaube die Inhaltserstellung mit ChatGPT. Diese Option speichert die ChatGPT-Berechtigung dauerhaft auf diesem Gerät.</string>
+    <string name="auto_material_types_heading">Automatische Materialien für alle Sitzungen</string>
+    <string name="auto_material_types_description">Wählen Sie einmalig die Materialien, die für alle Sitzungen und Kurse automatisch erstellt werden sollen.</string>
+    <string name="auto_type_theory">Theorie</string>
+    <string name="auto_type_exercises">Übungen</string>
+    <string name="auto_type_solutions">Lösungen</string>
+    <string name="auto_type_transcript">Transkript</string>
+    <string name="auto_type_audio">Audio</string>
+    <string name="auto_type_avatar">Avatar MP4</string>
+    <string name="auto_type_podcast">Podcast</string>
+    <string name="auto_podcast_unavailable">Die automatische Podcast-Erstellung ist noch nicht verfügbar. Die Auswahl markiert keinen Podcast als erstellt.</string>
 </resources>
