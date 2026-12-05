@@ -145,6 +145,7 @@ private fun LectavApp() {
     var homeMode by remember { mutableStateOf(AutoGenerationConfig.homeMode(context)) }
     var focusPersistentConsent by remember { mutableStateOf(false) }
     var playError by remember { mutableStateOf("") }
+    var lastAutoSelection by remember { mutableStateOf("") }
     val pathway = saved?.pathway ?: ""
     val course = saved?.course ?: ""
     val subject = saved?.subject ?: ""
@@ -155,7 +156,9 @@ private fun LectavApp() {
     LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole,
         chatGPTStatus.connected,chatGPTStatus.inferenceAllowed,
         chatGPTStatus.email) {
+        val autoSelection="$pathway|$course|$subject"
         if (screen=="home" && homeMode=="automatic" &&
+            autoSelection!=lastAutoSelection &&
             saved?.activeRole=="teacher" && pathway.isNotBlank() &&
             course.isNotBlank() && subject.isNotBlank() &&
             catalogueSubjectsFor(course).any { it.id==subject } &&
@@ -163,6 +166,7 @@ private fun LectavApp() {
             AutoGenerationConfig.isChatGPTAuthorized(
                 context,chatGPTStatus.email)) {
             repository.saveCurrentCourse()
+            lastAutoSelection=autoSelection
             screen="automatic"
         }
     }
