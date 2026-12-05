@@ -34,7 +34,12 @@ internal object AutoGenerationConfig {
     }
     fun setAutomaticTypeEnabled(context: Context, kind: String, enabled: Boolean) {
         require(kind in materialTypes)
-        check(prefs(context).edit().putBoolean("automaticType_$kind", enabled).commit())
+        val edit=prefs(context).edit()
+            .putBoolean("automaticType_$kind", enabled)
+        // Avatar video needs a real WAV; preserve that dependency globally.
+        if (kind=="video" && enabled) edit.putBoolean("automaticType_audio",true)
+        if (kind=="audio" && !enabled) edit.putBoolean("automaticType_video",false)
+        check(edit.commit())
     }
     fun requestedAutomaticTypes(context: Context): List<String> =
         automaticOrder.filter { automaticTypeEnabled(context, it) }
