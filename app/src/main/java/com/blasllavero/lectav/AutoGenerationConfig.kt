@@ -61,6 +61,25 @@ internal object AutoGenerationConfig {
         }
         check(edit.commit())
     }
+    /** Automatic trimester progression; disable to hold its materials for review. */
+    fun skipTrimesterReview(context: Context, courseKey: String, term: Int): Boolean {
+        require(term in 1..3)
+        val digest=MessageDigest.getInstance("SHA-256")
+            .digest(courseKey.toByteArray(Charsets.UTF_8))
+            .take(12).joinToString("") { "%02x".format(it) }
+        return prefs(context).getBoolean("skipReview_${digest}_$term",true)
+    }
+
+    fun setSkipTrimesterReview(context: Context, courseKey: String,
+        term: Int, skip: Boolean) {
+        require(term in 1..3)
+        val digest=MessageDigest.getInstance("SHA-256")
+            .digest(courseKey.toByteArray(Charsets.UTF_8))
+            .take(12).joinToString("") { "%02x".format(it) }
+        check(prefs(context).edit()
+            .putBoolean("skipReview_${digest}_$term",skip).commit())
+    }
+
     fun requestedAutomaticTypes(context: Context): List<String> =
         automaticOrder.filter { automaticTypeEnabled(context, it) }
 
