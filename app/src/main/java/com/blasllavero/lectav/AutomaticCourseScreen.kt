@@ -162,15 +162,23 @@ internal fun AutomaticCourseScreen(
         syllabusReady=false
         syllabusError=""
         if (!connected || !inferenceAllowed || !startupModelReady ||
+            AutomaticRunControl.stoppedByUser ||
             models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
                 context,accountEmail)) return@LaunchedEffect
         if(stage==null || stageHasIndex) {
             syllabusReady=true
             return@LaunchedEffect
         }
+        AutomaticRunControl.planning=true
+        AutomaticRunControl.planningJob=currentCoroutineContext()[Job]
         try {
             val (course,term)=stage
+            while(AutomaticRunControl.paused) {
+                delay(180)
+                currentCoroutineContext().ensureActive()
+            }
             currentCoroutineContext().ensureActive()
+            if(AutomaticRunControl.stoppedByUser) return@LaunchedEffect
             progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
@@ -184,6 +192,9 @@ internal fun AutomaticCourseScreen(
             syllabusError=e.localizedMessage ?: "Error generant l'índex."
             progress="No s'ha pogut completar l'índex: "+syllabusError
             AutoGenerationConfig.recordProgress(context,progress)
+        } finally {
+            AutomaticRunControl.planning=false
+            AutomaticRunControl.planningJob=null
         }
     }
 
