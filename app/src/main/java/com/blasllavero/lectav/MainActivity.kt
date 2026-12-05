@@ -156,6 +156,19 @@ private fun LectavApp() {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
                     actions = {
+                        TextButton(onClick={
+                            AutomaticRunControl.play()
+                            if(!AutomaticRunControl.running) screen="automatic"
+                        }) { Text("▶") }
+                        TextButton(
+                            enabled=AutomaticRunControl.running &&
+                                !AutomaticRunControl.paused,
+                            onClick={AutomaticRunControl.pause()}
+                        ) { Text("Ⅱ") }
+                        TextButton(
+                            enabled=AutomaticRunControl.running,
+                            onClick={AutomaticRunControl.stop()}
+                        ) { Text("■") }
                         if (screen != "home") {
                             TextButton(onClick = {
                                 screen = when(screen) {
