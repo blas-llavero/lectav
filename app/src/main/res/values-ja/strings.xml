@@ -151,4 +151,8 @@
     <string name="auto_type_avatar">アバター MP4</string>
     <string name="auto_type_podcast">ポッドキャスト</string>
     <string name="auto_podcast_unavailable">ポッドキャストには、異なる2種類のローカル音声が必要です。インストール後、LECTAV は2音声の WAV を自動生成できます。</string>
+    <string name="auto_trimester_review_heading">学期の確認</string>
+    <string name="auto_trimester_review_help">オン：この学期は手動確認を省略して教材を自動生成・保存します。オフ：この学期を確認待ちにし、他の有効な学期を続けます。</string>
+    <string name="auto_no_review_term">%1$s · %2$s · 第 %3$d 学期：確認なしで続行</string>
+    <string name="auto_persistent_consent_needed">ChatGPT の継続的な許可が必要です。設定を開いてください。</string>
 </resources>
