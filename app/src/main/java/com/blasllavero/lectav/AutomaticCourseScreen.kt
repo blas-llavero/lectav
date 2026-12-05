@@ -199,6 +199,14 @@ internal fun AutomaticCourseScreen(
         }
     }
 
+    LaunchedEffect(stage,AutomaticRunControl.running,
+        AutomaticRunControl.planning,AutomaticRunControl.stoppedByUser) {
+        if(stage==null && !AutomaticRunControl.running &&
+            !AutomaticRunControl.planning) {
+            AutomaticRunControl.keepAlive=false
+        }
+    }
+
     Text(stringResource(R.string.auto_trimester_review_heading),
         style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.auto_trimester_review_help),
@@ -331,6 +339,7 @@ internal fun AutomaticCourseScreen(
     var batchEpoch by remember { mutableIntStateOf(0) }
     val startQueue: () -> Unit = {
         if(!AutomaticRunControl.running && !AutomaticRunControl.stoppedByUser && canGenerate) {
+            AutomaticRunControl.keepAlive=true
             autoStarted=true
                 AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                 AutoGenerationConfig.setMaxRequests(context,cap)
