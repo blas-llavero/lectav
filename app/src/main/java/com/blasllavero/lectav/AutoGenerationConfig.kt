@@ -36,6 +36,24 @@ internal object AutoGenerationConfig {
         require(kind in materialTypes)
         val edit=prefs(context).edit()
             .putBoolean("automaticType_$kind", enabled)
+        // Keep required source materials enabled across every session.
+        // Exercises use theory; solutions use exercises; a narration
+        // transcript is derived from the theory of the same session.
+        if (enabled && kind=="exercise") edit.putBoolean("automaticType_lesson",true)
+        if (enabled && kind=="solutions") {
+            edit.putBoolean("automaticType_exercise",true)
+            edit.putBoolean("automaticType_lesson",true)
+        }
+        if (enabled && kind=="transcript") edit.putBoolean("automaticType_lesson",true)
+        if (!enabled && kind=="lesson") {
+            edit.putBoolean("automaticType_exercise",false)
+            edit.putBoolean("automaticType_solutions",false)
+            edit.putBoolean("automaticType_transcript",false)
+            edit.putBoolean("automaticType_audio",false)
+            edit.putBoolean("automaticType_video",false)
+            edit.putBoolean("automaticType_podcast",false)
+        }
+        if (!enabled && kind=="exercise") edit.putBoolean("automaticType_solutions",false)
         // Preserve the dependencies required by the local media engines.
         if (kind=="video" && enabled) edit.putBoolean("automaticType_audio",true)
         if (kind=="audio" && !enabled) edit.putBoolean("automaticType_video",false)
