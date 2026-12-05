@@ -151,4 +151,8 @@
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
     <string name="auto_podcast_unavailable">Podcasts benötigen zwei installierte unterschiedliche lokale Stimmen. LECTAV kann dann automatisch eine WAV-Datei mit zwei Stimmen erstellen.</string>
+    <string name="auto_trimester_review_heading">Überprüfung der Trimester</string>
+    <string name="auto_trimester_review_help">Aktiviert: Dieses Trimester ohne manuelle Überprüfung weiterbearbeiten und Materialien automatisch speichern. Deaktiviert: Dieses Trimester zur Prüfung zurückstellen.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · Trimester %3$d: ohne Prüfung fortfahren</string>
+    <string name="auto_persistent_consent_needed">Eine dauerhafte ChatGPT-Berechtigung ist erforderlich. Öffnen Sie die Einstellungen.</string>
 </resources>
