@@ -107,30 +107,76 @@ internal fun AutomaticCourseScreen(
     // Do not cancel the queue when navigating to another screen.
     var syllabusReady by remember { mutableStateOf(false) }
     var syllabusError by remember { mutableStateOf("") }
-    // Build missing trimester indices first, sequentially, before material tasks.
-    // The effect is intentionally not keyed to 'plans': saving a trimester
-    // must not cancel generation of the next one.
-    LaunchedEffect(models,courses,connected,inferenceAllowed,startupModelReady) {
+    val installedVoices=EmbeddedSpeech.installed(context)
+    val voiceAvailable=installedVoices.isNotEmpty()
+    val podcastAvailable=installedVoices.size>=2
+    val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
+    val availableKinds=selectedKinds.filter { kind ->
+        when(kind) {
+            "audio","video" -> voiceAvailable
+            "podcast" -> podcastAvailable
+            else -> true
+        }
+    }
+    var trimesterRevision by remember { mutableIntStateOf(0) }
+    // Process a full trimester's session materials before generating the
+    // next trimester index. Saved files determine the resumable checkpoint.
+    val stage: Pair<SavedCourse,Int>?=run {
+        var next: Pair<SavedCourse,Int>?=null
+        courseLoop@ for(c in courses.filter { it.role=="teacher" }) {
+            val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
+            for(term in 1..3) {
+                if(!AutoGenerationConfig.skipTrimesterReview(
+                    context,courseKey(c),term)) continue
+                val units=plan?.topics.orEmpty().filter { it.trimester==term }
+                if(units.isEmpty()) {
+                    next=c to term
+                    break@courseLoop
+                }
+                val unfinished=units.any { unit ->
+                    (1..unit.sessions).any { n ->
+                        val sessionId="$term|${unit.id}|$n"
+                        availableKinds.any { kind ->
+                            files.none { file ->
+                                file.courseKey==courseKey(c) &&
+                                    file.sessionKey==sessionId && file.type==kind
+                            }
+                        }
+                    }
+                }
+                if(unfinished) {
+                    next=c to term
+                    break@courseLoop
+                }
+            }
+        }
+        next
+    }
+    val stageHasIndex=stage?.let { (c,t) ->
+        plans.firstOrNull { it.courseKey==courseKey(c) }?.topics
+            ?.any { it.trimester==t }==true
+    } ?: false
+
+    LaunchedEffect(stage?.first?.id,stage?.second,stageHasIndex,
+        models,connected,inferenceAllowed,startupModelReady) {
         syllabusReady=false
         syllabusError=""
         if (!connected || !inferenceAllowed || !startupModelReady ||
             models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
                 context,accountEmail)) return@LaunchedEffect
+        if(stage==null || stageHasIndex) {
+            syllabusReady=true
+            return@LaunchedEffect
+        }
         try {
-            for(course in courses.filter { it.role=="teacher" }) {
-                for(term in 1..3) {
-                    currentCoroutineContext().ensureActive()
-                    val current=planningRepository.plans.first()
-                        .firstOrNull { it.courseKey==courseKey(course) }
-                    if(current?.topics?.any { it.trimester==term }==true) continue
-                    progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
-                    AutoGenerationConfig.recordProgress(context,progress)
-                    val proposed=AutomaticIndexGenerator.generate(
-                        context,course,term,models,usageGuard)
-                    planningRepository.saveTrimesterProposal(
-                        course,term,proposed,reviewed=false)
-                }
-            }
+            val (course,term)=stage
+            currentCoroutineContext().ensureActive()
+            progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
+            AutoGenerationConfig.recordProgress(context,progress)
+            val proposed=AutomaticIndexGenerator.generate(
+                context,course,term,models,usageGuard)
+            planningRepository.saveTrimesterProposal(
+                course,term,proposed,reviewed=false)
             syllabusReady=true
         } catch(e: CancellationException) {
             throw e
@@ -141,12 +187,6 @@ internal fun AutomaticCourseScreen(
         }
     }
 
-
-    val installedVoices=EmbeddedSpeech.installed(context)
-    val voiceAvailable=installedVoices.isNotEmpty()
-    val podcastAvailable=installedVoices.size>=2
-    val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    var trimesterRevision by remember { mutableIntStateOf(0) }
     Text(stringResource(R.string.auto_trimester_review_heading),
         style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.auto_trimester_review_help),
@@ -172,12 +212,15 @@ internal fun AutomaticCourseScreen(
         }
     }
     val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
-        selectedKinds,trimesterRevision) {
+        selectedKinds,trimesterRevision,stage) {
         buildList {
-            courses.filter { it.role=="teacher" }.forEach { c ->
+            courses.filter { it.role=="teacher" &&
+                stage?.first?.let { selected -> courseKey(it)==courseKey(selected) }==true
+            }.forEach { c ->
                 val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
                     ?: return@forEach
                 plan.topics.forEachIndexed { unitIndex,unit ->
+                    if(unit.trimester!=stage?.second) return@forEachIndexed
                     // A trimester awaiting review is held back, never discarded.
                     if(!AutoGenerationConfig.skipTrimesterReview(
                         context,courseKey(c),unit.trimester)) return@forEachIndexed
@@ -521,7 +564,7 @@ internal fun AutomaticCourseScreen(
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
                         else "Cua de materials completada. Documents i multimèdia disponibles."
-                        continueBatches=moreBatches
+                        continueBatches=true // Re-check the next trimester after final session
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
