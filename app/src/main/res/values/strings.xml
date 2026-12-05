@@ -160,4 +160,8 @@
     <string name="auto_type_avatar">Avatar MP4</string>
     <string name="auto_type_podcast">Podcast</string>
     <string name="auto_podcast_unavailable">Podcasts require two different installed local voices. LECTAV can then generate a two-voice WAV automatically.</string>
+    <string name="auto_trimester_review_heading">Automatic trimester progression</string>
+    <string name="auto_trimester_review_help">Checked: do not pause to review this trimester; generate and save its session materials automatically. Unchecked: hold this trimester for review while other enabled trimesters may continue.</string>
+    <string name="auto_no_review_term">%1$s · %2$s · Term %3$d: continue without review</string>
+    <string name="auto_persistent_consent_needed">Persistent ChatGPT authorization is required to continue. Open Settings to configure it.</string>
 </resources>
