@@ -21,10 +21,17 @@ import kotlinx.coroutines.SupervisorJob
 internal object AutomaticRunControl {
     val scope=CoroutineScope(SupervisorJob()+Dispatchers.Main.immediate)
     var running by mutableStateOf(false)
+    var planning by mutableStateOf(false)
+    var planningJob: Job? = null
     var paused by mutableStateOf(false)
     var stoppedByUser by mutableStateOf(false)
     var job: Job? = null
     fun play() { stoppedByUser=false; paused=false }
-    fun pause() { if(running) paused=true }
-    fun stop() { stoppedByUser=true; job?.cancel(); paused=false }
+    fun pause() { if(running || planning) paused=true }
+    fun stop() {
+        stoppedByUser=true
+        job?.cancel()
+        planningJob?.cancel()
+        paused=false
+    }
 }
