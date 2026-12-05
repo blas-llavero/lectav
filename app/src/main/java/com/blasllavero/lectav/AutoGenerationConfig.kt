@@ -36,9 +36,30 @@ internal object AutoGenerationConfig {
         require(kind in materialTypes)
         val edit=prefs(context).edit()
             .putBoolean("automaticType_$kind", enabled)
-        // Avatar video needs a real WAV; preserve that dependency globally.
+        // Preserve the dependencies required by the local media engines.
         if (kind=="video" && enabled) edit.putBoolean("automaticType_audio",true)
         if (kind=="audio" && !enabled) edit.putBoolean("automaticType_video",false)
+        if (kind=="podcast" && enabled) edit.putBoolean("automaticType_lesson",true)
+        if (kind=="lesson" && !enabled &&
+            automaticTypeEnabled(context,"podcast")) {
+            edit.putBoolean("automaticType_podcast",false)
+        }
+        // Audio narration requires at least one source: theory or transcript.
+        if (kind=="audio" && enabled &&
+            !automaticTypeEnabled(context,"lesson") &&
+            !automaticTypeEnabled(context,"transcript")) {
+            edit.putBoolean("automaticType_transcript",true)
+        }
+        if (kind=="lesson" && !enabled &&
+            automaticTypeEnabled(context,"audio") &&
+            !automaticTypeEnabled(context,"transcript")) {
+            edit.putBoolean("automaticType_transcript",true)
+        }
+        if (kind=="transcript" && !enabled &&
+            automaticTypeEnabled(context,"audio") &&
+            !automaticTypeEnabled(context,"lesson")) {
+            edit.putBoolean("automaticType_lesson",true)
+        }
         check(edit.commit())
     }
     fun requestedAutomaticTypes(context: Context): List<String> =
