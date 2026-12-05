@@ -1057,6 +1057,9 @@ private fun SettingsScreen(
         )
         Text(stringResource(R.string.chatgpt_persistent_checkbox),
             modifier=Modifier.weight(1f))
+        OutlinedButton(onClick=onChatGPT) {
+            Text(stringResource(R.string.settings))
+        }
     }
     Text(stringResource(R.string.chatgpt_persistent_consent_explanation),
         style=MaterialTheme.typography.bodySmall)
