@@ -78,12 +78,12 @@ internal fun AutomaticCourseScreen(
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
     var refresh by remember { mutableIntStateOf(0) }
-    var active by remember { mutableStateOf(false) }
-    var paused by remember { mutableStateOf(false) }
+    val active=AutomaticRunControl.running
+    val paused=AutomaticRunControl.paused
     var exporting by remember { mutableStateOf(false) }
     var exportError by remember { mutableStateOf("") }
     var exportRevision by remember { mutableIntStateOf(0) }
-    var runningJob by remember { mutableStateOf<Job?>(null) }
+    val runningJob=AutomaticRunControl.job
     var progress by remember { mutableStateOf(AutoGenerationConfig.lastProgress(context)) }
     var completed by remember { mutableIntStateOf(0) }
     var batchSize by remember { mutableIntStateOf(0) }
@@ -106,7 +106,7 @@ internal fun AutomaticCourseScreen(
             loading=false
         }
     }
-    DisposableEffect(Unit) { onDispose { runningJob?.cancel() } }
+    // Do not cancel the queue when navigating to another screen.
     var syllabusReady by remember { mutableStateOf(false) }
     var syllabusError by remember { mutableStateOf("") }
     // Build missing trimester indices first, sequentially, before material tasks.
@@ -273,18 +273,18 @@ internal fun AutomaticCourseScreen(
     var autoStarted by remember { mutableStateOf(false) }
     var batchEpoch by remember { mutableIntStateOf(0) }
     val startQueue: () -> Unit = {
-        if(!active && canGenerate) {
+        if(!AutomaticRunControl.running && canGenerate) {
             autoStarted=true
                 AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                 AutoGenerationConfig.setMaxRequests(context,cap)
-                active=true
-                paused=false
+                AutomaticRunControl.running=true
+                AutomaticRunControl.paused=false
                 completed=0
                 batchSize=queued.size + files.count {
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
-                runningJob=scope.launch {
+                AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
                     try {
                         // Export already indexed materials on a resumed run.
@@ -294,7 +294,7 @@ internal fun AutomaticCourseScreen(
                         }
                         for(item in stored) {
                             currentCoroutineContext().ensureActive()
-                            while(paused) {
+                            while(AutomaticRunControl.paused) {
                                 delay(180)
                                 currentCoroutineContext().ensureActive()
                             }
@@ -319,7 +319,7 @@ internal fun AutomaticCourseScreen(
                         }
                         for(task in queued) {
                             currentCoroutineContext().ensureActive()
-                            while(paused) {
+                            while(AutomaticRunControl.paused) {
                                 delay(180)
                                 currentCoroutineContext().ensureActive()
                             }
@@ -531,9 +531,9 @@ internal fun AutomaticCourseScreen(
                             e.localizedMessage ?: context.getString(R.string.auto_unknown_error))
                     } finally {
                         AutoGenerationConfig.recordProgress(context,progress)
-                        active=false
-                        paused=false
-                        runningJob=null
+                        AutomaticRunControl.running=false
+                        AutomaticRunControl.paused=false
+                        AutomaticRunControl.job=null
                         if(continueBatches) {
                             // Next block starts only after successful completion.
                             autoStarted=false
@@ -559,11 +559,12 @@ internal fun AutomaticCourseScreen(
         Text(stringResource(R.string.auto_completed,completed,batchSize))
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={
-                paused=!paused
-                progress=if(paused) context.getString(R.string.auto_pausing)
+                AutomaticRunControl.paused=!AutomaticRunControl.paused
+                progress=if(AutomaticRunControl.paused)
+                    context.getString(R.string.auto_pausing)
                     else context.getString(R.string.auto_resuming)
             }) { Text(stringResource(if(paused) R.string.auto_resume else R.string.auto_pause)) }
-            OutlinedButton(onClick={runningJob?.cancel()}) {
+            OutlinedButton(onClick={AutomaticRunControl.stop()}) {
                 Text(stringResource(R.string.auto_cancel))
             }
         }
