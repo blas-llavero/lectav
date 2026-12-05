@@ -14,6 +14,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.Job
 import org.json.JSONObject
 
 private fun parseTrimesterPlan(json: String, trimester: Int, expected: Int): List<TopicPlan> {
@@ -182,13 +186,21 @@ internal fun TrimesterPlanGeneratorScreen(
     // Entering this screen in automatic mode is sufficient to create and save
     // the missing index. The subsequent session queue is opened immediately.
     LaunchedEffect(automaticMode,course.id,models,chatGPTStatus.inferenceAllowed,
-        chatGPTStatus.email,currentPlan?.topics) {
+        chatGPTStatus.email,currentPlan?.topics,AutomaticRunControl.stoppedByUser) {
         if(!automaticMode || !chatGPTStatus.inferenceAllowed ||
+            AutomaticRunControl.stoppedByUser ||
             models.isEmpty() || automaticBusy) return@LaunchedEffect
         if(!AutoGenerationConfig.isChatGPTAuthorized(context,chatGPTStatus.email))
             return@LaunchedEffect
         automaticBusy=true
+        AutomaticRunControl.planning=true
+        AutomaticRunControl.planningJob=currentCoroutineContext()[Job]
         try {
+            while(AutomaticRunControl.paused) {
+                delay(180)
+                currentCoroutineContext().ensureActive()
+            }
+            if(AutomaticRunControl.stoppedByUser) return@LaunchedEffect
             val next=(1..3).firstOrNull { t ->
                 currentPlan?.topics?.none { it.trimester==t } != false
             }
@@ -202,7 +214,11 @@ internal fun TrimesterPlanGeneratorScreen(
         } catch(e: Exception) {
             if(e is kotlinx.coroutines.CancellationException) throw e
             automaticError=e.localizedMessage ?: "No s'ha pogut generar l'índex."
-        } finally { automaticBusy=false }
+        } finally {
+            automaticBusy=false
+            AutomaticRunControl.planning=false
+            AutomaticRunControl.planningJob=null
+        }
     }
     if(automaticMode) {
         Text("Programació automàtica",style=MaterialTheme.typography.titleLarge)
