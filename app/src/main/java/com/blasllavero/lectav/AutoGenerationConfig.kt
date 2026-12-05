@@ -34,49 +34,30 @@ internal object AutoGenerationConfig {
     }
     fun setAutomaticTypeEnabled(context: Context, kind: String, enabled: Boolean) {
         require(kind in materialTypes)
-        val edit=prefs(context).edit()
-            .putBoolean("automaticType_$kind", enabled)
-        // Keep required source materials enabled across every session.
-        // Exercises use theory; solutions use exercises; a narration
-        // transcript is derived from the theory of the same session.
-        if (enabled && kind=="exercise") edit.putBoolean("automaticType_lesson",true)
-        if (enabled && kind=="solutions") {
-            edit.putBoolean("automaticType_exercise",true)
-            edit.putBoolean("automaticType_lesson",true)
-        }
-        if (enabled && kind=="transcript") edit.putBoolean("automaticType_lesson",true)
-        if (!enabled && kind=="lesson") {
-            edit.putBoolean("automaticType_exercise",false)
-            edit.putBoolean("automaticType_solutions",false)
-            edit.putBoolean("automaticType_transcript",false)
-            edit.putBoolean("automaticType_audio",false)
-            edit.putBoolean("automaticType_video",false)
-            edit.putBoolean("automaticType_podcast",false)
-        }
-        if (!enabled && kind=="exercise") edit.putBoolean("automaticType_solutions",false)
-        // Preserve the dependencies required by the local media engines.
-        if (kind=="video" && enabled) edit.putBoolean("automaticType_audio",true)
-        if (kind=="audio" && !enabled) edit.putBoolean("automaticType_video",false)
-        if (kind=="podcast" && enabled) edit.putBoolean("automaticType_lesson",true)
-        if (kind=="lesson" && !enabled &&
-            automaticTypeEnabled(context,"podcast")) {
-            edit.putBoolean("automaticType_podcast",false)
-        }
-        // Audio narration requires at least one source: theory or transcript.
-        if (kind=="audio" && enabled &&
-            !automaticTypeEnabled(context,"lesson") &&
-            !automaticTypeEnabled(context,"transcript")) {
-            edit.putBoolean("automaticType_transcript",true)
-        }
-        if (kind=="lesson" && !enabled &&
-            automaticTypeEnabled(context,"audio") &&
-            !automaticTypeEnabled(context,"transcript")) {
-            edit.putBoolean("automaticType_transcript",true)
-        }
-        if (kind=="transcript" && !enabled &&
-            automaticTypeEnabled(context,"audio") &&
-            !automaticTypeEnabled(context,"lesson")) {
-            edit.putBoolean("automaticType_lesson",true)
+        val edit=prefs(context).edit().putBoolean("automaticType_$kind",enabled)
+        // Each document depends on previously generated session materials.
+        // Set the dependencies once; no per-session intervention is required.
+        if (enabled) {
+            when(kind) {
+                "exercise", "transcript", "audio", "podcast" ->
+                    edit.putBoolean("automaticType_lesson",true)
+                "solutions" -> {
+                    edit.putBoolean("automaticType_lesson",true)
+                    edit.putBoolean("automaticType_exercise",true)
+                }
+                "video" -> {
+                    edit.putBoolean("automaticType_lesson",true)
+                    edit.putBoolean("automaticType_audio",true)
+                }
+            }
+        } else {
+            when(kind) {
+                "lesson" -> listOf(
+                    "exercise","solutions","transcript","audio","video","podcast"
+                ).forEach { edit.putBoolean("automaticType_$it",false) }
+                "exercise" -> edit.putBoolean("automaticType_solutions",false)
+                "audio" -> edit.putBoolean("automaticType_video",false)
+            }
         }
         check(edit.commit())
     }
