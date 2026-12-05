@@ -27,6 +27,12 @@ internal object AutomaticRunControl {
     var stoppedByUser by mutableStateOf(false)
     var runRequest by mutableStateOf(0)
     var keepAlive by mutableStateOf(false)
+    var currentStage by mutableStateOf("Preparat per generar continguts.")
+    var lastError by mutableStateOf("")
+    fun report(step: String) { currentStage=step; lastError="" }
+    fun fail(reason: String) {
+        lastError="Error durant: $currentStage. Detall: $reason"
+    }
     var job: Job? = null
     fun play() {
         val restarting=stoppedByUser || (!running && !planning)
