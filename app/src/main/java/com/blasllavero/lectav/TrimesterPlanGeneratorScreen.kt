@@ -127,7 +127,8 @@ internal fun TrimesterPlanGeneratorScreen(
     chatGPTStatus: ChatGPTAuthState,
     usageGuard: ChatGPTUsageGuard,
     onConnect: () -> Unit,
-    onSave: (Int, List<TopicPlan>) -> Unit
+    onSave: (Int, List<TopicPlan>) -> Unit,
+    onAutoSaveAndContinue: suspend (Int, List<TopicPlan>) -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -175,6 +176,49 @@ internal fun TrimesterPlanGeneratorScreen(
             }
         }
     }
+    val automaticMode = AutoGenerationConfig.homeMode(context)=="automatic"
+    var automaticError by remember(course.id) { mutableStateOf("") }
+    var automaticBusy by remember(course.id) { mutableStateOf(false) }
+    // Entering this screen in automatic mode is sufficient to create and save
+    // the missing index. The subsequent session queue is opened immediately.
+    LaunchedEffect(automaticMode,course.id,models,chatGPTStatus.inferenceAllowed,
+        chatGPTStatus.email,currentPlan?.topics) {
+        if(!automaticMode || !chatGPTStatus.inferenceAllowed ||
+            models.isEmpty() || automaticBusy) return@LaunchedEffect
+        if(!AutoGenerationConfig.isChatGPTAuthorized(context,chatGPTStatus.email))
+            return@LaunchedEffect
+        automaticBusy=true
+        try {
+            val next=(1..3).firstOrNull { t ->
+                currentPlan?.topics?.none { it.trimester==t } != false
+            }
+            if(next!=null) {
+                val units=AutomaticIndexGenerator.generate(
+                    context,course,next,models,usageGuard)
+                onAutoSaveAndContinue(next,units)
+            } else {
+                onAutoSaveAndContinue(0,emptyList())
+            }
+        } catch(e: Exception) {
+            if(e is kotlinx.coroutines.CancellationException) throw e
+            automaticError=e.localizedMessage ?: "No s'ha pogut generar l'índex."
+        } finally { automaticBusy=false }
+    }
+    if(automaticMode) {
+        Text("Programació automàtica",style=MaterialTheme.typography.titleLarge)
+        if(automaticBusy || modelBusy) LinearProgressIndicator(
+            modifier=Modifier.fillMaxWidth())
+        if(automaticError.isNotBlank()) Text(automaticError,
+            color=MaterialTheme.colorScheme.error)
+        if(!chatGPTStatus.inferenceAllowed) OutlinedButton(onClick=onConnect) {
+            Text("Connecta ChatGPT")
+        }
+        Text("Els temes i les sessions es generen i es desen automàticament " +
+            "sense haver de prémer Genera ni Revisa i desa. " +
+            "LECTAV obrirà la cua de materials de les sessions.")
+        return
+    }
+
     val existingForTerm = currentPlan?.topics.orEmpty()
         .count { it.trimester == trimester }
 
