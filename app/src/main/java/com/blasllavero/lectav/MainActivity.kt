@@ -203,10 +203,11 @@ private fun LectavApp() {
                         screen="settings"
                     }) { Text(stringResource(R.string.settings)) }
                 }
+                if(screen!="home") {
                 Row(
                     modifier=Modifier.fillMaxWidth()
                         .padding(horizontal=12.dp),
-                    horizontalArrangement=Arrangement.spacedBy(12.dp),
+                    horizontalArrangement=Arrangement.End,
                     verticalAlignment=Alignment.CenterVertically
                 ) {
                     TextButton(onClick={
@@ -255,6 +256,8 @@ private fun LectavApp() {
                             AutomaticRunControl.planning,
                         onClick={AutomaticRunControl.stop()}
                     ) { Text("■ Stop") }
+                }
+
                 }
                 Text("Procés: "+AutomaticRunControl.currentStage,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
@@ -671,6 +674,59 @@ private fun LectavApp() {
                             )
                             Text(stringResource(R.string.automatic_mode))
                         }
+                Row(
+                    modifier=Modifier.fillMaxWidth()
+                        .padding(horizontal=12.dp),
+                    horizontalArrangement=Arrangement.End,
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    TextButton(onClick={
+                        val hasSelection=saved?.activeRole=="teacher" &&
+                            pathway.isNotBlank() && course.isNotBlank() &&
+                            subject.isNotBlank() &&
+                            catalogueSubjectsFor(course).any { it.id==subject }
+                        val hasSelectedSavedCourse=selectedCourseId.isNotBlank() &&
+                            saved?.savedCourses.orEmpty().any {
+                                it.id==selectedCourseId && it.role=="teacher"
+                            }
+                        when {
+                            homeMode!="automatic" -> playError=
+                                "Activa primer el mode automàtic."
+                            !hasSelection && !hasSelectedSavedCourse -> {
+                                playError="Selecciona primer l'itinerari, el curs i " +
+                                    "la matèria, i desa el curs."
+                                screen="home"
+                            }
+                            !chatGPTStatus.connected ||
+                                !chatGPTStatus.inferenceAllowed -> {
+                                playError="Connecta ChatGPT des de Configuració."
+                            }
+                            !AutoGenerationConfig.isChatGPTAuthorized(
+                                context,chatGPTStatus.email) -> {
+                                playError="Autoritza la generació persistent de " +
+                                    "ChatGPT des de Configuració."
+                            }
+                            else -> {
+                                playError=""
+                                AutomaticRunControl.play()
+                                if(!AutomaticRunControl.running &&
+                                    !AutomaticRunControl.planning)
+                                    screen="automatic"
+                            }
+                        }
+                    }) { Text("▶ Play") }
+                    TextButton(
+                        enabled=(AutomaticRunControl.running ||
+                            AutomaticRunControl.planning) &&
+                            !AutomaticRunControl.paused,
+                        onClick={AutomaticRunControl.pause()}
+                    ) { Text("Ⅱ Pausa") }
+                    TextButton(
+                        enabled=AutomaticRunControl.running ||
+                            AutomaticRunControl.planning,
+                        onClick={AutomaticRunControl.stop()}
+                    ) { Text("■ Stop") }
+                }
                         Text(stringResource(R.string.work_mode_explanation),
                             style=MaterialTheme.typography.bodySmall)
                         Text(stringResource(R.string.catalogue_region), style = MaterialTheme.typography.labelMedium)
@@ -775,6 +831,15 @@ private fun LectavApp() {
                             }
                         }
                         HorizontalDivider()
+                        OutlinedButton(
+                            onClick={
+                                settingsReturnScreen="home"
+                                screen="settings"
+                            },
+                            modifier=Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.settings))
+                        }
                         Text(stringResource(R.string.future_features), fontWeight = FontWeight.SemiBold)
                         Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.generate_lesson_pdf))
