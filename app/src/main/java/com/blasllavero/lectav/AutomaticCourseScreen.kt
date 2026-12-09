@@ -666,7 +666,14 @@ internal fun AutomaticCourseScreen(
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
                         else "Cua de materials completada. Documents i multimèdia disponibles."
-                        continueBatches=true // Re-check the next trimester after final session
+                        // Continue only if this pass made actual progress, or a
+                        // capped batch still has pending entries. A failed
+                        // hardware codec must not cause an endless retry loop.
+                        continueBatches=moreBatches || completed>0
+                        if(!continueBatches && tasks.isNotEmpty()) {
+                            progress="Hi ha materials pendents que no s'han pogut generar. " +
+                                "Consulta l'error i prem Play per reintentar-los."
+                        }
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
