@@ -107,15 +107,54 @@ internal fun AutomaticCourseScreen(
     // Do not cancel the queue when navigating to another screen.
     var syllabusReady by remember { mutableStateOf(false) }
     var syllabusError by remember { mutableStateOf("") }
-    val installedVoices=EmbeddedSpeech.installed(context)
+    var voiceRevision by remember { mutableIntStateOf(0) }
+    var voicePreparing by remember { mutableStateOf(false) }
+    var voiceError by remember { mutableStateOf("") }
+    val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
+    val installedVoices=remember(voiceRevision) { EmbeddedSpeech.installed(context) }
     val voiceAvailable=installedVoices.isNotEmpty()
     val podcastAvailable=installedVoices.size>=2
-    val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    val availableKinds=selectedKinds.filter { kind ->
-        when(kind) {
-            "audio","video" -> voiceAvailable
-            "podcast" -> podcastAvailable
-            else -> true
+    // Keep multimedia in the outstanding queue even before voice packages are
+    // installed. Otherwise a run could falsely finish after generating PDFs.
+    val availableKinds=selectedKinds
+    var voiceAttempt by remember { mutableIntStateOf(0) }
+    LaunchedEffect(selectedKinds,voiceAttempt) {
+        val audioRequested=selectedKinds.any {
+            it in setOf("audio","video","podcast")
+        }
+        val countNeeded=if("podcast" in selectedKinds) 2 else if(audioRequested) 1 else 0
+        if(countNeeded==0) { voiceError=""; return@LaunchedEffect }
+        if(EmbeddedSpeech.installed(context).size>=countNeeded) {
+            voiceError=""
+            return@LaunchedEffect
+        }
+        voicePreparing=true
+        voiceError=""
+        try {
+            val current=EmbeddedSpeech.installed(context)
+            val preferred=EmbeddedSpeech.preferredVoiceId(context)
+            val toInstall=EmbeddedSpeech.catalog
+                .sortedBy { if(it.id==preferred) 0 else 1 }
+                .filter { candidate -> current.none { it.id==candidate.id } }
+                .take(countNeeded-current.size)
+            for(voice in toInstall) {
+                currentCoroutineContext().ensureActive()
+                AutomaticRunControl.report("Preparant veu local: "+voice.label)
+                EmbeddedSpeech.install(context,voice.id)
+                voiceRevision++
+            }
+            check(EmbeddedSpeech.installed(context).size>=countNeeded) {
+                "Falten models de veu instal·lats."
+            }
+            AutomaticRunControl.report("Veus locals preparades per a àudio i multimèdia.")
+        } catch(e: CancellationException) {
+            throw e
+        } catch(e: Exception) {
+            voiceError="No s'han pogut preparar les veus locals per a àudio, " +
+                "avatar i podcast: "+(e.localizedMessage ?: e.javaClass.simpleName)
+            AutomaticRunControl.fail(voiceError)
+        } finally {
+            voicePreparing=false
         }
     }
     var trimesterRevision by remember { mutableIntStateOf(0) }
@@ -262,13 +301,7 @@ internal fun AutomaticCourseScreen(
                         if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
                         val stem=MaterialFileNames.sessionStem(unitIndex+1,offset+n,topic)
-                        val kinds=selectedKinds.filter { kind ->
-                            when(kind) {
-                                "audio", "video" -> voiceAvailable
-                                "podcast" -> podcastAvailable
-                                else -> true
-                            }
-                        }
+                        val kinds=selectedKinds
                         kinds.forEach { kind ->
                             if(files.none { it.courseKey==courseKey(c) &&
                                 it.sessionKey==sessionId && it.type==kind })
@@ -290,10 +323,10 @@ internal fun AutomaticCourseScreen(
     Text("Cua de cursos i sessions desats: Teoria → Exercicis → Solucions → " +
         "Transcripció → Àudio WAV (si has descarregat una veu local). " +
         "Els fitxers s'associen a la sessió sense passos intermedis.")
-    Text(if(voiceAvailable) "Motor lliure d'àudio instal·lat: àudio inclòs a la cua."
-        else "Per activar els WAV automàtics, descarrega primer una veu " +
-            "des de Genera àudio de qualsevol sessió. " +
-            "Els vídeos d'avatar requereixen aquesta veu local. Els podcasts requereixen dues veus.",
+    Text(if(voiceAvailable)
+        "Veus disponibles: "+installedVoices.joinToString { it.label }
+        else "LECTAV instal·larà automàticament les veus necessàries per als " +
+            "materials multimèdia seleccionats. Cal connexió per descarregar-les.",
         style=MaterialTheme.typography.bodySmall)
     if(!connected || !inferenceAllowed) {
         Text("Connecta i autoritza ChatGPT.",color=MaterialTheme.colorScheme.error)
@@ -305,11 +338,13 @@ internal fun AutomaticCourseScreen(
     if(refresh == -1) Text("Model actualitzat")
     Text("Materials pendents (PDF, WAV i MP4): "+tasks.size,style=MaterialTheme.typography.titleMedium)
     Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
-    if("podcast" in selectedKinds && !podcastAvailable) Text(
-        "Per generar podcasts automàtics necessites dues veus locals diferents " +
-        "instal·lades a LECTAV. Els podcasts quedaran pendents fins aleshores.",
-        style=MaterialTheme.typography.bodySmall
-    )
+    if(voicePreparing) Text("Preparant les veus locals seleccionades. " +
+        "La generació multimèdia continuarà quan estiguin instal·lades.",
+        style=MaterialTheme.typography.bodySmall)
+    if(voiceError.isNotBlank()) {
+        Text(voiceError,color=MaterialTheme.colorScheme.error)
+        OutlinedButton(onClick={voiceAttempt++}) { Text("Reintenta instal·lar les veus") }
+    }
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
     if(!authorized) Row(
         modifier=Modifier.fillMaxWidth(),
@@ -341,7 +376,9 @@ internal fun AutomaticCourseScreen(
         (queued.isNotEmpty() || files.any {
             it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
         }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
-        models.isNotEmpty()
+        models.isNotEmpty() && !voicePreparing && voiceError.isBlank() &&
+        (!selectedKinds.any { it in setOf("audio","video") } || voiceAvailable) &&
+        ("podcast" !in selectedKinds || podcastAvailable)
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
         if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
