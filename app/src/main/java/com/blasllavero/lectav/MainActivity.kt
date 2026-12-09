@@ -1376,6 +1376,15 @@ private fun HelpScreen() {
     Text(stringResource(R.string.help_title), style = MaterialTheme.typography.titleLarge)
     Text(stringResource(R.string.help_body))
     Text(stringResource(R.string.help_demo))
+    HorizontalDivider()
+    Text("On trobar els documents generats",
+        style=MaterialTheme.typography.titleMedium)
+    Text("Els meus cursos → selecciona el curs → Temari → " +
+        "Mostra l'índex de sessions → selecciona la sessió → obre el material.")
+    Text("En mode manual, primer genera l'àudio WAV d'una sessió, " +
+        "després pots generar el vídeo MP4 de l'avatar. " +
+        "Per al podcast necessites dues veus locals diferents.",
+        style=MaterialTheme.typography.bodySmall)
 }
 
 @Composable
