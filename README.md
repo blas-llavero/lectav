@@ -17,7 +17,7 @@ On the document preview, **Anterior** and **Següent** navigate PDF pages. Gener
 
 The automatic course screen now starts its pending queue after an authorized ChatGPT connection is present, with no export-folder picker or per-session Start confirmation. When no model has been selected, it uses the first available authorized model. PDF and WAV exports can be copied to LECTAV's private app-owned `files/automatic_exports/` directory, with pathway/course/subject/trimester/unit/session subdirectories and SHA-256 verification. Previously selected Android SAF export folders are still recognized for compatibility.
 
-Automatic mode is the default for new installs; the manual mode remains selectable. Existing installations with a saved manual-mode preference retain that preference. A one-time explicit account authorization is still required; signing in alone does not grant access to a paid API or override service quotas. This queue still runs only while its screen is active and retains its request-per-run guardrail. MP4 avatar and multi-speaker podcast generators are not yet implemented. App-private exports can be lost if the app is uninstalled: use the encrypted backup feature for portable retention. These changes require GitHub Actions compilation and testing on Android devices before they can be considered verified.
+Automatic mode is the default for new installs; the manual mode remains selectable. Existing installations with a saved manual-mode preference retain that preference. A one-time explicit account authorization is still required; signing in alone does not grant access to a paid API or override service quotas. The queue can continue while navigating inside the app, but Android may stop the process in the background; a request cap still applies. An experimental local 2D MP4 avatar encoder and a local two-voice WAV podcast generator are present but need device testing. App-private exports can be lost if the app is uninstalled: use the encrypted backup feature for portable retention. These changes require GitHub Actions compilation and testing on Android devices before they can be considered verified.
 
 ## Automatic lessons and organized export (v0.9.16)
 
@@ -27,7 +27,7 @@ The screen shows real **Generated** and **Exported** checkmarks as files are ind
 
 Choose the **Automatic export folder** once in Settings (internal storage or SD). LECTAV creates `Pathway/Course/Subject/Trimester/Unit/Session` directories and saves each PDF or WAV in its original format, verifying the destination before marking it exported. Existing different files are never overwritten. A new device must choose its own directory, because Android folder grants are not portable.
 
-**Current limitation:** genuine animated avatar MP4 and multi-speaker podcast generation are not yet implemented; their checkmarks deliberately remain pending. Learn more in [Continuous generation and storage guide](docs/CONTINUOUS_AUTO_EXPORT_V0_9_16.md).
+**Current limitation:** the on-device animated 2D avatar MP4 encoder and two-voice WAV podcast engine are experimental. A compatible Android encoder and locally installed voice models are required. Generated status is only marked after a real file is created and indexed. Learn more in [Continuous generation and storage guide](docs/CONTINUOUS_AUTO_EXPORT_V0_9_16.md).
 
 ## Encrypted backups with material verification (v0.9.15)
 
@@ -53,7 +53,7 @@ From **Backup / Còpia de seguretat**, LECTAV now displays course/subject checkb
 
 On another Android tablet, choose the encrypted backup file in the Restore section and supply its password. **A selective backup merges only its selected courses, their plans and files** into the existing library, preserving unrelated courses and materials. A **complete backup** retains the existing replace-all behavior. As before, you must disconnect your ChatGPT account before restoring; account sessions cannot be copied between devices. The currently stored source PDFs, audio, podcasts and MP4 files must remain accessible when exporting; the operation reports an error if a source document cannot be read. Existing backup files from previous versions remain restorable.
 
-**Limitations:** material selection operates on files that are actually present in the LECTAV library. An avatar or podcast that has not been generated or stored cannot be exported. The local materials limit remains 500 files; full backups are limited to 1 GB, so very large videos may need separate export. This feature is for **LECTAV**, not BIOQRA's research-challenge archives.
+**Limitations:** material selection operates on files that are actually present in the LECTAV library. An avatar or podcast that has not been generated or stored cannot be exported. The indexed local materials limit is now 5,000 files; full backups are limited to 1 GB, so very large videos may need separate export. This feature is for **LECTAV**, not BIOQRA's research-challenge archives.
 
 # LECTAV — Open Learning Avatar
 
