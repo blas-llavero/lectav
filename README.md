@@ -1,3 +1,18 @@
+## Accessing generated teaching materials (Android)
+
+To view files created by the automatic or manual generator, follow this path in LECTAV:
+
+**Els meus cursos → select the saved course → Temari → Mostra l'índex de sessions → select the unit/session → open the material (Teoria, Exercicis, Solucions, Àudio, Avatar, Podcast or Transcripció).**
+
+On the document preview, **Anterior** and **Següent** navigate PDF pages. Generated material is linked to its respective session in the local library. Copies exported automatically are placed in the configured Android document tree (if selected) or LECTAV's private automatic-export folder, arranged by learning pathway, course, subject, trimester, unit and session.
+
+### Audio, avatar and podcast prerequisites
+
+- **Automatic mode:** when audio, avatar or podcast are selected globally in Settings, LECTAV checks local speech voices. It attempts to download an appropriate supported voice when none is installed; podcasts require two installed local voices. The voice download requires network connectivity and sufficient storage. Voice installation errors must be shown rather than silently treating media as finished.
+- **Manual mode:** open the relevant session from the index. Use **Àudio → Genera** to create its narration with a downloaded local voice, then **Avatar → Genera** to turn that session's WAV into a 2D talking-avatar MP4. Use **Podcast → Genera** to open the two-speaker local audio generator; install two local voices if requested.
+- All successful output must be indexed, readable and saved before it is marked complete. Android hardware video codec compatibility and TTS voice model availability still require on-device testing. MP4 files use the local Android H.264/AAC encoder and podcasts use a two-voice WAV format.
+- Switching between manual and automatic modes does not delete already generated material. Do not uninstall LECTAV without exporting or backing up important material.
+
 ## Zero-configuration automatic mode (development update)
 
 The automatic course screen now starts its pending queue after an authorized ChatGPT connection is present, with no export-folder picker or per-session Start confirmation. When no model has been selected, it uses the first available authorized model. PDF and WAV exports can be copied to LECTAV's private app-owned `files/automatic_exports/` directory, with pathway/course/subject/trimester/unit/session subdirectories and SHA-256 verification. Previously selected Android SAF export folders are still recognized for compatibility.
