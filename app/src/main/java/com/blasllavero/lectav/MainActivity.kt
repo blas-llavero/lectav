@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -168,6 +169,9 @@ private fun LectavApp() {
         }
     }
 
+    // Each destination starts at its top instead of retaining the scroll
+    // position of the previous (often long) page.
+    val pageScrollState=remember(screen) { ScrollState(0) }
     MaterialTheme {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -182,32 +186,34 @@ private fun LectavApp() {
                         }
                     }
                 )
-                // Navigation first, generation controls directly below it.
+                // The complete navigation/transport row is part of Scaffold's
+                // topBar: it stays fixed while screen content scrolls.
                 Row(
-                    modifier=Modifier.fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal=8.dp),
+                    modifier=Modifier.fillMaxWidth().padding(horizontal=4.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
-                    TextButton(onClick={screen="library"}) {
-                        Text(stringResource(R.string.library_title))
+                    Row(
+                        modifier=Modifier.weight(1f)
+                            .horizontalScroll(rememberScrollState()),
+                        verticalAlignment=Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick={screen="library"}) {
+                            Text(stringResource(R.string.library_title))
+                        }
+                        TextButton(onClick={screen="about"}) {
+                            Text(stringResource(R.string.about))
+                        }
+                        TextButton(onClick={screen="help"}) {
+                            Text(stringResource(R.string.help))
+                        }
+                        TextButton(onClick={
+                            settingsReturnScreen=screen
+                            screen="settings"
+                        }) { Text(stringResource(R.string.settings)) }
                     }
-                    TextButton(onClick={screen="about"}) {
-                        Text(stringResource(R.string.about))
-                    }
-                    TextButton(onClick={screen="help"}) {
-                        Text(stringResource(R.string.help))
-                    }
-                    TextButton(onClick={
-                        settingsReturnScreen=screen
-                        screen="settings"
-                    }) { Text(stringResource(R.string.settings)) }
-                }
-                if(screen!="home") {
                 Row(
-                    modifier=Modifier.fillMaxWidth()
-                        .padding(horizontal=12.dp),
-                    horizontalArrangement=Arrangement.End,
+                    modifier=Modifier.padding(end=8.dp),
+                    horizontalArrangement=Arrangement.spacedBy(2.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
                     TextButton(onClick={
@@ -257,7 +263,6 @@ private fun LectavApp() {
                         onClick={AutomaticRunControl.stop()}
                     ) { Text("■ Stop") }
                 }
-
                 }
                 Text("Procés: "+AutomaticRunControl.currentStage,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
@@ -281,7 +286,7 @@ private fun LectavApp() {
                     .fillMaxSize()
                     .padding(innerPadding)
                     .consumeWindowInsets(innerPadding)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(pageScrollState)
                     .padding(horizontal = 20.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
@@ -674,59 +679,6 @@ private fun LectavApp() {
                             )
                             Text(stringResource(R.string.automatic_mode))
                         }
-                Row(
-                    modifier=Modifier.fillMaxWidth()
-                        .padding(horizontal=12.dp),
-                    horizontalArrangement=Arrangement.End,
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
-                    TextButton(onClick={
-                        val hasSelection=saved?.activeRole=="teacher" &&
-                            pathway.isNotBlank() && course.isNotBlank() &&
-                            subject.isNotBlank() &&
-                            catalogueSubjectsFor(course).any { it.id==subject }
-                        val hasSelectedSavedCourse=selectedCourseId.isNotBlank() &&
-                            saved?.savedCourses.orEmpty().any {
-                                it.id==selectedCourseId && it.role=="teacher"
-                            }
-                        when {
-                            homeMode!="automatic" -> playError=
-                                "Activa primer el mode automàtic."
-                            !hasSelection && !hasSelectedSavedCourse -> {
-                                playError="Selecciona primer l'itinerari, el curs i " +
-                                    "la matèria, i desa el curs."
-                                screen="home"
-                            }
-                            !chatGPTStatus.connected ||
-                                !chatGPTStatus.inferenceAllowed -> {
-                                playError="Connecta ChatGPT des de Configuració."
-                            }
-                            !AutoGenerationConfig.isChatGPTAuthorized(
-                                context,chatGPTStatus.email) -> {
-                                playError="Autoritza la generació persistent de " +
-                                    "ChatGPT des de Configuració."
-                            }
-                            else -> {
-                                playError=""
-                                AutomaticRunControl.play()
-                                if(!AutomaticRunControl.running &&
-                                    !AutomaticRunControl.planning)
-                                    screen="automatic"
-                            }
-                        }
-                    }) { Text("▶ Play") }
-                    TextButton(
-                        enabled=(AutomaticRunControl.running ||
-                            AutomaticRunControl.planning) &&
-                            !AutomaticRunControl.paused,
-                        onClick={AutomaticRunControl.pause()}
-                    ) { Text("Ⅱ Pausa") }
-                    TextButton(
-                        enabled=AutomaticRunControl.running ||
-                            AutomaticRunControl.planning,
-                        onClick={AutomaticRunControl.stop()}
-                    ) { Text("■ Stop") }
-                }
                         Text(stringResource(R.string.work_mode_explanation),
                             style=MaterialTheme.typography.bodySmall)
                         Text(stringResource(R.string.catalogue_region), style = MaterialTheme.typography.labelMedium)
