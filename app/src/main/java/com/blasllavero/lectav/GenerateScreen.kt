@@ -89,8 +89,8 @@ internal fun GenerateScreen(
 
 
     fun generatedFilename(): String = if(sessionFileStem.isNotBlank())
-        MaterialFileNames.forSessionStem(sessionFileStem,kind)
-    else MaterialFileNames.forDraft(topic,kind)
+        MaterialFileNames.forSessionStem(sessionFileStem,kind,AppLanguageSupport.languageCode(context))
+    else MaterialFileNames.forDraft(topic,kind,AppLanguageSupport.languageCode(context))
 
     fun generateDraft() {
             busy = true
