@@ -160,6 +160,16 @@ private fun LectavApp() {
     val subject = saved?.subject ?: ""
     val courses = coursesFor(pathway)
     val subjects = catalogueSubjectsFor(course)
+    // Dismiss only the obsolete missing-course warning once all three selectors
+    // are valid. Errors about login, authorization or generation remain visible.
+    LaunchedEffect(saved?.activeRole,pathway,course,subject) {
+        if(playError==context.getString(R.string.play_select_course) &&
+            saved?.activeRole=="teacher" && pathway.isNotBlank() &&
+            course.isNotBlank() && subject.isNotBlank() &&
+            catalogueSubjectsFor(course).any { it.id==subject }) {
+            playError=""
+        }
+    }
     var homeFolderRevision by remember { mutableIntStateOf(0) }
     var homeFolderError by remember { mutableStateOf("") }
     val homeFolderPicker=rememberLauncherForActivityResult(
@@ -262,51 +272,43 @@ private fun LectavApp() {
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
                 Column {
-                TopAppBar(
-                    title = { Text(stringResource(R.string.app_name)) },
-                    actions = {
-                        if(screen!="home") {
-                            TextButton(onClick={
-                                screenHistory.clear()
-                                screenHistory.add("home")
-                                screen="home"
-                            }) { Text(stringResource(R.string.home)) }
-                            TextButton(onClick={navigateBack()}) {
-                                Text(stringResource(R.string.back))
-                            }
-                        }
-                    }
-                )
-                // The complete navigation/transport row is part of Scaffold's
-                // topBar: it stays fixed while screen content scrolls.
-                Row(
-                    modifier=Modifier.fillMaxWidth().padding(horizontal=4.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
+                    // Scaffold already respects safe drawing insets; this extra
+                    // spacing keeps the toolbar legible below Android status icons.
+                    Spacer(modifier=Modifier.height(12.dp))
                     Row(
-                        modifier=Modifier.weight(1f)
-                            .horizontalScroll(rememberScrollState()),
+                        modifier=Modifier.fillMaxWidth()
+                            .padding(horizontal=8.dp),
                         verticalAlignment=Alignment.CenterVertically
                     ) {
-                        TextButton(onClick={screen="library"}) {
-                            Text(stringResource(R.string.library_title))
+                        // Give the menu more room and shift playback to the right.
+                        // The menu remains horizontally scrollable on narrow devices.
+                        Row(
+                            modifier=Modifier.weight(1.3f)
+                                .horizontalScroll(rememberScrollState()),
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
+                            Text(stringResource(R.string.app_name),
+                                style=MaterialTheme.typography.titleSmall,
+                                modifier=Modifier.padding(horizontal=8.dp))
+                            TextButton(onClick={screen="library"}) {
+                                Text(stringResource(R.string.library_title))
+                            }
+                            TextButton(onClick={screen="about"}) {
+                                Text(stringResource(R.string.about))
+                            }
+                            TextButton(onClick={screen="help"}) {
+                                Text(stringResource(R.string.help))
+                            }
+                            TextButton(onClick={
+                                settingsReturnScreen=screen
+                                screen="settings"
+                            }) { Text(stringResource(R.string.settings)) }
                         }
-                        TextButton(onClick={screen="about"}) {
-                            Text(stringResource(R.string.about))
-                        }
-                        TextButton(onClick={screen="help"}) {
-                            Text(stringResource(R.string.help))
-                        }
-                        TextButton(onClick={
-                            settingsReturnScreen=screen
-                            screen="settings"
-                        }) { Text(stringResource(R.string.settings)) }
-                    }
-                Row(
-                    modifier=Modifier.padding(end=8.dp),
-                    horizontalArrangement=Arrangement.spacedBy(2.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
+                        Spacer(modifier=Modifier.width(12.dp))
+                        Row(
+                            horizontalArrangement=Arrangement.spacedBy(2.dp),
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
                     TextButton(onClick={
                         val hasSelection=saved?.activeRole=="teacher" &&
                             pathway.isNotBlank() && course.isNotBlank() &&
@@ -366,8 +368,24 @@ private fun LectavApp() {
                             ButtonTextActive(stringResource(R.string.stop_action))
                         else Text(stringResource(R.string.stop_action))
                     }
-                }
-                }
+                        }
+                        Row(
+                            modifier=Modifier.weight(0.7f),
+                            horizontalArrangement=Arrangement.End,
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
+                            if(screen!="home") {
+                                TextButton(onClick={navigateBack()}) {
+                                    Text(stringResource(R.string.back))
+                                }
+                                TextButton(onClick={
+                                    screenHistory.clear()
+                                    screenHistory.add("home")
+                                    screen="home"
+                                }) { Text(stringResource(R.string.home)) }
+                            }
+                        }
+                    }
                 val operation=if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
                     stringResource(R.string.process_ready)
                     else AutomaticRunControl.currentStage
@@ -384,9 +402,41 @@ private fun LectavApp() {
                     horizontalArrangement=Arrangement.spacedBy(12.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
-                    Text(stringResource(R.string.status_current,runStatus,operation),
-                        modifier=Modifier.weight(1f),
-                        style=MaterialTheme.typography.bodySmall)
+                    // The animated indicator is driven by the actual shared run state,
+                    // not by navigation or an independent decorative timer.
+                    val isGenerating = (AutomaticRunControl.running ||
+                        AutomaticRunControl.planning) &&
+                        !AutomaticRunControl.paused &&
+                        !AutomaticRunControl.stoppedByUser
+                    if (isGenerating) {
+                        CircularProgressIndicator(
+                            modifier=Modifier.size(18.dp),
+                            strokeWidth=2.dp
+                        )
+                    } else {
+                        val statusSymbol = when {
+                            AutomaticRunControl.paused -> "⏸"
+                            AutomaticRunControl.stoppedByUser -> "■"
+                            AutomaticRunControl.totalInRun > 0 &&
+                                AutomaticRunControl.completedInRun >= AutomaticRunControl.totalInRun -> "✓"
+                            else -> "○"
+                        }
+                        Text(statusSymbol, style=MaterialTheme.typography.bodyMedium)
+                    }
+                    Column(modifier=Modifier.weight(1f)) {
+                        Text(stringResource(R.string.status_current,runStatus,operation),
+                            style=MaterialTheme.typography.bodySmall)
+                        if (isGenerating && AutomaticRunControl.totalInRun > 0) {
+                            LinearProgressIndicator(
+                                progress = {
+                                    (AutomaticRunControl.completedInRun.toFloat() /
+                                        AutomaticRunControl.totalInRun).coerceIn(0f,1f)
+                                },
+                                modifier=Modifier.fillMaxWidth()
+                                    .padding(top=4.dp)
+                            )
+                        }
+                    }
                     Text(
                         stringResource(R.string.auto_completed,
                             AutomaticRunControl.completedInRun,
@@ -945,14 +995,13 @@ private fun LectavApp() {
                                         Text(stringResource(R.string.generate_trimester_plan))
                                     }
                                     Text(
-                                        "En mode manual pots revisar l'índex abans de desar-lo.",
+                                        stringResource(R.string.home_manual_explanation),
                                         style=MaterialTheme.typography.bodySmall
                                     )
                                 } else if(saved?.activeRole=="teacher" &&
                                     homeMode=="automatic") {
                                     Text(
-                                        "Mode automàtic: LECTAV crea l'índex, les sessions " +
-                                        "i els PDF sense haver de prémer Genera.",
+                                        stringResource(R.string.home_automatic_explanation),
                                         style=MaterialTheme.typography.bodySmall
                                     )
                                 }
@@ -1327,7 +1376,11 @@ private fun SettingsScreen(
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     OutlinedButton(onClick = onChatGPT, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.settings_chatgpt_account))
+        Text(
+            stringResource(R.string.settings_chatgpt_account) +
+                if(chatGPTStatus.connected) " · " +
+                    stringResource(R.string.settings_chatgpt_connected) else ""
+        )
     }
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)

@@ -37,16 +37,41 @@ internal fun ModelChoice(
     allowInherit: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val language = AppLanguageSupport.languageCode(LocalContext.current)
+    val inheritedLabel = when(language) {
+        "ca" -> "Hereta el model global"
+        "es" -> "Heredar el modelo global"
+        "fr" -> "Hériter du modèle global"
+        "pt" -> "Herdar o modelo global"
+        "de" -> "Globales Modell übernehmen"
+        "ar" -> "استخدام النموذج العام"
+        "hi" -> "वैश्विक मॉडल अपनाएँ"
+        "zh" -> "继承全局模型"
+        "ja" -> "グローバルモデルを継承"
+        else -> "Inherit global model"
+    }
+    val selectLabel = when(language) {
+        "ca" -> "Selecciona el model"
+        "es" -> "Seleccionar modelo"
+        "fr" -> "Sélectionner un modèle"
+        "pt" -> "Selecionar modelo"
+        "de" -> "Modell auswählen"
+        "ar" -> "اختر النموذج"
+        "hi" -> "मॉडल चुनें"
+        "zh" -> "选择模型"
+        "ja" -> "モデルを選択"
+        else -> "Select model"
+    }
     Text(label,style=MaterialTheme.typography.bodySmall)
     Box(modifier=Modifier.fillMaxWidth()) {
         OutlinedButton(modifier=Modifier.fillMaxWidth(),enabled=enabled,
             onClick={expanded=true}) {
             Text(models.firstOrNull { it.slug==value }?.name ?:
-                if(allowInherit) "Hereta el model global" else "Selecciona el model")
+                if(allowInherit) inheritedLabel else selectLabel)
         }
         DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}) {
             if(allowInherit) DropdownMenuItem(
-                text={Text("Hereta el model global")},
+                text={Text(inheritedLabel)},
                 onClick={onSelect("");expanded=false}
             )
             models.forEach { item ->
@@ -527,7 +552,7 @@ internal fun AutomaticCourseScreen(
                                     continue
                                 }
                                 val filename=MaterialFileNames.forSessionStem(
-                                    task.stem,"podcast").removeSuffix(".mp3")+".wav"
+                                    task.stem,"podcast",AppLanguageSupport.languageCode(context)).removeSuffix(".mp3")+".wav"
                                 check(library.add(task.course,uri,filename,"podcast",
                                     "generated",task.sessionId)) {
                                     "No s'ha pogut indexar el podcast de "+jobName
@@ -556,7 +581,7 @@ internal fun AutomaticCourseScreen(
                                     it.sessionKey==task.sessionId && it.type=="audio"
                                 } ?: error("Cal generar primer l'àudio WAV de "+jobName)
                                 val filename=MaterialFileNames.forSessionStem(
-                                    task.stem,"video")
+                                    task.stem,"video",AppLanguageSupport.languageCode(context))
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
                                     "Generant MP4: ","Generating MP4: ",
                                     "Generando MP4: ")+stepPrefix)
@@ -697,7 +722,7 @@ internal fun AutomaticCourseScreen(
                             require(generatedText.length >= 80) {
                                 "El material generat és massa curt per crear-ne el PDF."
                             }
-                            val filename=MaterialFileNames.forSessionStem(task.stem,task.kind)
+                            val filename=MaterialFileNames.forSessionStem(task.stem,task.kind,AppLanguageSupport.languageCode(context))
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Convertint a PDF: ","Converting to PDF: ",
                                 "Convirtiendo a PDF: ")+stepPrefix)

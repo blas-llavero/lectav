@@ -190,7 +190,7 @@
     <string name="settings_chatgpt_account">ChatGPT account · optional connection</string>
     <string name="settings_folder_heading">Folder for generated content</string>
     <string name="settings_folder_selected">Selected folder: %1$s</string>
-    <string name="settings_folder_private">LECTAV private folder (default)</string>
+    <string name="settings_folder_private">Downloads/Lectav (default)</string>
     <string name="settings_folder_select">Choose folder</string>
     <string name="settings_folder_default">Use default folder</string>
     <string name="settings_model_explanation">Choose the default model for all courses. Per-type or per-session models take priority. Preferences are included in encrypted backups.</string>
@@ -261,4 +261,7 @@
     <string name="status_previous_file">Previous file: %1$s</string>
     <string name="session_folder_title">Session folder files</string>
     <string name="viewer_hide">Hide</string>
+    <string name="settings_chatgpt_connected">Connected to ChatGPT</string>
+    <string name="home_automatic_explanation">Automatic mode: LECTAV creates the index, sessions and PDFs without pressing Generate.</string>
+    <string name="home_manual_explanation">In manual mode, you can review the index before saving it.</string>
 </resources>

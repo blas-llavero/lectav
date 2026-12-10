@@ -168,7 +168,7 @@ internal fun MaterialsScreen(
                 }
                 ExportDocumentButton(
                     sourceUri = file.uri,
-                    displayName = MaterialFileNames.forMaterial(file, plan),
+                    displayName = MaterialFileNames.forMaterial(file, plan, AppLanguageSupport.languageCode(context)),
                     mime = materialMime(file.type,file.name),
                     onExported = { destination -> onExported(file.id, destination) }
                 )
@@ -229,7 +229,7 @@ internal fun MaterialViewer(
     }
     ExportDocumentButton(
         sourceUri=file.uri,
-        displayName=MaterialFileNames.forMaterial(file,plan),
+        displayName=MaterialFileNames.forMaterial(file,plan,AppLanguageSupport.languageCode(context)),
         mime=materialMime(file.type,file.name),
         onExported=onExported
     )

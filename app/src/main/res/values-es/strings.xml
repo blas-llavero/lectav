@@ -190,7 +190,7 @@
     <string name="settings_chatgpt_account">Cuenta ChatGPT · conexión opcional</string>
     <string name="settings_folder_heading">Carpeta para guardar el contenido</string>
     <string name="settings_folder_selected">Carpeta seleccionada: %1$s</string>
-    <string name="settings_folder_private">Carpeta privada de LECTAV (predeterminada)</string>
+    <string name="settings_folder_private">Descargas/Lectav (predeterminada)</string>
     <string name="settings_folder_select">Seleccionar carpeta</string>
     <string name="settings_folder_default">Usar carpeta predeterminada</string>
     <string name="settings_model_explanation">Selecciona el modelo predeterminado para todos los cursos. Los modelos por tipo o sesión tienen prioridad. Las preferencias se incluyen en las copias cifradas.</string>
@@ -261,4 +261,7 @@
     <string name="status_previous_file">Archivo anterior: %1$s</string>
     <string name="session_folder_title">Archivos de la carpeta de la sesión</string>
     <string name="viewer_hide">Ocultar</string>
+    <string name="settings_chatgpt_connected">Conectado a ChatGPT</string>
+    <string name="home_automatic_explanation">Modo automático: LECTAV crea el índice, las sesiones y los PDF sin tener que pulsar Generar.</string>
+    <string name="home_manual_explanation">En modo manual puedes revisar el índice antes de guardarlo.</string>
 </resources>

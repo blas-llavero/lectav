@@ -51,7 +51,8 @@ jobs:
           test -s "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
       - name: Upload test APK (debug signature; no secrets)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        # Safe for PRs: only the ephemeral debug-signed APK is uploaded; no secrets are used.
+        if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v4
         with:
           name: lectav-debug-apk

@@ -338,7 +338,18 @@ internal fun CoursePlanScreen(
                                                     onDismissRequest={expandedModel=false}
                                                 ) {
                                                     DropdownMenuItem(
-                                                        text={Text("Hereta el model global o del tipus")},
+                                                        text={Text(when(AppLanguageSupport.languageCode(context)) {
+                                                            "ca" -> "Hereta el model global o del tipus"
+                                                            "es" -> "Heredar el modelo global o del tipo"
+                                                            "fr" -> "Hériter du modèle global ou du type"
+                                                            "pt" -> "Herdar o modelo global ou do tipo"
+                                                            "de" -> "Globales oder typbezogenes Modell übernehmen"
+                                                            "ar" -> "استخدام النموذج العام أو نموذج النوع"
+                                                            "hi" -> "वैश्विक या प्रकार का मॉडल अपनाएँ"
+                                                            "zh" -> "继承全局模型或类型模型"
+                                                            "ja" -> "グローバルまたは種類別モデルを継承"
+                                                            else -> "Inherit global or type model"
+                                                        })},
                                                         onClick={
                                                             AutoGenerationConfig.setOverride(
                                                                 context,courseKey(course),sessionId,type,"")

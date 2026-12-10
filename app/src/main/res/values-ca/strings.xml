@@ -190,7 +190,7 @@
     <string name="settings_chatgpt_account">Compte ChatGPT · connexió opcional</string>
     <string name="settings_folder_heading">Carpeta on es desarà el contingut</string>
     <string name="settings_folder_selected">Carpeta seleccionada: %1$s</string>
-    <string name="settings_folder_private">Carpeta interna de LECTAV (per defecte)</string>
+    <string name="settings_folder_private">Descàrregues/Lectav (per defecte)</string>
     <string name="settings_folder_select">Selecciona carpeta</string>
     <string name="settings_folder_default">Utilitza la carpeta predeterminada</string>
     <string name="settings_model_explanation">Selecciona el model per defecte de tots els cursos. Els models per tipus o sessió tenen prioritat. Les preferències s’exporten dins la còpia xifrada.</string>
@@ -261,4 +261,7 @@
     <string name="status_previous_file">Fitxer anterior: %1$s</string>
     <string name="session_folder_title">Fitxers de la carpeta de la sessió</string>
     <string name="viewer_hide">Oculta</string>
+    <string name="settings_chatgpt_connected">Connectat a ChatGPT</string>
+    <string name="home_automatic_explanation">Mode automàtic: LECTAV crea l\'índex, les sessions i els PDF sense haver de prémer Genera.</string>
+    <string name="home_manual_explanation">En mode manual pots revisar l\'índex abans de desar-lo.</string>
 </resources>

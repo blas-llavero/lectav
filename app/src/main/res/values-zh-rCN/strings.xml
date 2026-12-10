@@ -178,7 +178,7 @@
     <string name="account_browser_return">Complete sign-in in the browser. LECTAV will attempt to return automatically; if Android prevents this, use the return link.</string>
     <string name="account_privacy">Privacy: the session is encrypted on the device. When generating with ChatGPT, the subject and prompt are sent to OpenAI. Do not include student personal data or confidential information. In automatic mode, completed files are saved directly; in manual mode, you can review them.</string>
     <string name="account_usage_avatar">Usage limits depend on your account and plan. Avatar MP4 videos are generated locally from WAV audio when your Android device has a compatible media encoder.</string>
-    <string name="settings_chatgpt_account">ChatGPT account · optional connection</string>
+    <string name="settings_chatgpt_account">ChatGPT 账户 · 可选连接</string>
     <string name="settings_folder_heading">Folder for generated content</string>
     <string name="settings_folder_selected">Selected folder: %1$s</string>
     <string name="settings_folder_private">LECTAV private folder (default)</string>
@@ -252,4 +252,7 @@
     <string name="status_previous_file">Previous file: %1$s</string>
     <string name="session_folder_title">Session folder files</string>
     <string name="viewer_hide">隐藏</string>
+    <string name="settings_chatgpt_connected">已连接到 ChatGPT</string>
+    <string name="home_automatic_explanation">自动模式：LECTAV 无需点击生成即可创建目录、课时和 PDF。</string>
+    <string name="home_manual_explanation">手动模式下，您可以在保存前检查目录。</string>
 </resources>

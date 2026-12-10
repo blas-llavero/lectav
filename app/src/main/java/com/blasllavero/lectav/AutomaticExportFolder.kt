@@ -5,7 +5,10 @@
  */
 package com.blasllavero.lectav
 
+import android.content.ContentValues
 import android.content.Context
+import android.os.Build
+import android.provider.MediaStore
 import android.content.Intent
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
@@ -43,28 +46,191 @@ internal object AutomaticExportFolder {
         check(prefs(ctx).edit().remove(TREE).commit())
     }
 
+    /** Public app-created downloads need no broad storage permission on Android 10+. */
+    private const val PUBLIC_FOLDER = "Download/Lectav/"
+    private fun publicRelativePath(parts:List<String>):String =
+        PUBLIC_FOLDER + parts.joinToString("/") + "/"
+
+    /** Verify content before publishing a visible download. */
+    private suspend fun publishDownload(ctx:Context,source:Uri,
+        relative:List<String>,fileName:String,mime:String):Uri {
+        check(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q)
+        val resolver=ctx.contentResolver
+        val root=MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val path=publicRelativePath(relative)
+        val sourceHash=hash(ctx,source)
+        val originalBase=fileName.substringBeforeLast('.',fileName)
+        val ext=fileName.substringAfterLast('.', "").lowercase()
+        var name=fileName
+        var revision=2
+        while(true) {
+            coroutineContext.ensureActive()
+            var identical:Uri?=null
+            var conflicting=false
+            resolver.query(root,arrayOf(MediaStore.MediaColumns._ID),
+                "${MediaStore.MediaColumns.RELATIVE_PATH}=? AND ${MediaStore.MediaColumns.DISPLAY_NAME}=?",
+                arrayOf(path,name),null)?.use { cursor ->
+                while(cursor.moveToNext()) {
+                    val candidate=android.content.ContentUris.withAppendedId(
+                        root,cursor.getLong(0))
+                    val candidateHash=runCatching { hash(ctx,candidate) }.getOrNull()
+                    if(candidateHash!=null && candidateHash.first==sourceHash.first &&
+                        candidateHash.second.contentEquals(sourceHash.second)) {
+                        identical=candidate
+                        break
+                    }
+                    conflicting=true
+                }
+            }
+            if(identical!=null)return identical!!
+            if(!conflicting)break
+            require(revision<=99) { "Too many export revisions." }
+            name=originalBase.take(80)+"_revision_"+revision+++"."+ext
+        }
+        val values=ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME,name)
+            put(MediaStore.MediaColumns.MIME_TYPE,mime)
+            put(MediaStore.MediaColumns.RELATIVE_PATH,path)
+            put(MediaStore.MediaColumns.IS_PENDING,1)
+        }
+        val dest=resolver.insert(root,values)
+            ?:throw IOException("Cannot create the LECTAV download file.")
+        var committed=false
+        try {
+            val input=ctx.contentResolver.openInputStream(source)
+                ?:throw IOException("Cannot open source material.")
+            input.use { original ->
+                resolver.openOutputStream(dest,"w")?.use { out ->
+                    val bytes=ByteArray(65536)
+                    while(true) {
+                        coroutineContext.ensureActive()
+                        val count=original.read(bytes)
+                        if(count<0)break
+                        out.write(bytes,0,count)
+                    }
+                    out.flush()
+                } ?:throw IOException("Cannot write the downloaded file.")
+            }
+            val copied=hash(ctx,dest)
+            check(copied.first==sourceHash.first &&
+                copied.second.contentEquals(sourceHash.second)) {
+                "Downloaded file failed SHA-256 verification."
+            }
+            val published=ContentValues().apply {
+                put(MediaStore.MediaColumns.IS_PENDING,0)
+            }
+            check(resolver.update(dest,published,null,null)>0) {
+                "Cannot publish the downloaded file."
+            }
+            committed=true
+            return dest
+        } finally {
+            if(!committed)resolver.delete(dest,null,null)
+        }
+    }
+
     private fun safeSegment(input:String):String=input.trim()
         .replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""),"_")
         .replace(Regex("""\s+"""),"_")
         .trim('.', '_',' ').take(72).ifBlank{"Unspecified"}
 
-    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
-        require(index>=0 && n in 1..unit.sessions)
-        val pathway=when(course.pathway) {
-            "eso"->"ESO";"batx"->"Batxillerat"
-            else->safeSegment(course.pathway)
+    /** Localized labels are applied only to newly generated folder paths. */
+    private fun termLabel(language:String):String=when(language) {
+        "ca","es","pt" -> "Trimestre"
+        "fr" -> "Trimestre"
+        "de" -> "Trimester"
+        "ar" -> "الفصل"
+        "hi" -> "तिमाही"
+        "zh" -> "学期"
+        "ja" -> "学期"
+        else -> "Term"
+    }
+    private fun sessionLabel(language:String):String=when(language) {
+        "ca" -> "Sessio"
+        "es" -> "Sesion"
+        "fr" -> "Seance"
+        "pt" -> "Sessao"
+        "de" -> "Sitzung"
+        "ar" -> "جلسة"
+        "hi" -> "सत्र"
+        "zh" -> "课时"
+        "ja" -> "授業"
+        else -> "Session"
+    }
+    private fun indexLabel(language:String):String=when(language) {
+        "ca","es","pt" -> "Index"
+        "fr" -> "Index"
+        "de" -> "Inhaltsverzeichnis"
+        "ar" -> "فهرس"
+        "hi" -> "सूची"
+        "zh" -> "目录"
+        "ja" -> "目次"
+        else -> "Index"
+    }
+    private fun termIndexFile(language:String,term:Int):String =
+        indexLabel(language)+"_"+termLabel(language)+"_"+term+".pdf"
+
+    private fun pathwayName(pathway:String,language:String):String =
+        when(pathway) {
+            "eso" -> "ESO"
+            "batx" -> when(language) {
+                "ca" -> "Batxillerat"
+                "es" -> "Bachillerato"
+                "fr" -> "Baccalaureat"
+                "pt" -> "Bacharelado"
+                "de" -> "Abitur"
+                "ar" -> "البكالوريا"
+                "hi" -> "स्नातक_पूर्व"
+                "zh" -> "高中"
+                "ja" -> "高校"
+                else -> "Baccalaureate"
+            }
+            else -> safeSegment(pathway)
         }
-        return listOf(pathway,safeSegment(course.course),safeSegment(course.subject),
-            "Trimester_"+unit.trimester,
+
+    private fun courseName(course:SavedCourse,language:String):String {
+        val number=course.course.lastOrNull()?.digitToIntOrNull()
+        return if(number!=null && course.course.startsWith("eso"))
+            when(language) {
+                "ca" -> "${number}"+when(number) { 1,3 -> "r"; 2 -> "n"; else -> "t" }+"_ESO"
+                "es" -> "${number}_ESO"
+                else -> "ESO_${number}"
+            }
+        else if(number!=null && course.course.startsWith("batx"))
+            when(language) {
+                "ca" -> "${number}r_Batxillerat"
+                "es" -> "${number}_Bachillerato"
+                else -> "Baccalaureate_${number}"
+            }
+        else safeSegment(course.course)
+    }
+
+    private fun subjectName(ctx:Context?,course:SavedCourse):String {
+        val catalogue=ctx?.let { context ->
+            catalogueSubjectsFor(course.course).firstOrNull {
+                it.id==course.subject || it.officialNameCa==course.subject
+            }?.displayName(context)
+        }
+        return safeSegment(catalogue ?: course.subject)
+    }
+
+    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
+        language:String="ca",ctx:Context?=null):List<String> {
+        require(index>=0 && n in 1..unit.sessions)
+        return listOf(pathwayName(course.pathway,language),
+            courseName(course,language),subjectName(ctx,course),
+            termLabel(language)+"_"+unit.trimester,
             "UD"+(index+1),
-            "Session_"+n.toString().padStart(2,'0'))
+            sessionLabel(language)+"_"+n.toString().padStart(2,'0'))
     }
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
         val tree=selectedTree(ctx)
         return if(tree==null)
-            File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
+            if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q)
+                PUBLIC_FOLDER + relative.joinToString("/")
+            else File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
                 relative.joinToString("/")
         else AppLanguageSupport.status(ctx,
             "Carpeta seleccionada d'Android (","Selected Android folder (",
@@ -108,7 +274,7 @@ internal object AutomaticExportFolder {
         if(index<0) return false
         val session=parts[2].toIntOrNull() ?: return false
         if(session !in 1..plan.topics[index].sessions) return false
-        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session))
+        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session,AppLanguageSupport.languageCode(ctx),ctx))
     }
 
     private fun ensureFolder(parent:DocumentFile,name:String):DocumentFile {
@@ -132,8 +298,20 @@ internal object AutomaticExportFolder {
                     prefs(ctx).getString("saved_"+item.id,"")==last
             }.getOrDefault(false)
         }
-        val tree=selectedTree(ctx)?:return false
         if(!last.startsWith("content://"))return false
+        if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q &&
+            last.startsWith("content://media/")) {
+            // A newly selected folder takes priority over an old public export.
+            if(selectedTree(ctx)!=null)return false
+            if(prefs(ctx).getString("saved_"+item.id,"")!=
+                "public|"+last) return false
+            return runCatching {
+                ctx.contentResolver.openInputStream(Uri.parse(last)).use {
+                    it!=null && it.read()>=0
+                }
+            }.getOrDefault(false)
+        }
+        val tree=selectedTree(ctx)?:return false
         if(prefs(ctx).getString("saved_"+item.id,"")!=tree.toString()+"|"+last)
             return false
         return runCatching {
@@ -171,7 +349,7 @@ internal object AutomaticExportFolder {
         unitIndex:Int,session:Int):Uri {
         val root=File(ctx.filesDir,"automatic_exports").canonicalFile
         var dir=root
-        for(segment in relativePath(course,unit,unitIndex,session)) {
+        for(segment in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx)) {
             coroutineContext.ensureActive()
             dir=File(dir,segment)
             require(dir.isDirectory || dir.mkdirs()) { "Cannot create internal export folder." }
@@ -260,21 +438,22 @@ internal object AutomaticExportFolder {
         val source=TypesetPdfExporter.save(ctx,
             "Index_${course.course}_T$term",markdown)
         AutomaticRunControl.destinationPath=displayFolder(ctx,listOf(
-            if(course.pathway=="eso")"ESO" else if(course.pathway=="batx")
-                "Batxillerat" else safeSegment(course.pathway),
-            safeSegment(course.course),safeSegment(course.subject),"Trimester_$term"
+            pathwayName(course.pathway,AppLanguageSupport.languageCode(ctx)),
+            courseName(course,AppLanguageSupport.languageCode(ctx)),subjectName(ctx,course),
+            termLabel(AppLanguageSupport.languageCode(ctx))+"_"+term
         ))
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
             val path=listOf(
-                when(course.pathway) {
-                    "eso"->"ESO"; "batx"->"Batxillerat"
-                    else -> safeSegment(course.pathway)
-                },
-                safeSegment(course.course),safeSegment(course.subject),
-                "Trimester_$term"
+                pathwayName(course.pathway,AppLanguageSupport.languageCode(ctx)),
+                courseName(course,AppLanguageSupport.languageCode(ctx)),subjectName(ctx,course),
+                termLabel(AppLanguageSupport.languageCode(ctx))+"_"+term
             )
             val tree=selectedTree(ctx)
+            if(tree==null && Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q) {
+                return@withContext publishDownload(ctx,source,path,
+                    termIndexFile(AppLanguageSupport.languageCode(ctx),term),"application/pdf")
+            }
             if(tree==null) {
                 var folder=File(ctx.filesDir,"automatic_exports")
                 path.forEach {
@@ -290,7 +469,7 @@ internal object AutomaticExportFolder {
                         return@withContext Uri.fromFile(target)
                     }
                     require(revision<=99)
-                    target=File(folder,"Index_Trimestre_${term}_revision_${revision++}.pdf")
+                    target=File(folder,termIndexFile(AppLanguageSupport.languageCode(ctx),term).removeSuffix(".pdf")+"_revision_${revision++}.pdf")
                 }
                 val temp=File.createTempFile("lectav_index_",".part",folder)
                 try {
@@ -352,7 +531,7 @@ internal object AutomaticExportFolder {
             it.id==fields[1] && it.trimester==term
         }
         require(index>=0 && n!=null) { "Saved session not found for this material." }
-        val relative=relativePath(course,plan.topics[index],index,n)
+        val relative=relativePath(course,plan.topics[index],index,n,AppLanguageSupport.languageCode(ctx),ctx)
         AutomaticRunControl.destinationPath=displayFolder(ctx,relative)
         val destination=export(ctx,library,item,course,plan.topics[index],index,n)
         AutomaticRunControl.destinationPath=if(destination.scheme=="file")
@@ -371,6 +550,21 @@ internal object AutomaticExportFolder {
         course:SavedCourse,unit:TopicPlan,unitIndex:Int,session:Int):Uri =
         withContext(Dispatchers.IO) {
             val tree=selectedTree(ctx)
+            if(tree==null && Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q) {
+                val name=material.name.trim()
+                val ext=name.substringAfterLast('.', "").lowercase()
+                require(ext in setOf("pdf","wav","mp3","mp4")) {
+                    "Unsupported export file extension."
+                }
+                val safeName=safeSegment(name.substringBeforeLast('.',name))+"."+ext
+                val result=publishDownload(ctx,Uri.parse(material.uri),
+                    relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx),safeName,
+                    materialMime(material.type,name))
+                library.recordExport(material.id,result.toString())
+                check(prefs(ctx).edit().putString("saved_"+material.id,
+                    "public|"+result).commit())
+                return@withContext result
+            }
             if(tree==null) {
                 return@withContext exportInternal(ctx,library,material,course,unit,unitIndex,session)
             }
@@ -379,7 +573,7 @@ internal object AutomaticExportFolder {
             require(dir.isDirectory && dir.canWrite()) {
                 "The export folder cannot be written to; select it again."
             }
-            for(name in relativePath(course,unit,unitIndex,session)) {
+            for(name in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx)) {
                 coroutineContext.ensureActive()
                 dir=ensureFolder(dir,name)
             }
