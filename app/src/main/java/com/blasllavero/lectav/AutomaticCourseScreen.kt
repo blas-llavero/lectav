@@ -111,7 +111,7 @@ internal fun AutomaticCourseScreen(
     var voicePreparing by remember { mutableStateOf(false) }
     var voiceError by remember { mutableStateOf("") }
     val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    val installedVoices=remember(voiceRevision) { EmbeddedSpeech.installed(context) }
+    val installedVoices=remember(voiceRevision) { EmbeddedSpeech.installedForLanguage(context) }
     val voiceAvailable=installedVoices.isNotEmpty()
     val podcastAvailable=installedVoices.size>=2
     // Keep multimedia in the outstanding queue even before voice packages are
@@ -124,16 +124,22 @@ internal fun AutomaticCourseScreen(
         }
         val countNeeded=if("podcast" in selectedKinds) 2 else if(audioRequested) 1 else 0
         if(countNeeded==0) { voiceError=""; return@LaunchedEffect }
-        if(EmbeddedSpeech.installed(context).size>=countNeeded) {
+        if(EmbeddedSpeech.installedForLanguage(context).size>=countNeeded) {
             voiceError=""
             return@LaunchedEffect
         }
         voicePreparing=true
         voiceError=""
         try {
-            val current=EmbeddedSpeech.installed(context)
+            val current=EmbeddedSpeech.installedForLanguage(context)
             val preferred=EmbeddedSpeech.preferredVoiceId(context)
-            val toInstall=EmbeddedSpeech.catalog
+            val supported=EmbeddedSpeech.languageVoices(context)
+            check(supported.size>=countNeeded) {
+                "No hi ha prou veus locals compatibles amb "+
+                    AppLanguageSupport.contentLanguage(context)+
+                    ". Canvia l'idioma de LECTAV o instal·la un model compatible."
+            }
+            val toInstall=supported
                 .sortedBy { if(it.id==preferred) 0 else 1 }
                 .filter { candidate -> current.none { it.id==candidate.id } }
                 .take(countNeeded-current.size)
@@ -143,7 +149,7 @@ internal fun AutomaticCourseScreen(
                 EmbeddedSpeech.install(context,voice.id)
                 voiceRevision++
             }
-            check(EmbeddedSpeech.installed(context).size>=countNeeded) {
+            check(EmbeddedSpeech.installedForLanguage(context).size>=countNeeded) {
                 "Falten models de veu instal·lats."
             }
             AutomaticRunControl.report("Veus locals preparades per a àudio i multimèdia.")
@@ -471,8 +477,8 @@ internal fun AutomaticCourseScreen(
                                 val theory=LocalPdfSource.readForMaterial(context,source)
                                     ?: error("No es pot llegir la teoria del podcast.")
                                 val dialogue=SessionSpeech.dialogueDraft(theory.take(6000))
-                                val voices=EmbeddedSpeech.installed(context)
-                                if(voices.size<2) continue
+                                val voices=EmbeddedSpeech.installedForLanguage(context)
+                                if(voices.size<2) error("El podcast necessita dues veus en l'idioma configurat.")
                                 AutomaticRunControl.report("Sintetitzant podcast: "+stepPrefix)
                                 val uri=try {
                                     EmbeddedSpeech.synthesizeDialogue(
@@ -561,10 +567,10 @@ internal fun AutomaticCourseScreen(
                                     "Guió buit o superior a 50.000 caràcters."
                                 }
                                 val preferred=EmbeddedSpeech.preferredVoiceId(context)
-                                val voice=EmbeddedSpeech.installed(context)
+                                val voice=EmbeddedSpeech.installedForLanguage(context)
                                     .firstOrNull { it.id==preferred }
-                                    ?: EmbeddedSpeech.installed(context).firstOrNull()
-                                    ?: error("No hi ha cap veu integrada instal·lada.")
+                                    ?: EmbeddedSpeech.installedForLanguage(context).firstOrNull()
+                                    ?: error("No hi ha cap veu instal·lada per a l'idioma seleccionat.")
                                 AutomaticRunControl.report("Sintetitzant WAV: "+stepPrefix)
                                 val uri=EmbeddedSpeech.synthesize(context,text,voice.id)
                                 val filename=MaterialFileNames.forSessionStem(
