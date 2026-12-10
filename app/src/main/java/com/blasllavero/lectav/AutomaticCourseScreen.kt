@@ -501,7 +501,8 @@ internal fun AutomaticCourseScreen(
                                 } ?: error("Falta la teoria PDF per al podcast de "+jobName)
                                 val theory=LocalPdfSource.readForMaterial(context,source)
                                     ?: error("No es pot llegir la teoria del podcast.")
-                                val dialogue=SessionSpeech.dialogueDraft(theory.take(6000))
+                                val dialogue=SessionSpeech.dialogueDraft(theory.take(6000),
+                                    AppLanguageSupport.languageCode(context))
                                 val voices=EmbeddedSpeech.installedForLanguage(context)
                                 if(voices.size<2) error("El podcast necessita dues veus en l'idioma configurat.")
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
@@ -588,14 +589,13 @@ internal fun AutomaticCourseScreen(
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
                                     "Preparant àudio: ","Preparing audio: ",
                                     "Preparando audio: ")+stepPrefix)
+                                // Narrate the approved/generated THEORY verbatim.
+                                // A separate AI-written transcript may paraphrase or
+                                // introduce examples absent from the source lesson.
                                 val source=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
-                                    it.sessionKey==task.sessionId &&
-                                    it.type=="transcript"
-                                } ?: library.files.first().lastOrNull {
-                                    it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="lesson"
-                                } ?: error("Falta la teoria o el guió PDF per a "+jobName)
+                                } ?: error("Theory PDF required before narration: "+jobName)
                                 val text=LocalPdfSource.readForMaterial(context,source)
                                     ?: error("No s'ha recuperat el guió de narració.")
                                 require(text.length in 10..50000) {
@@ -637,7 +637,7 @@ internal fun AutomaticCourseScreen(
                                 ?: error("Model no disponible per a "+jobName)
                             val subject=catalogueSubjectsFor(task.course.course)
                                 .firstOrNull { it.id==task.course.subject }
-                                ?.officialNameCa ?: task.course.subject
+                                ?.displayName(context) ?: task.course.subject
                             val instruction=when(task.kind) {
                                 "lesson" -> "Teoria"
                                 "exercise" -> "Exercicis"
