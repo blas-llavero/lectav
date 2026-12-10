@@ -283,7 +283,7 @@ private fun LectavApp() {
                         // Give the menu more room and shift playback to the right.
                         // The menu remains horizontally scrollable on narrow devices.
                         Row(
-                            modifier=Modifier.weight(1.3f)
+                            modifier=Modifier.weight(1.45f)
                                 .horizontalScroll(rememberScrollState()),
                             verticalAlignment=Alignment.CenterVertically
                         ) {
@@ -304,7 +304,7 @@ private fun LectavApp() {
                                 screen="settings"
                             }) { Text(stringResource(R.string.settings)) }
                         }
-                        Spacer(modifier=Modifier.width(12.dp))
+                        Spacer(modifier=Modifier.width(16.dp))
                         Row(
                             horizontalArrangement=Arrangement.spacedBy(2.dp),
                             verticalAlignment=Alignment.CenterVertically
@@ -370,7 +370,7 @@ private fun LectavApp() {
                     }
                         }
                         Row(
-                            modifier=Modifier.weight(0.7f),
+                            modifier=Modifier.weight(0.55f),
                             horizontalArrangement=Arrangement.End,
                             verticalAlignment=Alignment.CenterVertically
                         ) {
