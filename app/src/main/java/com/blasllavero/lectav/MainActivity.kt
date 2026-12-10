@@ -280,9 +280,10 @@ private fun LectavApp() {
                             .padding(horizontal=8.dp),
                         verticalAlignment=Alignment.CenterVertically
                     ) {
-                        // Balanced outer sections keep playback truly centered.
+                        // Give the menu more room and shift playback to the right.
+                        // The menu remains horizontally scrollable on narrow devices.
                         Row(
-                            modifier=Modifier.weight(1f)
+                            modifier=Modifier.weight(1.3f)
                                 .horizontalScroll(rememberScrollState()),
                             verticalAlignment=Alignment.CenterVertically
                         ) {
@@ -303,6 +304,7 @@ private fun LectavApp() {
                                 screen="settings"
                             }) { Text(stringResource(R.string.settings)) }
                         }
+                        Spacer(modifier=Modifier.width(12.dp))
                         Row(
                             horizontalArrangement=Arrangement.spacedBy(2.dp),
                             verticalAlignment=Alignment.CenterVertically
@@ -368,7 +370,7 @@ private fun LectavApp() {
                     }
                         }
                         Row(
-                            modifier=Modifier.weight(1f),
+                            modifier=Modifier.weight(0.7f),
                             horizontalArrangement=Arrangement.End,
                             verticalAlignment=Alignment.CenterVertically
                         ) {
