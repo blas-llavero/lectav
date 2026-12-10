@@ -646,18 +646,20 @@ internal fun AutomaticCourseScreen(
                             AutomaticRunControl.report("Convertint a PDF: "+stepPrefix)
                             val uri=TypesetPdfExporter.save(context,
                                 filename.removeSuffix(".pdf"),generatedText)
-                            AutomaticRunControl.report("Desant PDF: "+stepPrefix)
+                            AutomaticRunControl.report("Registrant PDF a la biblioteca: "+stepPrefix)
                             check(library.add(task.course,uri.toString(),filename,
                                 task.kind,"generated",task.sessionId)) {
-                                "No s'ha pogut indexar "+jobName
+                                "No s'ha pogut indexar "+jobName+
+                                "; comprova si el document ja és a la biblioteca."
                             }
                             val generated=library.files.first().lastOrNull {
                                 it.courseKey==courseKey(task.course) &&
                                 it.sessionKey==task.sessionId && it.type==task.kind
-                            } ?: error("PDF was not indexed for export.")
+                            } ?: error("S'ha creat el PDF però no apareix a la biblioteca.")
+                            AutomaticRunControl.report("Exportant PDF a la carpeta: "+stepPrefix)
                             AutomaticExportFolder.exportIndexed(context,library,generated,
                                 courses,plans)
-                            AutomaticRunControl.report("Desat i verificat: "+stepPrefix)
+                            AutomaticRunControl.report("PDF desat i verificat: "+stepPrefix)
                             exportRevision++
                             completed++
                         }
