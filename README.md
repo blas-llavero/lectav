@@ -1,3 +1,9 @@
+## Language-safe narration and avatar lessons
+
+LECTAV chooses narration voices from the language selected in **Settings → App language**, falling back to the Android device language. The on-device voice catalogue currently includes two Catalan voices, two Spanish voices, and two English voices (Piper models distributed by the sherpa-onnx project). The application never silently narrates English text with a Catalan or Spanish voice. Unsupported languages require a compatible local voice model before audio, podcast, or avatar generation; an explicit error is shown instead. Downloaded models are installed on demand. The mathematical narration normalizer has Catalan, English, and Spanish speech variants; other languages require further validated rules.
+
+Opening an avatar MP4 from the course's materials can now show the related theory PDF alongside the video on a wide-screen tablet, with subtitles below the video. The viewer estimates subtitle progression and advances PDF pages according to playback progress, with a manual page-navigation override. **The alignment is only approximate**: accurate paragraph-by-paragraph synchronization requires word/paragraph timestamps tied to narrated text. The current media renderer is an animated 2D face with amplitude-driven mouth motion, **not a photorealistic human or phoneme-accurate lip-sync**. A realistic human avatar would require an audited openly licensed model, device hardware feasibility tests, appropriate source assets and permission to use a real person's likeness.
+
 ## Accessing generated teaching materials (Android)
 
 To view files created by the automatic or manual generator, follow this path in LECTAV:
