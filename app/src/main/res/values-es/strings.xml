@@ -221,4 +221,9 @@
     <string name="auth_disconnecting">Desconectando…</string>
     <string name="auth_disconnected">Sesión local cerrada.</string>
     <string name="auth_disconnected_warning">Sesión local cerrada, pero no se ha confirmado la revocación remota. Revisa el acceso de LECTAV en la configuración de ChatGPT.</string>
+    <string name="avatar_subtitles_unavailable">No hay subtítulos disponibles para esta grabación.</string>
+    <string name="avatar_caption_estimated">La sincronización de los subtítulos y del PDF es aproximada hasta disponer de marcas de tiempo precisas.</string>
+    <string name="avatar_theory_document">Documento de teoría</string>
+    <string name="avatar_theory_missing">Todavía no se ha generado el PDF de teoría de esta sesión.</string>
+    <string name="avatar_follow_document">Seguir al avatar en el documento</string>
 </resources>
