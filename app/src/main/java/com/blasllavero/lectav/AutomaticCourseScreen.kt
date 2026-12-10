@@ -527,7 +527,7 @@ internal fun AutomaticCourseScreen(
                                     continue
                                 }
                                 val filename=MaterialFileNames.forSessionStem(
-                                    task.stem,"podcast").removeSuffix(".mp3")+".wav"
+                                    task.stem,"podcast",AppLanguageSupport.languageCode(context)).removeSuffix(".mp3")+".wav"
                                 check(library.add(task.course,uri,filename,"podcast",
                                     "generated",task.sessionId)) {
                                     "No s'ha pogut indexar el podcast de "+jobName
@@ -556,7 +556,7 @@ internal fun AutomaticCourseScreen(
                                     it.sessionKey==task.sessionId && it.type=="audio"
                                 } ?: error("Cal generar primer l'àudio WAV de "+jobName)
                                 val filename=MaterialFileNames.forSessionStem(
-                                    task.stem,"video")
+                                    task.stem,"video",AppLanguageSupport.languageCode(context))
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
                                     "Generant MP4: ","Generating MP4: ",
                                     "Generando MP4: ")+stepPrefix)
@@ -697,7 +697,7 @@ internal fun AutomaticCourseScreen(
                             require(generatedText.length >= 80) {
                                 "El material generat és massa curt per crear-ne el PDF."
                             }
-                            val filename=MaterialFileNames.forSessionStem(task.stem,task.kind)
+                            val filename=MaterialFileNames.forSessionStem(task.stem,task.kind,AppLanguageSupport.languageCode(context))
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Convertint a PDF: ","Converting to PDF: ",
                                 "Convirtiendo a PDF: ")+stepPrefix)
