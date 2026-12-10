@@ -35,6 +35,24 @@ class MathSpeechNormalizerTest {
         assertFalse(oral.contains("|---"))
     }
 
+    @Test fun englishMathNarrationUsesEnglishWords() {
+        val narration=MathSpeechNormalizer.normalize(
+            """\\(\\frac34+\\frac12=\\frac54\\)""","en")
+        assertTrue(narration.contains("3 fourths"))
+        assertTrue(narration.contains("plus"))
+        assertTrue(narration.contains("equals"))
+        assertFalse(narration.contains(" quarts"))
+        assertFalse(narration.contains(" més "))
+    }
+
+    @Test fun spanishMathNarrationUsesSpanishWords() {
+        val narration=MathSpeechNormalizer.normalize(
+            """\\(\\frac34-\\frac12\\)""","es")
+        assertTrue(narration.contains("3 cuartos"))
+        assertTrue(narration.contains("menos"))
+        assertFalse(narration.contains(" quarts"))
+    }
+
     @Test fun originalMathIsNotAltered() {
         val original="""\(\frac56:\frac{10}{9}=\frac34\)"""
         MathSpeechNormalizer.normalize(original)
