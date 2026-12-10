@@ -628,6 +628,7 @@ private fun LectavApp() {
                         if(file != null) MaterialViewer(
                             file,
                             plan = allPlans.firstOrNull { it.courseKey==file.courseKey },
+                            relatedMaterials=files,
                             onExported = { destination ->
                                 scope.launch { fileRepository.recordExport(file.id, destination) }
                             }
