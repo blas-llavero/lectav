@@ -208,4 +208,8 @@
     <string name="play_select_course">Selecciona primero el itinerario, curso y materia, y guarda el curso.</string>
     <string name="play_connect_chatgpt">Conecta ChatGPT desde Configuración.</string>
     <string name="play_authorize_chatgpt">Activa la autorización persistente en la configuración de ChatGPT.</string>
+    <string name="usage_title">Uso de ChatGPT</string>
+    <string name="usage_explanation">LECTAV no impone un límite local de intentos de generación. Puedes crear documentos mientras tu cuenta ChatGPT tenga acceso disponible. Siguen aplicándose los límites reales del plan.</string>
+    <string name="usage_credits">Si has activado créditos de pago o compras automáticas en ChatGPT, las peticiones pueden generar costes. LECTAV no puede consultar tu saldo restante ni activar pagos sin tu consentimiento. Revisa el uso y los límites en la configuración de ChatGPT.</string>
+    <string name="usage_open">Abrir ChatGPT para revisar uso y créditos</string>
 </resources>
