@@ -378,9 +378,23 @@ private fun LectavApp() {
                         stringResource(R.string.status_generating)
                     else -> stringResource(R.string.status_ready)
                 }
-                Text(stringResource(R.string.status_current,runStatus,operation),
-                    modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
-                    style=MaterialTheme.typography.bodySmall)
+                Row(
+                    modifier=Modifier.fillMaxWidth()
+                        .padding(horizontal=16.dp,vertical=2.dp),
+                    horizontalArrangement=Arrangement.spacedBy(12.dp),
+                    verticalAlignment=Alignment.CenterVertically
+                ) {
+                    Text(stringResource(R.string.status_current,runStatus,operation),
+                        modifier=Modifier.weight(1f),
+                        style=MaterialTheme.typography.bodySmall)
+                    Text(
+                        stringResource(R.string.auto_completed,
+                            AutomaticRunControl.completedInRun,
+                            AutomaticRunControl.totalInRun),
+                        style=MaterialTheme.typography.bodySmall,
+                        textAlign=TextAlign.End
+                    )
+                }
                 Text(stringResource(R.string.label_saved_folder,
                     if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
                         stringResource(R.string.no_files_exported)
@@ -745,6 +759,10 @@ private fun LectavApp() {
                             relatedMaterials=files,
                             onExported = { destination ->
                                 scope.launch { fileRepository.recordExport(file.id, destination) }
+                            },
+                            onHide = {
+                                selectedFileId=""
+                                screen=viewerBackScreen.takeUnless { it=="viewer" } ?: "home"
                             }
                         )
                         else Text(stringResource(R.string.material_unavailable))
