@@ -261,52 +261,42 @@ private fun LectavApp() {
             modifier = Modifier.fillMaxSize(),
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
-                // A single compact, fixed toolbar saves vertical space on tablets.
-                // Navigation stays alongside Settings, rather than in a second app bar.
                 Column {
-                // The complete navigation/transport row is part of Scaffold's
-                // topBar: it stays fixed while screen content scrolls.
-                Row(
-                    modifier=Modifier.fillMaxWidth().padding(horizontal=4.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
+                    // Scaffold already respects safe drawing insets; this extra
+                    // spacing keeps the toolbar legible below Android status icons.
+                    Spacer(modifier=Modifier.height(12.dp))
                     Row(
-                        modifier=Modifier.weight(1f)
-                            .horizontalScroll(rememberScrollState()),
+                        modifier=Modifier.fillMaxWidth()
+                            .padding(horizontal=8.dp),
                         verticalAlignment=Alignment.CenterVertically
                     ) {
-                        Text(stringResource(R.string.app_name),
-                            style=MaterialTheme.typography.titleSmall,
-                            modifier=Modifier.padding(horizontal=8.dp))
-                        TextButton(onClick={screen="library"}) {
-                            Text(stringResource(R.string.library_title))
-                        }
-                        TextButton(onClick={screen="about"}) {
-                            Text(stringResource(R.string.about))
-                        }
-                        TextButton(onClick={screen="help"}) {
-                            Text(stringResource(R.string.help))
-                        }
-                        TextButton(onClick={
-                            settingsReturnScreen=screen
-                            screen="settings"
-                        }) { Text(stringResource(R.string.settings)) }
-                        if(screen!="home") {
-                            TextButton(onClick={navigateBack()}) {
-                                Text(stringResource(R.string.back))
+                        // Balanced outer sections keep playback truly centered.
+                        Row(
+                            modifier=Modifier.weight(1f)
+                                .horizontalScroll(rememberScrollState()),
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
+                            Text(stringResource(R.string.app_name),
+                                style=MaterialTheme.typography.titleSmall,
+                                modifier=Modifier.padding(horizontal=8.dp))
+                            TextButton(onClick={screen="library"}) {
+                                Text(stringResource(R.string.library_title))
+                            }
+                            TextButton(onClick={screen="about"}) {
+                                Text(stringResource(R.string.about))
+                            }
+                            TextButton(onClick={screen="help"}) {
+                                Text(stringResource(R.string.help))
                             }
                             TextButton(onClick={
-                                screenHistory.clear()
-                                screenHistory.add("home")
-                                screen="home"
-                            }) { Text(stringResource(R.string.home)) }
+                                settingsReturnScreen=screen
+                                screen="settings"
+                            }) { Text(stringResource(R.string.settings)) }
                         }
-                    }
-                Row(
-                    modifier=Modifier.padding(end=8.dp),
-                    horizontalArrangement=Arrangement.spacedBy(2.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
+                        Row(
+                            horizontalArrangement=Arrangement.spacedBy(2.dp),
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
                     TextButton(onClick={
                         val hasSelection=saved?.activeRole=="teacher" &&
                             pathway.isNotBlank() && course.isNotBlank() &&
@@ -366,8 +356,24 @@ private fun LectavApp() {
                             ButtonTextActive(stringResource(R.string.stop_action))
                         else Text(stringResource(R.string.stop_action))
                     }
-                }
-                }
+                        }
+                        Row(
+                            modifier=Modifier.weight(1f),
+                            horizontalArrangement=Arrangement.End,
+                            verticalAlignment=Alignment.CenterVertically
+                        ) {
+                            if(screen!="home") {
+                                TextButton(onClick={navigateBack()}) {
+                                    Text(stringResource(R.string.back))
+                                }
+                                TextButton(onClick={
+                                    screenHistory.clear()
+                                    screenHistory.add("home")
+                                    screen="home"
+                                }) { Text(stringResource(R.string.home)) }
+                            }
+                        }
+                    }
                 val operation=if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
                     stringResource(R.string.process_ready)
                     else AutomaticRunControl.currentStage
