@@ -262,6 +262,6 @@
     <string name="session_folder_title">Fitxers de la carpeta de la sessió</string>
     <string name="viewer_hide">Oculta</string>
     <string name="settings_chatgpt_connected">Connectat a ChatGPT</string>
-    <string name="home_automatic_explanation">Mode automàtic: LECTAV crea l'índex, les sessions i els PDF sense haver de prémer Genera.</string>
-    <string name="home_manual_explanation">En mode manual pots revisar l'índex abans de desar-lo.</string>
+    <string name="home_automatic_explanation">Mode automàtic: LECTAV crea l\'índex, les sessions i els PDF sense haver de prémer Genera.</string>
+    <string name="home_manual_explanation">En mode manual pots revisar l\'índex abans de desar-lo.</string>
 </resources>
