@@ -217,4 +217,17 @@
     <string name="avatar_theory_document">Theory document</string>
     <string name="avatar_theory_missing">The session\'s theory PDF has not been generated yet.</string>
     <string name="avatar_follow_document">Follow the avatar through the document</string>
+    <string name="auto_mode_heading">Automatic mode</string>
+    <string name="auto_storage_description">Materials are saved automatically inside LECTAV or to your selected folder, organized by course and session.</string>
+    <string name="auto_queue_description">Course queue: Theory → Exercises → Solutions → Transcript → WAV audio → Avatar MP4 → Podcast (when selected). Files are linked to each session automatically.</string>
+    <string name="auto_available_voices">Available voices: %1$s</string>
+    <string name="auto_install_voices_explanation">LECTAV will automatically download compatible local voices for the selected language. An internet connection is required for voice downloads.</string>
+    <string name="auto_connect_chatgpt">Connect and authorize ChatGPT.</string>
+    <string name="auto_configure_chatgpt">Configure ChatGPT</string>
+    <string name="auto_pending_materials">Pending materials (PDF, WAV and MP4): %1$d</string>
+    <string name="auto_model_auto_select">LECTAV automatically selects the best available model, without additional setup.</string>
+    <string name="auto_preparing_voices">Preparing local voices. Multimedia generation will continue when the voices are installed.</string>
+    <string name="auto_retry_voice">Retry voice installation</string>
+    <string name="auto_invalid_models">Available models must be selected for all requested content types before starting.</string>
+    <string name="auto_background_warning">Generation continues while LECTAV is active. Android may pause or stop it in the background; you can resume later. Background execution is not guaranteed.</string>
 </resources>
