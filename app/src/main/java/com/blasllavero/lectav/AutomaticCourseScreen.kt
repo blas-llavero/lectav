@@ -70,7 +70,9 @@ internal fun AutomaticCourseScreen(
     inferenceAllowed: Boolean,
     startupModelReady: Boolean,
     onSettings: () -> Unit,
-    onConnect: () -> Unit
+    onConnect: () -> Unit,
+    onOpenMaterial:(LocalMaterial)->Unit,
+    onOpenMaterialFolder:(LocalMaterial)->Unit
 ) {
     val context=LocalContext.current
     var models by remember { mutableStateOf(emptyList<ChatGPTModel>()) }
@@ -829,18 +831,28 @@ internal fun AutomaticCourseScreen(
                         context.getString(R.string.auto_install_voice)
                     else -> context.getString(R.string.auto_pending)
                 }
-                Text(stringResource(when(kind) {
-                    "lesson" -> R.string.auto_type_theory
-                    "exercise" -> R.string.auto_type_exercises
-                    "solutions" -> R.string.auto_type_solutions
-                    "transcript" -> R.string.auto_type_transcript
-                    "audio" -> R.string.auto_type_audio
-                    "video" -> R.string.auto_type_avatar
-                    else -> R.string.auto_type_podcast
-                })+": "+status,
-                    style=MaterialTheme.typography.bodySmall,
-                    color=if(generated && exported) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurface)
+                Row(
+                    modifier=Modifier.fillMaxWidth(),
+                    verticalAlignment=Alignment.CenterVertically,
+                    horizontalArrangement=Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(stringResource(when(kind) {
+                        "lesson" -> R.string.auto_type_theory
+                        "exercise" -> R.string.auto_type_exercises
+                        "solutions" -> R.string.auto_type_solutions
+                        "transcript" -> R.string.auto_type_transcript
+                        "audio" -> R.string.auto_type_audio
+                        "video" -> R.string.auto_type_avatar
+                        else -> R.string.auto_type_podcast
+                    })+": "+status,
+                        modifier=Modifier.weight(1f),
+                        style=MaterialTheme.typography.bodySmall,
+                        color=if(generated && exported) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.onSurface)
+                    if(saved!=null) MaterialQuickActions(saved,
+                        onOpen={onOpenMaterial(saved)},
+                        onOpenFolder={onOpenMaterialFolder(saved)})
+                }
             }
         }
         HorizontalDivider()
@@ -848,5 +860,6 @@ internal fun AutomaticCourseScreen(
     if(plannedSessions.size>60)Text(
         stringResource(R.string.auto_showing_limit),
         style=MaterialTheme.typography.bodySmall)
-    GeneratedFilesHistory(files=files,courses=courses,plans=plans)
+    GeneratedFilesHistory(files=files,courses=courses,plans=plans,
+        onOpen=onOpenMaterial,onOpenFolder=onOpenMaterialFolder)
 }
