@@ -112,7 +112,24 @@ internal fun ChatGPTAccountScreen(
         )
     }
     if (status.message.isNotBlank()) {
-        Text(status.message, style = MaterialTheme.typography.bodySmall)
+        val translatedMessage=when {
+            status.message.startsWith("ChatGPT connectat.") ->
+                stringResource(R.string.auth_connected)
+            status.message.startsWith("Compte connectat, però") ->
+                stringResource(R.string.auth_connected_pending)
+            status.message.startsWith("Obre el navegador") ->
+                stringResource(R.string.auth_open_browser)
+            status.message.startsWith("No s'ha completat la connexió.") ->
+                stringResource(R.string.auth_connection_failed)
+            status.message=="Desconnectant…" ->
+                stringResource(R.string.auth_disconnecting)
+            status.message=="Sessió local tancada." ->
+                stringResource(R.string.auth_disconnected)
+            status.message.startsWith("Sessió local tancada, però") ->
+                stringResource(R.string.auth_disconnected_warning)
+            else -> status.message
+        }
+        Text(translatedMessage, style = MaterialTheme.typography.bodySmall)
     }
     HorizontalDivider()
     Text(
