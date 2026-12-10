@@ -42,7 +42,10 @@ internal object LocalPdfSource {
     }
 
     private fun atomicWrite(destination: File, source: String) {
-        require(source.length in 1..MAX_CHARS)
+        require(source.length in 1..MAX_CHARS) {
+            "El text original del PDF té ${source.length} caràcters; " +
+                "el límit és $MAX_CHARS."
+        }
         val staging = File(destination.parentFile, destination.name + ".partial")
         try {
             staging.writeText(source, Charsets.UTF_8)
