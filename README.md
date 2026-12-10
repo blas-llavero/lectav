@@ -1,3 +1,9 @@
+## Persistent Status and material shortcuts
+
+The top navigation now shows a persistent **Status** line with the current operation and whether generation is running, paused or stopped. Play, Pause and Stop are visually selected after use, and their active actions are disabled to prevent duplicate taps. The two most recently saved library files appear underneath the output-folder path on every screen, including Home after pause/stop. The automatic checklist and generated-file history each include an **Open** shortcut for PDF documents; audio, podcasts and avatar MP4 materials have separate **Open** (their exported session folder) and **Play** controls. If Android cannot expose the private app folder to a system file manager, LECTAV displays an in-app session folder browser instead.
+
+The selected export folder is also configurable directly below **Subject** on Home; both this selector and Settings use the same persistent Android Storage Access Framework preference. It does not change or relocate existing exports automatically. Files are listed from the actual saved library, never marked generated based merely on a request.
+
 ## Subject labels and faithful avatar narration
 
 The Catalonia curriculum catalogue retains the legally published Catalan subject names and stable IDs as source data. The selection menu, saved-course labels, and materials history display translated subject names based on LECTAV's chosen language or the Android device language (English and Spanish available; unsupported translations fall back to English). Changing the display language does not alter saved course IDs or the source titles.
