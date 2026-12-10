@@ -24,13 +24,27 @@ internal object EmbeddedSpeech {
         Voice("ca-ona","Català · Ona (INT8)","vits-piper-ca_ES-upc_ona-x_low-int8.tar.bz2"),
         Voice("ca-pau","Català · Pau (INT8)","vits-piper-ca_ES-upc_pau-x_low-int8.tar.bz2"),
         Voice("es-miro","Castellà · Miro (INT8)","vits-piper-es_ES-miro-high-int8.tar.bz2"),
-        Voice("es-sharvard","Castellà · Sharvard (INT8)","vits-piper-es_ES-sharvard-medium-int8.tar.bz2")
+        Voice("es-sharvard","Castellà · Sharvard (INT8)","vits-piper-es_ES-sharvard-medium-int8.tar.bz2"),
+        Voice("en-amy","English · Amy","vits-piper-en_US-amy-low.tar.bz2"),
+        Voice("en-lessac","English · Lessac","vits-piper-en_US-lessac-medium.tar.bz2")
     )
     private fun voiceDir(ctx:Context,id:String)=File(ctx.filesDir,"embedded-tts/voice-"+id)
     private fun espeak(ctx:Context)=File(ctx.filesDir,"espeak-ng-data")
-    fun preferredVoiceId(ctx:Context):String =
-        ctx.getSharedPreferences("lectav_generator",Context.MODE_PRIVATE)
-            .getString("preferredSpeechVoice","ca-ona") ?: "ca-ona"
+    fun languageVoices(ctx:Context):List<Voice> {
+        val language=AppLanguageSupport.languageCode(ctx)
+        return catalog.filter { it.id.substringBefore('-')==language }
+    }
+    fun installedForLanguage(ctx:Context):List<Voice> {
+        val ids=languageVoices(ctx).map { it.id }.toSet()
+        return installed(ctx).filter { it.id in ids }
+    }
+    fun preferredVoiceId(ctx:Context):String {
+        val localeVoices=languageVoices(ctx)
+        val selected=ctx.getSharedPreferences("lectav_generator",Context.MODE_PRIVATE)
+            .getString("preferredSpeechVoice",null)
+        return if(localeVoices.any { it.id==selected }) selected!!
+            else localeVoices.firstOrNull()?.id.orEmpty()
+    }
     fun setPreferredVoiceId(ctx:Context,id:String) {
         require(catalog.any{it.id==id})
         check(ctx.getSharedPreferences("lectav_generator",Context.MODE_PRIVATE)
