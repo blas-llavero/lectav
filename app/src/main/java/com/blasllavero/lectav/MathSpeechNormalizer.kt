@@ -109,6 +109,74 @@ internal object MathSpeechNormalizer {
         return text.trim()
     }
 
+    /**
+     * Use the same language as the selected local voice. Original PDF text
+     * is untouched; only the speech-friendly script is transformed.
+     */
+    fun normalize(text: String, language: String): String {
+        val catalan=normalize(text)
+        if(language=="ca") return catalan
+        val dictionary=when(language) {
+            "en" -> linkedMapOf(
+                "més gran o igual que" to "greater than or equal to",
+                "més petit o igual que" to "less than or equal to",
+                "obre parèntesi" to "open parenthesis",
+                "tanca parèntesi" to "close parenthesis",
+                "multiplicat per" to "multiplied by",
+                "dividit per" to "divided by",
+                "més o menys" to "plus or minus",
+                "al quadrat" to "squared", "al cub" to "cubed",
+                "per cent" to "percent", "diferent de" to "not equal to",
+                "igual a" to "equals", "sobre" to "over",
+                "més" to "plus", "menys" to "minus",
+                "meitats" to "halves", "terços" to "thirds",
+                "quarts" to "fourths", "cinquens" to "fifths",
+                "sisens" to "sixths", "setens" to "sevenths",
+                "vuitens" to "eighths", "novens" to "ninths",
+                "desens" to "tenths", "onzens" to "elevenths",
+                "dotzens" to "twelfths",
+                "mig" to "half", "terç" to "third",
+                "quart" to "fourth", "cinquè" to "fifth",
+                "sisè" to "sixth", "setè" to "seventh",
+                "vuitè" to "eighth", "novè" to "ninth",
+                "desè" to "tenth", "onzè" to "eleventh",
+                "dotzè" to "twelfth"
+            )
+            "es" -> linkedMapOf(
+                "més gran o igual que" to "mayor o igual que",
+                "més petit o igual que" to "menor o igual que",
+                "obre parèntesi" to "abre paréntesis",
+                "tanca parèntesi" to "cierra paréntesis",
+                "multiplicat per" to "multiplicado por",
+                "dividit per" to "dividido entre",
+                "més o menys" to "más o menos",
+                "al quadrat" to "al cuadrado", "al cub" to "al cubo",
+                "per cent" to "por ciento", "diferent de" to "distinto de",
+                "igual a" to "igual a", "sobre" to "sobre",
+                "més" to "más", "menys" to "menos",
+                "meitats" to "medios", "terços" to "tercios",
+                "quarts" to "cuartos", "cinquens" to "quintos",
+                "sisens" to "sextos", "setens" to "séptimos",
+                "vuitens" to "octavos", "novens" to "novenos",
+                "desens" to "décimos", "onzens" to "onceavos",
+                "dotzens" to "doceavos",
+                "mig" to "medio", "terç" to "tercio",
+                "quart" to "cuarto", "cinquè" to "quinto",
+                "sisè" to "sexto", "setè" to "séptimo",
+                "vuitè" to "octavo", "novè" to "noveno",
+                "desè" to "décimo", "onzè" to "onceavo",
+                "dotzè" to "doceavo"
+            )
+            else -> return catalan
+        }
+        var result=catalan
+        for((from,to) in dictionary) {
+            result=Regex("(?<![\\p{L}])"+Regex.escape(from)+"(?![\\p{L}])",
+                RegexOption.IGNORE_CASE).replace(result,to)
+        }
+        return result
+    }
+
     fun normalize(text: String): String {
         // Apply maths *before* interpreting Markdown: preserve LaTeX grouping.
         var oral=text
