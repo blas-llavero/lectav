@@ -1344,6 +1344,13 @@ private fun HelpScreen() {
         style=MaterialTheme.typography.titleMedium)
     Text("Els meus cursos → selecciona el curs → Temari → " +
         "Mostra l'índex de sessions → selecciona la sessió → obre el material.")
+    Text("Les còpies de la carpeta interna de LECTAV són privades i no " +
+        "sempre es poden veure a l'explorador de fitxers d'Android. " +
+        "Per veure-les a l'explorador, selecciona una carpeta pública a " +
+        "Configuració → Carpeta on es desarà el contingut. " +
+        "Des del temari pots obrir les carpetes UD1, UD2 i les sessions " +
+        "sense sortir de l'aplicació.",
+        style=MaterialTheme.typography.bodySmall)
     Text("En mode manual, primer genera l'àudio WAV d'una sessió, " +
         "després pots generar el vídeo MP4 de l'avatar. " +
         "Per al podcast necessites dues veus locals diferents.",
