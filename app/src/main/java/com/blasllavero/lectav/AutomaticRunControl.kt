@@ -33,6 +33,18 @@ internal object AutomaticRunControl {
     fun fail(reason: String) {
         lastError="Error durant: $currentStage. Detall: $reason"
     }
+    fun fail(error: Throwable) {
+        val cause=generateSequence(error) { it.cause }.last()
+        val message=cause.localizedMessage?.takeIf {
+            it.isNotBlank() && it!="Failed requirement."
+        } ?: cause.javaClass.simpleName
+        // Only show a source location from LECTAV; omit full traces and URLs.
+        val location=cause.stackTrace.firstOrNull {
+            it.className.startsWith("com.blasllavero.lectav.") &&
+                it.lineNumber>0
+        }?.let { " (${it.fileName}:${it.lineNumber})" }.orEmpty()
+        fail(message+location)
+    }
     var job: Job? = null
     fun play() {
         val restarting=stoppedByUser || (!running && !planning)
