@@ -163,9 +163,14 @@ internal fun AutomaticCourseScreen(
         } catch(e: CancellationException) {
             throw e
         } catch(e: Exception) {
-            voiceError="No s'han pogut preparar les veus locals per a àudio, " +
-                "avatar i podcast: "+(e.localizedMessage ?: e.javaClass.simpleName)
-            AutomaticRunControl.fail(voiceError)
+            voiceError=AppLanguageSupport.status(context,
+                "No s'han pogut preparar les veus locals. Els PDF continuaran i la multimèdia quedarà pendent: ",
+                "Local voices could not be prepared. PDFs will continue; media will remain pending: ",
+                "No se han podido preparar las voces locales. Los PDF continuarán y el contenido multimedia quedará pendiente: ")+
+                (e.localizedMessage ?: e.javaClass.simpleName)
+            // A voice-model download is not a failure of the course-generation run.
+            // Keep the requested media in the pending queue for a later retry.
+            AutomaticRunControl.report(voiceError)
         } finally {
             voicePreparing=false
         }
@@ -377,6 +382,10 @@ internal fun AutomaticCourseScreen(
     val queued=buildList {
         var chatgptCalls=0
         for(task in tasks) {
+            // Voice installation may be offline. Never block independent PDF jobs
+            // or attempt media tasks whose required on-device voices are absent.
+            if(task.kind=="podcast" && !podcastAvailable) continue
+            if(task.kind in setOf("audio","video") && !voiceAvailable) continue
             if(task.kind !in setOf("audio","video","podcast") && chatgptCalls>=cap) break
             add(task)
             if(task.kind !in setOf("audio","video","podcast")) chatgptCalls++
@@ -393,9 +402,7 @@ internal fun AutomaticCourseScreen(
         (queued.isNotEmpty() || files.any {
             it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
         }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
-        models.isNotEmpty() && !voicePreparing && voiceError.isBlank() &&
-        (!selectedKinds.any { it in setOf("audio","video") } || voiceAvailable) &&
-        ("podcast" !in selectedKinds || podcastAvailable)
+        models.isNotEmpty() && !voicePreparing
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
         if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
@@ -732,9 +739,20 @@ internal fun AutomaticCourseScreen(
                             "Bloc acabat. Comprovant següent sessió o trimestre.",
                             "Batch finished. Checking next session or term.",
                             "Lote terminado. Comprobando siguiente sesión o trimestre."))
-                        progress=if(moreBatches)
-                            "Bloc completat. Continuen automàticament els materials pendents."
-                        else "Cua de materials completada. Documents i multimèdia disponibles."
+                        progress=when {
+                            moreBatches -> AppLanguageSupport.status(context,
+                                "Bloc completat. Continuen automàticament els materials pendents.",
+                                "Batch complete. Continuing pending materials automatically.",
+                                "Lote completado. Continúan automáticamente los materiales pendientes.")
+                            tasks.size>queued.size -> AppLanguageSupport.status(context,
+                                "PDF desats. Multimèdia pendent de veus locals; reintenta la descàrrega quan hi hagi connexió.",
+                                "PDFs saved. Media is pending local voices; retry the download when online.",
+                                "PDF guardados. Contenido multimedia pendiente de voces locales; reintenta la descarga con conexión.")
+                            else -> AppLanguageSupport.status(context,
+                                "Cua de materials completada. Documents i multimèdia disponibles.",
+                                "Material queue completed. Documents and media available.",
+                                "Cola de materiales completada. Documentos y multimedia disponibles.")
+                        }
                         // Continue only if this pass made actual progress, or a
                         // capped batch still has pending entries. A failed
                         // hardware codec must not cause an endless retry loop.
