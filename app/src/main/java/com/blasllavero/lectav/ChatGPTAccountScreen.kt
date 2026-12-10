@@ -26,37 +26,32 @@ internal fun ChatGPTAccountScreen(
         AutoGenerationConfig.isChatGPTAuthorized(context,status.email)
     }
     ChatGPTUsageControls(usageGuard)
-    Text("Compte ChatGPT", style = MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.account_title), style = MaterialTheme.typography.titleLarge)
     Text(
-        "La connexió amb ChatGPT és opcional. Els teus cursos, documents i " +
-        "el registre local continuen disponibles sense compte.",
+        stringResource(R.string.account_optional),
         style = MaterialTheme.typography.bodyMedium
     )
     HorizontalDivider()
     if (!status.connected) {
         Text(
-            "Si tens un compte compatible, pots autoritzar LECTAV a generar " +
-            "teoria, programacions, exercicis i solucionaris. El navegador " +
-            "d'OpenAI gestionarà l'accés: LECTAV no et demanarà contrasenyes " +
-            "ni claus API.",
+            stringResource(R.string.account_sign_in_explainer),
             style = MaterialTheme.typography.bodyMedium
         )
         Button(
             enabled = !status.busy,
             modifier = Modifier.fillMaxWidth(),
             onClick = onSignIn
-        ) { Text("Continua amb ChatGPT") }
+        ) { Text(stringResource(R.string.account_continue)) }
     } else {
         Text(
-            "Compte: " + status.email.ifBlank { "Identitat validada" },
+            stringResource(R.string.account_identity,
+                status.email.ifBlank { stringResource(R.string.account_identity_verified) }),
             style = MaterialTheme.typography.titleMedium
         )
         Text(
             if (status.inferenceAllowed)
-                "Has autoritzat la generació amb el teu pla ChatGPT. " +
-                "Els models disponibles es consultaran quan obris el generador."
-            else "Has iniciat sessió, però falta autoritzar l'ús del pla " +
-                "per generar continguts.",
+                stringResource(R.string.account_generation_authorized)
+            else stringResource(R.string.account_generation_pending),
             style = MaterialTheme.typography.bodyMedium
         )
         if (!status.inferenceAllowed) {
@@ -64,16 +59,16 @@ internal fun ChatGPTAccountScreen(
                 modifier = Modifier.fillMaxWidth(),
                 enabled = !status.busy,
                 onClick = onSignIn
-            ) { Text("Autoritza la generació amb ChatGPT") }
+            ) { Text(stringResource(R.string.account_authorize)) }
         }
         OutlinedButton(
             modifier = Modifier.fillMaxWidth(),
             enabled = !status.busy,
             onClick = onSignOut
-        ) { Text("Desconnecta ChatGPT") }
+        ) { Text(stringResource(R.string.account_disconnect)) }
     }
     HorizontalDivider()
-    Text("Autorització persistent de ChatGPT",
+    Text(stringResource(R.string.account_persistent_heading),
         style=MaterialTheme.typography.titleMedium)
     Row(
         modifier=Modifier.fillMaxWidth(),
@@ -91,7 +86,7 @@ internal fun ChatGPTAccountScreen(
                     consentError=""
                 }.onFailure {
                     consentError=it.localizedMessage
-                        ?: "No s'ha pogut desar l'autorització."
+                        ?: context.getString(R.string.account_save_consent_failed)
                 }
             }
         )
@@ -101,22 +96,18 @@ internal fun ChatGPTAccountScreen(
     Text(stringResource(R.string.chatgpt_persistent_consent_explanation),
         style=MaterialTheme.typography.bodySmall)
     Text(
-        "Aquesta autorització només es conserva en aquest dispositiu, " +
-        "per al compte connectat i els modes manual i automàtic. " +
-        "Es pot desactivar quan vulguis. " +
-        "LECTAV no pot consultar el saldo real dels crèdits.",
+        stringResource(R.string.account_persistent_details),
         style=MaterialTheme.typography.bodySmall
     )
     if(!status.connected || !status.inferenceAllowed) Text(
-        "Connecta i habilita ChatGPT abans d'autoritzar la generació persistent.",
+        stringResource(R.string.account_connect_first),
         color=MaterialTheme.colorScheme.error)
     if(consentError.isNotBlank()) Text(consentError,
         color=MaterialTheme.colorScheme.error)
     if (status.busy) {
         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         Text(
-            "Completa el procés al navegador. LECTAV intentarà recuperar el focus; " +
-            "si Android no ho permet, utilitza el botó de retorn.",
+            stringResource(R.string.account_browser_return),
             style = MaterialTheme.typography.bodySmall
         )
     }
@@ -125,17 +116,11 @@ internal fun ChatGPTAccountScreen(
     }
     HorizontalDivider()
     Text(
-        "Privacitat: la sessió es desa xifrada al dispositiu. Quan utilitzes " +
-        "ChatGPT per generar un document, el tema i la petició s'envien " +
-        "a OpenAI. No hi incorporis dades personals d'alumnes ni " +
-        "informació confidencial. Els documents només es guarden " +
-        "a LECTAV quan tu ho confirmes.",
+        stringResource(R.string.account_privacy),
         style = MaterialTheme.typography.bodySmall
     )
     Text(
-        "Els límits d'ús depenen del compte i del pla. Els vídeos de " +
-        "l'avatar no es generen amb aquesta connexió: necessitaran " +
-        "un motor audiovisual separat.",
+        stringResource(R.string.account_usage_avatar),
         style = MaterialTheme.typography.bodySmall
     )
 }
