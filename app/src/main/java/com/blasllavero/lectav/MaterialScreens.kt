@@ -200,10 +200,25 @@ internal fun MaterialViewer(
     file: LocalMaterial,
     plan: CoursePlan? = null,
     relatedMaterials: List<LocalMaterial> = emptyList(),
-    onExported: (String) -> Unit = {}
+    onExported: (String) -> Unit = {},
+    onHide: () -> Unit = {}
 ) {
     val context=LocalContext.current
-    Text(file.name,style=MaterialTheme.typography.titleMedium)
+    if(file.name.endsWith(".pdf",ignoreCase=true)) {
+        Row(
+            modifier=Modifier.fillMaxWidth(),
+            horizontalArrangement=Arrangement.SpaceBetween,
+            verticalAlignment=Alignment.CenterVertically
+        ) {
+            Text(file.name,modifier=Modifier.weight(1f),
+                style=MaterialTheme.typography.titleMedium)
+            OutlinedButton(onClick=onHide) {
+                Text(stringResource(R.string.viewer_hide))
+            }
+        }
+    } else {
+        Text(file.name,style=MaterialTheme.typography.titleMedium)
+    }
     Text(MaterialLocation.source(context, file), style=MaterialTheme.typography.bodySmall)
     if (file.lastExportUri.isNotBlank()) {
         Text(
