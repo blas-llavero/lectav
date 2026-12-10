@@ -242,4 +242,5 @@
     <string name="history_topic">Topic: %1$s</string>
     <string name="history_no_session">No linked session</string>
     <string name="history_content">Content: %1$s</string>
+    <string name="auto_material_not_selected">Not selected</string>
 </resources>
