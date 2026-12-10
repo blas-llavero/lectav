@@ -109,6 +109,126 @@ private val batx2 = listOf(
     batx("tecnologia-enginyeria", "Tecnologia i Enginyeria II", SubjectKind.MODALITY)
 )
 
+/** Preserve the official Catalan catalogue while displaying translated titles. 
+ * Stable subject IDs remain unchanged in saved courses and curriculum lookup. */
+internal fun SubjectOption.displayName(context: android.content.Context): String {
+    val language=AppLanguageSupport.languageCode(context)
+    if(language=="ca") return officialNameCa
+    val translated=when(language) {
+        "en" -> when(id) {
+            "geografia-historia" -> "Social Sciences: Geography and History"
+            "educacio-fisica" -> "Physical Education"
+            "llengua-castellana" -> "Spanish Language and Literature"
+            "llengua-catalana" -> "Catalan Language and Literature"
+            "llengua-estrangera" -> "Foreign Language"
+            "matematiques" -> "Mathematics"
+            "biologia-geologia" -> "Biology and Geology"
+            "fisica-quimica" -> "Physics and Chemistry"
+            "educacio-plastica" -> "Visual and Audiovisual Arts"
+            "musica" -> "Music"
+            "tecnologia-digitalitzacio" -> "Technology and Digitalization"
+            "segona-llengua" -> "Second Foreign Language"
+            "cultura-classica" -> "Classical Culture"
+            "emprenedoria" -> "Entrepreneurship"
+            "robotica-programacio" -> "Robotics and Programming"
+            "valors-civics" -> "Civic and Ethical Values"
+            "cultura-cientifica" -> "Scientific Culture"
+            "filosofia" -> "Philosophy"
+            "matematiques-generals" -> "General Mathematics"
+            "matematiques-socials" -> "Mathematics Applied to Social Sciences"
+            "llati" -> "Latin"
+            "dibuix-tecnic" -> "Technical Drawing"
+            "tecnologia-enginyeria" -> "Technology and Engineering"
+            "historia" -> "History"
+            "historia-filosofia" -> "History of Philosophy"
+            "biologia" -> "Biology"
+            "fisica" -> "Physics"
+            "quimica" -> "Chemistry"
+            "geologia-ambientals" -> "Geology and Environmental Sciences"
+            else -> null
+        }
+        "es" -> when(id) {
+            "geografia-historia" -> "Ciencias Sociales: Geografía e Historia"
+            "educacio-fisica" -> "Educación Física"
+            "llengua-castellana" -> "Lengua Castellana y Literatura"
+            "llengua-catalana" -> "Lengua Catalana y Literatura"
+            "llengua-estrangera" -> "Lengua Extranjera"
+            "matematiques" -> "Matemáticas"
+            "biologia-geologia" -> "Biología y Geología"
+            "fisica-quimica" -> "Física y Química"
+            "educacio-plastica" -> "Educación Plástica, Visual y Audiovisual"
+            "musica" -> "Música"
+            "tecnologia-digitalitzacio" -> "Tecnología y Digitalización"
+            "segona-llengua" -> "Segunda Lengua Extranjera"
+            "cultura-classica" -> "Cultura Clásica"
+            "emprenedoria" -> "Emprendimiento"
+            "robotica-programacio" -> "Robótica y Programación"
+            "valors-civics" -> "Educación en Valores Cívicos y Éticos"
+            "cultura-cientifica" -> "Cultura Científica"
+            "filosofia" -> "Filosofía"
+            "matematiques-generals" -> "Matemáticas Generales"
+            "matematiques-socials" -> "Matemáticas Aplicadas a las Ciencias Sociales"
+            "llati" -> "Latín"
+            "dibuix-tecnic" -> "Dibujo Técnico"
+            "tecnologia-enginyeria" -> "Tecnología e Ingeniería"
+            "historia" -> "Historia"
+            "historia-filosofia" -> "Historia de la Filosofía"
+            "biologia" -> "Biología"
+            "fisica" -> "Física"
+            "quimica" -> "Química"
+            "geologia-ambientals" -> "Geología y Ciencias Ambientales"
+            else -> null
+        }
+        else -> null
+    } ?: return if(language=="en" || language=="es") officialNameCa
+        else displayNameFallbackEnglish()
+    val roman=when {
+        officialNameCa.endsWith(" II") -> " II"
+        officialNameCa.endsWith(" I") -> " I"
+        else -> ""
+    }
+    return translated+roman
+}
+
+private fun SubjectOption.displayNameFallbackEnglish():String {
+    return when(id) {
+        "geografia-historia" -> "Social Sciences: Geography and History"
+        "educacio-fisica" -> "Physical Education"
+        "llengua-castellana" -> "Spanish Language and Literature"
+        "llengua-catalana" -> "Catalan Language and Literature"
+        "llengua-estrangera" -> "Foreign Language"
+        "matematiques" -> "Mathematics"
+        "biologia-geologia" -> "Biology and Geology"
+        "fisica-quimica" -> "Physics and Chemistry"
+        "educacio-plastica" -> "Visual and Audiovisual Arts"
+        "musica" -> "Music"
+        "tecnologia-digitalitzacio" -> "Technology and Digitalization"
+        "segona-llengua" -> "Second Foreign Language"
+        "cultura-classica" -> "Classical Culture"
+        "emprenedoria" -> "Entrepreneurship"
+        "robotica-programacio" -> "Robotics and Programming"
+        "valors-civics" -> "Civic and Ethical Values"
+        "cultura-cientifica" -> "Scientific Culture"
+        "filosofia" -> "Philosophy"
+        "matematiques-generals" -> "General Mathematics"
+        "matematiques-socials" -> "Mathematics Applied to Social Sciences"
+        "llati" -> "Latin"
+        "dibuix-tecnic" -> "Technical Drawing"
+        "tecnologia-enginyeria" -> "Technology and Engineering"
+        "historia" -> "History"
+        "historia-filosofia" -> "History of Philosophy"
+        "biologia" -> "Biology"
+        "fisica" -> "Physics"
+        "quimica" -> "Chemistry"
+        "geologia-ambientals" -> "Geology and Environmental Sciences"
+        else -> officialNameCa
+    } + when {
+        officialNameCa.endsWith(" II") -> " II"
+        officialNameCa.endsWith(" I") -> " I"
+        else -> ""
+    }
+}
+
 internal fun catalogueSubjectsFor(course: String): List<SubjectOption> = when (course) {
     "eso1", "eso2", "eso3" -> eso1to3Core + eso1to3SchoolSchedule + eso1to3Optional
     "eso4" -> eso4
