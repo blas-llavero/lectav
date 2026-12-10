@@ -29,6 +29,8 @@ internal object AutomaticRunControl {
     var keepAlive by mutableStateOf(false)
     var currentStage by mutableStateOf("Preparat per generar continguts.")
     var destinationPath by mutableStateOf("Encara no s’ha exportat cap fitxer.")
+    var lastSavedMaterialId by mutableStateOf("")
+    var lastSavedName by mutableStateOf("")
     var lastError by mutableStateOf("")
     fun report(step: String) { currentStage=step }
     fun fail(reason: String) {
