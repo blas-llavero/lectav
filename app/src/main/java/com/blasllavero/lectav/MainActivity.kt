@@ -993,14 +993,13 @@ private fun LectavApp() {
                                         Text(stringResource(R.string.generate_trimester_plan))
                                     }
                                     Text(
-                                        "En mode manual pots revisar l'índex abans de desar-lo.",
+                                        stringResource(R.string.home_manual_explanation),
                                         style=MaterialTheme.typography.bodySmall
                                     )
                                 } else if(saved?.activeRole=="teacher" &&
                                     homeMode=="automatic") {
                                     Text(
-                                        "Mode automàtic: LECTAV crea l'índex, les sessions " +
-                                        "i els PDF sense haver de prémer Genera.",
+                                        stringResource(R.string.home_automatic_explanation),
                                         style=MaterialTheme.typography.bodySmall
                                     )
                                 }
@@ -1375,7 +1374,11 @@ private fun SettingsScreen(
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     OutlinedButton(onClick = onChatGPT, modifier = Modifier.fillMaxWidth()) {
-        Text(stringResource(R.string.settings_chatgpt_account))
+        Text(
+            stringResource(R.string.settings_chatgpt_account) +
+                if(chatGPTStatus.connected) " · " +
+                    stringResource(R.string.settings_chatgpt_connected) else ""
+        )
     }
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
