@@ -763,7 +763,7 @@ private fun LectavApp() {
                             val chosen = subjects.find { it.id == subject }
                             if (chosen != null) {
                                 Text(
-                                    "${chosen.officialNameCa} · ${stringResource(chosen.kind.labelRes)}",
+                                    "${chosen.displayName(context)} · ${stringResource(chosen.kind.labelRes)}",
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 TextButton(onClick = {
