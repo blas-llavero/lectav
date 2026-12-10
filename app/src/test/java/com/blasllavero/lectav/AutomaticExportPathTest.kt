@@ -20,8 +20,9 @@ class AutomaticExportPathTest {
         assertEquals("eso3",path[1])
         assertEquals("Matemàtiques",path[2])
         assertEquals("Trimester_1",path[3])
-        assertTrue(path[4].startsWith("Unit_01_"))
+        assertEquals("UD1",path[4])
         assertEquals("Session_02",path[5])
+        assertEquals("UD2",AutomaticExportFolder.relativePath(course,unit,1,1)[4])
     }
 
     @Test fun maliciousPathSymbolsAreSanitized() {
