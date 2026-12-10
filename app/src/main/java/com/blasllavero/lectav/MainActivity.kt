@@ -208,20 +208,55 @@ private fun LectavApp() {
         screen="viewer"
         scope.launch { fileRepository.update(item.id,opened=true) }
     }
+    var inspectedFolder by remember { mutableStateOf<LocalMaterial?>(null) }
     fun openMaterialFolder(item:LocalMaterial) {
         if(!AutomaticExportFolder.openMaterialFolder(
                 context,item,saved?.savedCourses.orEmpty(),allPlans)) {
-            val course=saved?.savedCourses.orEmpty().firstOrNull {
-                courseKey(it)==item.courseKey
-            }
-            if(course!=null) {
-                selectedCourseId=course.id
-                screen="materials"
-            } else openMaterial(item)
+            // Android blocks external browsing of app-private folders. The
+            // in-app folder view shows exactly this session's saved files.
+            inspectedFolder=item
         }
     }
     val pageScrollState=remember(screen) { ScrollState(0) }
     MaterialTheme {
+        inspectedFolder?.let { source ->
+            val sameFolder=files.filter {
+                it.courseKey==source.courseKey && it.sessionKey==source.sessionKey
+            }.sortedWith(compareBy<LocalMaterial> { it.createdAt }.thenBy { it.name })
+            AlertDialog(
+                onDismissRequest={inspectedFolder=null},
+                title={Text(stringResource(R.string.session_folder_title))},
+                text={
+                    Column(
+                        modifier=Modifier.heightIn(max=450.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement=Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(source.sessionKey,style=MaterialTheme.typography.bodySmall)
+                        sameFolder.forEach { item ->
+                            Column(verticalArrangement=Arrangement.spacedBy(3.dp)) {
+                                Text(item.name,style=MaterialTheme.typography.bodySmall)
+                                MaterialQuickActions(item,
+                                    onOpen={
+                                        inspectedFolder=null
+                                        openMaterial(item)
+                                    },
+                                    onOpenFolder={
+                                        inspectedFolder=null
+                                        openMaterial(item)
+                                    })
+                                HorizontalDivider()
+                            }
+                        }
+                    }
+                },
+                confirmButton={
+                    TextButton(onClick={inspectedFolder=null}) {
+                        Text(stringResource(R.string.library_cancel))
+                    }
+                }
+            )
+        }
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             contentWindowInsets = WindowInsets.safeDrawing,
