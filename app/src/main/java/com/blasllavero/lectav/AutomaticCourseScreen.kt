@@ -459,11 +459,20 @@ internal fun AutomaticCourseScreen(
                                 currentCoroutineContext().ensureActive()
                             }
                             AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
-                            val jobName=task.course.course+" · "+task.topic+" · "+
-                                AutoGenerationConfig.title(task.kind)
-                            progress="Generant "+jobName
+                            val materialLabel=context.getString(when(task.kind) {
+                                "lesson" -> R.string.auto_type_theory
+                                "exercise" -> R.string.auto_type_exercises
+                                "solutions" -> R.string.auto_type_solutions
+                                "transcript" -> R.string.auto_type_transcript
+                                "audio" -> R.string.auto_type_audio
+                                "video" -> R.string.auto_type_avatar
+                                else -> R.string.auto_type_podcast
+                            })
+                            val jobName=task.course.course+" · "+task.topic+" · "+materialLabel
+                            progress=AppLanguageSupport.status(context,
+                                "Generant ","Generating ","Generando ")+jobName
                             val stepPrefix=task.course.course+" · "+task.stem+
-                                " · "+AutoGenerationConfig.title(task.kind)
+                                " · "+materialLabel
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Generant ","Generating ","Generando ")+stepPrefix)
                             AutoGenerationConfig.recordProgress(context,progress)
