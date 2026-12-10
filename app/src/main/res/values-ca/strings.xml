@@ -252,4 +252,11 @@
     <string name="history_no_session">Sense sessió vinculada</string>
     <string name="history_content">Contingut: %1$s</string>
     <string name="auto_material_not_selected">No seleccionat</string>
+    <string name="status_ready">Preparat</string>
+    <string name="status_generating">Generant</string>
+    <string name="status_paused">En pausa</string>
+    <string name="status_stopped">Aturat</string>
+    <string name="status_current">Estat: %1$s · %2$s</string>
+    <string name="status_latest_file">Últim fitxer: %1$s</string>
+    <string name="status_previous_file">Fitxer anterior: %1$s</string>
 </resources>
