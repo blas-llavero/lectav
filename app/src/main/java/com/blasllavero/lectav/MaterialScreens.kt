@@ -12,6 +12,11 @@ import android.widget.VideoView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.platform.LocalConfiguration
+import kotlinx.coroutines.delay
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -193,7 +198,12 @@ internal fun MaterialsScreen(
 }
 
 @Composable
-internal fun MaterialViewer(file: LocalMaterial, plan: CoursePlan? = null, onExported: (String) -> Unit = {}) {
+internal fun MaterialViewer(
+    file: LocalMaterial,
+    plan: CoursePlan? = null,
+    relatedMaterials: List<LocalMaterial> = emptyList(),
+    onExported: (String) -> Unit = {}
+) {
     val context=LocalContext.current
     Text(file.name,style=MaterialTheme.typography.titleMedium)
     Text(MaterialLocation.source(context, file), style=MaterialTheme.typography.bodySmall)
@@ -213,6 +223,16 @@ internal fun MaterialViewer(file: LocalMaterial, plan: CoursePlan? = null, onExp
     if(file.type=="audio" || file.type=="podcast") {
         AudioMaterialPlayer(file)
     } else if(file.type=="video") {
+        val theory=relatedMaterials.lastOrNull {
+            it.sessionKey==file.sessionKey && it.courseKey==file.courseKey &&
+                it.type=="lesson"
+        }
+        val transcript=relatedMaterials.lastOrNull {
+            it.sessionKey==file.sessionKey && it.courseKey==file.courseKey &&
+                it.type=="transcript"
+        }
+        AvatarLessonPlayback(file,theory,transcript)
+    } else if(file.type=="not-used") {
         var failed by remember(file.id){mutableStateOf(false)}
         val video=remember(file.id){
             VideoView(context).apply {
@@ -286,6 +306,154 @@ internal fun MaterialViewer(file: LocalMaterial, plan: CoursePlan? = null, onExp
                 modifier=Modifier.fillMaxWidth())
             PageNavigation()
         }
+    }
+}
+
+
+/** A live lesson view on tablets. Page and subtitle synchronization use a
+ * proportional estimate until timestamps per PDF paragraph are available.
+ * The original PDF is not altered and can still be navigated manually. */
+@Composable
+private fun AvatarLessonPlayback(
+    avatar:LocalMaterial,
+    theory:LocalMaterial?,
+    transcript:LocalMaterial?
+) {
+    val context=LocalContext.current
+    val landscape=LocalConfiguration.current.screenWidthDp>=700
+    var playbackMs by remember(avatar.id) { mutableIntStateOf(0) }
+    var durationMs by remember(avatar.id) { mutableIntStateOf(0) }
+    var playing by remember(avatar.id) { mutableStateOf(false) }
+    var autoFollow by remember(avatar.id) { mutableStateOf(true) }
+    var script by remember(avatar.id) { mutableStateOf("") }
+    var totalPages by remember(theory?.id) { mutableIntStateOf(0) }
+    var manualPage by remember(theory?.id) { mutableIntStateOf(0) }
+    var image by remember(theory?.id) { mutableStateOf<Bitmap?>(null) }
+    var failure by remember(avatar.id) { mutableStateOf(false) }
+
+    LaunchedEffect(avatar.id,transcript?.id,theory?.id) {
+        script=transcript?.let { LocalPdfSource.readForMaterial(context,it) }
+            ?: theory?.let { LocalPdfSource.readForMaterial(context,it) }
+            ?: ""
+    }
+    val lines=remember(script) {
+        script.replace(Regex("""[#*_`]+"""),"")
+            .split(Regex("""(?<=[.!?])\\s+|\\n+"""))
+            .map { it.trim() }.filter { it.length>3 }.chunked(2)
+            .map { it.joinToString(" ").take(300) }
+    }
+    val fraction=if(durationMs>0) playbackMs.toFloat()/durationMs else 0f
+    val captionIndex=(fraction*lines.size).toInt().coerceIn(0,(lines.size-1).coerceAtLeast(0))
+    val targetPage=if(totalPages>0)
+        (fraction*totalPages).toInt().coerceIn(0,totalPages-1) else 0
+    val actualPage=if(autoFollow) targetPage else manualPage
+
+    LaunchedEffect(theory?.uri,actualPage) {
+        val source=theory ?: return@LaunchedEffect
+        val result=runCatching {
+            withContext(Dispatchers.IO) {
+                val fd=context.contentResolver.openFileDescriptor(Uri.parse(source.uri),"r")
+                    ?: error("PDF unavailable")
+                fd.use { descriptor ->
+                    PdfRenderer(descriptor).use { renderer ->
+                        val index=actualPage.coerceIn(0,(renderer.pageCount-1).coerceAtLeast(0))
+                        renderer.openPage(index).use { page ->
+                            val width=650
+                            val height=(width.toFloat()*page.height/page.width.coerceAtLeast(1))
+                                .toInt().coerceIn(100,1600)
+                            val bitmap=Bitmap.createBitmap(width,height,Bitmap.Config.ARGB_8888)
+                            bitmap.eraseColor(android.graphics.Color.WHITE)
+                            page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                            bitmap to renderer.pageCount
+                        }
+                    }
+                }
+            }
+        }
+        result.onSuccess { (bitmap,count) ->
+            image=bitmap;totalPages=count
+        }.onFailure { image=null }
+    }
+
+    val video=remember(avatar.id) {
+        VideoView(context).apply {
+            setMediaController(MediaController(context))
+            setOnErrorListener { _,_,_ -> failure=true;true }
+            setOnPreparedListener {
+                durationMs=duration.coerceAtLeast(0)
+                playing=true
+                start()
+            }
+        }
+    }
+    DisposableEffect(video,avatar.uri) {
+        video.setVideoURI(Uri.parse(avatar.uri))
+        onDispose { video.stopPlayback() }
+    }
+    LaunchedEffect(video) {
+        while(true) {
+            playbackMs=video.currentPosition.coerceAtLeast(0)
+            playing=video.isPlaying
+            delay(550)
+        }
+    }
+
+    @Composable fun MoviePane(modifier:Modifier=Modifier) {
+        Column(modifier=modifier,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            AndroidView(factory={video},modifier=Modifier.fillMaxWidth().height(270.dp))
+            if(failure) Text(stringResource(R.string.material_open_error),
+                color=MaterialTheme.colorScheme.error)
+            Text(
+                if(lines.isEmpty()) stringResource(R.string.avatar_subtitles_unavailable)
+                else lines[captionIndex],
+                modifier=Modifier.fillMaxWidth(),
+                textAlign=TextAlign.Center,
+                style=MaterialTheme.typography.bodyMedium
+            )
+            Text(stringResource(R.string.avatar_caption_estimated),
+                style=MaterialTheme.typography.bodySmall)
+            LinearProgressIndicator(
+                progress={fraction.coerceIn(0f,1f)},modifier=Modifier.fillMaxWidth()
+            )
+        }
+    }
+    @Composable fun DocumentPane(modifier:Modifier=Modifier) {
+        Column(modifier=modifier,verticalArrangement=Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.avatar_theory_document),
+                style=MaterialTheme.typography.titleMedium)
+            if(theory==null) Text(stringResource(R.string.avatar_theory_missing))
+            else {
+                Row(verticalAlignment=Alignment.CenterVertically) {
+                    Checkbox(checked=autoFollow,onCheckedChange={
+                        autoFollow=it
+                        if(!it) manualPage=targetPage
+                    })
+                    Text(stringResource(R.string.avatar_follow_document))
+                }
+                if(image!=null) Image(
+                    bitmap=image!!.asImageBitmap(),
+                    contentDescription=stringResource(R.string.avatar_theory_document),
+                    modifier=Modifier.fillMaxWidth()
+                ) else CircularProgressIndicator()
+                Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(enabled=actualPage>0,onClick={
+                        autoFollow=false;manualPage=actualPage-1
+                    }) { Text(stringResource(R.string.material_prev)) }
+                    Text(stringResource(R.string.material_page_count,
+                        actualPage+1,totalPages.coerceAtLeast(1)))
+                    OutlinedButton(enabled=actualPage<totalPages-1,onClick={
+                        autoFollow=false;manualPage=actualPage+1
+                    }) { Text(stringResource(R.string.material_next)) }
+                }
+            }
+        }
+    }
+    if(landscape) Row(horizontalArrangement=Arrangement.spacedBy(14.dp)) {
+        MoviePane(Modifier.weight(1f))
+        DocumentPane(Modifier.weight(1f))
+    } else Column(verticalArrangement=Arrangement.spacedBy(12.dp)) {
+        MoviePane()
+        DocumentPane()
     }
 }
 
