@@ -223,6 +223,8 @@ internal object AutomaticExportFolder {
         if(!last.startsWith("content://"))return false
         if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q &&
             last.startsWith("content://media/")) {
+            // A newly selected folder takes priority over an old public export.
+            if(selectedTree(ctx)!=null)return false
             if(prefs(ctx).getString("saved_"+item.id,"")!=
                 "public|"+last) return false
             return runCatching {
