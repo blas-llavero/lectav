@@ -145,14 +145,19 @@ internal fun AutomaticCourseScreen(
                 .take(countNeeded-current.size)
             for(voice in toInstall) {
                 currentCoroutineContext().ensureActive()
-                AutomaticRunControl.report("Preparant veu local: "+voice.label)
+                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                    "Preparant veu local: ","Preparing local voice: ",
+                    "Preparando voz local: ")+voice.label)
                 EmbeddedSpeech.install(context,voice.id)
                 voiceRevision++
             }
             check(EmbeddedSpeech.installedForLanguage(context).size>=countNeeded) {
                 "Falten models de veu instal·lats."
             }
-            AutomaticRunControl.report("Veus locals preparades per a àudio i multimèdia.")
+            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                "Veus locals preparades per a àudio i multimèdia.",
+                "Local voices ready for audio and multimedia.",
+                "Voces locales listas para audio y multimedia."))
         } catch(e: CancellationException) {
             throw e
         } catch(e: Exception) {
@@ -226,20 +231,28 @@ internal fun AutomaticCourseScreen(
             }
             currentCoroutineContext().ensureActive()
             if(AutomaticRunControl.stoppedByUser) return@LaunchedEffect
-            progress="Generant índex: ${course.course} · ${course.subject} · trimestre $term"
+            progress=AppLanguageSupport.status(context,"Generant índex: ",
+                "Generating index: ","Generando índice: ")+
+                "${course.course} · ${course.subject} · "+
+                AppLanguageSupport.status(context,"trimestre ","term ","trimestre ")+term
             AutomaticRunControl.report(progress)
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
                 context,course,term,models,usageGuard)
-            AutomaticRunControl.report("Desant índex PDF: "+
+            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                "Desant índex PDF: ","Saving index PDF: ","Guardando índice PDF: ")+
                 course.course+" · "+course.subject+" · T$term")
             AutomaticExportFolder.exportTrimesterIndex(
                 context,course,term,proposed)
-            AutomaticRunControl.report("Desant sessions del trimestre: "+
+            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                "Desant sessions del trimestre: ","Saving term sessions: ",
+                "Guardando sesiones del trimestre: ")+
                 course.course+" · "+course.subject+" · T$term")
             planningRepository.saveTrimesterProposal(
                 course,term,proposed,reviewed=false)
-            AutomaticRunControl.report("Índex i sessions desats: "+
+            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                "Índex i sessions desats: ","Index and sessions saved: ",
+                "Índice y sesiones guardados: ")+
                 course.course+" · "+course.subject+" · T$term")
             syllabusReady=true
         } catch(e: CancellationException) {
@@ -415,7 +428,9 @@ internal fun AutomaticCourseScreen(
                                 currentCoroutineContext().ensureActive()
                             }
                             progress=context.getString(R.string.auto_exporting_existing,item.name)
-                            AutomaticRunControl.report("Exportant material pendent: "+item.name)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Exportant material pendent: ","Exporting pending material: ",
+                                "Exportando material pendiente: ")+item.name)
                             AutoGenerationConfig.recordProgress(context,progress)
                             val linkedPlan=plans.firstOrNull { it.courseKey==item.courseKey }
                             val parts=item.sessionKey.split('|')
@@ -430,7 +445,9 @@ internal fun AutomaticCourseScreen(
                                 AutoGenerationConfig.recordProgress(context,progress)
                                 continue
                             }
-                            AutomaticRunControl.report("Verificant exportació: "+item.name)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Verificant exportació: ","Verifying export: ",
+                                "Verificando exportación: ")+item.name)
                             AutomaticExportFolder.exportIndexed(context,library,item,courses,plans)
                             completed++
                             exportRevision++
@@ -447,7 +464,8 @@ internal fun AutomaticCourseScreen(
                             progress="Generant "+jobName
                             val stepPrefix=task.course.course+" · "+task.stem+
                                 " · "+AutoGenerationConfig.title(task.kind)
-                            AutomaticRunControl.report("Generant "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Generant ","Generating ","Generando ")+stepPrefix)
                             AutoGenerationConfig.recordProgress(context,progress)
                             val existing=library.files.first().firstOrNull {
                                 it.courseKey==courseKey(task.course) &&
@@ -465,7 +483,9 @@ internal fun AutomaticCourseScreen(
                                 continue
                             }
                             if(task.kind=="podcast") {
-                                AutomaticRunControl.report("Preparant podcast: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Preparant podcast: ","Preparing podcast: ",
+                                    "Preparando pódcast: ")+stepPrefix)
                                 val source=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="lesson"
@@ -475,7 +495,9 @@ internal fun AutomaticCourseScreen(
                                 val dialogue=SessionSpeech.dialogueDraft(theory.take(6000))
                                 val voices=EmbeddedSpeech.installedForLanguage(context)
                                 if(voices.size<2) error("El podcast necessita dues veus en l'idioma configurat.")
-                                AutomaticRunControl.report("Sintetitzant podcast: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Sintetitzant podcast: ","Synthesizing podcast: ",
+                                    "Sintetizando pódcast: ")+stepPrefix)
                                 val uri=try {
                                     EmbeddedSpeech.synthesizeDialogue(
                                         context,dialogue,voices[0].id,voices[1].id)
@@ -502,20 +524,25 @@ internal fun AutomaticCourseScreen(
                                     AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
-                                AutomaticRunControl.report("Desat: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
                             }
                             if(task.kind=="video") {
-                                AutomaticRunControl.report("Preparant avatar: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Preparant avatar: ","Preparing avatar: ",
+                                    "Preparando avatar: ")+stepPrefix)
                                 val audio=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId && it.type=="audio"
                                 } ?: error("Cal generar primer l'àudio WAV de "+jobName)
                                 val filename=MaterialFileNames.forSessionStem(
                                     task.stem,"video")
-                                AutomaticRunControl.report("Generant MP4: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Generant MP4: ","Generating MP4: ",
+                                    "Generando MP4: ")+stepPrefix)
                                 val uri=try {
                                     AvatarVideoRenderer.render(context,audio.uri)
                                 } catch(e: CancellationException) {
@@ -542,13 +569,16 @@ internal fun AutomaticCourseScreen(
                                     AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
-                                AutomaticRunControl.report("Desat: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
                             }
                             if(task.kind=="audio") {
-                                AutomaticRunControl.report("Preparant àudio: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Preparant àudio: ","Preparing audio: ",
+                                    "Preparando audio: ")+stepPrefix)
                                 val source=library.files.first().lastOrNull {
                                     it.courseKey==courseKey(task.course) &&
                                     it.sessionKey==task.sessionId &&
@@ -567,7 +597,9 @@ internal fun AutomaticCourseScreen(
                                     .firstOrNull { it.id==preferred }
                                     ?: EmbeddedSpeech.installedForLanguage(context).firstOrNull()
                                     ?: error("No hi ha cap veu instal·lada per a l'idioma seleccionat.")
-                                AutomaticRunControl.report("Sintetitzant WAV: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Sintetitzant WAV: ","Synthesizing WAV: ",
+                                    "Sintetizando WAV: ")+stepPrefix)
                                 val uri=EmbeddedSpeech.synthesize(context,text,voice.id)
                                 val filename=MaterialFileNames.forSessionStem(
                                     task.stem,"audio").removeSuffix(".mp3")+".wav"
@@ -583,7 +615,8 @@ internal fun AutomaticCourseScreen(
                                     AutoGenerationConfig.title(task.kind)+": "+stepPrefix)
                                 AutomaticExportFolder.exportIndexed(context,library,generated,
                                     courses,plans)
-                                AutomaticRunControl.report("Desat: "+stepPrefix)
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
                                 continue
@@ -634,7 +667,9 @@ internal fun AutomaticCourseScreen(
                                     "No afirmis que el document està validat. "+
                                     "\n\nMATERIAL PREVI:\n"+reviewedSource.take(12000))
                             } else null
-                            AutomaticRunControl.report("Consultant ChatGPT: "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Consultant ChatGPT: ","Calling ChatGPT: ",
+                                "Consultando ChatGPT: ")+stepPrefix)
                             val generatedText=ChatGPTInference.generate(
                                 selected,
                                 DraftRequest(task.course.course,subject,task.topic,
@@ -645,10 +680,14 @@ internal fun AutomaticCourseScreen(
                                 "El material generat és massa curt per crear-ne el PDF."
                             }
                             val filename=MaterialFileNames.forSessionStem(task.stem,task.kind)
-                            AutomaticRunControl.report("Convertint a PDF: "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Convertint a PDF: ","Converting to PDF: ",
+                                "Convirtiendo a PDF: ")+stepPrefix)
                             val uri=TypesetPdfExporter.save(context,
                                 filename.removeSuffix(".pdf"),generatedText)
-                            AutomaticRunControl.report("Registrant PDF a la biblioteca: "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Registrant PDF a la biblioteca: ","Indexing PDF in library: ",
+                                "Registrando PDF en biblioteca: ")+stepPrefix)
                             check(library.add(task.course,uri.toString(),filename,
                                 task.kind,"generated",task.sessionId)) {
                                 "No s'ha pogut indexar "+jobName+
@@ -658,15 +697,22 @@ internal fun AutomaticCourseScreen(
                                 it.courseKey==courseKey(task.course) &&
                                 it.sessionKey==task.sessionId && it.type==task.kind
                             } ?: error("S'ha creat el PDF però no apareix a la biblioteca.")
-                            AutomaticRunControl.report("Exportant PDF a la carpeta: "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "Exportant PDF a la carpeta: ","Exporting PDF to folder: ",
+                                "Exportando PDF a carpeta: ")+stepPrefix)
                             AutomaticExportFolder.exportIndexed(context,library,generated,
                                 courses,plans)
-                            AutomaticRunControl.report("PDF desat i verificat: "+stepPrefix)
+                            AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                "PDF desat i verificat: ","PDF saved and verified: ",
+                                "PDF guardado y verificado: ")+stepPrefix)
                             exportRevision++
                             completed++
                         }
                         val moreBatches=tasks.size>queued.size
-                        AutomaticRunControl.report("Bloc acabat. Comprovant següent sessió o trimestre.")
+                        AutomaticRunControl.report(AppLanguageSupport.status(context,
+                            "Bloc acabat. Comprovant següent sessió o trimestre.",
+                            "Batch finished. Checking next session or term.",
+                            "Lote terminado. Comprobando siguiente sesión o trimestre."))
                         progress=if(moreBatches)
                             "Bloc completat. Continuen automàticament els materials pendents."
                         else "Cua de materials completada. Documents i multimèdia disponibles."
