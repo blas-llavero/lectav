@@ -212,4 +212,6 @@
     <string name="usage_explanation">LECTAV does not impose a local limit on generation attempts. You may create documents while your ChatGPT account has available access. Your plan\'s real usage limits still apply.</string>
     <string name="usage_credits">If you enabled paid credits or automatic purchases in ChatGPT, requests may incur charges. LECTAV cannot see your remaining balance or enable payments without your consent. Review your usage and limits in your ChatGPT settings.</string>
     <string name="usage_open">Open ChatGPT to review usage and credits</string>
+    <string name="process_ready">Ready to generate content.</string>
+    <string name="no_files_exported">No files exported yet.</string>
 </resources>
