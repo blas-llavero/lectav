@@ -267,6 +267,9 @@ private fun LectavApp() {
                 Text("Procés: "+AutomaticRunControl.currentStage,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
+                Text("Carpeta de desament: "+AutomaticRunControl.destinationPath,
+                    modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
+                    style=MaterialTheme.typography.bodySmall)
                 if(AutomaticRunControl.lastError.isNotBlank()) Text(
                     AutomaticRunControl.lastError,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
