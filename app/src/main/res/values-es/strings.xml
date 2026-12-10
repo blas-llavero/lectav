@@ -212,4 +212,6 @@
     <string name="usage_explanation">LECTAV no impone un límite local de intentos de generación. Puedes crear documentos mientras tu cuenta ChatGPT tenga acceso disponible. Siguen aplicándose los límites reales del plan.</string>
     <string name="usage_credits">Si has activado créditos de pago o compras automáticas en ChatGPT, las peticiones pueden generar costes. LECTAV no puede consultar tu saldo restante ni activar pagos sin tu consentimiento. Revisa el uso y los límites en la configuración de ChatGPT.</string>
     <string name="usage_open">Abrir ChatGPT para revisar uso y créditos</string>
+    <string name="process_ready">Preparado para generar contenido.</string>
+    <string name="no_files_exported">Todavía no se ha exportado ningún archivo.</string>
 </resources>
