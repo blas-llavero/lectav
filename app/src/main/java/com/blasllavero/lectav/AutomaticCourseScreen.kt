@@ -679,8 +679,7 @@ internal fun AutomaticCourseScreen(
                     } catch(e: CancellationException) {
                         progress=context.getString(R.string.auto_cancelled)
                     } catch(e: Exception) {
-                        AutomaticRunControl.fail(
-                            e.localizedMessage ?: context.getString(R.string.auto_unknown_error))
+                        AutomaticRunControl.fail(e)
                         progress=context.getString(R.string.auto_stopped,
                             e.localizedMessage ?: context.getString(R.string.auto_unknown_error))
                     } finally {
