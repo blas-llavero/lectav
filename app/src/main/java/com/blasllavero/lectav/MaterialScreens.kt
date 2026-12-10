@@ -12,8 +12,6 @@ import android.widget.VideoView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.platform.LocalConfiguration
 import kotlinx.coroutines.delay
@@ -323,7 +321,6 @@ private fun AvatarLessonPlayback(
     val landscape=LocalConfiguration.current.screenWidthDp>=700
     var playbackMs by remember(avatar.id) { mutableIntStateOf(0) }
     var durationMs by remember(avatar.id) { mutableIntStateOf(0) }
-    var playing by remember(avatar.id) { mutableStateOf(false) }
     var autoFollow by remember(avatar.id) { mutableStateOf(true) }
     var script by remember(avatar.id) { mutableStateOf("") }
     var totalPages by remember(theory?.id) { mutableIntStateOf(0) }
@@ -338,7 +335,7 @@ private fun AvatarLessonPlayback(
     }
     val lines=remember(script) {
         script.replace(Regex("""[#*_`]+"""),"")
-            .split(Regex("""(?<=[.!?])\\s+|\\n+"""))
+            .split(Regex("""(?<=[.!?])\s+|\n+"""))
             .map { it.trim() }.filter { it.length>3 }.chunked(2)
             .map { it.joinToString(" ").take(300) }
     }
@@ -381,7 +378,6 @@ private fun AvatarLessonPlayback(
             setOnErrorListener { _,_,_ -> failure=true;true }
             setOnPreparedListener {
                 durationMs=duration.coerceAtLeast(0)
-                playing=true
                 start()
             }
         }
@@ -393,7 +389,6 @@ private fun AvatarLessonPlayback(
     LaunchedEffect(video) {
         while(true) {
             playbackMs=video.currentPosition.coerceAtLeast(0)
-            playing=video.isPlaying
             delay(550)
         }
     }
