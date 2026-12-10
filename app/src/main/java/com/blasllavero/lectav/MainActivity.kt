@@ -70,6 +70,17 @@ class MainActivity : AppCompatActivity() {
     }
 }
 
+@Composable
+private fun ButtonTextActive(label:String) {
+    Surface(color=MaterialTheme.colorScheme.primary,
+        shape=RoundedCornerShape(8.dp)) {
+        Text(label,
+            modifier=Modifier.padding(horizontal=10.dp,vertical=6.dp),
+            color=MaterialTheme.colorScheme.onPrimary,
+            style=MaterialTheme.typography.labelLarge)
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LectavApp() {
@@ -186,6 +197,29 @@ private fun LectavApp() {
 
     // Each destination starts at its top instead of retaining the scroll
     // position of the previous (often long) page.
+    // Persisted library remains the source of truth across pause, stop,
+    // navigation and process recreation.
+    val recentFiles=files.asSequence().filter { it.origin=="generated" }
+        .sortedWith(compareByDescending<LocalMaterial> { it.createdAt }
+            .thenByDescending { it.id }).take(2).toList()
+    fun openMaterial(item:LocalMaterial) {
+        selectedFileId=item.id
+        viewerBackScreen=screen
+        screen="viewer"
+        scope.launch { fileRepository.update(item.id,opened=true) }
+    }
+    fun openMaterialFolder(item:LocalMaterial) {
+        if(!AutomaticExportFolder.openMaterialFolder(
+                context,item,saved?.savedCourses.orEmpty(),allPlans)) {
+            val course=saved?.savedCourses.orEmpty().firstOrNull {
+                courseKey(it)==item.courseKey
+            }
+            if(course!=null) {
+                selectedCourseId=course.id
+                screen="materials"
+            } else openMaterial(item)
+        }
+    }
     val pageScrollState=remember(screen) { ScrollState(0) }
     MaterialTheme {
         Scaffold(
@@ -270,24 +304,45 @@ private fun LectavApp() {
                                     screen="automatic"
                             }
                         }
-                    }) { Text("▶ Play") }
+                    }, enabled=!(AutomaticRunControl.running && !AutomaticRunControl.paused) &&
+                            !AutomaticRunControl.planning) {
+                        if(AutomaticRunControl.keepAlive && !AutomaticRunControl.paused &&
+                            !AutomaticRunControl.stoppedByUser)
+                            ButtonTextActive("▶ Play")
+                        else Text("▶ Play")
+                    }
                     TextButton(
                         enabled=(AutomaticRunControl.running ||
                             AutomaticRunControl.planning) &&
                             !AutomaticRunControl.paused,
                         onClick={AutomaticRunControl.pause()}
-                    ) { Text(stringResource(R.string.pause_action)) }
+                    ) {
+                        if(AutomaticRunControl.paused)
+                            ButtonTextActive(stringResource(R.string.pause_action))
+                        else Text(stringResource(R.string.pause_action))
+                    }
                     TextButton(
                         enabled=AutomaticRunControl.running ||
                             AutomaticRunControl.planning,
                         onClick={AutomaticRunControl.stop()}
-                    ) { Text(stringResource(R.string.stop_action)) }
+                    ) {
+                        if(AutomaticRunControl.stoppedByUser)
+                            ButtonTextActive(stringResource(R.string.stop_action))
+                        else Text(stringResource(R.string.stop_action))
+                    }
                 }
                 }
-                Text(stringResource(R.string.label_process,
-                    if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
-                        stringResource(R.string.process_ready)
-                    else AutomaticRunControl.currentStage),
+                val operation=if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
+                    stringResource(R.string.process_ready)
+                    else AutomaticRunControl.currentStage
+                val runStatus=when {
+                    AutomaticRunControl.stoppedByUser -> stringResource(R.string.status_stopped)
+                    AutomaticRunControl.paused -> stringResource(R.string.status_paused)
+                    AutomaticRunControl.running || AutomaticRunControl.planning ->
+                        stringResource(R.string.status_generating)
+                    else -> stringResource(R.string.status_ready)
+                }
+                Text(stringResource(R.string.status_current,runStatus,operation),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
                 Text(stringResource(R.string.label_saved_folder,
@@ -296,13 +351,21 @@ private fun LectavApp() {
                     else AutomaticRunControl.destinationPath),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
-                if(AutomaticRunControl.lastSavedMaterialId.isNotBlank() &&
-                    files.any { it.id==AutomaticRunControl.lastSavedMaterialId }) {
-                    TextButton(onClick={
-                        selectedFileId=AutomaticRunControl.lastSavedMaterialId
-                        viewerBackScreen=screen
-                        screen="viewer"
-                    }) { Text(stringResource(R.string.open_latest_file,AutomaticRunControl.lastSavedName)) }
+                recentFiles.forEachIndexed { index,item ->
+                    Row(
+                        modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),
+                        verticalAlignment=Alignment.CenterVertically,
+                        horizontalArrangement=Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(stringResource(
+                            if(index==0) R.string.status_latest_file
+                            else R.string.status_previous_file,item.name),
+                            style=MaterialTheme.typography.bodySmall,
+                            modifier=Modifier.weight(1f),maxLines=2)
+                        MaterialQuickActions(item,
+                            onOpen={openMaterial(item)},
+                            onOpenFolder={openMaterialFolder(item)})
+                    }
                 }
                 if(AutomaticRunControl.lastError.isNotBlank()) Text(
                     AutomaticRunControl.lastError,
