@@ -37,16 +37,41 @@ internal fun ModelChoice(
     allowInherit: Boolean = false
 ) {
     var expanded by remember { mutableStateOf(false) }
+    val language = AppLanguageSupport.languageCode(LocalContext.current)
+    val inheritedLabel = when(language) {
+        "ca" -> "Hereta el model global"
+        "es" -> "Heredar el modelo global"
+        "fr" -> "Hériter du modèle global"
+        "pt" -> "Herdar o modelo global"
+        "de" -> "Globales Modell übernehmen"
+        "ar" -> "استخدام النموذج العام"
+        "hi" -> "वैश्विक मॉडल अपनाएँ"
+        "zh" -> "继承全局模型"
+        "ja" -> "グローバルモデルを継承"
+        else -> "Inherit global model"
+    }
+    val selectLabel = when(language) {
+        "ca" -> "Selecciona el model"
+        "es" -> "Seleccionar modelo"
+        "fr" -> "Sélectionner un modèle"
+        "pt" -> "Selecionar modelo"
+        "de" -> "Modell auswählen"
+        "ar" -> "اختر النموذج"
+        "hi" -> "मॉडल चुनें"
+        "zh" -> "选择模型"
+        "ja" -> "モデルを選択"
+        else -> "Select model"
+    }
     Text(label,style=MaterialTheme.typography.bodySmall)
     Box(modifier=Modifier.fillMaxWidth()) {
         OutlinedButton(modifier=Modifier.fillMaxWidth(),enabled=enabled,
             onClick={expanded=true}) {
             Text(models.firstOrNull { it.slug==value }?.name ?:
-                if(allowInherit) "Hereta el model global" else "Selecciona el model")
+                if(allowInherit) inheritedLabel else selectLabel)
         }
         DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}) {
             if(allowInherit) DropdownMenuItem(
-                text={Text("Hereta el model global")},
+                text={Text(inheritedLabel)},
                 onClick={onSelect("");expanded=false}
             )
             models.forEach { item ->
