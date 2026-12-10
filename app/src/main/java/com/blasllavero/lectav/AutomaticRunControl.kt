@@ -32,6 +32,9 @@ internal object AutomaticRunControl {
     var lastSavedMaterialId by mutableStateOf("")
     var lastSavedName by mutableStateOf("")
     var lastError by mutableStateOf("")
+    // Shared progress remains visible across all screens, including Home.
+    var completedInRun by mutableStateOf(0)
+    var totalInRun by mutableStateOf(0)
     fun report(step: String) { currentStage=step }
     fun fail(reason: String) {
         lastError="Error durant: $currentStage. Detall: $reason"
