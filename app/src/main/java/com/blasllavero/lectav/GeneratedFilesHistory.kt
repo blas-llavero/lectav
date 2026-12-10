@@ -25,7 +25,9 @@ import java.util.Locale
 internal fun GeneratedFilesHistory(
     files: List<LocalMaterial>,
     courses: List<SavedCourse>,
-    plans: List<CoursePlan>
+    plans: List<CoursePlan>,
+    onOpen:(LocalMaterial)->Unit,
+    onOpenFolder:(LocalMaterial)->Unit
 ) {
     val generated = files.asSequence()
         .filter { it.origin == "generated" }
@@ -90,6 +92,9 @@ internal fun GeneratedFilesHistory(
                     else -> R.string.auto_type_podcast
                 })),
                     style=MaterialTheme.typography.bodySmall)
+                MaterialQuickActions(file,
+                    onOpen={onOpen(file)},
+                    onOpenFolder={onOpenFolder(file)})
             }
         }
     }
