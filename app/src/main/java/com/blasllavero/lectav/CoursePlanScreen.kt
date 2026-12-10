@@ -40,6 +40,11 @@ internal fun CoursePlanScreen(
     val scope = rememberCoroutineScope()
     var generatingAvatarKey by remember { mutableStateOf("") }
     var avatarError by remember { mutableStateOf("") }
+    var openFolderLabel by remember { mutableStateOf("") }
+    var folderFiles by remember { mutableStateOf(emptyList<LocalMaterial>()) }
+    var folderRelative by remember { mutableStateOf(emptyList<String>()) }
+    var folderError by remember { mutableStateOf("") }
+
     var pendingVideoKey by remember { mutableStateOf("") }
     var pendingVideoName by remember { mutableStateOf("") }
     var pendingAudioKey by remember { mutableStateOf("") }
@@ -88,6 +93,36 @@ internal fun CoursePlanScreen(
         }
         pendingAudioKey = ""
         pendingAudioName = ""
+    }
+    if(openFolderLabel.isNotBlank()) {
+        AlertDialog(
+            onDismissRequest={openFolderLabel=""},
+            title={Text(openFolderLabel)},
+            text={
+                Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                    Text("Carpeta: "+AutomaticExportFolder.displayFolder(
+                        context,folderRelative),style=MaterialTheme.typography.bodySmall)
+                    if(folderError.isNotBlank()) Text(folderError,
+                        color=MaterialTheme.colorScheme.error)
+                    if(folderFiles.isEmpty()) Text("Encara no hi ha materials desats.")
+                    folderFiles.forEach { material ->
+                        TextButton(onClick={
+                            openFolderLabel=""
+                            onOpenMaterial(material.id)
+                        }) { Text("Obre · "+material.name) }
+                    }
+                    TextButton(onClick={
+                        if(!AutomaticExportFolder.openExportFolder(context,folderRelative))
+                            folderError="La carpeta interna no es pot obrir amb " +
+                                "l'explorador d'Android. Obre els fitxers de la llista " +
+                                "anterior o selecciona una carpeta pública a Configuració."
+                    }) { Text("Obre carpeta a Android") }
+                }
+            },
+            confirmButton={TextButton(onClick={openFolderLabel=""}) {
+                Text("Tanca")
+            }}
+        )
     }
     val currentModelVersion = modelVersion
     if(currentModelVersion == -1) Text("Model anterior")
@@ -159,8 +194,19 @@ internal fun CoursePlanScreen(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("Unitat ${unitIndex + 1} · ${unit.title}",
+                    Text("UD${plan.topics.indexOfFirst { it.id==unit.id }+1} · ${unit.title}",
                         style = MaterialTheme.typography.titleSmall)
+                    TextButton(onClick={
+                        val globalIndex=plan.topics.indexOfFirst { it.id==unit.id }
+                        val relative=AutomaticExportFolder.relativePath(
+                            course,unit,globalIndex,1).dropLast(1)
+                        folderRelative=relative
+                        folderFiles=files.filter { file ->
+                            file.sessionKey.startsWith("$term|${unit.id}|")
+                        }
+                        folderError=""
+                        openFolderLabel="Carpeta UD${globalIndex+1}"
+                    }) { Text("Obre carpeta de la unitat") }
                     if (course.role == "teacher") {
                         OutlinedTextField(
                             value = titleEdit,
@@ -199,6 +245,13 @@ internal fun CoursePlanScreen(
                                 val attached=files.filter {
                                     it.sessionKey == sessionId
                                 }
+                                TextButton(onClick={
+                                    folderRelative=AutomaticExportFolder.relativePath(
+                                        course,unit,unitNumber-1,number)
+                                    folderFiles=attached
+                                    folderError=""
+                                    openFolderLabel="Carpeta UD$unitNumber · Sessió $sessionNumber"
+                                }) { Text("Obre carpeta de la sessió") }
                                 Text(
                                     "Materials: " + listOf(
                                         "Teoria ${attached.count { it.type=="lesson" }}",
@@ -247,6 +300,20 @@ internal fun CoursePlanScreen(
                                         if(latest!=null) {
                                             Button(onClick={onOpenMaterial(latest.id)}) {
                                                 Text("Obre")
+                                            }
+                                            if(type in setOf("audio","podcast","video")) {
+                                                OutlinedButton(onClick={
+                                                    val intent=Intent(Intent.ACTION_VIEW).apply {
+                                                        setDataAndType(Uri.parse(latest.uri),
+                                                            materialMime(latest.type,latest.name))
+                                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                                    }
+                                                    try { context.startActivity(intent) }
+                                                    catch (_:android.content.ActivityNotFoundException) {
+                                                        avatarError="No hi ha cap reproductor compatible. " +
+                                                            "Utilitza Obre per reproduir el fitxer."
+                                                    }
+                                                }) { Text("Reprodueix") }
                                             }
                                         }
                                         if(course.role=="teacher" && !automaticMode) {
