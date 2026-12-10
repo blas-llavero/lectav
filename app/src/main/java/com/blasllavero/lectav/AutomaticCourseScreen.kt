@@ -823,6 +823,7 @@ internal fun AutomaticCourseScreen(
                 val status=when {
                     generated && exported -> context.getString(R.string.auto_generated_exported)
                     generated -> context.getString(R.string.auto_generated_pending_export)
+                    kind !in selectedKinds -> context.getString(R.string.auto_material_not_selected)
                     kind=="podcast" && !podcastAvailable -> context.getString(R.string.auto_install_voice)
                     kind=="audio" && !voiceAvailable ->
                         context.getString(R.string.auto_install_voice)
