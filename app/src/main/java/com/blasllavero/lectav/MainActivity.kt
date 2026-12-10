@@ -497,7 +497,7 @@ private fun LectavApp() {
                         if (selected == null) Text("Curs no disponible")
                         else {
                             val subjectName = catalogueSubjectsFor(selected.course)
-                                .firstOrNull { it.id == selected.subject }?.officialNameCa
+                                .firstOrNull { it.id == selected.subject }?.displayName(context)
                                 ?: selected.subject
                             val levelName = coursesFor(selected.pathway)
                                 .firstOrNull { it.id == selected.course }
@@ -541,7 +541,7 @@ private fun LectavApp() {
                             Text("Curs no disponible")
                         } else {
                             val title = catalogueSubjectsFor(selected.course)
-                                .firstOrNull { it.id == selected.subject }?.officialNameCa
+                                .firstOrNull { it.id == selected.subject }?.displayName(context)
                                 ?: selected.subject
                             val level = coursesFor(selected.pathway)
                                 .firstOrNull { it.id == selected.course }
@@ -572,7 +572,7 @@ private fun LectavApp() {
                         val chosen = state.savedCourses.firstOrNull { it.id == selectedCourseId }
                         if (chosen != null) {
                             val title = catalogueSubjectsFor(chosen.course)
-                                .firstOrNull { it.id == chosen.subject }?.officialNameCa
+                                .firstOrNull { it.id == chosen.subject }?.displayName(context)
                                 ?: chosen.subject
                             val level = coursesFor(chosen.pathway)
                                 .firstOrNull { it.id == chosen.course }
@@ -928,14 +928,14 @@ private fun SubjectDropdown(
                 enabled = enabled,
                 onClick = { expanded = true }
             ) {
-                Text(selected?.officialNameCa ?: stringResource(R.string.please_select))
+                Text(selected?.displayName(androidx.compose.ui.platform.LocalContext.current) ?: stringResource(R.string.please_select))
             }
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 choices.forEach { item ->
                     DropdownMenuItem(
                         text = {
                             Column {
-                                Text(item.officialNameCa)
+                                Text(item.displayName(androidx.compose.ui.platform.LocalContext.current))
                                 Text(
                                     stringResource(item.kind.labelRes),
                                     style = MaterialTheme.typography.labelSmall
@@ -1006,7 +1006,7 @@ private fun SavedCoursesScreen(
         )
         entries.forEach { entry ->
             val title = catalogueSubjectsFor(entry.course)
-                .firstOrNull { it.id == entry.subject }?.officialNameCa
+                .firstOrNull { it.id == entry.subject }?.displayName(androidx.compose.ui.platform.LocalContext.current)
                 ?: entry.subject
             val level = coursesFor(entry.pathway)
                 .firstOrNull { it.id == entry.course }?.let { stringResource(it.label) }
@@ -1322,7 +1322,7 @@ private fun SettingsScreen(
     val c = coursesFor(settings.pathway).firstOrNull { it.id == settings.course }
         ?.let { stringResource(it.label) } ?: stringResource(R.string.please_select)
     val s = catalogueSubjectsFor(settings.course).firstOrNull { it.id == settings.subject }
-        ?.officialNameCa ?: stringResource(R.string.please_select)
+        ?.displayName(androidx.compose.ui.platform.LocalContext.current) ?: stringResource(R.string.please_select)
     Text("${stringResource(R.string.select_pathway)}: $p")
     Text("${stringResource(R.string.select_course)}: $c")
     Text("${stringResource(R.string.select_subject)}: $s")
