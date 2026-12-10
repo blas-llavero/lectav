@@ -64,7 +64,7 @@ internal fun GeneratedFilesHistory(
         } else null
         val subject=course?.let { c ->
             catalogueSubjectsFor(c.course).firstOrNull { it.id==c.subject }
-                ?.officialNameCa ?: c.subject
+                ?.displayName(androidx.compose.ui.platform.LocalContext.current) ?: c.subject
         } ?: file.courseKey.substringAfterLast('|',stringResource(R.string.history_unknown_subject))
         val level=course?.course ?: file.courseKey.split('|').getOrNull(2)
             ?: stringResource(R.string.history_unknown_course)
