@@ -277,10 +277,10 @@ private fun LectavApp() {
                         }
                     }
                 )
-                // The complete navigation/transport row is part of Scaffold's
-                // topBar: it stays fixed while screen content scrolls.
+                // The menu scrolls within its own area; transport controls
+                // keep their reserved space on the far right of the header.
                 Row(
-                    modifier=Modifier.fillMaxWidth().padding(horizontal=4.dp),
+                    modifier=Modifier.fillMaxWidth().padding(start=8.dp, end=0.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
                     Row(
@@ -302,8 +302,11 @@ private fun LectavApp() {
                             screen="settings"
                         }) { Text(stringResource(R.string.settings)) }
                     }
+                // Visible separation prevents long translated menu labels
+                // from appearing underneath Play, Pause and Stop.
+                Spacer(modifier=Modifier.width(20.dp))
                 Row(
-                    modifier=Modifier.padding(end=8.dp),
+                    modifier=Modifier.padding(end=0.dp),
                     horizontalArrangement=Arrangement.spacedBy(2.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
