@@ -66,8 +66,10 @@ internal object AutomaticExportFolder {
         return if(tree==null)
             File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
                 relative.joinToString("/")
-        else "Carpeta seleccionada d'Android ("+tree.lastPathSegment.orEmpty()+
-            ") / "+relative.joinToString("/")
+        else AppLanguageSupport.status(ctx,
+            "Carpeta seleccionada d'Android (","Selected Android folder (",
+            "Carpeta seleccionada de Android (")+
+            tree.lastPathSegment.orEmpty()+") / "+relative.joinToString("/")
     }
 
     /** Opens the chosen external folder in Android's document picker.
