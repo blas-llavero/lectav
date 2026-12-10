@@ -962,7 +962,9 @@ private fun LectavApp() {
                                 onConnect={
                                     authReturnScreen="automatic"
                                     screen="chatgpt"
-                                }
+                                },
+                                onOpenMaterial={ openMaterial(it) },
+                                onOpenMaterialFolder={ openMaterialFolder(it) }
                             )
                             }
                         }
