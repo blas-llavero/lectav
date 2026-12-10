@@ -25,7 +25,8 @@ internal fun courseKey(course: SavedCourse) =
     "ES-CT|"+course.pathway+"|"+course.course+"|"+course.subject
 
 internal class MaterialLibrary(context: Context) {
-    private val store = context.applicationContext.lectavFiles
+    private val appContext = context.applicationContext
+    private val store = appContext.lectavFiles
     private val key = stringPreferencesKey("files_json")
     private fun decode(json: String): List<LocalMaterial> = runCatching {
         val arr = JSONArray(json)
@@ -157,9 +158,29 @@ internal class MaterialLibrary(context: Context) {
     }
 
     suspend fun recordExport(id: String, destination: String) {
-        require(destination.startsWith("content://"))
+        // User-selected folders return content:// URIs, whereas our verified
+        // private automatic_exports directory returns file:// URIs.
+        // Never allow arbitrary schemes or locations in an export record.
+        val uri = android.net.Uri.parse(destination)
+        require(uri.scheme == "content" || uri.scheme == "file") {
+            "L'adreça del material exportat ha de ser content:// o file://."
+        }
+        if (uri.scheme == "file") {
+            val root = java.io.File(appContext.filesDir, "automatic_exports")
+                .canonicalFile.toPath()
+            val path = java.io.File(
+                uri.path ?: error("No s'ha indicat la ruta del fitxer exportat.")
+            ).canonicalFile.toPath()
+            require(path.startsWith(root) && java.nio.file.Files.isRegularFile(path)) {
+                "El fitxer exportat no pertany a la carpeta interna segura de LECTAV."
+            }
+        }
         store.edit { p ->
-            p[key] = encode(decode(p[key] ?: "[]").map { item ->
+            val items = decode(p[key] ?: "[]")
+            check(items.any { it.id == id }) {
+                "No existeix el material que s'intenta marcar com a exportat."
+            }
+            p[key] = encode(items.map { item ->
                 if (item.id == id) item.copy(lastExportUri = destination) else item
             })
         }
