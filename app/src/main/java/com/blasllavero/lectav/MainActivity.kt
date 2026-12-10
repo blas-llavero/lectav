@@ -160,6 +160,16 @@ private fun LectavApp() {
     val subject = saved?.subject ?: ""
     val courses = coursesFor(pathway)
     val subjects = catalogueSubjectsFor(course)
+    // Dismiss only the obsolete missing-course warning once all three selectors
+    // are valid. Errors about login, authorization or generation remain visible.
+    LaunchedEffect(saved?.activeRole,pathway,course,subject) {
+        if(playError==context.getString(R.string.play_select_course) &&
+            saved?.activeRole=="teacher" && pathway.isNotBlank() &&
+            course.isNotBlank() && subject.isNotBlank() &&
+            catalogueSubjectsFor(course).any { it.id==subject }) {
+            playError=""
+        }
+    }
     var homeFolderRevision by remember { mutableIntStateOf(0) }
     var homeFolderError by remember { mutableStateOf("") }
     val homeFolderPicker=rememberLauncherForActivityResult(
