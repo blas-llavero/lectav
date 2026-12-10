@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -31,20 +32,19 @@ internal fun GeneratedFilesHistory(
         .sortedWith(compareBy<LocalMaterial> { it.createdAt }.thenBy { it.name })
         .toList()
     HorizontalDivider()
-    Text("Fitxers generats", style = MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.history_heading), style = MaterialTheme.typography.titleMedium)
     Text(
-        "Aquest historial s'actualitza després de desar cada material. " +
-            "Els fitxers més recents apareixen a la part inferior.",
+        stringResource(R.string.history_explanation),
         style = MaterialTheme.typography.bodySmall
     )
     if(generated.isEmpty()) {
-        Text("Encara no s'ha generat cap fitxer.")
+        Text(stringResource(R.string.history_empty))
         return
     }
-    Text(generated.size.toString() + " fitxers generats i conservats a la biblioteca.",
+    Text(stringResource(R.string.history_count,generated.size),
         style=MaterialTheme.typography.labelMedium)
     if(generated.size > 80) {
-        Text("Es mostren els últims 80. La biblioteca conserva la resta.",
+        Text(stringResource(R.string.history_limit),
             style=MaterialTheme.typography.bodySmall)
     }
     val last=generated.takeLast(80)
@@ -65,22 +65,30 @@ internal fun GeneratedFilesHistory(
         val subject=course?.let { c ->
             catalogueSubjectsFor(c.course).firstOrNull { it.id==c.subject }
                 ?.officialNameCa ?: c.subject
-        } ?: file.courseKey.substringAfterLast('|',"Assignatura desconeguda")
+        } ?: file.courseKey.substringAfterLast('|',stringResource(R.string.history_unknown_subject))
         val level=course?.course ?: file.courseKey.split('|').getOrNull(2)
-            ?: "Curs no identificat"
+            ?: stringResource(R.string.history_unknown_course)
         val date=if(file.createdAt>0L)
             formatter.format(Date(file.createdAt))
-        else "Data no registrada (versió anterior)"
+        else stringResource(R.string.history_unknown_date)
         Card(modifier=Modifier.fillMaxWidth()) {
             Column(modifier=Modifier.padding(12.dp),
                 verticalArrangement=Arrangement.spacedBy(4.dp)) {
                 Text(file.name, style=MaterialTheme.typography.titleSmall)
                 Text(date, style=MaterialTheme.typography.bodySmall)
-                Text("Curs: "+level+" · Assignatura: "+subject,
+                Text(stringResource(R.string.history_course_subject,level,subject),
                     style=MaterialTheme.typography.bodySmall)
-                Text("Tema: "+(topic ?: "Sense sessió vinculada"),
+                Text(stringResource(R.string.history_topic,topic ?: stringResource(R.string.history_no_session)),
                     style=MaterialTheme.typography.bodySmall)
-                Text("Contingut: "+AutoGenerationConfig.title(file.type),
+                Text(stringResource(R.string.history_content,stringResource(when(file.type){
+                    "lesson" -> R.string.auto_type_theory
+                    "exercise" -> R.string.auto_type_exercises
+                    "solutions" -> R.string.auto_type_solutions
+                    "transcript" -> R.string.auto_type_transcript
+                    "audio" -> R.string.auto_type_audio
+                    "video" -> R.string.auto_type_avatar
+                    else -> R.string.auto_type_podcast
+                })),
                     style=MaterialTheme.typography.bodySmall)
             }
         }
