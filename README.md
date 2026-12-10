@@ -1,3 +1,11 @@
+## Subject labels and faithful avatar narration
+
+The Catalonia curriculum catalogue retains the legally published Catalan subject names and stable IDs as source data. The selection menu, saved-course labels, and materials history display translated subject names based on LECTAV's chosen language or the Android device language (English and Spanish available; unsupported translations fall back to English). Changing the display language does not alter saved course IDs or the source titles.
+
+For a new automatically generated lesson, **the session theory is the authoritative narration source**. Audio is synthesized directly from its saved text; the independently generated transcript must not override the lesson text. The avatar video reuses that audio, and the lesson viewer prioritizes the same theory for subtitles. Two-voice podcast drafts preserve source paragraph order and do not add scripted introductions or invented examples. Existing videos and WAV recordings are not rewritten retroactively.
+
+Subtitle and PDF synchronization is still **approximate** because the encoder does not yet provide word-level or section-level timestamps. The next step is a timeline tied to exact theory paragraphs, with a persistent mapping to PDF page coordinates.
+
 ## Language-safe narration and avatar lessons
 
 LECTAV chooses narration voices from the language selected in **Settings → App language**, falling back to the Android device language. The on-device voice catalogue currently includes two Catalan voices, two Spanish voices, and two English voices (Piper models distributed by the sherpa-onnx project). The application never silently narrates English text with a Catalan or Spanish voice. Unsupported languages require a compatible local voice model before audio, podcast, or avatar generation; an explicit error is shown instead. Downloaded models are installed on demand. The mathematical narration normalizer has Catalan, English, and Spanish speech variants; other languages require further validated rules.
