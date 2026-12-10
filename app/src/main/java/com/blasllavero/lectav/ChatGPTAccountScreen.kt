@@ -45,7 +45,9 @@ internal fun ChatGPTAccountScreen(
     } else {
         Text(
             stringResource(R.string.account_identity,
-                status.email.ifBlank { stringResource(R.string.account_identity_verified) }),
+                if(status.email.isBlank())
+                    stringResource(R.string.account_identity_verified)
+                else status.email),
             style = MaterialTheme.typography.titleMedium
         )
         Text(
