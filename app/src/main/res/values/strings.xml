@@ -239,4 +239,16 @@
     <string name="auto_retry_voice">Retry voice installation</string>
     <string name="auto_invalid_models">Available models must be selected for all requested content types before starting.</string>
     <string name="auto_background_warning">Generation continues while LECTAV is active. Android may pause or stop it in the background; you can resume later. Background execution is not guaranteed.</string>
+    <string name="history_heading">Generated files</string>
+    <string name="history_explanation">This history updates after each material is saved. The newest files appear at the bottom.</string>
+    <string name="history_empty">No files have been generated yet.</string>
+    <string name="history_count">%1$d generated files saved in the library.</string>
+    <string name="history_limit">Showing the most recent 80. The library keeps the rest.</string>
+    <string name="history_unknown_subject">Unknown subject</string>
+    <string name="history_unknown_course">Unknown course</string>
+    <string name="history_unknown_date">Date unavailable (older version)</string>
+    <string name="history_course_subject">Course: %1$s · Subject: %2$s</string>
+    <string name="history_topic">Topic: %1$s</string>
+    <string name="history_no_session">No linked session</string>
+    <string name="history_content">Content: %1$s</string>
 </resources>
