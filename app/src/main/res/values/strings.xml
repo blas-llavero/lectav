@@ -214,4 +214,11 @@
     <string name="usage_open">Open ChatGPT to review usage and credits</string>
     <string name="process_ready">Ready to generate content.</string>
     <string name="no_files_exported">No files exported yet.</string>
+    <string name="auth_connected">ChatGPT connected. You can use the models available to your account.</string>
+    <string name="auth_connected_pending">Account connected, but generation with your plan is not yet authorized.</string>
+    <string name="auth_open_browser">Open the browser and authorize LECTAV.</string>
+    <string name="auth_connection_failed">Connection could not be completed. Check your browser, internet connection and permissions.</string>
+    <string name="auth_disconnecting">Disconnecting…</string>
+    <string name="auth_disconnected">Local session closed.</string>
+    <string name="auth_disconnected_warning">Local session closed, but remote revocation was not confirmed. Review LECTAV access in your ChatGPT settings.</string>
 </resources>
