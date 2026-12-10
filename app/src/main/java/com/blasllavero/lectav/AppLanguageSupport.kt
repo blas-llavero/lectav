@@ -35,4 +35,12 @@ internal object AppLanguageSupport {
 
     fun contentLanguage(context: Context): String =
         supported.getValue(languageCode(context))
+
+    /** Fast-path for runtime status messages that include dynamic task names. */
+    fun status(context: Context, catalan: String, english: String,
+        spanish: String = english): String = when(languageCode(context)) {
+        "ca" -> catalan
+        "es" -> spanish
+        else -> english
+    }
 }
