@@ -170,14 +170,55 @@ internal object AutomaticExportFolder {
     private fun termIndexFile(language:String,term:Int):String =
         indexLabel(language)+"_"+termLabel(language)+"_"+term+".pdf"
 
-    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
-        language:String="ca"):List<String> {
-        require(index>=0 && n in 1..unit.sessions)
-        val pathway=when(course.pathway) {
-            "eso"->"ESO";"batx"->"Batxillerat"
-            else->safeSegment(course.pathway)
+    private fun pathwayName(pathway:String,language:String):String =
+        when(pathway) {
+            "eso" -> "ESO"
+            "batx" -> when(language) {
+                "ca" -> "Batxillerat"
+                "es" -> "Bachillerato"
+                "fr" -> "Baccalaureat"
+                "pt" -> "Bacharelado"
+                "de" -> "Abitur"
+                "ar" -> "البكالوريا"
+                "hi" -> "स्नातक_पूर्व"
+                "zh" -> "高中"
+                "ja" -> "高校"
+                else -> "Baccalaureate"
+            }
+            else -> safeSegment(pathway)
         }
-        return listOf(pathway,safeSegment(course.course),safeSegment(course.subject),
+
+    private fun courseName(course:SavedCourse,language:String):String {
+        val number=course.course.lastOrNull()?.digitToIntOrNull()
+        return if(number!=null && course.course.startsWith("eso"))
+            when(language) {
+                "ca" -> "${number}n_ESO"
+                "es" -> "${number}_ESO"
+                else -> "ESO_${number}"
+            }
+        else if(number!=null && course.course.startsWith("batx"))
+            when(language) {
+                "ca" -> "${number}r_Batxillerat"
+                "es" -> "${number}_Bachillerato"
+                else -> "Baccalaureate_${number}"
+            }
+        else safeSegment(course.course)
+    }
+
+    private fun subjectName(ctx:Context?,course:SavedCourse):String {
+        val catalogue=ctx?.let { context ->
+            catalogueSubjectsFor(course.course).firstOrNull {
+                it.id==course.subject || it.officialNameCa==course.subject
+            }?.displayName(context)
+        }
+        return safeSegment(catalogue ?: course.subject)
+    }
+
+    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
+        language:String="ca",ctx:Context?=null):List<String> {
+        require(index>=0 && n in 1..unit.sessions)
+        return listOf(pathwayName(course.pathway,language),
+            courseName(course,language),subjectName(ctx,course),
             termLabel(language)+"_"+unit.trimester,
             "UD"+(index+1),
             sessionLabel(language)+"_"+n.toString().padStart(2,'0'))
@@ -233,7 +274,7 @@ internal object AutomaticExportFolder {
         if(index<0) return false
         val session=parts[2].toIntOrNull() ?: return false
         if(session !in 1..plan.topics[index].sessions) return false
-        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session,AppLanguageSupport.languageCode(ctx)))
+        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session,AppLanguageSupport.languageCode(ctx),ctx))
     }
 
     private fun ensureFolder(parent:DocumentFile,name:String):DocumentFile {
@@ -308,7 +349,7 @@ internal object AutomaticExportFolder {
         unitIndex:Int,session:Int):Uri {
         val root=File(ctx.filesDir,"automatic_exports").canonicalFile
         var dir=root
-        for(segment in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx))) {
+        for(segment in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx)) {
             coroutineContext.ensureActive()
             dir=File(dir,segment)
             require(dir.isDirectory || dir.mkdirs()) { "Cannot create internal export folder." }
@@ -397,19 +438,15 @@ internal object AutomaticExportFolder {
         val source=TypesetPdfExporter.save(ctx,
             "Index_${course.course}_T$term",markdown)
         AutomaticRunControl.destinationPath=displayFolder(ctx,listOf(
-            if(course.pathway=="eso")"ESO" else if(course.pathway=="batx")
-                "Batxillerat" else safeSegment(course.pathway),
-            safeSegment(course.course),safeSegment(course.subject),
+            pathwayName(course.pathway,AppLanguageSupport.languageCode(ctx)),
+            courseName(course,AppLanguageSupport.languageCode(ctx)),subjectName(ctx,course),
             termLabel(AppLanguageSupport.languageCode(ctx))+"_"+term
         ))
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
             val path=listOf(
-                when(course.pathway) {
-                    "eso"->"ESO"; "batx"->"Batxillerat"
-                    else -> safeSegment(course.pathway)
-                },
-                safeSegment(course.course),safeSegment(course.subject),
+                pathwayName(course.pathway,AppLanguageSupport.languageCode(ctx)),
+                courseName(course,AppLanguageSupport.languageCode(ctx)),subjectName(ctx,course),
                 termLabel(AppLanguageSupport.languageCode(ctx))+"_"+term
             )
             val tree=selectedTree(ctx)
@@ -494,7 +531,7 @@ internal object AutomaticExportFolder {
             it.id==fields[1] && it.trimester==term
         }
         require(index>=0 && n!=null) { "Saved session not found for this material." }
-        val relative=relativePath(course,plan.topics[index],index,n,AppLanguageSupport.languageCode(ctx))
+        val relative=relativePath(course,plan.topics[index],index,n,AppLanguageSupport.languageCode(ctx),ctx)
         AutomaticRunControl.destinationPath=displayFolder(ctx,relative)
         val destination=export(ctx,library,item,course,plan.topics[index],index,n)
         AutomaticRunControl.destinationPath=if(destination.scheme=="file")
@@ -521,7 +558,7 @@ internal object AutomaticExportFolder {
                 }
                 val safeName=safeSegment(name.substringBeforeLast('.',name))+"."+ext
                 val result=publishDownload(ctx,Uri.parse(material.uri),
-                    relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx)),safeName,
+                    relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx),safeName,
                     materialMime(material.type,name))
                 library.recordExport(material.id,result.toString())
                 check(prefs(ctx).edit().putString("saved_"+material.id,
@@ -536,7 +573,7 @@ internal object AutomaticExportFolder {
             require(dir.isDirectory && dir.canWrite()) {
                 "The export folder cannot be written to; select it again."
             }
-            for(name in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx))) {
+            for(name in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),ctx)) {
                 coroutineContext.ensureActive()
                 dir=ensureFolder(dir,name)
             }
