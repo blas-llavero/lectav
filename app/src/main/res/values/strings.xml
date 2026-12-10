@@ -260,4 +260,5 @@
     <string name="status_latest_file">Latest file: %1$s</string>
     <string name="status_previous_file">Previous file: %1$s</string>
     <string name="session_folder_title">Session folder files</string>
+    <string name="viewer_hide">Hide</string>
 </resources>
