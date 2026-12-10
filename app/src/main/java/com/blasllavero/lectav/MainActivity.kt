@@ -149,6 +149,21 @@ private fun LectavApp() {
     val subject = saved?.subject ?: ""
     val courses = coursesFor(pathway)
     val subjects = catalogueSubjectsFor(course)
+    var homeFolderRevision by remember { mutableIntStateOf(0) }
+    var homeFolderError by remember { mutableStateOf("") }
+    val homeFolderPicker=rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if(uri!=null) runCatching {
+            AutomaticExportFolder.saveTree(context,uri)
+        }.onSuccess {
+            homeFolderRevision++
+            homeFolderError=""
+        }.onFailure {
+            homeFolderError=it.localizedMessage
+                ?: context.getString(R.string.settings_folder_error)
+        }
+    }
     // The automatic switch only starts work after the three selectors are valid.
     // Save the selected course before opening its queue. No click on Start needed.
     LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole,
@@ -726,6 +741,27 @@ private fun LectavApp() {
                             enabled = subjects.isNotEmpty(),
                             onChoose = { value -> scope.launch { repository.chooseSubject(value) } }
                         )
+                        // Same persisted SAF directory as the picker in Settings.
+                        val selectedHomeFolder=AutomaticExportFolder.selectedTree(context)
+                        if(homeFolderRevision == -1) Text("")
+                        Text(stringResource(R.string.settings_folder_heading),
+                            style=MaterialTheme.typography.labelLarge)
+                        Text(selectedHomeFolder?.let {
+                            stringResource(R.string.settings_folder_selected,
+                                it.lastPathSegment.orEmpty())
+                        } ?: stringResource(R.string.settings_folder_private),
+                            style=MaterialTheme.typography.bodySmall)
+                        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(onClick={homeFolderPicker.launch(null)}) {
+                                Text(stringResource(R.string.settings_folder_select))
+                            }
+                            if(selectedHomeFolder!=null) OutlinedButton(onClick={
+                                AutomaticExportFolder.clear(context)
+                                homeFolderRevision++
+                            }) { Text(stringResource(R.string.settings_folder_default)) }
+                        }
+                        if(homeFolderError.isNotBlank()) Text(homeFolderError,
+                            color=MaterialTheme.colorScheme.error)
                         if (pathway.isNotBlank() && course.isNotBlank() && subject.isNotBlank()) {
                             val alreadySaved = saved?.savedCourses?.any { entry ->
                                 entry.role == saved?.activeRole &&
