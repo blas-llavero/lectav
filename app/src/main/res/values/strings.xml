@@ -221,4 +221,9 @@
     <string name="auth_disconnecting">Disconnecting…</string>
     <string name="auth_disconnected">Local session closed.</string>
     <string name="auth_disconnected_warning">Local session closed, but remote revocation was not confirmed. Review LECTAV access in your ChatGPT settings.</string>
+    <string name="avatar_subtitles_unavailable">Subtitles are unavailable for this recording.</string>
+    <string name="avatar_caption_estimated">Subtitle and PDF positions are approximate until precise narration timestamps are available.</string>
+    <string name="avatar_theory_document">Theory document</string>
+    <string name="avatar_theory_missing">The session\'s theory PDF has not been generated yet.</string>
+    <string name="avatar_follow_document">Follow the avatar through the document</string>
 </resources>
