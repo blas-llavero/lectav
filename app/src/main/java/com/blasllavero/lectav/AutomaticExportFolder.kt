@@ -238,6 +238,11 @@ internal object AutomaticExportFolder {
         }
         val source=TypesetPdfExporter.save(ctx,
             "Index_${course.course}_T$term",markdown)
+        AutomaticRunControl.destinationPath=displayFolder(ctx,listOf(
+            if(course.pathway=="eso")"ESO" else if(course.pathway=="batx")
+                "Batxillerat" else safeSegment(course.pathway),
+            safeSegment(course.course),safeSegment(course.subject),"Trimester_$term"
+        ))
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
             val path=listOf(
@@ -326,7 +331,13 @@ internal object AutomaticExportFolder {
             it.id==fields[1] && it.trimester==term
         }
         require(index>=0 && n!=null) { "Saved session not found for this material." }
-        return export(ctx,library,item,course,plan.topics[index],index,n)
+        val relative=relativePath(course,plan.topics[index],index,n)
+        AutomaticRunControl.destinationPath=displayFolder(ctx,relative)
+        val destination=export(ctx,library,item,course,plan.topics[index],index,n)
+        AutomaticRunControl.destinationPath=if(destination.scheme=="file")
+            File(destination.path.orEmpty()).parent.orEmpty()
+        else displayFolder(ctx,relative)
+        return destination
     }
 
     /**
