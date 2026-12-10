@@ -56,9 +56,38 @@ internal object AutomaticExportFolder {
         }
         return listOf(pathway,safeSegment(course.course),safeSegment(course.subject),
             "Trimester_"+unit.trimester,
-            "Unit_"+(index+1).toString().padStart(2,'0')+"_"+
-                safeSegment(unit.id).take(28),
+            "UD"+(index+1),
             "Session_"+n.toString().padStart(2,'0'))
+    }
+
+    /** A human-readable folder path; private app storage is not visible to file explorers. */
+    fun displayFolder(ctx:Context,relative:List<String>):String {
+        val tree=selectedTree(ctx)
+        return if(tree==null)
+            File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
+                relative.joinToString("/")
+        else "Carpeta seleccionada d'Android ("+tree.lastPathSegment.orEmpty()+
+            ") / "+relative.joinToString("/")
+    }
+
+    /** Opens the chosen external folder in Android's document picker.
+     * Private folders cannot be opened externally: use the in-app material list. */
+    fun openExportFolder(ctx:Context,relative:List<String>):Boolean {
+        val tree=selectedTree(ctx) ?: return false
+        var folder=DocumentFile.fromTreeUri(ctx,tree) ?: return false
+        for(segment in relative) {
+            folder=folder.findFile(segment)?.takeIf { it.isDirectory } ?: return false
+        }
+        val intent=Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+            putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI,folder.uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        return try {
+            ctx.startActivity(intent)
+            true
+        } catch (_:android.content.ActivityNotFoundException) {
+            false
+        }
     }
 
     private fun ensureFolder(parent:DocumentFile,name:String):DocumentFile {
