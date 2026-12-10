@@ -239,4 +239,16 @@
     <string name="auto_retry_voice">Reintentar instalación de voces</string>
     <string name="auto_invalid_models">Debes seleccionar modelos disponibles para los contenidos solicitados antes de empezar.</string>
     <string name="auto_background_warning">La generación continúa mientras LECTAV esté activa. Android puede suspenderla en segundo plano y podrás reanudarla después. No se garantiza la ejecución en segundo plano.</string>
+    <string name="history_heading">Archivos generados</string>
+    <string name="history_explanation">Este historial se actualiza al guardar cada material. Los archivos más recientes aparecen abajo.</string>
+    <string name="history_empty">Todavía no se ha generado ningún archivo.</string>
+    <string name="history_count">%1$d archivos generados y conservados en la biblioteca.</string>
+    <string name="history_limit">Se muestran los últimos 80. La biblioteca conserva el resto.</string>
+    <string name="history_unknown_subject">Asignatura desconocida</string>
+    <string name="history_unknown_course">Curso sin identificar</string>
+    <string name="history_unknown_date">Fecha no registrada (versión anterior)</string>
+    <string name="history_course_subject">Curso: %1$s · Asignatura: %2$s</string>
+    <string name="history_topic">Tema: %1$s</string>
+    <string name="history_no_session">Sin sesión vinculada</string>
+    <string name="history_content">Contenido: %1$s</string>
 </resources>
