@@ -269,10 +269,16 @@ private fun LectavApp() {
                     ) { Text(stringResource(R.string.stop_action)) }
                 }
                 }
-                Text(stringResource(R.string.label_process,AutomaticRunControl.currentStage),
+                Text(stringResource(R.string.label_process,
+                    if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
+                        stringResource(R.string.process_ready)
+                    else AutomaticRunControl.currentStage),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.label_saved_folder,AutomaticRunControl.destinationPath),
+                Text(stringResource(R.string.label_saved_folder,
+                    if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
+                        stringResource(R.string.no_files_exported)
+                    else AutomaticRunControl.destinationPath),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
                 if(AutomaticRunControl.lastSavedMaterialId.isNotBlank() &&
@@ -1250,7 +1256,16 @@ private fun SettingsScreen(
                                 }, enabled = models.isNotEmpty(),
                                 onSelect = { AutoGenerationConfig.setGlobalModel(context, it); revision++ })
                         } else {
-                            ModelChoice(AutoGenerationConfig.title(kind), models,
+                            ModelChoice(stringResource(when(kind) {
+                                "lesson" -> R.string.auto_type_theory
+                                "exercise" -> R.string.auto_type_exercises
+                                "solutions" -> R.string.auto_type_solutions
+                                "transcript" -> R.string.auto_type_transcript
+                                "audio" -> R.string.auto_type_audio
+                                "video" -> R.string.auto_type_avatar
+                                "podcast" -> R.string.auto_type_podcast
+                                else -> R.string.global_chatgpt_model
+                            }), models,
                                 AutoGenerationConfig.kindModel(context, kind),
                                 enabled = models.isNotEmpty(), allowInherit = true,
                                 onSelect = { AutoGenerationConfig.setKindModel(context, kind, it); revision++ })
