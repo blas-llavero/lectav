@@ -319,37 +319,33 @@ internal fun AutomaticCourseScreen(
         }
     }
 
-    Text("Mode automàtic",style=MaterialTheme.typography.titleLarge)
+    Text(stringResource(R.string.auto_mode_heading),style=MaterialTheme.typography.titleLarge)
     OutlinedButton(
         onClick=onSettings,
         enabled=!active && !exporting,
         modifier=Modifier.fillMaxWidth()
     ) { Text(stringResource(R.string.settings)) }
-    Text("Els materials es desen automàticament a l'emmagatzematge intern de LECTAV, sense seleccionar cap carpeta.",style=MaterialTheme.typography.bodySmall)
-    Text("Cua de cursos i sessions desats: Teoria → Exercicis → Solucions → " +
-        "Transcripció → Àudio WAV (si has descarregat una veu local). " +
-        "Els fitxers s'associen a la sessió sense passos intermedis.")
+    Text(stringResource(R.string.auto_storage_description),style=MaterialTheme.typography.bodySmall)
+    Text(stringResource(R.string.auto_queue_description))
     Text(if(voiceAvailable)
-        "Veus disponibles: "+installedVoices.joinToString { it.label }
-        else "LECTAV instal·larà automàticament les veus necessàries per als " +
-            "materials multimèdia seleccionats. Cal connexió per descarregar-les.",
+        stringResource(R.string.auto_available_voices,installedVoices.joinToString { it.label })
+        else stringResource(R.string.auto_install_voices_explanation),
         style=MaterialTheme.typography.bodySmall)
     if(!connected || !inferenceAllowed) {
-        Text("Connecta i autoritza ChatGPT.",color=MaterialTheme.colorScheme.error)
-        OutlinedButton(onClick=onConnect) { Text("Configura ChatGPT") }
+        Text(stringResource(R.string.auto_connect_chatgpt),color=MaterialTheme.colorScheme.error)
+        OutlinedButton(onClick=onConnect) { Text(stringResource(R.string.auto_configure_chatgpt)) }
     }
     if(loading || !startupModelReady) LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
     if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error)
     if(syllabusError.isNotBlank()) Text(syllabusError,color=MaterialTheme.colorScheme.error)
     if(refresh == -1) Text("Model actualitzat")
-    Text("Materials pendents (PDF, WAV i MP4): "+tasks.size,style=MaterialTheme.typography.titleMedium)
-    Text("LECTAV selecciona el model disponible per defecte, sense configuració addicional.")
-    if(voicePreparing) Text("Preparant les veus locals seleccionades. " +
-        "La generació multimèdia continuarà quan estiguin instal·lades.",
+    Text(stringResource(R.string.auto_pending_materials,tasks.size),style=MaterialTheme.typography.titleMedium)
+    Text(stringResource(R.string.auto_model_auto_select))
+    if(voicePreparing) Text(stringResource(R.string.auto_preparing_voices),
         style=MaterialTheme.typography.bodySmall)
     if(voiceError.isNotBlank()) {
         Text(voiceError,color=MaterialTheme.colorScheme.error)
-        OutlinedButton(onClick={voiceAttempt++}) { Text("Reintenta instal·lar les veus") }
+        OutlinedButton(onClick={voiceAttempt++}) { Text(stringResource(R.string.auto_retry_voice)) }
     }
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
     if(!authorized) Row(
@@ -710,8 +706,7 @@ internal fun AutomaticCourseScreen(
         if(canGenerate && !active && !autoStarted &&
             !AutomaticRunControl.stoppedByUser) startQueue()
     }
-    if(invalid) Text("Cal seleccionar models disponibles per a tots els tipus " +
-        "de contingut abans d'iniciar la cua.",color=MaterialTheme.colorScheme.error)
+    if(invalid) Text(stringResource(R.string.auto_invalid_models),color=MaterialTheme.colorScheme.error)
     if(progress.isNotBlank()) Text(stringResource(R.string.auto_status,progress))
     if(active) {
         LinearProgressIndicator(
@@ -735,9 +730,7 @@ internal fun AutomaticCourseScreen(
             enabled=canGenerate,
             onClick=startQueue) { Text(stringResource(R.string.auto_start_continue)) }
     }
-    Text("La cua s'executa mentre aquesta pantalla roman oberta. " +
-        "Si tanques l'app o Android la suspèn, reprèn manualment la cua; " +
-        "no es garanteix l'execució en segon pla.",
+    Text(stringResource(R.string.auto_background_warning),
         style=MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     Text(stringResource(R.string.auto_checklist_title),style=MaterialTheme.typography.titleMedium)
@@ -780,7 +773,15 @@ internal fun AutomaticCourseScreen(
                         context.getString(R.string.auto_install_voice)
                     else -> context.getString(R.string.auto_pending)
                 }
-                Text(AutoGenerationConfig.title(kind)+": "+status,
+                Text(stringResource(when(kind) {
+                    "lesson" -> R.string.auto_type_theory
+                    "exercise" -> R.string.auto_type_exercises
+                    "solutions" -> R.string.auto_type_solutions
+                    "transcript" -> R.string.auto_type_transcript
+                    "audio" -> R.string.auto_type_audio
+                    "video" -> R.string.auto_type_avatar
+                    else -> R.string.auto_type_podcast
+                })+": "+status,
                     style=MaterialTheme.typography.bodySmall,
                     color=if(generated && exported) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurface)
