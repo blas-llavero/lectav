@@ -208,4 +208,8 @@
     <string name="play_select_course">Selecciona primer l’itinerari, el curs i la matèria, i desa el curs.</string>
     <string name="play_connect_chatgpt">Connecta ChatGPT des de Configuració.</string>
     <string name="play_authorize_chatgpt">Activa l’autorització persistent a la configuració del compte ChatGPT.</string>
+    <string name="usage_title">Ús de ChatGPT</string>
+    <string name="usage_explanation">LECTAV no imposa cap límit local d\'intents de generació. Pots crear nous documents mentre el teu compte ChatGPT tingui accés disponible. Els límits reals del pla continuen aplicant-se.</string>
+    <string name="usage_credits">Si has activat crèdits de pagament o compres automàtiques a ChatGPT, les peticions poden comportar costos. LECTAV no pot consultar el saldo restant ni activar pagaments sense el teu consentiment. Revisa l\'ús i els límits a la configuració de ChatGPT.</string>
+    <string name="usage_open">Obre ChatGPT per revisar ús i crèdits</string>
 </resources>
