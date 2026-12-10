@@ -2,6 +2,10 @@
 
 To view files created by the automatic or manual generator, follow this path in LECTAV:
 
+The generation status at the top of the app shows the real export directory, with a shortcut to **Obre últim fitxer** (Open last file). From a course's Temari, **Obre carpeta de la unitat** and **Obre carpeta de la sessió** display available documents directly in the app. Each audio, podcast, and avatar provides **Obre** and **Reprodueix** separately. Unit export directories are named **UD1, UD2, ...**; previously saved folders retain their original names to protect data.
+
+**Important:** the default export folder is inside Android's private app storage (`context.filesDir/automatic_exports`) and generally cannot be browsed with a normal file explorer. To expose output through Android's file picker/explorer, choose a user-visible directory under **Configuració → Carpeta on es desarà el contingut**. The chosen folder uses Android's Storage Access Framework; the app can also browse the saved materials by session without leaving LECTAV.
+
 **Els meus cursos → select the saved course → Temari → Mostra l'índex de sessions → select the unit/session → open the material (Teoria, Exercicis, Solucions, Àudio, Avatar, Podcast or Transcripció).**
 
 On the document preview, **Anterior** and **Següent** navigate PDF pages. Generated material is linked to its respective session in the local library. Copies exported automatically are placed in the configured Android document tree (if selected) or LECTAV's private automatic-export folder, arranged by learning pathway, course, subject, trimester, unit and session.
