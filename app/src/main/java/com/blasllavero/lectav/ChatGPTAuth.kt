@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.util.Base64
+import androidx.browser.customtabs.CustomTabsIntent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -151,11 +152,23 @@ internal object ChatGPTAuth {
                 builder.appendQueryParameter("id_token_hint", it)
             }
             val authorization = builder.build()
-            val intent = Intent(Intent.ACTION_VIEW, authorization).apply {
-                addCategory(Intent.CATEGORY_BROWSABLE)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // Use an ephemeral browser-owned authentication surface rather
+            // than creating a permanent tab in the main Chrome tab list.
+            // If the default browser does not support Custom Tabs, fall back
+            // to a normal external-browser intent.
+            try {
+                CustomTabsIntent.Builder()
+                    .setShowTitle(false)
+                    .setShareState(CustomTabsIntent.SHARE_STATE_OFF)
+                    .build()
+                    .launchUrl(context, authorization)
+            } catch (e: android.content.ActivityNotFoundException) {
+                val intent = Intent(Intent.ACTION_VIEW, authorization).apply {
+                    addCategory(Intent.CATEGORY_BROWSABLE)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                context.startActivity(intent)
             }
-            context.startActivity(intent)
             val callback = withContext(Dispatchers.IO) {
                 receiveCallback(server, state, initialClientId, isNew)
             }
