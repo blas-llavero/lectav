@@ -92,6 +92,25 @@ internal object AutomaticExportFolder {
         }
     }
 
+    /** Resolve each saved file to its export directory without trusting
+     * the user-visible filename or any untrusted URI path. */
+    fun openMaterialFolder(ctx:Context, material:LocalMaterial,
+        courses:List<SavedCourse>, plans:List<CoursePlan>):Boolean {
+        val course=courses.firstOrNull { courseKey(it)==material.courseKey }
+            ?: return false
+        val plan=plans.firstOrNull { it.courseKey==material.courseKey }
+            ?: return false
+        val parts=material.sessionKey.split('|')
+        if(parts.size!=3) return false
+        val index=plan.topics.indexOfFirst {
+            it.trimester.toString()==parts[0] && it.id==parts[1]
+        }
+        if(index<0) return false
+        val session=parts[2].toIntOrNull() ?: return false
+        if(session !in 1..plan.topics[index].sessions) return false
+        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session))
+    }
+
     private fun ensureFolder(parent:DocumentFile,name:String):DocumentFile {
         val found=parent.findFile(name)
         if(found!=null) {
