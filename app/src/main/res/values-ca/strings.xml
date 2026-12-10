@@ -259,4 +259,5 @@
     <string name="status_current">Estat: %1$s · %2$s</string>
     <string name="status_latest_file">Últim fitxer: %1$s</string>
     <string name="status_previous_file">Fitxer anterior: %1$s</string>
+    <string name="session_folder_title">Fitxers de la carpeta de la sessió</string>
 </resources>
