@@ -126,20 +126,29 @@ internal object SessionSpeech {
 
     // A two-speaker *draft*, not an AI-written pedagogical conversation.
     // The teacher should revise the script and correct mathematical notation.
-    fun dialogueDraft(theory: String): String {
+    fun dialogueDraft(theory: String, language: String = "ca"): String {
+        // Alternate speakers without inventing introductions, examples, or
+        // conclusions. Keep the written lesson's exact paragraph order.
         val paragraphs = theory.split(Regex("""\n\s*\n"""))
             .map { it.replace(Regex("""\s+"""), " ").trim() }
             .filter { it.isNotEmpty() }
-            .flatMap { it.chunked(420) }
-            .take(36)
-        return buildString {
-            append("A: Avui treballarem els conceptes de la sessió.\n")
-            paragraphs.forEachIndexed { index, part ->
-                append(if(index % 2 == 0) "B: " else "A: ")
-                append(part)
-                append('\n')
+            .flatMap { paragraph ->
+                if(paragraph.length<=420) listOf(paragraph)
+                else paragraph.split(Regex("""(?<=[.!?])\s+"""))
+                    .fold(mutableListOf<String>()) { parts, sentence ->
+                        if(parts.isEmpty() || parts.last().length+sentence.length>420)
+                            parts.add(sentence)
+                        else parts[parts.lastIndex]=parts.last()+" "+sentence
+                        parts
+                    }
             }
-            append("A: Repassa els exemples i resol els exercicis per practicar.")
-        }.take(24000)
+        require(paragraphs.isNotEmpty()) { "Theory content is required for a podcast." }
+        val script=paragraphs.mapIndexed { index, part ->
+            (if(index%2==0) "A: " else "B: ")+part
+        }.joinToString("\n")
+        require(script.length<=8000) {
+            "The theory is too long for a single podcast; split it into smaller sessions."
+        }
+        return script
     }
 }
