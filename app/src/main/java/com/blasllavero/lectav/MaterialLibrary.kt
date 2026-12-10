@@ -99,10 +99,18 @@ internal class MaterialLibrary(context: Context) {
      */
     suspend fun add(course: SavedCourse, uri: String, name: String, type: String,
         origin: String = "imported", sessionKey: String = ""): Boolean {
-        require(origin in listOf("imported","generated","restored"))
-        require(type in listOf("lesson","exercise","solutions","video","audio","podcast","transcript"))
-        require(uri.startsWith("content://"))
-        require(sessionKey.length <= 150)
+        require(origin in listOf("imported","generated","restored")) {
+            "Origen del material desconegut: $origin."
+        }
+        require(type in listOf("lesson","exercise","solutions","video","audio","podcast","transcript")) {
+            "Tipus de material desconegut: $type."
+        }
+        require(uri.startsWith("content://")) {
+            "El document generat no té un URI de contingut Android vàlid."
+        }
+        require(sessionKey.length <= 150) {
+            "L'identificador de la sessió és massa llarg (${sessionKey.length} caràcters; màxim 150)."
+        }
         var added = false
         store.edit { p ->
             val items=decode(p[key] ?: "[]")
