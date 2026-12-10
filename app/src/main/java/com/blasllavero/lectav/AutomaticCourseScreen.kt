@@ -415,6 +415,8 @@ internal fun AutomaticCourseScreen(
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
+                AutomaticRunControl.completedInRun=0
+                AutomaticRunControl.totalInRun=batchSize
                 AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
                     try {
@@ -452,6 +454,7 @@ internal fun AutomaticCourseScreen(
                                 "Verificando exportación: ")+item.name)
                             AutomaticExportFolder.exportIndexed(context,library,item,courses,plans)
                             completed++
+                            AutomaticRunControl.completedInRun=completed
                             exportRevision++
                         }
                         for(task in queued) {
@@ -491,6 +494,7 @@ internal fun AutomaticCourseScreen(
                                     exportRevision++
                                 }
                                 completed++
+                            AutomaticRunControl.completedInRun=completed
                                 continue
                             }
                             if(task.kind=="podcast") {
@@ -540,6 +544,7 @@ internal fun AutomaticCourseScreen(
                                     "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
+                            AutomaticRunControl.completedInRun=completed
                                 continue
                             }
                             if(task.kind=="video") {
@@ -585,6 +590,7 @@ internal fun AutomaticCourseScreen(
                                     "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
+                            AutomaticRunControl.completedInRun=completed
                                 continue
                             }
                             if(task.kind=="audio") {
@@ -630,6 +636,7 @@ internal fun AutomaticCourseScreen(
                                     "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
+                            AutomaticRunControl.completedInRun=completed
                                 continue
                             }
                             val slug=AutoGenerationConfig.resolvedModel(context,
@@ -718,6 +725,7 @@ internal fun AutomaticCourseScreen(
                                 "PDF guardado y verificado: ")+stepPrefix)
                             exportRevision++
                             completed++
+                            AutomaticRunControl.completedInRun=completed
                         }
                         val moreBatches=tasks.size>queued.size
                         AutomaticRunControl.report(AppLanguageSupport.status(context,
