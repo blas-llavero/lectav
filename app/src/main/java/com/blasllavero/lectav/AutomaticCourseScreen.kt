@@ -777,7 +777,6 @@ internal fun AutomaticCourseScreen(
         LinearProgressIndicator(
             progress={if(batchSize==0) 0f else completed.toFloat()/batchSize},
             modifier=Modifier.fillMaxWidth())
-        Text(stringResource(R.string.auto_completed,completed,batchSize))
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={
                 AutomaticRunControl.paused=!AutomaticRunControl.paused
