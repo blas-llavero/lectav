@@ -322,8 +322,9 @@ private fun LectavApp() {
                         else Text(stringResource(R.string.pause_action))
                     }
                     TextButton(
-                        enabled=AutomaticRunControl.running ||
-                            AutomaticRunControl.planning,
+                        enabled=(AutomaticRunControl.running ||
+                            AutomaticRunControl.planning) &&
+                            !AutomaticRunControl.stoppedByUser,
                         onClick={AutomaticRunControl.stop()}
                     ) {
                         if(AutomaticRunControl.stoppedByUser)
