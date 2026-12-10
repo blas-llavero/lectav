@@ -1,3 +1,7 @@
+## PDF preview dismissal and shared run progress
+
+PDF document viewers include a **Hide** control beside the document title. Hiding the preview returns to the screen that opened it without deleting or modifying the saved PDF. The always-visible top **Status** line shows the latest processing stage on the left and **Completed in this run: completed / total** on the right, with counts taken from the shared automatic run controller. It remains visible after navigation, pause and stop; the duplicate count in the automatic-generation body has been removed. The count resets when a new batch starts.
+
 ## Persistent Status and material shortcuts
 
 The top navigation now shows a persistent **Status** line with the current operation and whether generation is running, paused or stopped. Play, Pause and Stop are visually selected after use, and their active actions are disabled to prevent duplicate taps. The two most recently saved library files appear underneath the output-folder path on every screen, including Home after pause/stop. The automatic checklist and generated-file history each include an **Open** shortcut for PDF documents; audio, podcasts and avatar MP4 materials have separate **Open** (their exported session folder) and **Play** controls. If Android cannot expose the private app folder to a system file manager, LECTAV displays an in-app session folder browser instead.
