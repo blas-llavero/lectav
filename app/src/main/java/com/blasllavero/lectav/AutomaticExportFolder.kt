@@ -192,7 +192,7 @@ internal object AutomaticExportFolder {
         val number=course.course.lastOrNull()?.digitToIntOrNull()
         return if(number!=null && course.course.startsWith("eso"))
             when(language) {
-                "ca" -> "${number}n_ESO"
+                "ca" -> "${number}"+when(number) { 1,3 -> "r"; 2 -> "n"; else -> "t" }+"_ESO"
                 "es" -> "${number}_ESO"
                 else -> "ESO_${number}"
             }
