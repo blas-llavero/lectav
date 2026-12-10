@@ -270,6 +270,14 @@ private fun LectavApp() {
                 Text("Carpeta de desament: "+AutomaticRunControl.destinationPath,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
+                if(AutomaticRunControl.lastSavedMaterialId.isNotBlank() &&
+                    files.any { it.id==AutomaticRunControl.lastSavedMaterialId }) {
+                    TextButton(onClick={
+                        selectedFileId=AutomaticRunControl.lastSavedMaterialId
+                        viewerBackScreen=screen
+                        screen="viewer"
+                    }) { Text("Obre últim fitxer: "+AutomaticRunControl.lastSavedName) }
+                }
                 if(AutomaticRunControl.lastError.isNotBlank()) Text(
                     AutomaticRunControl.lastError,
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
