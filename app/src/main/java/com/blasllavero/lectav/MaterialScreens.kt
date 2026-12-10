@@ -329,8 +329,10 @@ private fun AvatarLessonPlayback(
     var failure by remember(avatar.id) { mutableStateOf(false) }
 
     LaunchedEffect(avatar.id,transcript?.id,theory?.id) {
-        script=transcript?.let { LocalPdfSource.readForMaterial(context,it) }
-            ?: theory?.let { LocalPdfSource.readForMaterial(context,it) }
+        // The avatar narrates the theory PDF, not an AI-rewritten transcript.
+        // Derive subtitles from the same authoritative lesson source.
+        script=theory?.let { LocalPdfSource.readForMaterial(context,it) }
+            ?: transcript?.let { LocalPdfSource.readForMaterial(context,it) }
             ?: ""
     }
     val lines=remember(script) {
