@@ -5,7 +5,10 @@
  */
 package com.blasllavero.lectav
 
+import android.content.ContentValues
 import android.content.Context
+import android.os.Build
+import android.provider.MediaStore
 import android.content.Intent
 import android.net.Uri
 import androidx.documentfile.provider.DocumentFile
@@ -43,6 +46,89 @@ internal object AutomaticExportFolder {
         check(prefs(ctx).edit().remove(TREE).commit())
     }
 
+    /** Public app-created downloads need no broad storage permission on Android 10+. */
+    private const val PUBLIC_FOLDER = "Download/Lectav/"
+    private fun publicRelativePath(parts:List<String>):String =
+        PUBLIC_FOLDER + parts.joinToString("/") + "/"
+
+    /** Verify content before publishing a visible download. */
+    private suspend fun publishDownload(ctx:Context,source:Uri,
+        relative:List<String>,fileName:String,mime:String):Uri {
+        check(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q)
+        val resolver=ctx.contentResolver
+        val root=MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+        val path=publicRelativePath(relative)
+        val sourceHash=hash(ctx,source)
+        val originalBase=fileName.substringBeforeLast('.',fileName)
+        val ext=fileName.substringAfterLast('.', "").lowercase()
+        var name=fileName
+        var revision=2
+        while(true) {
+            coroutineContext.ensureActive()
+            var identical:Uri?=null
+            var conflicting=false
+            resolver.query(root,arrayOf(MediaStore.MediaColumns._ID),
+                "${MediaStore.MediaColumns.RELATIVE_PATH}=? AND ${MediaStore.MediaColumns.DISPLAY_NAME}=?",
+                arrayOf(path,name),null)?.use { cursor ->
+                while(cursor.moveToNext()) {
+                    val candidate=android.content.ContentUris.withAppendedId(
+                        root,cursor.getLong(0))
+                    val candidateHash=runCatching { hash(ctx,candidate) }.getOrNull()
+                    if(candidateHash!=null && candidateHash.first==sourceHash.first &&
+                        candidateHash.second.contentEquals(sourceHash.second)) {
+                        identical=candidate
+                        break
+                    }
+                    conflicting=true
+                }
+            }
+            if(identical!=null)return identical!!
+            if(!conflicting)break
+            require(revision<=99) { "Too many export revisions." }
+            name=originalBase.take(80)+"_revision_"+revision+++"."+ext
+        }
+        val values=ContentValues().apply {
+            put(MediaStore.MediaColumns.DISPLAY_NAME,name)
+            put(MediaStore.MediaColumns.MIME_TYPE,mime)
+            put(MediaStore.MediaColumns.RELATIVE_PATH,path)
+            put(MediaStore.MediaColumns.IS_PENDING,1)
+        }
+        val dest=resolver.insert(root,values)
+            ?:throw IOException("Cannot create the LECTAV download file.")
+        var committed=false
+        try {
+            val input=ctx.contentResolver.openInputStream(source)
+                ?:throw IOException("Cannot open source material.")
+            input.use { original ->
+                resolver.openOutputStream(dest,"w")?.use { out ->
+                    val bytes=ByteArray(65536)
+                    while(true) {
+                        coroutineContext.ensureActive()
+                        val count=original.read(bytes)
+                        if(count<0)break
+                        out.write(bytes,0,count)
+                    }
+                    out.flush()
+                } ?:throw IOException("Cannot write the downloaded file.")
+            }
+            val copied=hash(ctx,dest)
+            check(copied.first==sourceHash.first &&
+                copied.second.contentEquals(sourceHash.second)) {
+                "Downloaded file failed SHA-256 verification."
+            }
+            val published=ContentValues().apply {
+                put(MediaStore.MediaColumns.IS_PENDING,0)
+            }
+            check(resolver.update(dest,published,null,null)>0) {
+                "Cannot publish the downloaded file."
+            }
+            committed=true
+            return dest
+        } finally {
+            if(!committed)resolver.delete(dest,null,null)
+        }
+    }
+
     private fun safeSegment(input:String):String=input.trim()
         .replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""),"_")
         .replace(Regex("""\s+"""),"_")
@@ -64,7 +150,9 @@ internal object AutomaticExportFolder {
     fun displayFolder(ctx:Context,relative:List<String>):String {
         val tree=selectedTree(ctx)
         return if(tree==null)
-            File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
+            if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q)
+                PUBLIC_FOLDER + relative.joinToString("/")
+            else File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
                 relative.joinToString("/")
         else AppLanguageSupport.status(ctx,
             "Carpeta seleccionada d'Android (","Selected Android folder (",
@@ -132,8 +220,18 @@ internal object AutomaticExportFolder {
                     prefs(ctx).getString("saved_"+item.id,"")==last
             }.getOrDefault(false)
         }
-        val tree=selectedTree(ctx)?:return false
         if(!last.startsWith("content://"))return false
+        if(Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q &&
+            last.startsWith("content://media/")) {
+            if(prefs(ctx).getString("saved_"+item.id,"")!=
+                "public|"+last) return false
+            return runCatching {
+                ctx.contentResolver.openInputStream(Uri.parse(last)).use {
+                    it!=null && it.read()>=0
+                }
+            }.getOrDefault(false)
+        }
+        val tree=selectedTree(ctx)?:return false
         if(prefs(ctx).getString("saved_"+item.id,"")!=tree.toString()+"|"+last)
             return false
         return runCatching {
@@ -275,6 +373,10 @@ internal object AutomaticExportFolder {
                 "Trimester_$term"
             )
             val tree=selectedTree(ctx)
+            if(tree==null && Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q) {
+                return@withContext publishDownload(ctx,source,path,
+                    "Index_Trimestre_$term.pdf","application/pdf")
+            }
             if(tree==null) {
                 var folder=File(ctx.filesDir,"automatic_exports")
                 path.forEach {
@@ -371,6 +473,21 @@ internal object AutomaticExportFolder {
         course:SavedCourse,unit:TopicPlan,unitIndex:Int,session:Int):Uri =
         withContext(Dispatchers.IO) {
             val tree=selectedTree(ctx)
+            if(tree==null && Build.VERSION.SDK_INT>=Build.VERSION_CODES.Q) {
+                val name=material.name.trim()
+                val ext=name.substringAfterLast('.', "").lowercase()
+                require(ext in setOf("pdf","wav","mp3","mp4")) {
+                    "Unsupported export file extension."
+                }
+                val safeName=safeSegment(name.substringBeforeLast('.',name))+"."+ext
+                val result=publishDownload(ctx,Uri.parse(material.uri),
+                    relativePath(course,unit,unitIndex,session),safeName,
+                    materialMime(material.type,name))
+                library.recordExport(material.id,result.toString())
+                check(prefs(ctx).edit().putString("saved_"+material.id,
+                    "public|"+result).commit())
+                return@withContext result
+            }
             if(tree==null) {
                 return@withContext exportInternal(ctx,library,material,course,unit,unitIndex,session)
             }
