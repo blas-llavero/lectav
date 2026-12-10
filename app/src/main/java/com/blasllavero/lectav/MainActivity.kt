@@ -234,20 +234,18 @@ private fun LectavApp() {
                             }
                         when {
                             homeMode!="automatic" -> playError=
-                                "Activa primer el mode automàtic."
+                                context.getString(R.string.play_enable_auto)
                             !hasSelection && !hasSelectedSavedCourse -> {
-                                playError="Selecciona primer l'itinerari, el curs i " +
-                                    "la matèria, i desa el curs."
+                                playError=context.getString(R.string.play_select_course)
                                 screen="home"
                             }
                             !chatGPTStatus.connected ||
                                 !chatGPTStatus.inferenceAllowed -> {
-                                playError="Connecta ChatGPT des de Configuració."
+                                playError=context.getString(R.string.play_connect_chatgpt)
                             }
                             !AutoGenerationConfig.isChatGPTAuthorized(
                                 context,chatGPTStatus.email) -> {
-                                playError="Autoritza la generació persistent de " +
-                                    "ChatGPT des de Configuració."
+                                playError=context.getString(R.string.play_authorize_chatgpt)
                             }
                             else -> {
                                 playError=""
@@ -263,18 +261,18 @@ private fun LectavApp() {
                             AutomaticRunControl.planning) &&
                             !AutomaticRunControl.paused,
                         onClick={AutomaticRunControl.pause()}
-                    ) { Text("Ⅱ Pausa") }
+                    ) { Text(stringResource(R.string.pause_action)) }
                     TextButton(
                         enabled=AutomaticRunControl.running ||
                             AutomaticRunControl.planning,
                         onClick={AutomaticRunControl.stop()}
-                    ) { Text("■ Stop") }
+                    ) { Text(stringResource(R.string.stop_action)) }
                 }
                 }
-                Text("Procés: "+AutomaticRunControl.currentStage,
+                Text(stringResource(R.string.label_process,AutomaticRunControl.currentStage),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
-                Text("Carpeta de desament: "+AutomaticRunControl.destinationPath,
+                Text(stringResource(R.string.label_saved_folder,AutomaticRunControl.destinationPath),
                     modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
                     style=MaterialTheme.typography.bodySmall)
                 if(AutomaticRunControl.lastSavedMaterialId.isNotBlank() &&
@@ -283,7 +281,7 @@ private fun LectavApp() {
                         selectedFileId=AutomaticRunControl.lastSavedMaterialId
                         viewerBackScreen=screen
                         screen="viewer"
-                    }) { Text("Obre últim fitxer: "+AutomaticRunControl.lastSavedName) }
+                    }) { Text(stringResource(R.string.open_latest_file,AutomaticRunControl.lastSavedName)) }
                 }
                 if(AutomaticRunControl.lastError.isNotBlank()) Text(
                     AutomaticRunControl.lastError,
@@ -1117,7 +1115,7 @@ private fun SettingsScreen(
         }.onSuccess {
             exportFolderRevision++
             exportFolderError=""
-        }.onFailure { exportFolderError=it.localizedMessage ?: "Invalid folder." }
+        }.onFailure { exportFolderError=it.localizedMessage ?: context.getString(R.string.settings_folder_error) }
     }
     LaunchedEffect(chatGPTStatus.inferenceAllowed, startupModelReady) {
         if(chatGPTStatus.inferenceAllowed && startupModelReady) {
@@ -1131,7 +1129,7 @@ private fun SettingsScreen(
                         }
                     }
                 }
-                .onFailure { modelError=it.localizedMessage ?: "Error consultant els models." }
+                .onFailure { modelError=it.localizedMessage ?: context.getString(R.string.settings_model_error) }
         }
     }
 
@@ -1167,27 +1165,28 @@ private fun SettingsScreen(
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     OutlinedButton(onClick = onChatGPT, modifier = Modifier.fillMaxWidth()) {
-        Text("Compte ChatGPT · connexió opcional")
+        Text(stringResource(R.string.settings_chatgpt_account))
     }
     HorizontalDivider()
     Text(stringResource(R.string.automatic_generation_settings),style=MaterialTheme.typography.titleMedium)
     Text(stringResource(R.string.automatic_storage_info))
-    Text("Carpeta on es desarà el contingut",style=MaterialTheme.typography.titleSmall)
+    Text(stringResource(R.string.settings_folder_heading),style=MaterialTheme.typography.titleSmall)
     val selectedExportFolder=AutomaticExportFolder.selectedTree(context)
     Text(
-        selectedExportFolder?.let { "Carpeta seleccionada: "+it.lastPathSegment.orEmpty() }
-            ?: "Carpeta interna de LECTAV (per defecte)",
+        selectedExportFolder?.let {
+            stringResource(R.string.settings_folder_selected,it.lastPathSegment.orEmpty())
+        } ?: stringResource(R.string.settings_folder_private),
         style=MaterialTheme.typography.bodySmall
     )
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedButton(onClick={autoFolderPicker.launch(null)}) {
-            Text("Selecciona carpeta")
+            Text(stringResource(R.string.settings_folder_select))
         }
         if(selectedExportFolder!=null) {
             OutlinedButton(onClick={
                 AutomaticExportFolder.clear(context)
                 exportFolderRevision++
-            }) { Text("Utilitza la carpeta predeterminada") }
+            }) { Text(stringResource(R.string.settings_folder_default)) }
         }
     }
     if(exportFolderRevision==-1)Text("")
@@ -1231,11 +1230,9 @@ private fun SettingsScreen(
     Text(stringResource(R.string.auto_podcast_unavailable),
         style=MaterialTheme.typography.bodySmall)
 
-    Text("Selecciona el model per defecte de tots els cursos. " +
-        "Els models per tipus o sessió tenen prioritat. " +
-        "Totes aquestes preferències s'exporten dins la còpia xifrada.")
+    Text(stringResource(R.string.settings_model_explanation))
     if(modelError.isNotBlank()) Text(modelError,color=MaterialTheme.colorScheme.error)
-    Text("Canvis de models desats: "+revision,
+    Text(stringResource(R.string.settings_saved_model_changes,revision),
         style=MaterialTheme.typography.bodySmall)
     listOf("global" to "video", "lesson" to "audio",
         "exercise" to "podcast", "solutions" to "transcript").forEach { (left, right) ->
@@ -1263,18 +1260,18 @@ private fun SettingsScreen(
             }
         }
     }
-    Text("Màxim per bloc automàtic: "+savedRequestLimit,
+    Text(stringResource(R.string.settings_max_block,savedRequestLimit),
         style = MaterialTheme.typography.titleSmall)
     OutlinedTextField(
         value = requestLimitInput,
         onValueChange = { input ->
             if (input.length <= 3 && input.all { it in '0'..'9' }) requestLimitInput = input
         },
-        label = { Text("Màxim de peticions a ChatGPT") },
+        label = { Text(stringResource(R.string.settings_max_requests)) },
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
         singleLine = true,
         isError = !validRequestLimit,
-        supportingText = { Text("Introdueix un nombre de l’1 al 500.") },
+        supportingText = { Text(stringResource(R.string.settings_limit_range)) },
         modifier = Modifier.fillMaxWidth()
     )
     listOf(listOf(20, 40, 50, 100), listOf(150, 200, 300, 500)).forEach { limits ->
@@ -1296,8 +1293,8 @@ private fun SettingsScreen(
             requestLimitInput = limit.toString()
         }
     }, enabled = validRequestLimit && requestedLimit != savedRequestLimit,
-        modifier = Modifier.fillMaxWidth()) { Text("Desa el límit") }
-    Text("És un límit de protecció de LECTAV, no un saldo real de ChatGPT.",
+        modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.settings_save_limit)) }
+    Text(stringResource(R.string.settings_limit_disclaimer),
         style=MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     Text(stringResource(R.string.saved_education), style = MaterialTheme.typography.titleMedium)
@@ -1322,11 +1319,10 @@ private fun SettingsScreen(
     }
     HorizontalDivider()
     OutlinedButton(onClick = onBackup, modifier = Modifier.fillMaxWidth()) {
-        Text("Còpia de seguretat · Exporta i restaura")
+        Text(stringResource(R.string.settings_backup_button))
     }
     Text(
-        "Desa els cursos, la configuració i els materials en un arxiu xifrat " +
-        "abans de desinstal·lar. El compte ChatGPT s'haurà de reconnectar.",
+        stringResource(R.string.settings_backup_help),
         style = MaterialTheme.typography.bodySmall
     )
     Text(stringResource(R.string.settings_local_only), style = MaterialTheme.typography.bodySmall)
