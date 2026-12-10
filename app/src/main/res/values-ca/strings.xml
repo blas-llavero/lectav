@@ -239,4 +239,16 @@
     <string name="auto_retry_voice">Torna a instal·lar les veus</string>
     <string name="auto_invalid_models">Cal seleccionar models disponibles per als tipus de contingut sol·licitats abans d’iniciar la cua.</string>
     <string name="auto_background_warning">La generació continua mentre LECTAV és activa. Android pot suspendre-la en segon pla; després pots reprendre-la. No se’n garanteix l’execució en segon pla.</string>
+    <string name="history_heading">Fitxers generats</string>
+    <string name="history_explanation">Aquest historial s’actualitza després de desar cada material. Els fitxers més recents apareixen a la part inferior.</string>
+    <string name="history_empty">Encara no s’ha generat cap fitxer.</string>
+    <string name="history_count">%1$d fitxers generats i conservats a la biblioteca.</string>
+    <string name="history_limit">Es mostren els últims 80. La biblioteca conserva la resta.</string>
+    <string name="history_unknown_subject">Assignatura desconeguda</string>
+    <string name="history_unknown_course">Curs no identificat</string>
+    <string name="history_unknown_date">Data no registrada (versió anterior)</string>
+    <string name="history_course_subject">Curs: %1$s · Assignatura: %2$s</string>
+    <string name="history_topic">Tema: %1$s</string>
+    <string name="history_no_session">Sense sessió vinculada</string>
+    <string name="history_content">Contingut: %1$s</string>
 </resources>
