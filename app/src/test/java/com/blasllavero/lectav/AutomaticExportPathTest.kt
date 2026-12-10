@@ -17,7 +17,7 @@ class AutomaticExportPathTest {
         )
         val path=AutomaticExportFolder.relativePath(course,unit,0,2,"ca")
         assertEquals("ESO",path[0])
-        assertEquals("3n_ESO",path[1])
+        assertEquals("3r_ESO",path[1])
         assertEquals("Matemàtiques",path[2])
         assertEquals("Trimestre_1",path[3])
         assertEquals("UD1",path[4])
