@@ -226,4 +226,17 @@
     <string name="avatar_theory_document">Document de teoria</string>
     <string name="avatar_theory_missing">Encara no s\'ha generat el PDF de teoria d\'aquesta sessió.</string>
     <string name="avatar_follow_document">Segueix l\'avatar al document</string>
+    <string name="auto_mode_heading">Mode automàtic</string>
+    <string name="auto_storage_description">Els materials es desen automàticament dins de LECTAV o a la carpeta seleccionada, ordenats per curs i sessió.</string>
+    <string name="auto_queue_description">Cua de cursos: Teoria → Exercicis → Solucions → Transcripció → Àudio WAV → Avatar MP4 → Podcast (quan estiguin seleccionats). Els fitxers es vinculen automàticament a la sessió.</string>
+    <string name="auto_available_voices">Veus disponibles: %1$s</string>
+    <string name="auto_install_voices_explanation">LECTAV descarregarà automàticament les veus locals compatibles amb l’idioma seleccionat. Cal connexió per descarregar-les.</string>
+    <string name="auto_connect_chatgpt">Connecta i autoritza ChatGPT.</string>
+    <string name="auto_configure_chatgpt">Configura ChatGPT</string>
+    <string name="auto_pending_materials">Materials pendents (PDF, WAV i MP4): %1$d</string>
+    <string name="auto_model_auto_select">LECTAV selecciona automàticament el millor model disponible sense configuració addicional.</string>
+    <string name="auto_preparing_voices">Preparant les veus locals. La generació multimèdia continuarà quan estiguin instal·lades.</string>
+    <string name="auto_retry_voice">Torna a instal·lar les veus</string>
+    <string name="auto_invalid_models">Cal seleccionar models disponibles per als tipus de contingut sol·licitats abans d’iniciar la cua.</string>
+    <string name="auto_background_warning">La generació continua mentre LECTAV és activa. Android pot suspendre-la en segon pla; després pots reprendre-la. No se’n garanteix l’execució en segon pla.</string>
 </resources>
