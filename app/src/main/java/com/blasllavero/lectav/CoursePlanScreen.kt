@@ -10,6 +10,8 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -99,7 +101,9 @@ internal fun CoursePlanScreen(
             onDismissRequest={openFolderLabel=""},
             title={Text(openFolderLabel)},
             text={
-                Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
+                Column(
+                    modifier=Modifier.heightIn(max=450.dp).verticalScroll(rememberScrollState()),
+                    verticalArrangement=Arrangement.spacedBy(6.dp)) {
                     Text("Carpeta: "+AutomaticExportFolder.displayFolder(
                         context,folderRelative),style=MaterialTheme.typography.bodySmall)
                     if(folderError.isNotBlank()) Text(folderError,
