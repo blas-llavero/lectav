@@ -181,8 +181,15 @@ private fun LectavApp() {
                 TopAppBar(
                     title = { Text(stringResource(R.string.app_name)) },
                     actions = {
-                        if(screen!="home") TextButton(onClick={navigateBack()}) {
-                            Text(stringResource(R.string.back))
+                        if(screen!="home") {
+                            TextButton(onClick={
+                                screenHistory.clear()
+                                screenHistory.add("home")
+                                screen="home"
+                            }) { Text(stringResource(R.string.home)) }
+                            TextButton(onClick={navigateBack()}) {
+                                Text(stringResource(R.string.back))
+                            }
                         }
                     }
                 )
