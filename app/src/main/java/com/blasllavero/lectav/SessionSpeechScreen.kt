@@ -37,12 +37,16 @@ internal fun SessionSpeechScreen(
     var voiceList by remember { mutableStateOf<List<OnDeviceSpeech.OfflineVoice>>(emptyList()) }
     var voiceA by remember { mutableStateOf("") }
     var voiceB by remember { mutableStateOf("") }
-    var offlineVoice by remember { mutableStateOf(EmbeddedSpeech.preferredVoiceId(context)) }
+    val voiceLanguage=AppLanguageSupport.languageCode(context)
+    val availableLocalVoices=EmbeddedSpeech.languageVoices(context)
+    var offlineVoice by remember(voiceLanguage,sessionKey) {
+        mutableStateOf(EmbeddedSpeech.preferredVoiceId(context))
+    }
     var downloadedVoices by remember { mutableStateOf(EmbeddedSpeech.installed(context)) }
     var downloadingVoice by remember { mutableStateOf(false) }
     var voicePickerOpen by remember { mutableStateOf(false) }
-    var secondVoice by remember { mutableStateOf(
-        EmbeddedSpeech.catalog.firstOrNull { it.id != offlineVoice && it.id.substringBefore('-') == offlineVoice.substringBefore('-') }?.id.orEmpty()
+    var secondVoice by remember(voiceLanguage,sessionKey) { mutableStateOf(
+        availableLocalVoices.firstOrNull { it.id!=offlineVoice }?.id.orEmpty()
     ) }
     var secondVoicePicker by remember { mutableStateOf(false) }
     var aExpanded by remember { mutableStateOf(false) }
@@ -185,7 +189,7 @@ internal fun SessionSpeechScreen(
                 ?: "Escull una veu")
         }
         DropdownMenu(expanded=voicePickerOpen,onDismissRequest={voicePickerOpen=false}) {
-            EmbeddedSpeech.catalog.forEach { item ->
+            availableLocalVoices.forEach { item ->
                 DropdownMenuItem(text={Text(item.label)},onClick={
                     offlineVoice=item.id
                     EmbeddedSpeech.setPreferredVoiceId(context,item.id)
@@ -194,6 +198,12 @@ internal fun SessionSpeechScreen(
             }
         }
     }
+    if(availableLocalVoices.isEmpty()) Text(
+        "No compatible local voices for "+
+            AppLanguageSupport.contentLanguage(context)+
+            ". Audio and avatar generation need a voice for the selected language.",
+        color=MaterialTheme.colorScheme.error
+    )
     val isInstalled=downloadedVoices.any { it.id==offlineVoice }
     if(!isInstalled) {
         OutlinedButton(enabled=!busy && !downloadingVoice,
@@ -225,7 +235,11 @@ internal fun SessionSpeechScreen(
                 scope.launch {
                     runCatching {
                         EmbeddedSpeech.synthesize(
-                            context,"Hola, sóc la veu de prova de LECTAV.",offlineVoice)
+                            context,when(voiceLanguage) {
+                                "en" -> "Hello, this is a LECTAV voice test."
+                                "es" -> "Hola, esta es una prueba de voz de LECTAV."
+                                else -> "Hola, sóc la veu de prova de LECTAV."
+                            },offlineVoice)
                     }.onSuccess {
                         message="Motor de veu funcional amb text senzill. " +
                             "Pots provar ara el guió de matemàtiques."
@@ -263,7 +277,7 @@ internal fun SessionSpeechScreen(
                 Text(EmbeddedSpeech.catalog.firstOrNull { it.id==secondVoice }?.label ?: "Selecciona una segona veu")
             }
             DropdownMenu(expanded=secondVoicePicker,onDismissRequest={secondVoicePicker=false}) {
-                EmbeddedSpeech.catalog.filter { it.id!=offlineVoice }.forEach { voice ->
+                availableLocalVoices.filter { it.id!=offlineVoice }.forEach { voice ->
                     DropdownMenuItem(text={Text(voice.label)},onClick={
                         secondVoice=voice.id;secondVoicePicker=false
                     })
