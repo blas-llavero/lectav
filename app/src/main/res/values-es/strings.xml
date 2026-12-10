@@ -226,4 +226,17 @@
     <string name="avatar_theory_document">Documento de teoría</string>
     <string name="avatar_theory_missing">Todavía no se ha generado el PDF de teoría de esta sesión.</string>
     <string name="avatar_follow_document">Seguir al avatar en el documento</string>
+    <string name="auto_mode_heading">Modo automático</string>
+    <string name="auto_storage_description">Los materiales se guardan automáticamente dentro de LECTAV o en la carpeta seleccionada, ordenados por curso y sesión.</string>
+    <string name="auto_queue_description">Cola de cursos: Teoría → Ejercicios → Soluciones → Transcripción → Audio WAV → Avatar MP4 → Pódcast (si están seleccionados). Los archivos se vinculan automáticamente a cada sesión.</string>
+    <string name="auto_available_voices">Voces disponibles: %1$s</string>
+    <string name="auto_install_voices_explanation">LECTAV descargará automáticamente las voces locales compatibles con el idioma seleccionado. Se necesita conexión para descargarlas.</string>
+    <string name="auto_connect_chatgpt">Conecta y autoriza ChatGPT.</string>
+    <string name="auto_configure_chatgpt">Configurar ChatGPT</string>
+    <string name="auto_pending_materials">Materiales pendientes (PDF, WAV y MP4): %1$d</string>
+    <string name="auto_model_auto_select">LECTAV selecciona automáticamente el mejor modelo disponible sin configuración adicional.</string>
+    <string name="auto_preparing_voices">Preparando las voces locales. La generación multimedia continuará cuando estén instaladas.</string>
+    <string name="auto_retry_voice">Reintentar instalación de voces</string>
+    <string name="auto_invalid_models">Debes seleccionar modelos disponibles para los contenidos solicitados antes de empezar.</string>
+    <string name="auto_background_warning">La generación continúa mientras LECTAV esté activa. Android puede suspenderla en segundo plano y podrás reanudarla después. No se garantiza la ejecución en segundo plano.</string>
 </resources>
