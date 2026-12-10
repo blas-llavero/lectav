@@ -337,6 +337,8 @@ internal object AutomaticExportFolder {
         AutomaticRunControl.destinationPath=if(destination.scheme=="file")
             File(destination.path.orEmpty()).parent.orEmpty()
         else displayFolder(ctx,relative)
+        AutomaticRunControl.lastSavedMaterialId=item.id
+        AutomaticRunControl.lastSavedName=item.name
         return destination
     }
 
