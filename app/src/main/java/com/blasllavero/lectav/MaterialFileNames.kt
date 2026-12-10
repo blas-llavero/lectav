@@ -6,15 +6,26 @@
 package com.blasllavero.lectav
 
 internal object MaterialFileNames {
-    private fun typeLabel(type: String): String = when (type) {
-        "lesson" -> "Teoria"
-        "exercise" -> "Exercicis"
-        "solutions" -> "Solucions"
-        "video" -> "Avatar"
-        "audio" -> "Audio"
-        "podcast" -> "Podcast"
-        "transcript" -> "Transcripcio"
-        else -> "Material"
+    // File labels are localized at creation/export time. Existing files are not renamed.
+    private val labels = mapOf(
+        "ca" to listOf("Teoria","Exercicis","Solucions","Avatar","Audio","Podcast","Transcripcio","Material"),
+        "es" to listOf("Teoria","Ejercicios","Soluciones","Avatar","Audio","Podcast","Transcripcion","Material"),
+        "en" to listOf("Theory","Exercises","Solutions","Avatar","Audio","Podcast","Transcript","Material"),
+        "fr" to listOf("Theorie","Exercices","Solutions","Avatar","Audio","Podcast","Transcription","Document"),
+        "pt" to listOf("Teoria","Exercicios","Solucoes","Avatar","Audio","Podcast","Transcricao","Material"),
+        "de" to listOf("Theorie","Uebungen","Loesungen","Avatar","Audio","Podcast","Transkript","Material"),
+        "ar" to listOf("النظرية","التمارين","الحلول","الصورة_الرمزية","الصوت","بودكاست","النص","مادة"),
+        "hi" to listOf("सिद्धांत","अभ्यास","समाधान","अवतार","ऑडियो","पॉडकास्ट","प्रतिलेख","सामग्री"),
+        "zh" to listOf("理论","练习","答案","虚拟形象","音频","播客","文字稿","资料"),
+        "ja" to listOf("理論","演習","解答","アバター","音声","ポッドキャスト","文字起こし","教材")
+    )
+    private fun typeLabel(type:String, languageCode:String="ca"):String {
+        val index=when(type) {
+            "lesson" -> 0; "exercise" -> 1; "solutions" -> 2
+            "video" -> 3; "audio" -> 4; "podcast" -> 5
+            "transcript" -> 6; else -> 7
+        }
+        return labels.getValue(languageCode.take(2).takeIf { it in labels } ?: "en")[index]
     }
 
     private fun extension(type: String): String = when (type) {
@@ -55,18 +66,18 @@ internal object MaterialFileNames {
         return "U${unitNumber.toString().padStart(2, '0')}_S${sessionNumber.toString().padStart(2, '0')}_$title"
     }
 
-    fun forSessionStem(stem: String, type: String): String =
-        "${stem}_${typeLabel(type)}${extension(type)}"
+    fun forSessionStem(stem: String, type: String, languageCode: String = "ca"): String =
+        "${stem}_${typeLabel(type,languageCode)}${extension(type)}"
 
-    fun forSession(unitNumber: Int, sessionNumber: Int, title: String, type: String): String =
-        forSessionStem(sessionStem(unitNumber, sessionNumber, title), type)
+    fun forSession(unitNumber: Int, sessionNumber: Int, title: String, type: String, languageCode: String = "ca"): String =
+        forSessionStem(sessionStem(unitNumber, sessionNumber, title), type, languageCode)
 
     /**
      * Regenerate the suggested export name from the current curriculum position.
      * Historical files are not renamed or overwritten; their saved session key
      * is used only to suggest a name when the user exports a new copy.
      */
-    fun forMaterial(material: LocalMaterial, plan: CoursePlan?): String {
+    fun forMaterial(material: LocalMaterial, plan: CoursePlan?, languageCode: String = "ca"): String {
         fun adjustExt(s: String) = if(material.type in setOf("audio","podcast") &&
             material.name.endsWith(".wav",ignoreCase=true)) s.removeSuffix(".mp3")+".wav" else s
         val parts = material.sessionKey.split('|')
@@ -82,24 +93,24 @@ internal object MaterialFileNames {
                 val termIndex = termUnits.indexOfFirst { it.id == unit.id }
                 if (termIndex >= 0) {
                     val sessionNumber = termUnits.take(termIndex).sumOf { it.sessions } + localNumber
-                    return adjustExt(forSession(unitIndex + 1, sessionNumber, unit.sessionTitle(localNumber), material.type))
+                    return adjustExt(forSession(unitIndex + 1, sessionNumber, unit.sessionTitle(localNumber), material.type, languageCode))
                 }
             }
         }
-        return adjustExt(forExport(material.name, material.type))
+        return adjustExt(forExport(material.name, material.type, languageCode))
     }
 
-    fun forDraft(topic: String, type: String): String = forExport(topic, type)
+    fun forDraft(topic: String, type: String, languageCode: String = "ca"): String = forExport(topic, type, languageCode)
 
-    fun forExport(original: String, type: String): String {
+    fun forExport(original: String, type: String, languageCode: String = "ca"): String {
         val ext = if(type in setOf("audio","podcast") && original.endsWith(".wav",true)) ".wav" else extension(type)
         val base = safeStem(original)
         val canonical = canonicalSuffix.matchEntire(base)
         if (canonical != null) {
-            return "${canonical.groupValues[1]}_${typeLabel(type)}$ext"
+            return "${canonical.groupValues[1]}_${typeLabel(type,languageCode)}$ext"
         }
         val withoutSuffix = base.replace(oldSuffix, "").trim()
-        val label = typeLabel(type)
+        val label = typeLabel(type,languageCode)
         return if (sessionPrefix.matches(withoutSuffix)) {
             "$withoutSuffix - $label$ext"
         } else {
