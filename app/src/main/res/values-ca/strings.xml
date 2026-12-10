@@ -214,4 +214,11 @@
     <string name="usage_open">Obre ChatGPT per revisar ús i crèdits</string>
     <string name="process_ready">Preparat per generar continguts.</string>
     <string name="no_files_exported">Encara no s’ha exportat cap fitxer.</string>
+    <string name="auth_connected">ChatGPT connectat. Pots utilitzar els models disponibles al compte.</string>
+    <string name="auth_connected_pending">Compte connectat, però no s’ha autoritzat la generació amb el pla.</string>
+    <string name="auth_open_browser">Obre el navegador i autoritza LECTAV.</string>
+    <string name="auth_connection_failed">No s’ha completat la connexió. Comprova el navegador, la connexió i els permisos.</string>
+    <string name="auth_disconnecting">Desconnectant…</string>
+    <string name="auth_disconnected">Sessió local tancada.</string>
+    <string name="auth_disconnected_warning">Sessió local tancada, però no s’ha confirmat la revocació remota. Revisa l’accés de LECTAV a la configuració de ChatGPT.</string>
 </resources>
