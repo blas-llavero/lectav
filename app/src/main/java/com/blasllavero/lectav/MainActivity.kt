@@ -384,9 +384,41 @@ private fun LectavApp() {
                     horizontalArrangement=Arrangement.spacedBy(12.dp),
                     verticalAlignment=Alignment.CenterVertically
                 ) {
-                    Text(stringResource(R.string.status_current,runStatus,operation),
-                        modifier=Modifier.weight(1f),
-                        style=MaterialTheme.typography.bodySmall)
+                    // The animated indicator is driven by the actual shared run state,
+                    // not by navigation or an independent decorative timer.
+                    val isGenerating = (AutomaticRunControl.running ||
+                        AutomaticRunControl.planning) &&
+                        !AutomaticRunControl.paused &&
+                        !AutomaticRunControl.stoppedByUser
+                    if (isGenerating) {
+                        CircularProgressIndicator(
+                            modifier=Modifier.size(18.dp),
+                            strokeWidth=2.dp
+                        )
+                    } else {
+                        val statusSymbol = when {
+                            AutomaticRunControl.paused -> "⏸"
+                            AutomaticRunControl.stoppedByUser -> "■"
+                            AutomaticRunControl.totalInRun > 0 &&
+                                AutomaticRunControl.completedInRun >= AutomaticRunControl.totalInRun -> "✓"
+                            else -> "○"
+                        }
+                        Text(statusSymbol, style=MaterialTheme.typography.bodyMedium)
+                    }
+                    Column(modifier=Modifier.weight(1f)) {
+                        Text(stringResource(R.string.status_current,runStatus,operation),
+                            style=MaterialTheme.typography.bodySmall)
+                        if (isGenerating && AutomaticRunControl.totalInRun > 0) {
+                            LinearProgressIndicator(
+                                progress = {
+                                    (AutomaticRunControl.completedInRun.toFloat() /
+                                        AutomaticRunControl.totalInRun).coerceIn(0f,1f)
+                                },
+                                modifier=Modifier.fillMaxWidth()
+                                    .padding(top=4.dp)
+                            )
+                        }
+                    }
                     Text(
                         stringResource(R.string.auto_completed,
                             AutomaticRunControl.completedInRun,
