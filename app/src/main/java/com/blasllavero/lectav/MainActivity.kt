@@ -261,22 +261,9 @@ private fun LectavApp() {
             modifier = Modifier.fillMaxSize(),
             contentWindowInsets = WindowInsets.safeDrawing,
             topBar = {
+                // A single compact, fixed toolbar saves vertical space on tablets.
+                // Navigation stays alongside Settings, rather than in a second app bar.
                 Column {
-                TopAppBar(
-                    title = { Text(stringResource(R.string.app_name)) },
-                    actions = {
-                        if(screen!="home") {
-                            TextButton(onClick={
-                                screenHistory.clear()
-                                screenHistory.add("home")
-                                screen="home"
-                            }) { Text(stringResource(R.string.home)) }
-                            TextButton(onClick={navigateBack()}) {
-                                Text(stringResource(R.string.back))
-                            }
-                        }
-                    }
-                )
                 // The complete navigation/transport row is part of Scaffold's
                 // topBar: it stays fixed while screen content scrolls.
                 Row(
@@ -288,6 +275,9 @@ private fun LectavApp() {
                             .horizontalScroll(rememberScrollState()),
                         verticalAlignment=Alignment.CenterVertically
                     ) {
+                        Text(stringResource(R.string.app_name),
+                            style=MaterialTheme.typography.titleSmall,
+                            modifier=Modifier.padding(horizontal=8.dp))
                         TextButton(onClick={screen="library"}) {
                             Text(stringResource(R.string.library_title))
                         }
@@ -301,6 +291,16 @@ private fun LectavApp() {
                             settingsReturnScreen=screen
                             screen="settings"
                         }) { Text(stringResource(R.string.settings)) }
+                        if(screen!="home") {
+                            TextButton(onClick={navigateBack()}) {
+                                Text(stringResource(R.string.back))
+                            }
+                            TextButton(onClick={
+                                screenHistory.clear()
+                                screenHistory.add("home")
+                                screen="home"
+                            }) { Text(stringResource(R.string.home)) }
+                        }
                     }
                 Row(
                     modifier=Modifier.padding(end=8.dp),
