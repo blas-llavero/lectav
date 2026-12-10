@@ -212,4 +212,6 @@
     <string name="usage_explanation">LECTAV no imposa cap límit local d\'intents de generació. Pots crear nous documents mentre el teu compte ChatGPT tingui accés disponible. Els límits reals del pla continuen aplicant-se.</string>
     <string name="usage_credits">Si has activat crèdits de pagament o compres automàtiques a ChatGPT, les peticions poden comportar costos. LECTAV no pot consultar el saldo restant ni activar pagaments sense el teu consentiment. Revisa l\'ús i els límits a la configuració de ChatGPT.</string>
     <string name="usage_open">Obre ChatGPT per revisar ús i crèdits</string>
+    <string name="process_ready">Preparat per generar continguts.</string>
+    <string name="no_files_exported">Encara no s’ha exportat cap fitxer.</string>
 </resources>
