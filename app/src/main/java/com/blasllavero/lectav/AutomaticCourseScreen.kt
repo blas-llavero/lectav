@@ -120,6 +120,15 @@ internal fun AutomaticCourseScreen(
     // installed. Otherwise a run could falsely finish after generating PDFs.
     val availableKinds=selectedKinds
     var voiceAttempt by remember { mutableIntStateOf(0) }
+    // Retry voice downloads automatically while the automatic screen is open.
+    // DNS failures never stop the PDF queue, and the previous downloaded
+    // models remain usable. Avoid a tight retry loop on disconnected networks.
+    LaunchedEffect(voiceError,voicePreparing) {
+        if(voiceError.isNotBlank() && !voicePreparing) {
+            delay(90_000L)
+            if(!AutomaticRunControl.stoppedByUser) voiceAttempt++
+        }
+    }
     LaunchedEffect(selectedKinds,voiceAttempt) {
         val audioRequested=selectedKinds.any {
             it in setOf("audio","video","podcast")
