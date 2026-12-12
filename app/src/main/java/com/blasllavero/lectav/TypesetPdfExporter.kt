@@ -50,8 +50,8 @@ internal object TypesetPdfExporter {
     private const val PAGE_HEIGHT = 842
     private const val MARGIN = 42f
     // Limit expensive whole-document WebView drawing on modest Android tablets.
-    private const val MAX_PAGES = 18
-    private const val MAX_EXPORT_MS = 90_000L
+    private const val MAX_PAGES = 100
+    private const val MAX_EXPORT_MS = 300_000L
     private val exportMutex = Mutex()
     private var slowWholeDocumentDrawEnabled = false
 
