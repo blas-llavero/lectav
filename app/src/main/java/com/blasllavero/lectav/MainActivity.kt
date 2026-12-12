@@ -398,6 +398,26 @@ private fun LectavApp() {
                         textAlign=TextAlign.End
                     )
                 }
+                // Global progress remains visible regardless of the current
+                // screen. Use an indeterminate indicator for planning/indexing,
+                // or when the queue has not yet reported a total.
+                if(AutomaticRunControl.running || AutomaticRunControl.planning ||
+                    AutomaticRunControl.paused) {
+                    val total=AutomaticRunControl.totalInRun
+                    val done=AutomaticRunControl.completedInRun
+                    if(total>0 && !AutomaticRunControl.planning) {
+                        LinearProgressIndicator(
+                            progress={ (done.toFloat()/total).coerceIn(0f,1f) },
+                            modifier=Modifier.fillMaxWidth()
+                                .padding(horizontal=16.dp,vertical=2.dp)
+                        )
+                    } else {
+                        LinearProgressIndicator(
+                            modifier=Modifier.fillMaxWidth()
+                                .padding(horizontal=16.dp,vertical=2.dp)
+                        )
+                    }
+                }
                 Text(stringResource(R.string.label_saved_folder,
                     if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
                         stringResource(R.string.no_files_exported)
