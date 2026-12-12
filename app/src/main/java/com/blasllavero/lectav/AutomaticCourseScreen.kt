@@ -729,7 +729,8 @@ internal fun AutomaticCourseScreen(
                             // The server might have processed a failed request, so
                             // retries can consume additional ChatGPT usage.
                             var networkAttempt=0
-                            val generatedText=while(true) {
+                            var generatedText:String
+                            while(true) {
                                 currentCoroutineContext().ensureActive()
                                 try {
                                     val result=ChatGPTInference.generate(
@@ -738,7 +739,8 @@ internal fun AutomaticCourseScreen(
                                             AutoGenerationConfig.generationLanguage(context),instruction),
                                         usageGuard,customPrompt=custom
                                     )
-                                    break result
+                                    generatedText=result
+                                    break
                                 } catch(e: CancellationException) {
                                     throw e
                                 } catch(e: Exception) {
