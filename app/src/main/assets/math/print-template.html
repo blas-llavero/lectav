@@ -124,7 +124,7 @@
       }
       pages.push([start, next]);
       start = next;
-      if (pages.length >= 40) throw new Error("El document supera 40 pàgines.");
+      if (pages.length >= 100) throw new Error("El document supera 100 pàgines.");
     }
     pages.push([start, totalHeight]);
     return { viewportWidth: cssWidth, pages: pages };
