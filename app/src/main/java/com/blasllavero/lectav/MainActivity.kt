@@ -7,6 +7,12 @@ package com.blasllavero.lectav
 
 import android.content.Intent
 import android.net.Uri
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -85,6 +91,34 @@ private fun ButtonTextActive(label:String) {
 @Composable
 private fun LectavApp() {
     val context = LocalContext.current
+    val connectivity = remember(context.applicationContext) {
+        context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    }
+    fun hasValidatedInternet():Boolean {
+        val caps=connectivity.getNetworkCapabilities(connectivity.activeNetwork)
+        return caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)==true &&
+            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+    var internetAvailable by remember { mutableStateOf(hasValidatedInternet()) }
+    DisposableEffect(connectivity) {
+        val handler=Handler(Looper.getMainLooper())
+        val callback=object:ConnectivityManager.NetworkCallback() {
+            private fun refresh() {
+                handler.post { internetAvailable=hasValidatedInternet() }
+            }
+            override fun onAvailable(network:Network) { refresh() }
+            override fun onLost(network:Network) { refresh() }
+            override fun onCapabilitiesChanged(network:Network, caps:NetworkCapabilities) {
+                refresh()
+            }
+        }
+        connectivity.registerDefaultNetworkCallback(callback)
+        internetAvailable=hasValidatedInternet()
+        onDispose {
+            connectivity.unregisterNetworkCallback(callback)
+            handler.removeCallbacksAndMessages(null)
+        }
+    }
     remember(context.applicationContext) { ChatGPTAuth.initialize(context.applicationContext); true }
     val chatGPTStatus by ChatGPTAuth.state.collectAsState()
     val chatGPTGuard = remember(context.applicationContext) {
@@ -418,6 +452,20 @@ private fun LectavApp() {
                         progress={ (done.toFloat()/total).coerceIn(0f,1f) },
                         modifier=Modifier.fillMaxWidth()
                             .padding(horizontal=16.dp,vertical=2.dp)
+                    )
+                }
+                // Network status stays directly under the fixed progress bars.
+                // This reports Android's validated connectivity, not ChatGPT
+                // server availability. Avoid falsely showing a working request.
+                if(!internetAvailable) {
+                    Text(
+                        AppLanguageSupport.status(context,
+                            "Connexió a Internet interrompuda. La generació que necessita xarxa pot quedar pendent; comprova la Wi-Fi o les dades mòbils.",
+                            "Internet connection lost. Network-dependent generation may be pending; check Wi-Fi or mobile data.",
+                            "Conexión a Internet interrumpida. La generación que necesita red puede quedar pendiente; comprueba el Wi-Fi o los datos móviles."),
+                        modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp),
+                        color=MaterialTheme.colorScheme.error,
+                        style=MaterialTheme.typography.bodySmall
                     )
                 }
                 Text(stringResource(R.string.label_saved_folder,
