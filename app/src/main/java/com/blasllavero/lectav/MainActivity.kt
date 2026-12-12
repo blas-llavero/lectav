@@ -398,25 +398,27 @@ private fun LectavApp() {
                         textAlign=TextAlign.End
                     )
                 }
-                // Global progress remains visible regardless of the current
-                // screen. Use an indeterminate indicator for planning/indexing,
-                // or when the queue has not yet reported a total.
-                if(AutomaticRunControl.running || AutomaticRunControl.planning ||
-                    AutomaticRunControl.paused) {
-                    val total=AutomaticRunControl.totalInRun
-                    val done=AutomaticRunControl.completedInRun
-                    if(total>0 && !AutomaticRunControl.planning) {
-                        LinearProgressIndicator(
-                            progress={ (done.toFloat()/total).coerceIn(0f,1f) },
-                            modifier=Modifier.fillMaxWidth()
-                                .padding(horizontal=16.dp,vertical=2.dp)
-                        )
-                    } else {
-                        LinearProgressIndicator(
-                            modifier=Modifier.fillMaxWidth()
-                                .padding(horizontal=16.dp,vertical=2.dp)
-                        )
-                    }
+                // Activity and completed work are different signals. A 0/120
+                // determinate bar looks empty (or like a dot at the far right)
+                // while a network request is pending. Keep the animated activity
+                // indicator visible throughout an active run, and show verified
+                // completion separately instead of faking percentage progress.
+                val isProcessing=AutomaticRunControl.running ||
+                    AutomaticRunControl.planning
+                if(isProcessing && !AutomaticRunControl.paused) {
+                    LinearProgressIndicator(
+                        modifier=Modifier.fillMaxWidth()
+                            .padding(horizontal=16.dp,vertical=2.dp)
+                    )
+                }
+                val total=AutomaticRunControl.totalInRun
+                val done=AutomaticRunControl.completedInRun
+                if(total>0 && (done>0 || AutomaticRunControl.paused)) {
+                    LinearProgressIndicator(
+                        progress={ (done.toFloat()/total).coerceIn(0f,1f) },
+                        modifier=Modifier.fillMaxWidth()
+                            .padding(horizontal=16.dp,vertical=2.dp)
+                    )
                 }
                 Text(stringResource(R.string.label_saved_folder,
                     if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
