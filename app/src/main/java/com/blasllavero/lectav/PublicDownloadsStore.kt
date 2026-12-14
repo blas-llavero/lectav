@@ -129,49 +129,55 @@ internal object PublicDownloadsStore {
     }
 
     /**
-     * Copy files exported by earlier LECTAV versions from directories named
-     * after internal IDs (ESO/eso3) into the human-readable grade folders
-     * (ESO/3er). The operation is repeatable and SHA-256 verified; it never
-     * removes or overwrites older materials. In particular it also migrates
-     * trimester-index PDFs, which are not entries in the material library.
+     * Normalize paths created by previous versions to today's language-aware
+     * folder hierarchy. Never change the stored internal course identifiers.
+     */
+    private fun normalizedSegments(ctx:Context,relative:String):List<String>? {
+        val parts=relative.trim('/').split('/').filter { it.isNotBlank() }
+        if(parts.size<4 || parts[0]!=Environment.DIRECTORY_DOWNLOADS ||
+            parts[1]!=ROOT_NAME || parts[2] !in setOf("ESO","Batxillerat"))
+            return null
+        if(parts.any { it=="." || it==".." || it.contains('\\') })return null
+        val pathway=parts[2]
+        val gradeAliases=if(pathway=="ESO") mapOf(
+            "eso1" to "1er","eso2" to "2on",
+            "eso3" to "3er","eso4" to "4rt"
+        ) else mapOf("batx1" to "1er","batx2" to "2on")
+        val normalizedGrade=gradeAliases[parts[3]] ?: parts[3]
+        val termPattern=Regex("""^(?:Trimester|Trimestre|الفصل|तिमाही|学期)_([123])$""")
+        val remaining=parts.drop(4).map { segment ->
+            val term=termPattern.matchEntire(segment)?.groupValues?.get(1)?.toIntOrNull()
+            if(term!=null) AutomaticExportFolder.termFolder(ctx,term) else segment
+        }
+        val destination=listOf(pathway,normalizedGrade)+remaining
+        return if(destination==parts.drop(2))null else destination
+    }
+
+    /**
+     * Copy old grade/term paths to localized folders on startup. A checksum
+     * check reuses identical files on subsequent runs; originals are retained.
+     * This includes trimester index PDFs not indexed by MaterialLibrary.
      */
     suspend fun migrateLegacyGradeFolders(ctx:Context) = withContext(Dispatchers.IO) {
-        val replacements=mapOf(
-            "eso1" to "1er", "eso2" to "2on",
-            "eso3" to "3er", "eso4" to "4rt",
-            "batx1" to "1er", "batx2" to "2on"
-        )
-        suspend fun migrate(uri:Uri, name:String, mime:String, relative:String) {
-            val parts=relative.trim('/').split('/').filter { it.isNotBlank() }
-            if(parts.size<4 || parts[0]!=Environment.DIRECTORY_DOWNLOADS ||
-                parts[1]!=ROOT_NAME) return
-            val pathway=parts[2]
-            if(pathway!="ESO" && pathway!="Batxillerat") return
-            val grade=parts[3]
-            val friendly=replacements[grade] ?: return
-            if(pathway=="ESO" && !grade.startsWith("eso")) return
-            if(pathway=="Batxillerat" && !grade.startsWith("batx")) return
+        suspend fun migrate(uri:Uri,name:String,mime:String,relative:String) {
+            val destination=normalizedSegments(ctx,relative) ?: return
             val extension=name.substringAfterLast('.', "").lowercase()
-            if(extension !in setOf("pdf","wav","mp3","mp4")) return
-            val safeTail=parts.drop(4)
-            if(safeTail.any { it==".." || it=="." || it.contains('\\') }) return
+            if(extension !in setOf("pdf","wav","mp3","mp4"))return
             export(ctx,uri,name,mime.ifBlank {
-                if(extension=="pdf") "application/pdf" else "application/octet-stream"
-            },listOf(pathway,friendly)+safeTail)
+                if(extension=="pdf")"application/pdf" else "application/octet-stream"
+            },destination)
         }
-
         if(Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             checkLegacyPermission(ctx)
-            for((grade,friendly) in replacements) {
-                val pathway=if(grade.startsWith("eso")) "ESO" else "Batxillerat"
-                val old=File(root(),"$pathway/$grade")
-                if(!old.isDirectory) continue
-                old.walkTopDown().filter { it.isFile }.take(1000).forEach { file ->
+            for(pathway in listOf("ESO","Batxillerat")) {
+                val dir=File(root(),pathway)
+                if(!dir.isDirectory)continue
+                dir.walkTopDown().filter { it.isFile }.take(1000).forEach { file ->
                     coroutineContext.ensureActive()
-                    val sub=file.parentFile?.relativeTo(old)?.invariantSeparatorsPath.orEmpty()
-                    val tail=if(sub.isBlank() || sub==".") "" else "/$sub"
+                    val sub=file.parentFile?.relativeTo(root())
+                        ?.invariantSeparatorsPath.orEmpty()
                     migrate(Uri.fromFile(file),file.name,"",
-                        "${Environment.DIRECTORY_DOWNLOADS}/$ROOT_NAME/$pathway/$grade$tail/")
+                        "${Environment.DIRECTORY_DOWNLOADS}/$ROOT_NAME/$sub/")
                 }
             }
         } else {
@@ -188,10 +194,11 @@ internal object PublicDownloadsStore {
             ),"${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
                 arrayOf("$prefix%"),null)?.use { cursor ->
                 while(cursor.moveToNext() && records.size<1000) {
-                    val uri=ContentUris.withAppendedId(collection,cursor.getLong(0))
-                    records.add(Triple(uri,
+                    records.add(Triple(
+                        ContentUris.withAppendedId(collection,cursor.getLong(0)),
                         cursor.getString(1).orEmpty() to cursor.getString(2).orEmpty(),
-                        cursor.getString(3).orEmpty()))
+                        cursor.getString(3).orEmpty()
+                    ))
                 }
             }
             for((uri,metadata,relative) in records) {
@@ -201,17 +208,15 @@ internal object PublicDownloadsStore {
         }
     }
 
-    fun hasLegacyGradePath(ctx:Context,uri:Uri):Boolean {
+    fun hasOutdatedExportPath(ctx:Context,uri:Uri):Boolean {
         if(Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || uri.scheme!="content")
             return false
         return runCatching {
             ctx.contentResolver.query(uri,
                 arrayOf(MediaStore.MediaColumns.RELATIVE_PATH),
                 null,null,null)?.use { cursor ->
-                    if(!cursor.moveToFirst()) return@use false
-                    val path=cursor.getString(0).orEmpty()
-                    Regex("""/(?:ESO/eso[1-4]|Batxillerat/batx[12])/""")
-                        .containsMatchIn("/"+path)
+                    cursor.moveToFirst() && normalizedSegments(ctx,
+                        cursor.getString(0).orEmpty())!=null
                 } ?: false
         }.getOrDefault(false)
     }
