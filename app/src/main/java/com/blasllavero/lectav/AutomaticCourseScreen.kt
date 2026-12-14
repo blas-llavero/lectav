@@ -30,6 +30,16 @@ import java.net.UnknownHostException
 
 // Only transient transport failures are retryable. HTTP quota, consent,
 // authentication, model and content errors must never be retried automatically.
+private fun isNameResolutionFailure(cause:Throwable):Boolean {
+    var current:Throwable?=cause
+    var depth=0
+    while(current!=null && depth++<6) {
+        if(current is UnknownHostException) return true
+        current=current.cause
+    }
+    return false
+}
+
 private fun isRetryableTransportFailure(cause:Throwable):Boolean {
     var current:Throwable?=cause
     var depth=0
