@@ -77,13 +77,38 @@ jobs:
           adb shell svc data disable
           adb shell input keyevent KEYCODE_WAKEUP
           adb shell wm dismiss-keyguard
-          adb install app/build/outputs/apk/debug/app-debug.apk
-          pkg=com.blasllavero.lectav
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
           assert_offline() {
             test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
-            routes="$(adb shell ip route show table all; adb shell ip -6 route show table all)"
-            if grep -Eq '^default .*dev ' <<< "$routes"; then echo "::error::Guest still has a default route"; exit 1; fi
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" !=  -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
+          grep -F 'Status: ok' "$RUNNER_TEMP/start"
+          sleep 6
+          adb shell pidof "$pkg"
+          adb shell dumpsys activity activities | grep -Ei 'resumedactivity.*com\.blasllavero\.lectav/.*MainActivity'
+          adb shell uiautomator dump /sdcard/smoke.xml
+          adb exec-out cat /sdcard/smoke.xml | grep -F "package=\"$pkg\"" >/dev/null
+          assert_offline
+          echo 'MainActivity resumed with visible package nodes while offline'
+-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
           }
+          assert_offline
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          pkg=com.blasllavero.lectav
           assert_offline
           adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
           grep -F 'Status: ok' "$RUNNER_TEMP/start"
