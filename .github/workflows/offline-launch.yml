@@ -1,0 +1,91 @@
+name: Offline Android launcher smoke test
+on:
+  push:
+    branches: ['dot/lectav-offline-launch-ece8795']
+    paths: ['.github/workflows/offline-launch.yml']
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Require runner KVM
+        run: |
+          set -eu
+          test -c /dev/kvm || { echo "::error::Runner has no KVM device"; exit 1; }
+          if ! test -w /dev/kvm; then
+            echo "KERNEL==\"kvm\", GROUP=\"$(id -gn)\", MODE=\"0660\", OPTIONS+=\"static_node=kvm\"" | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle
+          fi
+          test -w /dev/kvm || { echo "::error::Runner cannot access KVM"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline mathematical renderer (KaTeX + Markdown-it)
+        run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          dependency-graph: disabled
+          add-job-summary: never
+      - name: Assemble fresh debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Install Android 34 AOSP emulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          echo no | avdmanager create avd -n smoke -k "$image"
+      - name: Launch only the offline main activity
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          pkg=com.blasllavero.lectav
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            routes="$(adb shell ip route show table all; adb shell ip -6 route show table all)"
+            if grep -Eq '^default .*dev ' <<< "$routes"; then echo "::error::Guest still has a default route"; exit 1; fi
+          }
+          assert_offline
+          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
+          grep -F 'Status: ok' "$RUNNER_TEMP/start"
+          sleep 6
+          adb shell pidof "$pkg"
+          adb shell dumpsys activity activities | grep -Ei 'resumedactivity.*com\.blasllavero\.lectav/.*MainActivity'
+          adb shell uiautomator dump /sdcard/smoke.xml
+          adb exec-out cat /sdcard/smoke.xml | grep -F "package=\"$pkg\"" >/dev/null
+          assert_offline
+          echo 'MainActivity resumed with visible package nodes while offline'
