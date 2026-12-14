@@ -64,8 +64,7 @@ internal object AutomaticExportFolder {
     fun displayFolder(ctx:Context,relative:List<String>):String {
         val tree=selectedTree(ctx)
         return if(tree==null)
-            File(ctx.filesDir,"automatic_exports").absolutePath + "/" +
-                relative.joinToString("/")
+            PublicDownloadsStore.displayPath(relative)
         else AppLanguageSupport.status(ctx,
             "Carpeta seleccionada d'Android (","Selected Android folder (",
             "Carpeta seleccionada de Android (")+
@@ -123,19 +122,25 @@ internal object AutomaticExportFolder {
 
     fun wasExported(ctx:Context,item:LocalMaterial):Boolean {
         val last=item.lastExportUri
-        if(last.startsWith("file://")) {
-            val file=runCatching { File(Uri.parse(last).path ?: "") }.getOrNull() ?:return false
-            val root=File(ctx.filesDir,"automatic_exports").canonicalFile
-            return runCatching {
-                file.canonicalFile.toPath().startsWith(root.toPath()) &&
-                    file.isFile && file.length()>0 &&
-                    prefs(ctx).getString("saved_"+item.id,"")==last
-            }.getOrDefault(false)
+        val tree=selectedTree(ctx)
+        if(tree==null) {
+            // Previous app-private copies are intentionally NOT considered
+            // complete, so they are re-exported to the public Download/Lectav.
+            if(prefs(ctx).getString("saved_"+item.id,"")!="downloads|"+last)
+                return false
+            if(last.startsWith("file://")) {
+                return runCatching {
+                    val file=File(Uri.parse(last).path ?: "")
+                    file.canonicalFile.toPath().startsWith(
+                        PublicDownloadsStore.root().canonicalFile.toPath()) &&
+                        file.isFile && file.length()>0
+                }.getOrDefault(false)
+            }
+        } else {
+            if(prefs(ctx).getString("saved_"+item.id,"")!=tree.toString()+"|"+last)
+                return false
         }
-        val tree=selectedTree(ctx)?:return false
         if(!last.startsWith("content://"))return false
-        if(prefs(ctx).getString("saved_"+item.id,"")!=tree.toString()+"|"+last)
-            return false
         return runCatching {
             ctx.contentResolver.openInputStream(Uri.parse(last)).use {
                 it!=null && it.read()>=0
@@ -276,33 +281,9 @@ internal object AutomaticExportFolder {
             )
             val tree=selectedTree(ctx)
             if(tree==null) {
-                var folder=File(ctx.filesDir,"automatic_exports")
-                path.forEach {
-                    folder=File(folder,it)
-                    require(folder.isDirectory || folder.mkdirs())
-                }
-                var target=File(folder,"Index_Trimestre_$term.pdf")
-                var revision=2
-                while(target.exists()) {
-                    val current=hash(ctx,Uri.fromFile(target))
-                    if(current.first==checksum.first &&
-                        current.second.contentEquals(checksum.second)) {
-                        return@withContext Uri.fromFile(target)
-                    }
-                    require(revision<=99)
-                    target=File(folder,"Index_Trimestre_${term}_revision_${revision++}.pdf")
-                }
-                val temp=File.createTempFile("lectav_index_",".part",folder)
-                try {
-                    ctx.contentResolver.openInputStream(source)?.use { input ->
-                        temp.outputStream().use { out -> input.copyTo(out) }
-                    } ?: error("No es pot llegir el PDF de l'índex.")
-                    val verified=hash(ctx,Uri.fromFile(temp))
-                    check(verified.first==checksum.first &&
-                        verified.second.contentEquals(checksum.second))
-                    check(temp.renameTo(target))
-                } finally { temp.delete() }
-                Uri.fromFile(target)
+                // Place index PDFs in the same visible Downloads tree as sessions.
+                PublicDownloadsStore.export(ctx,source,
+                    "Index_Trimestre_$term.pdf","application/pdf",path)
             } else {
                 var folder=DocumentFile.fromTreeUri(ctx,tree)
                     ?: error("La carpeta de destinació no està disponible.")
@@ -372,7 +353,15 @@ internal object AutomaticExportFolder {
         withContext(Dispatchers.IO) {
             val tree=selectedTree(ctx)
             if(tree==null) {
-                return@withContext exportInternal(ctx,library,material,course,unit,unitIndex,session)
+                val destination=PublicDownloadsStore.export(ctx,Uri.parse(material.uri),
+                    material.name,materialMime(material.type,material.name),
+                    relativePath(course,unit,unitIndex,session))
+                library.recordExport(material.id,destination.toString())
+                check(prefs(ctx).edit().putString("saved_"+material.id,
+                    "downloads|"+destination.toString()).commit()) {
+                    "Export succeeded but could not record completion."
+                }
+                return@withContext destination
             }
             var dir=DocumentFile.fromTreeUri(ctx,tree)
                 ?: error("Cannot open the selected export folder.")
