@@ -63,7 +63,11 @@ internal object ChatGPTInference {
 
                 Crea contingut educatiu original, estructurat i adequat al nivell.
                 Inclou exemples, activitats i explicacions clares. Si són
-                solucions, mostra passos verificables. No inventis normativa,
+                solucions, mostra passos verificables. Desenvolupa una sola sessió,
+                amb una extensió orientativa de 4.000 a 16.000 caràcters:
+                prou detall per ser útil, però sense repetir explicacions ni
+                generar documents excessivament llargs.
+                No inventis normativa,
                 competències oficials, fonts bibliogràfiques ni resultats.
                 Quan no disposis de fonts curriculars verificades, indica-ho.
                 Cal revisar el resultat abans de fer-lo servir o compartir-lo.
