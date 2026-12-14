@@ -11,6 +11,10 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.content.Context
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
 import android.os.Handler
 import android.os.Looper
 import android.os.Bundle
@@ -127,6 +131,32 @@ private fun LectavApp() {
     val repository = remember(context.applicationContext) { SettingsRepository(context.applicationContext) }
     val saved by repository.settings.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
+    var defaultExportFolderError by remember { mutableStateOf("") }
+    val legacyStoragePermission=rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if(granted) {
+            scope.launch {
+                runCatching { PublicDownloadsStore.ensureRoot(context.applicationContext) }
+                    .onFailure { defaultExportFolderError=it.localizedMessage.orEmpty() }
+            }
+        } else {
+            defaultExportFolderError=AppLanguageSupport.status(context,
+                "Cal permetre l'emmagatzematge per crear Download/Lectav.",
+                "Storage permission is required to create Download/Lectav.",
+                "Se necesita permiso de almacenamiento para crear Download/Lectav.")
+        }
+    }
+    LaunchedEffect(context.applicationContext) {
+        if(Build.VERSION.SDK_INT <= Build.VERSION_CODES.P &&
+            ContextCompat.checkSelfPermission(context,Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                != PackageManager.PERMISSION_GRANTED) {
+            legacyStoragePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+        } else {
+            runCatching { PublicDownloadsStore.ensureRoot(context.applicationContext) }
+                .onFailure { defaultExportFolderError=it.localizedMessage.orEmpty() }
+        }
+    }
     val fileRepository = remember(context.applicationContext) { MaterialLibrary(context.applicationContext) }
     val files by fileRepository.files.collectAsState(initial=emptyList())
     val planningRepository = remember(context.applicationContext) {
@@ -470,6 +500,12 @@ private fun LectavApp() {
                         color=MaterialTheme.colorScheme.error,
                         style=MaterialTheme.typography.bodySmall
                     )
+                }
+                if(defaultExportFolderError.isNotBlank()) {
+                    Text(defaultExportFolderError,
+                        modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp),
+                        color=MaterialTheme.colorScheme.error,
+                        style=MaterialTheme.typography.bodySmall)
                 }
                 Text(stringResource(R.string.label_saved_folder,
                     if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
