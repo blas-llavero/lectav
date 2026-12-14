@@ -536,6 +536,7 @@ internal fun AutomaticCourseScreen(
                     var continueBatches=false
                     var pdfFailures=0
                     var skippedDependencies=0
+                    var otherFailures=0
                     try {
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
@@ -577,6 +578,9 @@ internal fun AutomaticCourseScreen(
                             exportRevision++
                         }
                         for(task in queued) {
+                            // A failure in a single document must not terminate
+                            // all other independent sessions.
+                            try {
                             AutomaticRunControl.currentTaskProgress=0f
                             currentCoroutineContext().ensureActive()
                             while(AutomaticRunControl.paused) {
@@ -584,6 +588,17 @@ internal fun AutomaticCourseScreen(
                                 currentCoroutineContext().ensureActive()
                             }
                             AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
+                            if(!AutomaticRunControl.internetAvailable &&
+                                task.kind !in setOf("audio","video","podcast")) {
+                                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                    "Internet interromput. Esperant per reprendre la generació.",
+                                    "Internet connection lost. Waiting to resume generation.",
+                                    "Internet interrumpido. Esperando para reanudar la generación."))
+                                while(!AutomaticRunControl.internetAvailable) {
+                                    delay(1_000L)
+                                    currentCoroutineContext().ensureActive()
+                                }
+                            }
                             val materialLabel=context.getString(when(task.kind) {
                                 "lesson" -> R.string.auto_type_theory
                                 "exercise" -> R.string.auto_type_exercises
@@ -873,6 +888,30 @@ internal fun AutomaticCourseScreen(
                                             }
                                         }
                                     }
+                                    if(isNameResolutionFailure(e)) {
+                                        // DNS failures mean no request reached
+                                        // the model. Retry with slow polling,
+                                        // without moving to subsequent tasks or
+                                        // consuming additional API requests.
+                                        AutomaticRunControl.serviceConnectionWarning=
+                                            AppLanguageSupport.status(context,
+                                                "No es pot resoldre api.openai.com. Reintentant la connexió; el curs es conserva.",
+                                                "Cannot resolve api.openai.com. Retrying; course progress is preserved.",
+                                                "No se puede resolver api.openai.com. Reintentando; el curso se conserva.")
+                                        AutomaticRunControl.report(
+                                            AppLanguageSupport.status(context,
+                                                "Esperant ChatGPT per continuar: ",
+                                                "Waiting for ChatGPT to continue: ",
+                                                "Esperando ChatGPT para continuar: ")+stepPrefix)
+                                        delay(if(networkAttempt<3) 10_000L else 60_000L)
+                                        networkAttempt=(networkAttempt+1).coerceAtMost(3)
+                                        while(AutomaticRunControl.paused ||
+                                            !AutomaticRunControl.internetAvailable) {
+                                            delay(1_000L)
+                                            currentCoroutineContext().ensureActive()
+                                        }
+                                        continue
+                                    }
                                     if(networkAttempt>=3) throw e
                                     networkAttempt++
                                     val waitMs=listOf(2_000L,5_000L,10_000L)[networkAttempt-1]
@@ -900,6 +939,7 @@ internal fun AutomaticCourseScreen(
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Convertint a PDF: ","Converting to PDF: ",
                                 "Convirtiendo a PDF: ")+stepPrefix)
+                            AutomaticRunControl.serviceConnectionWarning=""
                             val uri=try {
                                 TypesetPdfExporter.save(context,
                                     filename.removeSuffix(".pdf"),generatedText,
@@ -962,6 +1002,31 @@ internal fun AutomaticCourseScreen(
                             completed++
                             AutomaticRunControl.completedInRun=completed
                             AutomaticRunControl.currentTaskProgress=0f
+                            } catch(e: CancellationException) {
+                                throw e
+                            } catch(e: Exception) {
+                                // Exercises may need a missing theory source,
+                                // or a single response may fail after being
+                                // received. Preserve that file as pending,
+                                // continue independent lessons, and show why.
+                                if(isRetryableTransportFailure(e)) {
+                                    AutomaticRunControl.serviceConnectionWarning=
+                                        AppLanguageSupport.status(context,
+                                            "Consulta interrompuda després dels reintents. La tasca queda pendent.",
+                                            "Request interrupted after retries. This task remains pending.",
+                                            "Consulta interrumpida tras reintentos. La tarea queda pendiente.")
+                                } else {
+                                    AutomaticRunControl.fail(e)
+                                }
+                                otherFailures++
+                                progress=AppLanguageSupport.status(context,
+                                    "Material pendent: ","Material pending: ",
+                                    "Material pendiente: ")+
+                                    (e.localizedMessage ?: e.javaClass.simpleName)
+                                AutoGenerationConfig.recordProgress(context,progress)
+                                AutomaticRunControl.currentTaskProgress=0f
+                                continue
+                            }
                         }
                         val moreBatches=tasks.size>queued.size
                         AutomaticRunControl.report(AppLanguageSupport.status(context,
@@ -986,13 +1051,15 @@ internal fun AutomaticCourseScreen(
                         // capped batch still has pending entries. A failed
                         // hardware codec must not cause an endless retry loop.
                         continueBatches=(moreBatches || completed>0) &&
-                            pdfFailures==0 && skippedDependencies==0
-                        if((pdfFailures>0 || skippedDependencies>0) && tasks.isNotEmpty()) {
+                            pdfFailures==0 && skippedDependencies==0 &&
+                            otherFailures==0
+                        if((pdfFailures>0 || skippedDependencies>0 ||
+                            otherFailures>0) && tasks.isNotEmpty()) {
                             progress=AppLanguageSupport.status(context,
                                 "S'han desat els documents completats. Hi ha ",
                                 "Completed documents were saved. ",
                                 "Los documentos completados se han guardado. Hay ")+
-                                (pdfFailures+skippedDependencies)+
+                                (pdfFailures+skippedDependencies+otherFailures)+
                                 AppLanguageSupport.status(context,
                                     " materials pendents. Consulta l'error i prem Play per reintentar.",
                                     " materials remain pending. Review the error and press Play to retry.",
