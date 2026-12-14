@@ -90,16 +90,7 @@ jobs:
             for fw in iptables ip6tables; do
               rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
               first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
-              if [[ "$first" !=  -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
-          grep -F 'Status: ok' "$RUNNER_TEMP/start"
-          sleep 6
-          adb shell pidof "$pkg"
-          adb shell dumpsys activity activities | grep -Ei 'resumedactivity.*com\.blasllavero\.lectav/.*MainActivity'
-          adb shell uiautomator dump /sdcard/smoke.xml
-          adb exec-out cat /sdcard/smoke.xml | grep -F "package=\"$pkg\"" >/dev/null
-          assert_offline
-          echo 'MainActivity resumed with visible package nodes while offline'
--A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
                 echo "::error::Cannot verify guest $fw OUTPUT isolation"
                 exit 1
               fi
