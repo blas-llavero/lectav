@@ -300,12 +300,12 @@ internal fun AutomaticCourseScreen(
     } ?: false
 
     LaunchedEffect(stage?.first?.id,stage?.second,stageHasIndex,
-        models,connected,inferenceAllowed,startupModelReady,
+        models,connected,inferenceAllowed,startupModelReady,internetAvailable,
         AutomaticRunControl.stoppedByUser,AutomaticRunControl.runRequest) {
         syllabusReady=false
         syllabusError=""
         if (!connected || !inferenceAllowed || !startupModelReady ||
-            AutomaticRunControl.stoppedByUser ||
+            !internetAvailable || AutomaticRunControl.stoppedByUser ||
             models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
                 context,accountEmail)) return@LaunchedEffect
         if(stage==null || stageHasIndex) {
@@ -499,7 +499,7 @@ internal fun AutomaticCourseScreen(
         (queued.isNotEmpty() || files.any {
             it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
         }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
-        models.isNotEmpty() && !voicePreparing
+        models.isNotEmpty() && internetAvailable
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
         if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
