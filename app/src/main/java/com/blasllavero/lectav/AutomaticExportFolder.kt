@@ -43,53 +43,11 @@ internal object AutomaticExportFolder {
         check(prefs(ctx).edit().remove(TREE).commit())
     }
 
-    private fun safeSegment(input:String):String=input.trim()
-        .replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""),"_")
-        .replace(Regex("""\s+"""),"_")
-        .trim('.', '_',' ').take(72).ifBlank{"Unspecified"}
+    fun termFolder(ctx:Context,term:Int):String =
+        AutomaticExportPath.termFolder(AppLanguageSupport.languageCode(ctx),term)
 
-    // Export folder names are user-facing, but the internal course identifiers
-    // remain unchanged (course keys, saved courses and plans must not migrate).
-    private fun gradeFolder(course:SavedCourse):String=when(course.course) {
-        "eso1" -> "1er"
-        "eso2" -> "2on"
-        "eso3" -> "3er"
-        "eso4" -> "4rt"
-        "batx1" -> "1er"
-        "batx2" -> "2on"
-        else -> safeSegment(course.course)
-    }
-
-    private fun courseFolder(course:SavedCourse):List<String> {
-        val pathway=when(course.pathway) {
-            "eso" -> "ESO"
-            "batx" -> "Batxillerat"
-            else -> safeSegment(course.pathway)
-        }
-        return listOf(pathway,gradeFolder(course),safeSegment(course.subject))
-    }
-
-    // Export folder terminology follows the app's selected/device language.
-    // Course identifiers and trimester numbers in the database do not change.
-    fun termFolder(ctx:Context,term:Int):String {
-        require(term in 1..3)
-        val label=when(AppLanguageSupport.languageCode(ctx)) {
-            "ca", "es", "fr", "pt" -> "Trimestre"
-            "de", "en" -> "Trimester"
-            "ar" -> "الفصل"
-            "hi" -> "तिमाही"
-            "zh", "ja" -> "学期"
-            else -> "Trimester"
-        }
-        return "${label}_$term"
-    }
-
-    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
-        require(index>=0 && n in 1..unit.sessions)
-        return courseFolder(course)+listOf(
-            termFolder(ctx,unit.trimester),"UD"+(index+1),
-            "Session_"+n.toString().padStart(2,'0'))
-    }
+    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> =
+        AutomaticExportPath.relativePath(AppLanguageSupport.languageCode(ctx),course,unit,index,n)
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
@@ -221,7 +179,7 @@ internal object AutomaticExportFolder {
         val raw=material.name.trim()
         val ext=raw.substringAfterLast('.', "").lowercase()
         require(ext in setOf("pdf","wav","mp3","mp4")) { "Unsupported material extension." }
-        val base=safeSegment(raw.substringBeforeLast('.',raw))
+        val base=AutomaticExportPath.safeSegment(raw.substringBeforeLast('.',raw))
         val source=Uri.parse(material.uri)
         val sourceHash=hash(ctx,source)
         var target=File(dir,base+"."+ext)
@@ -284,7 +242,7 @@ internal object AutomaticExportFolder {
         val markdown=buildString {
             appendLine("# Índex didàctic — Trimestre $term")
             appendLine()
-            appendLine("Curs: ${gradeFolder(course)} ${if(course.pathway=="eso") "ESO" else if(course.pathway=="batx") "Batxillerat" else course.pathway}")
+            appendLine("Curs: ${AutomaticExportPath.gradeFolder(course)} ${if(course.pathway=="eso") "ESO" else if(course.pathway=="batx") "Batxillerat" else course.pathway}")
             appendLine()
             appendLine("Matèria: ${course.subject}")
             appendLine()
@@ -300,8 +258,8 @@ internal object AutomaticExportFolder {
             }
         }
         val source=TypesetPdfExporter.save(ctx,
-            "Index_${gradeFolder(course)}_T$term",markdown)
-        val path=courseFolder(course)+listOf(termFolder(ctx,term))
+            "Index_${AutomaticExportPath.gradeFolder(course)}_T$term",markdown)
+        val path=AutomaticExportPath.courseFolder(course)+listOf(termFolder(ctx,term))
         AutomaticRunControl.destinationPath=displayFolder(ctx,path)
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
@@ -405,7 +363,7 @@ internal object AutomaticExportFolder {
             require(ext in setOf("pdf","wav","mp3","mp4")) {
                 "This material has an unsupported file extension."
             }
-            val base=safeSegment(raw.substringBeforeLast('.',raw))
+            val base=AutomaticExportPath.safeSegment(raw.substringBeforeLast('.',raw))
             val mime=materialMime(material.type,raw)
             var name=base+"."+ext
             var revision=2

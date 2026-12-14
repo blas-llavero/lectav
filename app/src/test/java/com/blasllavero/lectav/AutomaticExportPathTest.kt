@@ -15,14 +15,19 @@ class AutomaticExportPathTest {
             id="t1-u1-a1b2c3d4",title="Fractions",sessions=3,
             source="teacher",trimester=1
         )
-        val path=AutomaticExportFolder.relativePath(course,unit,0,2)
+        val path=AutomaticExportPath.relativePath("ca",course,unit,0,2)
         assertEquals("ESO",path[0])
-        assertEquals("eso3",path[1])
+        assertEquals("3er",path[1])
         assertEquals("Matemàtiques",path[2])
-        assertEquals("Trimester_1",path[3])
+        assertEquals("Trimestre_1",path[3])
         assertEquals("UD1",path[4])
+        // Session_ is still a fixed prefix, not a localized label.
         assertEquals("Session_02",path[5])
-        assertEquals("UD2",AutomaticExportFolder.relativePath(course,unit,1,1)[4])
+        assertEquals(
+            listOf("ESO","3er","Matemàtiques","Trimester_1","UD1","Session_02"),
+            AutomaticExportPath.relativePath("en",course,unit,0,2)
+        )
+        assertEquals("UD2",AutomaticExportPath.relativePath("ca",course,unit,1,1)[4])
     }
 
     @Test fun maliciousPathSymbolsAreSanitized() {
@@ -30,7 +35,7 @@ class AutomaticExportPathTest {
             "../Maths: Unit / A",0L)
         val unit=TopicPlan(id="../../escape",title="Title",
             sessions=1,source="teacher",trimester=1)
-        val path=AutomaticExportFolder.relativePath(course,unit,0,1)
+        val path=AutomaticExportPath.relativePath("ca",course,unit,0,1)
         assertTrue(path.all { ".." !in it && '/' !in it && '\\' !in it })
         assertEquals(6,path.size)
     }
