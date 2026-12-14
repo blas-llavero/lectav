@@ -137,7 +137,12 @@ private fun LectavApp() {
     ) { granted ->
         if(granted) {
             scope.launch {
-                runCatching { PublicDownloadsStore.ensureRoot(context.applicationContext) }
+                runCatching {
+                    PublicDownloadsStore.ensureRoot(context.applicationContext)
+                    if(AutomaticExportFolder.selectedTree(context)==null) {
+                        PublicDownloadsStore.migrateLegacyGradeFolders(context.applicationContext)
+                    }
+                }
                     .onFailure { defaultExportFolderError=it.localizedMessage.orEmpty() }
             }
         } else {
@@ -157,7 +162,12 @@ private fun LectavApp() {
                 != PackageManager.PERMISSION_GRANTED) {
             legacyStoragePermission.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
         } else {
-            runCatching { PublicDownloadsStore.ensureRoot(context.applicationContext) }
+            runCatching {
+                    PublicDownloadsStore.ensureRoot(context.applicationContext)
+                    if(AutomaticExportFolder.selectedTree(context)==null) {
+                        PublicDownloadsStore.migrateLegacyGradeFolders(context.applicationContext)
+                    }
+                }
                 .onFailure { defaultExportFolderError=it.localizedMessage.orEmpty() }
         }
     }
