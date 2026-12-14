@@ -104,6 +104,12 @@ private fun LectavApp() {
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
     var internetAvailable by remember { mutableStateOf(hasValidatedInternet()) }
+    LaunchedEffect(internetAvailable) {
+        AutomaticRunControl.internetAvailable=internetAvailable
+        if(!internetAvailable) {
+            AutomaticRunControl.serviceConnectionWarning=""
+        }
+    }
     DisposableEffect(connectivity) {
         val handler=Handler(Looper.getMainLooper())
         val callback=object:ConnectivityManager.NetworkCallback() {
@@ -512,6 +518,15 @@ private fun LectavApp() {
                 // Network status stays directly under the single progress bar.
                 // This reports Android's validated connectivity, not ChatGPT
                 // server availability. Avoid falsely showing a working request.
+                if(internetAvailable &&
+                    AutomaticRunControl.serviceConnectionWarning.isNotBlank()) {
+                    Text(
+                        AutomaticRunControl.serviceConnectionWarning,
+                        modifier=Modifier.padding(horizontal=16.dp,vertical=4.dp),
+                        color=MaterialTheme.colorScheme.tertiary,
+                        style=MaterialTheme.typography.bodySmall
+                    )
+                }
                 if(!internetAvailable) {
                     Text(
                         AppLanguageSupport.status(context,
