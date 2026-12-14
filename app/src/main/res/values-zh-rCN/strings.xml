@@ -112,7 +112,7 @@
     <string name="automatic_mode">自动模式</string>
     <string name="work_mode_explanation">手动：逐一生成并检查材料。自动：按已配置的课程和课时继续生成。</string>
     <string name="automatic_generation_settings">自动生成设置</string>
-    <string name="automatic_storage_info">材料将自动保存在 LECTAV 中，并按学习路径、课程、科目、学期、单元和课时分类。无需选择文件夹。</string>
+    <string name="automatic_storage_info">材料将自动保存到 Download/Lectav，并按学习路径、课程、科目、学期、单元和课时分类。无需选择文件夹。</string>
     <string name="global_chatgpt_model">全局 ChatGPT 模型</string>
     <string name="generate_trimester_plan">使用 ChatGPT 生成学期教学计划</string>
     <string name="syllabus">教学大纲</string>
@@ -181,7 +181,7 @@
     <string name="settings_chatgpt_account">ChatGPT account · optional connection</string>
     <string name="settings_folder_heading">Folder for generated content</string>
     <string name="settings_folder_selected">Selected folder: %1$s</string>
-    <string name="settings_folder_private">LECTAV private folder (default)</string>
+    <string name="settings_folder_private">默认文件夹：Download/Lectav</string>
     <string name="settings_folder_select">Choose folder</string>
     <string name="settings_folder_default">Use default folder</string>
     <string name="settings_model_explanation">Choose the default model for all courses. Per-type or per-session models take priority. Preferences are included in encrypted backups.</string>
@@ -218,7 +218,7 @@
     <string name="avatar_theory_missing">The session\'s theory PDF has not been generated yet.</string>
     <string name="avatar_follow_document">Follow the avatar through the document</string>
     <string name="auto_mode_heading">Automatic mode</string>
-    <string name="auto_storage_description">Materials are saved automatically inside LECTAV or to your selected folder, organized by course and session.</string>
+    <string name="auto_storage_description">材料将自动保存到 Download/Lectav 或选定文件夹，并按课程和课时分类。</string>
     <string name="auto_queue_description">Course queue: Theory → Exercises → Solutions → Transcript → WAV audio → Avatar MP4 → Podcast (when selected). Files are linked to each session automatically.</string>
     <string name="auto_available_voices">Available voices: %1$s</string>
     <string name="auto_install_voices_explanation">LECTAV will automatically download compatible local voices for the selected language. An internet connection is required for voice downloads.</string>
