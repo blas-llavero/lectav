@@ -46,8 +46,9 @@ internal object AutomaticExportFolder {
     fun termFolder(ctx:Context,term:Int):String =
         AutomaticExportPath.termFolder(AppLanguageSupport.languageCode(ctx),term)
 
-    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> =
-        AutomaticExportPath.relativePath(AppLanguageSupport.languageCode(ctx),course,unit,index,n)
+    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
+        legacySession:Boolean=selectedTree(ctx)!=null):List<String> =
+        AutomaticExportPath.relativePath(AppLanguageSupport.languageCode(ctx),course,unit,index,n,legacySession)
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
@@ -171,7 +172,7 @@ internal object AutomaticExportFolder {
         unitIndex:Int,session:Int):Uri {
         val root=File(ctx.filesDir,"automatic_exports").canonicalFile
         var dir=root
-        for(segment in relativePath(ctx,course,unit,unitIndex,session)) {
+        for(segment in relativePath(ctx,course,unit,unitIndex,session,legacySession=true)) {
             coroutineContext.ensureActive()
             dir=File(dir,segment)
             require(dir.isDirectory || dir.mkdirs()) { "Cannot create internal export folder." }
@@ -339,7 +340,7 @@ internal object AutomaticExportFolder {
             if(tree==null) {
                 val destination=PublicDownloadsStore.export(ctx,Uri.parse(material.uri),
                     material.name,materialMime(material.type,material.name),
-                    relativePath(ctx,course,unit,unitIndex,session))
+                    relativePath(ctx,course,unit,unitIndex,session,legacySession=false))
                 library.recordExport(material.id,destination.toString())
                 check(prefs(ctx).edit().putString("saved_"+material.id,
                     "downloads|"+destination.toString()).commit()) {
@@ -352,7 +353,7 @@ internal object AutomaticExportFolder {
             require(dir.isDirectory && dir.canWrite()) {
                 "The export folder cannot be written to; select it again."
             }
-            for(name in relativePath(ctx,course,unit,unitIndex,session)) {
+            for(name in relativePath(ctx,course,unit,unitIndex,session,legacySession=true)) {
                 coroutineContext.ensureActive()
                 dir=ensureFolder(dir,name)
             }

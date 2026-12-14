@@ -47,10 +47,25 @@ internal object AutomaticExportPath {
         return "${label}_$term"
     }
 
-    fun relativePath(languageCode:String,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
+    fun relativePath(languageCode:String,course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
+        legacySession:Boolean=false):List<String> {
         require(index>=0 && n in 1..unit.sessions)
+        // A selected document tree is reopened by reconstructing its exact path.
+        // Keep its historical spelling. Downloads reopen by stored URI instead.
+        val label=if(legacySession) "Session" else when(languageCode) {
+            "ca" -> "Sessió"
+            "es" -> "Sesión"
+            "fr" -> "Séance"
+            "pt" -> "Sessão"
+            "de" -> "Sitzung"
+            "ar" -> "جلسة"
+            "hi" -> "सत्र"
+            "zh" -> "课时"
+            "ja" -> "授業"
+            else -> "Session"
+        }
         return courseFolder(course)+listOf(
             termFolder(languageCode,unit.trimester),"UD"+(index+1),
-            "Session_"+n.toString().padStart(2,'0'))
+            "${label}_"+n.toString().padStart(2,'0'))
     }
 }
