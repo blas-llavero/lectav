@@ -108,22 +108,64 @@ internal fun AutomaticCourseScreen(
     var completed by remember { mutableIntStateOf(0) }
     var batchSize by remember { mutableIntStateOf(0) }
     var cap by remember { mutableIntStateOf(AutoGenerationConfig.maxRequests(context)) }
+    val internetAvailable=AutomaticRunControl.internetAvailable
 
-    LaunchedEffect(connected,inferenceAllowed,startupModelReady) {
-        models=emptyList()
-        if(connected && inferenceAllowed && startupModelReady) {
-            loading=true
-            runCatching { ChatGPTInference.availableModels() }
-                .onSuccess {
-                    if (it.none { model -> model.slug == AutoGenerationConfig.globalModel(context) }) {
-                        AutoGenerationConfig.strongestAvailableModel(it)?.let { best ->
-                            AutoGenerationConfig.setGlobalModel(context,best.slug)
-                        }
-                    }
-                    models=it;error=""
-                }
-                .onFailure { error=it.localizedMessage ?: "No s'han pogut carregar els models." }
+    // A temporary DNS failure must not permanently empty the model selector
+    // or strand the automatic queue at 0/0. Keep previous valid models and
+    // retry transient transport errors with bounded exponential backoff.
+    LaunchedEffect(connected,inferenceAllowed,startupModelReady,internetAvailable) {
+        if(!connected || !inferenceAllowed || !startupModelReady) {
             loading=false
+            return@LaunchedEffect
+        }
+        if(!internetAvailable) {
+            loading=false
+            error=""
+            return@LaunchedEffect
+        }
+        var backoff=15_000L
+        while(internetAvailable && connected && inferenceAllowed && startupModelReady) {
+            currentCoroutineContext().ensureActive()
+            loading=true
+            try {
+                val discovered=ChatGPTInference.availableModels()
+                if(discovered.isEmpty()) {
+                    error=AppLanguageSupport.status(context,
+                        "El catàleg de models està buit. Comprova l'accés a ChatGPT.",
+                        "The model catalog is empty. Check ChatGPT access.",
+                        "El catálogo de modelos está vacío. Comprueba el acceso a ChatGPT.")
+                    break
+                }
+                if(discovered.none { model ->
+                    model.slug==AutoGenerationConfig.globalModel(context)
+                }) {
+                    AutoGenerationConfig.strongestAvailableModel(discovered)?.let { best ->
+                        AutoGenerationConfig.setGlobalModel(context,best.slug)
+                    }
+                }
+                models=discovered
+                error=""
+                AutomaticRunControl.serviceConnectionWarning=""
+                break
+            } catch(e: CancellationException) {
+                throw e
+            } catch(e: Exception) {
+                if(!isRetryableTransportFailure(e)) {
+                    error=e.localizedMessage ?: "No s'han pogut carregar els models."
+                    break
+                }
+                error=""
+                AutomaticRunControl.serviceConnectionWarning=
+                    AppLanguageSupport.status(context,
+                        "No es pot contactar amb ChatGPT (DNS o xarxa). Es reintentarà automàticament; els documents desats es conserven.",
+                        "Cannot contact ChatGPT (DNS or network). Retrying automatically; saved documents are preserved.",
+                        "No se puede contactar con ChatGPT (DNS o red). Se reintentará automáticamente; se conservan los documentos.")
+                loading=false
+                delay(backoff)
+                backoff=(backoff*2).coerceAtMost(60_000L)
+            } finally {
+                loading=false
+            }
         }
     }
     // Do not cancel the queue when navigating to another screen.
