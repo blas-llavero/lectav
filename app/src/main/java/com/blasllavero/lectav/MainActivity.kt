@@ -510,7 +510,12 @@ private fun LectavApp() {
                             String.format(java.util.Locale.forLanguageTag(
                                 if(AppLanguageSupport.languageCode(context)=="ca") "ca-ES"
                                 else if(AppLanguageSupport.languageCode(context)=="es") "es-ES"
-                                else "en-US"),"%.1f %%",fraction*100f),
+                                else "en-US"),"%.1f %%",
+                                // Media and pending exports can take a batch beyond 200 items.
+                                // Never round the last unverified export up to 100.0%.
+                                if (AutomaticRunControl.completedInRun < AutomaticRunControl.totalInRun)
+                                    (fraction * 100f).coerceAtMost(99.9f)
+                                else fraction * 100f),
                             modifier=Modifier.padding(horizontal=16.dp),
                             style=MaterialTheme.typography.labelSmall,
                             color=MaterialTheme.colorScheme.onSurfaceVariant
