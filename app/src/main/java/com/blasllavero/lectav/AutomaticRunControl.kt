@@ -35,6 +35,17 @@ internal object AutomaticRunControl {
     // Shared progress remains visible across all screens, including Home.
     var completedInRun by mutableStateOf(0)
     var totalInRun by mutableStateOf(0)
+    // Progress within the current material, advanced only after a real stage
+    // completes (ChatGPT response, rendered PDF page, saved file). Its maximum
+    // is below 1 until the material has been verified and counted as completed.
+    var currentTaskProgress by mutableStateOf(0f)
+
+    fun generationFraction():Float {
+        val total=totalInRun
+        if(total<=0)return 0f
+        return ((completedInRun.toFloat()+currentTaskProgress.coerceIn(0f,0.99f))/
+            total.toFloat()).coerceIn(0f,1f)
+    }
     fun report(step: String) { currentStage=step }
     fun fail(reason: String) {
         lastError="Error durant: $currentStage. Detall: $reason"
