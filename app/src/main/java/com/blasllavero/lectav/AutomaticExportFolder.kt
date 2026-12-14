@@ -160,9 +160,9 @@ internal object AutomaticExportFolder {
             if(prefs(ctx).getString("saved_"+item.id,"")!="downloads|"+last)
                 return false
             if(last.startsWith("content://") &&
-                PublicDownloadsStore.hasLegacyGradePath(ctx,Uri.parse(last))) {
-                // Older versions used ESO/eso3, so force a one-time export
-                // into ESO/3er before reporting the material as exported.
+                PublicDownloadsStore.hasOutdatedExportPath(ctx,Uri.parse(last))) {
+                // Previous versions used course IDs and English term folders.
+                // Re-export under the current app language before marking done.
                 return false
             }
             if(last.startsWith("file://")) {
