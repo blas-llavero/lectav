@@ -185,13 +185,13 @@ internal fun AutomaticCourseScreen(
     // Retry voice downloads automatically while the automatic screen is open.
     // DNS failures never stop the PDF queue, and the previous downloaded
     // models remain usable. Avoid a tight retry loop on disconnected networks.
-    LaunchedEffect(voiceError,voicePreparing) {
-        if(voiceError.isNotBlank() && !voicePreparing) {
+    LaunchedEffect(voiceError,voicePreparing,internetAvailable) {
+        if(internetAvailable && voiceError.isNotBlank() && !voicePreparing) {
             delay(90_000L)
             if(!AutomaticRunControl.stoppedByUser) voiceAttempt++
         }
     }
-    LaunchedEffect(selectedKinds,voiceAttempt) {
+    LaunchedEffect(selectedKinds,voiceAttempt,internetAvailable) {
         val audioRequested=selectedKinds.any {
             it in setOf("audio","video","podcast")
         }
@@ -199,6 +199,14 @@ internal fun AutomaticCourseScreen(
         if(countNeeded==0) { voiceError=""; return@LaunchedEffect }
         if(EmbeddedSpeech.installedForLanguage(context).size>=countNeeded) {
             voiceError=""
+            return@LaunchedEffect
+        }
+        if(!internetAvailable) {
+            voicePreparing=false
+            voiceError=AppLanguageSupport.status(context,
+                "Veus locals pendents: es reprendrà la descàrrega quan es recuperi Internet.",
+                "Local voices pending: download will resume when Internet returns.",
+                "Voces locales pendientes: la descarga se reanudará al volver Internet.")
             return@LaunchedEffect
         }
         voicePreparing=true
@@ -234,14 +242,20 @@ internal fun AutomaticCourseScreen(
         } catch(e: CancellationException) {
             throw e
         } catch(e: Exception) {
-            voiceError=AppLanguageSupport.status(context,
-                "No s'han pogut preparar les veus locals. Els PDF continuaran i la multimèdia quedarà pendent: ",
-                "Local voices could not be prepared. PDFs will continue; media will remain pending: ",
-                "No se han podido preparar las voces locales. Los PDF continuarán y el contenido multimedia quedará pendiente: ")+
-                (e.localizedMessage ?: e.javaClass.simpleName)
-            // A voice-model download is not a failure of the course-generation run.
-            // Keep the requested media in the pending queue for a later retry.
-            AutomaticRunControl.report(voiceError)
+            voiceError=if(isRetryableTransportFailure(e)) {
+                AppLanguageSupport.status(context,
+                    "No es pot contactar amb GitHub per descarregar les veus (DNS o xarxa). Es reintentarà automàticament; els PDF continuen disponibles.",
+                    "Cannot contact GitHub to download voices (DNS or network). Retrying automatically; PDFs remain available.",
+                    "No se puede contactar con GitHub para descargar voces (DNS o red). Se reintentará automáticamente; los PDF siguen disponibles.")
+            } else {
+                AppLanguageSupport.status(context,
+                    "No s'han pogut preparar les veus locals. La multimèdia quedarà pendent: ",
+                    "Local voices could not be prepared. Multimedia remains pending: ",
+                    "No se han podido preparar las voces locales. El contenido multimedia queda pendiente: ")+
+                    (e.localizedMessage ?: e.javaClass.simpleName)
+            }
+            // Voice installation is independent of PDFs and must not overwrite
+            // the global document-generation stage with a stale network error.
         } finally {
             voicePreparing=false
         }
@@ -430,12 +444,24 @@ internal fun AutomaticCourseScreen(
     if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error)
     if(syllabusError.isNotBlank()) Text(syllabusError,color=MaterialTheme.colorScheme.error)
     if(refresh == -1) Text("Model actualitzat")
-    Text(stringResource(R.string.auto_pending_materials,tasks.size),style=MaterialTheme.typography.titleMedium)
+    if(stage!=null && !stageHasIndex) {
+        Text(AppLanguageSupport.status(context,
+            "Materials pendents de calcular: abans cal generar l'índex del trimestre.",
+            "Pending material count unknown: the term index must be generated first.",
+            "Materiales pendientes de calcular: primero debe generarse el índice del trimestre."),
+            style=MaterialTheme.typography.titleMedium)
+    } else {
+        Text(stringResource(R.string.auto_pending_materials,tasks.size),
+            style=MaterialTheme.typography.titleMedium)
+    }
     Text(stringResource(R.string.auto_model_auto_select))
     if(voicePreparing) Text(stringResource(R.string.auto_preparing_voices),
         style=MaterialTheme.typography.bodySmall)
     if(voiceError.isNotBlank()) {
-        Text(voiceError,color=MaterialTheme.colorScheme.error)
+        Text(voiceError,color=if(!internetAvailable ||
+            voiceError.contains("GitHub",ignoreCase=true))
+            MaterialTheme.colorScheme.onSurfaceVariant else
+            MaterialTheme.colorScheme.error)
         OutlinedButton(onClick={voiceAttempt++}) { Text(stringResource(R.string.auto_retry_voice)) }
     }
     val authorized=AutoGenerationConfig.isChatGPTAuthorized(context,accountEmail)
