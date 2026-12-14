@@ -51,7 +51,12 @@ jobs:
           image='system-images;android-34;default;x86_64'
           sdkmanager 'emulator' 'platform-tools' "$image"
           "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
       - name: Launch only the offline main activity
         timeout-minutes: 4
         run: |
