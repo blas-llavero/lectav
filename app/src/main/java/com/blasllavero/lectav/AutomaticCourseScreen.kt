@@ -746,6 +746,9 @@ internal fun AutomaticCourseScreen(
                                     "Retorna contingut educatiu complet i desenvolupat, no notes "+
                                     "de planificació ni marcadors de posició. "+
                                     "No afirmis que el document està validat. "+
+                                    "Elabora material complet per a UNA sessió, " +
+                                    "amb una extensió orientativa de 4.000 a 16.000 caràcters, "+
+                                    "evita repeticions i desenvolupaments innecessàriament llargs. "+
                                     "\n\nMATERIAL PREVI:\n"+reviewedSource.take(12000))
                             } else null
                             AutomaticRunControl.currentTaskProgress=0.05f
@@ -920,9 +923,8 @@ internal fun AutomaticCourseScreen(
     if(invalid) Text(stringResource(R.string.auto_invalid_models),color=MaterialTheme.colorScheme.error)
     if(progress.isNotBlank()) Text(stringResource(R.string.auto_status,progress))
     if(active) {
-        LinearProgressIndicator(
-            progress={if(batchSize==0) 0f else completed.toFloat()/batchSize},
-            modifier=Modifier.fillMaxWidth())
+        // The global header owns the only progress bar. Keep pause/stop
+        // controls here without rendering a competing indicator.
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={
                 AutomaticRunControl.paused=!AutomaticRunControl.paused
