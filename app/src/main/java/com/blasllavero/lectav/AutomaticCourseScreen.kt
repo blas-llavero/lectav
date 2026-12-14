@@ -446,6 +446,7 @@ internal fun AutomaticCourseScreen(
                 AutomaticRunControl.running=true
                 AutomaticRunControl.paused=false
                 completed=0
+                AutomaticRunControl.currentTaskProgress=0f
                 batchSize=queued.size + files.count {
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
@@ -454,6 +455,8 @@ internal fun AutomaticCourseScreen(
                 AutomaticRunControl.totalInRun=batchSize
                 AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
+                    var pdfFailures=0
+                    var skippedDependencies=0
                     try {
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
@@ -487,12 +490,15 @@ internal fun AutomaticCourseScreen(
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Verificant exportació: ","Verifying export: ",
                                 "Verificando exportación: ")+item.name)
+                            AutomaticRunControl.currentTaskProgress=0.1f
                             AutomaticExportFolder.exportIndexed(context,library,item,courses,plans)
                             completed++
                             AutomaticRunControl.completedInRun=completed
+                            AutomaticRunControl.currentTaskProgress=0f
                             exportRevision++
                         }
                         for(task in queued) {
+                            AutomaticRunControl.currentTaskProgress=0f
                             currentCoroutineContext().ensureActive()
                             while(AutomaticRunControl.paused) {
                                 delay(180)
@@ -529,7 +535,29 @@ internal fun AutomaticCourseScreen(
                                     exportRevision++
                                 }
                                 completed++
-                            AutomaticRunControl.completedInRun=completed
+                                AutomaticRunControl.completedInRun=completed
+                                AutomaticRunControl.currentTaskProgress=0f
+                                continue
+                            }
+                            val requiredType=when(task.kind) {
+                                "exercise","transcript","audio","podcast" -> "lesson"
+                                "solutions" -> "exercise"
+                                "video" -> "audio"
+                                else -> null
+                            }
+                            if(requiredType!=null && library.files.first().none {
+                                it.courseKey==courseKey(task.course) &&
+                                    it.sessionKey==task.sessionId && it.type==requiredType
+                            }) {
+                                // A failed theory conversion must not stop all
+                                // independent sessions because an exercise lacks
+                                // its prerequisite. Keep this task pending.
+                                skippedDependencies++
+                                AutomaticRunControl.report(
+                                    AppLanguageSupport.status(context,
+                                        "Pendent del document anterior: ",
+                                        "Waiting for prerequisite: ",
+                                        "Pendiente del documento anterior: ")+stepPrefix)
                                 continue
                             }
                             if(task.kind=="podcast") {
@@ -720,6 +748,7 @@ internal fun AutomaticCourseScreen(
                                     "No afirmis que el document està validat. "+
                                     "\n\nMATERIAL PREVI:\n"+reviewedSource.take(12000))
                             } else null
+                            AutomaticRunControl.currentTaskProgress=0.05f
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Consultant ChatGPT: ","Calling ChatGPT: ",
                                 "Consultando ChatGPT: ")+stepPrefix)
@@ -766,12 +795,35 @@ internal fun AutomaticCourseScreen(
                             require(generatedText.length >= 80) {
                                 "El material generat és massa curt per crear-ne el PDF."
                             }
+                            AutomaticRunControl.currentTaskProgress=0.20f
                             val filename=MaterialFileNames.forSessionStem(task.stem,task.kind)
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Convertint a PDF: ","Converting to PDF: ",
                                 "Convirtiendo a PDF: ")+stepPrefix)
-                            val uri=TypesetPdfExporter.save(context,
-                                filename.removeSuffix(".pdf"),generatedText)
+                            val uri=try {
+                                TypesetPdfExporter.save(context,
+                                    filename.removeSuffix(".pdf"),generatedText,
+                                    onPageProgress={ rendered ->
+                                        AutomaticRunControl.currentTaskProgress=
+                                            0.20f+0.60f*rendered.coerceIn(0f,1f)
+                                    })
+                            } catch(e: CancellationException) {
+                                throw e
+                            } catch(e: Exception) {
+                                // Keep later independent lessons running, but do
+                                // not mark this document completed or retry it
+                                // endlessly in an automatic batch loop.
+                                pdfFailures++
+                                AutomaticRunControl.fail(e)
+                                progress=AppLanguageSupport.status(context,
+                                    "PDF pendent per error de conversió: ",
+                                    "PDF pending after conversion error: ",
+                                    "PDF pendiente por error de conversión: ")+stepPrefix
+                                AutoGenerationConfig.recordProgress(context,progress)
+                                AutomaticRunControl.currentTaskProgress=0f
+                                continue
+                            }
+                            AutomaticRunControl.currentTaskProgress=0.85f
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Registrant PDF a la biblioteca: ","Indexing PDF in library: ",
                                 "Registrando PDF en biblioteca: ")+stepPrefix)
@@ -784,6 +836,7 @@ internal fun AutomaticCourseScreen(
                                 it.courseKey==courseKey(task.course) &&
                                 it.sessionKey==task.sessionId && it.type==task.kind
                             } ?: error("S'ha creat el PDF però no apareix a la biblioteca.")
+                            AutomaticRunControl.currentTaskProgress=0.9f
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Exportant PDF a la carpeta: ","Exporting PDF to folder: ",
                                 "Exportando PDF a carpeta: ")+stepPrefix)
@@ -795,6 +848,7 @@ internal fun AutomaticCourseScreen(
                             exportRevision++
                             completed++
                             AutomaticRunControl.completedInRun=completed
+                            AutomaticRunControl.currentTaskProgress=0f
                         }
                         val moreBatches=tasks.size>queued.size
                         AutomaticRunControl.report(AppLanguageSupport.status(context,
@@ -818,8 +872,19 @@ internal fun AutomaticCourseScreen(
                         // Continue only if this pass made actual progress, or a
                         // capped batch still has pending entries. A failed
                         // hardware codec must not cause an endless retry loop.
-                        continueBatches=moreBatches || completed>0
-                        if(!continueBatches && tasks.isNotEmpty()) {
+                        continueBatches=(moreBatches || completed>0) &&
+                            pdfFailures==0 && skippedDependencies==0
+                        if((pdfFailures>0 || skippedDependencies>0) && tasks.isNotEmpty()) {
+                            progress=AppLanguageSupport.status(context,
+                                "S'han desat els documents completats. Hi ha ",
+                                "Completed documents were saved. ",
+                                "Los documentos completados se han guardado. Hay ")+
+                                (pdfFailures+skippedDependencies)+
+                                AppLanguageSupport.status(context,
+                                    " materials pendents. Consulta l'error i prem Play per reintentar.",
+                                    " materials remain pending. Review the error and press Play to retry.",
+                                    " materiales pendientes. Revisa el error y pulsa Play para reintentar.")
+                        } else if(!continueBatches && tasks.isNotEmpty()) {
                             progress="Hi ha materials pendents que no s'han pogut generar. " +
                                 "Consulta l'error i prem Play per reintentar-los."
                         }
@@ -834,6 +899,7 @@ internal fun AutomaticCourseScreen(
                         AutomaticRunControl.running=false
                         AutomaticRunControl.paused=false
                         AutomaticRunControl.job=null
+                        AutomaticRunControl.currentTaskProgress=0f
                         if(continueBatches) {
                             // Next block starts only after successful completion.
                             autoStarted=false
