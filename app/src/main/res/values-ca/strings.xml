@@ -121,7 +121,7 @@
     <string name="automatic_mode">Mode automàtic</string>
     <string name="work_mode_explanation">Manual: genera i revisa els materials un per un. Automàtic: continua pels cursos i sessions configurats.</string>
     <string name="automatic_generation_settings">Configuració de generació automàtica</string>
-    <string name="automatic_storage_info">Els materials es desen automàticament dins LECTAV, ordenats per itinerari, curs, matèria, trimestre, unitat i sessió. No cal seleccionar cap carpeta.</string>
+    <string name="automatic_storage_info">Els materials es desen automàticament a Download/Lectav, ordenats per itinerari, curs, matèria, trimestre, unitat i sessió. No cal seleccionar cap carpeta.</string>
     <string name="global_chatgpt_model">Model global de ChatGPT</string>
     <string name="generate_trimester_plan">Genera programació trimestral amb ChatGPT</string>
     <string name="syllabus">Temari</string>
@@ -190,7 +190,7 @@
     <string name="settings_chatgpt_account">Compte ChatGPT · connexió opcional</string>
     <string name="settings_folder_heading">Carpeta on es desarà el contingut</string>
     <string name="settings_folder_selected">Carpeta seleccionada: %1$s</string>
-    <string name="settings_folder_private">Carpeta interna de LECTAV (per defecte)</string>
+    <string name="settings_folder_private">Carpeta per defecte: Download/Lectav</string>
     <string name="settings_folder_select">Selecciona carpeta</string>
     <string name="settings_folder_default">Utilitza la carpeta predeterminada</string>
     <string name="settings_model_explanation">Selecciona el model per defecte de tots els cursos. Els models per tipus o sessió tenen prioritat. Les preferències s’exporten dins la còpia xifrada.</string>
@@ -227,7 +227,7 @@
     <string name="avatar_theory_missing">Encara no s\'ha generat el PDF de teoria d\'aquesta sessió.</string>
     <string name="avatar_follow_document">Segueix l\'avatar al document</string>
     <string name="auto_mode_heading">Mode automàtic</string>
-    <string name="auto_storage_description">Els materials es desen automàticament dins de LECTAV o a la carpeta seleccionada, ordenats per curs i sessió.</string>
+    <string name="auto_storage_description">Els materials es desen automàticament a Download/Lectav o a la carpeta seleccionada, ordenats per curs i sessió.</string>
     <string name="auto_queue_description">Cua de cursos: Teoria → Exercicis → Solucions → Transcripció → Àudio WAV → Avatar MP4 → Podcast (quan estiguin seleccionats). Els fitxers es vinculen automàticament a la sessió.</string>
     <string name="auto_available_voices">Veus disponibles: %1$s</string>
     <string name="auto_install_voices_explanation">LECTAV descarregarà automàticament les veus locals compatibles amb l’idioma seleccionat. Cal connexió per descarregar-les.</string>
