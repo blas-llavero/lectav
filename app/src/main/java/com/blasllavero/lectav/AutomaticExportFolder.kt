@@ -71,9 +71,10 @@ internal object AutomaticExportFolder {
 
     // Export folder terminology follows the app's selected/device language.
     // Course identifiers and trimester numbers in the database do not change.
-    fun termFolder(ctx:Context,term:Int):String {
+    // A pure language-code variant is testable without an Android Context.
+    fun termFolder(languageCode:String,term:Int):String {
         require(term in 1..3)
-        val label=when(AppLanguageSupport.languageCode(ctx)) {
+        val label=when(languageCode) {
             "ca", "es", "fr", "pt" -> "Trimestre"
             "de", "en" -> "Trimester"
             "ar" -> "الفصل"
@@ -84,12 +85,19 @@ internal object AutomaticExportFolder {
         return "${label}_$term"
     }
 
-    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
+    fun termFolder(ctx:Context,term:Int):String =
+        termFolder(AppLanguageSupport.languageCode(ctx),term)
+
+    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
+        languageCode:String):List<String> {
         require(index>=0 && n in 1..unit.sessions)
         return courseFolder(course)+listOf(
-            termFolder(ctx,unit.trimester),"UD"+(index+1),
+            termFolder(languageCode,unit.trimester),"UD"+(index+1),
             "Session_"+n.toString().padStart(2,'0'))
     }
+
+    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> =
+        relativePath(course,unit,index,n,AppLanguageSupport.languageCode(ctx))
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
