@@ -432,29 +432,32 @@ private fun LectavApp() {
                         textAlign=TextAlign.End
                     )
                 }
-                // Activity and completed work are different signals. A 0/120
-                // determinate bar looks empty (or like a dot at the far right)
-                // while a network request is pending. Keep the animated activity
-                // indicator visible throughout an active run, and show verified
-                // completion separately instead of faking percentage progress.
+                // Display exactly one global progress indicator. While actively
+                // processing it animates to show activity; while paused it
+                // freezes at the actual completed/total ratio. Do not stack
+                // an activity bar with a second completion bar.
                 val isProcessing=AutomaticRunControl.running ||
                     AutomaticRunControl.planning
-                if(isProcessing && !AutomaticRunControl.paused) {
-                    LinearProgressIndicator(
-                        modifier=Modifier.fillMaxWidth()
-                            .padding(horizontal=16.dp,vertical=2.dp)
-                    )
-                }
                 val total=AutomaticRunControl.totalInRun
                 val done=AutomaticRunControl.completedInRun
-                if(total>0 && (done>0 || AutomaticRunControl.paused)) {
-                    LinearProgressIndicator(
-                        progress={ (done.toFloat()/total).coerceIn(0f,1f) },
-                        modifier=Modifier.fillMaxWidth()
-                            .padding(horizontal=16.dp,vertical=2.dp)
-                    )
+                if(isProcessing || AutomaticRunControl.paused) {
+                    if(AutomaticRunControl.paused) {
+                        LinearProgressIndicator(
+                            progress={
+                                if(total>0) (done.toFloat()/total).coerceIn(0f,1f)
+                                else 0f
+                            },
+                            modifier=Modifier.fillMaxWidth()
+                                .padding(horizontal=16.dp,vertical=2.dp)
+                        )
+                    } else {
+                        LinearProgressIndicator(
+                            modifier=Modifier.fillMaxWidth()
+                                .padding(horizontal=16.dp,vertical=2.dp)
+                        )
+                    }
                 }
-                // Network status stays directly under the fixed progress bars.
+                // Network status stays directly under the single progress bar.
                 // This reports Android's validated connectivity, not ChatGPT
                 // server availability. Avoid falsely showing a working request.
                 if(!internetAvailable) {
