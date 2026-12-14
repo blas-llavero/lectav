@@ -69,10 +69,25 @@ internal object AutomaticExportFolder {
         return listOf(pathway,gradeFolder(course),safeSegment(course.subject))
     }
 
-    fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
+    // Export folder terminology follows the app's selected/device language.
+    // Course identifiers and trimester numbers in the database do not change.
+    fun termFolder(ctx:Context,term:Int):String {
+        require(term in 1..3)
+        val label=when(AppLanguageSupport.languageCode(ctx)) {
+            "ca", "es", "fr", "pt" -> "Trimestre"
+            "de", "en" -> "Trimester"
+            "ar" -> "الفصل"
+            "hi" -> "तिमाही"
+            "zh", "ja" -> "学期"
+            else -> "Trimester"
+        }
+        return "${label}_$term"
+    }
+
+    fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
         require(index>=0 && n in 1..unit.sessions)
         return courseFolder(course)+listOf(
-            "Trimester_"+unit.trimester,"UD"+(index+1),
+            termFolder(ctx,unit.trimester),"UD"+(index+1),
             "Session_"+n.toString().padStart(2,'0'))
     }
 
@@ -123,7 +138,7 @@ internal object AutomaticExportFolder {
         if(index<0) return false
         val session=parts[2].toIntOrNull() ?: return false
         if(session !in 1..plan.topics[index].sessions) return false
-        return openExportFolder(ctx,relativePath(course,plan.topics[index],index,session))
+        return openExportFolder(ctx,relativePath(ctx,course,plan.topics[index],index,session))
     }
 
     private fun ensureFolder(parent:DocumentFile,name:String):DocumentFile {
@@ -198,7 +213,7 @@ internal object AutomaticExportFolder {
         unitIndex:Int,session:Int):Uri {
         val root=File(ctx.filesDir,"automatic_exports").canonicalFile
         var dir=root
-        for(segment in relativePath(course,unit,unitIndex,session)) {
+        for(segment in relativePath(ctx,course,unit,unitIndex,session)) {
             coroutineContext.ensureActive()
             dir=File(dir,segment)
             require(dir.isDirectory || dir.mkdirs()) { "Cannot create internal export folder." }
@@ -286,7 +301,7 @@ internal object AutomaticExportFolder {
         }
         val source=TypesetPdfExporter.save(ctx,
             "Index_${gradeFolder(course)}_T$term",markdown)
-        val path=courseFolder(course)+listOf("Trimester_$term")
+        val path=courseFolder(course)+listOf(termFolder(ctx,term))
         AutomaticRunControl.destinationPath=displayFolder(ctx,path)
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
@@ -344,7 +359,7 @@ internal object AutomaticExportFolder {
             it.id==fields[1] && it.trimester==term
         }
         require(index>=0 && n!=null) { "Saved session not found for this material." }
-        val relative=relativePath(course,plan.topics[index],index,n)
+        val relative=relativePath(ctx,course,plan.topics[index],index,n)
         AutomaticRunControl.destinationPath=displayFolder(ctx,relative)
         val destination=export(ctx,library,item,course,plan.topics[index],index,n)
         AutomaticRunControl.destinationPath=if(destination.scheme=="file")
@@ -366,7 +381,7 @@ internal object AutomaticExportFolder {
             if(tree==null) {
                 val destination=PublicDownloadsStore.export(ctx,Uri.parse(material.uri),
                     material.name,materialMime(material.type,material.name),
-                    relativePath(course,unit,unitIndex,session))
+                    relativePath(ctx,course,unit,unitIndex,session))
                 library.recordExport(material.id,destination.toString())
                 check(prefs(ctx).edit().putString("saved_"+material.id,
                     "downloads|"+destination.toString()).commit()) {
@@ -379,7 +394,7 @@ internal object AutomaticExportFolder {
             require(dir.isDirectory && dir.canWrite()) {
                 "The export folder cannot be written to; select it again."
             }
-            for(name in relativePath(course,unit,unitIndex,session)) {
+            for(name in relativePath(ctx,course,unit,unitIndex,session)) {
                 coroutineContext.ensureActive()
                 dir=ensureFolder(dir,name)
             }
