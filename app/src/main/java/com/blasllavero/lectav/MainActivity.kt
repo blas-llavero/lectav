@@ -148,6 +148,10 @@ private fun LectavApp() {
         }
     }
     LaunchedEffect(context.applicationContext) {
+        if(AutomaticExportFolder.selectedTree(context)==null &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning) {
+            AutomaticRunControl.destinationPath=PublicDownloadsStore.displayPath(emptyList())
+        }
         if(Build.VERSION.SDK_INT <= Build.VERSION_CODES.P &&
             ContextCompat.checkSelfPermission(context,Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 != PackageManager.PERMISSION_GRANTED) {
