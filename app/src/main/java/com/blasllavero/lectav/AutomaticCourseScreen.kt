@@ -537,13 +537,21 @@ internal fun AutomaticCourseScreen(
                 AutoGenerationConfig.setMaxRequests(context,cap)
                 AutomaticRunControl.running=true
                 AutomaticRunControl.paused=false
-                completed=0
+                // A new internal batch must not reset the percentage or
+                // document counter already earned in this automatic run.
+                val alreadyCompleted=if(batchEpoch>0)
+                    AutomaticRunControl.completedInRun else 0
+                completed=alreadyCompleted
                 AutomaticRunControl.currentTaskProgress=0f
-                batchSize=queued.size + files.count {
+                val remainingInBatch=queued.size + files.count {
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
-                AutomaticRunControl.completedInRun=0
+                batchSize=if(batchEpoch>0)
+                    maxOf(AutomaticRunControl.totalInRun,
+                        alreadyCompleted+remainingInBatch)
+                    else remainingInBatch
+                AutomaticRunControl.completedInRun=completed
                 AutomaticRunControl.totalInRun=batchSize
                 AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
@@ -1065,9 +1073,11 @@ internal fun AutomaticCourseScreen(
                         // Continue only if this pass made actual progress, or a
                         // capped batch still has pending entries. A failed
                         // hardware codec must not cause an endless retry loop.
-                        continueBatches=(moreBatches || completed>0) &&
-                            pdfFailures==0 && skippedDependencies==0 &&
-                            otherFailures==0
+                        // Continue automatically after a productive batch,
+                        // even if individual materials remain pending. A batch
+                        // with zero new completions stops to prevent infinite
+                        // retries or repeated chargeable requests.
+                        continueBatches=completed>alreadyCompleted
                         if((pdfFailures>0 || skippedDependencies>0 ||
                             otherFailures>0) && tasks.isNotEmpty()) {
                             progress=AppLanguageSupport.status(context,
@@ -1076,9 +1086,15 @@ internal fun AutomaticCourseScreen(
                                 "Los documentos completados se han guardado. Hay ")+
                                 (pdfFailures+skippedDependencies+otherFailures)+
                                 AppLanguageSupport.status(context,
-                                    " materials pendents. Consulta l'error i prem Play per reintentar.",
-                                    " materials remain pending. Review the error and press Play to retry.",
-                                    " materiales pendientes. Revisa el error y pulsa Play para reintentar.")
+                                    if(continueBatches)
+                                        " materials pendents. Es reintentaran automàticament després dels altres documents."
+                                    else " materials pendents. Consulta l'error i prem Play per reintentar.",
+                                    if(continueBatches)
+                                        " materials pending. They will be retried after other documents."
+                                    else " materials remain pending. Review the error and press Play to retry.",
+                                    if(continueBatches)
+                                        " materiales pendientes. Se reintentarán tras los demás documentos."
+                                    else " materiales pendientes. Revisa el error y pulsa Play para reintentar.")
                         } else if(!continueBatches && tasks.isNotEmpty()) {
                             progress="Hi ha materials pendents que no s'han pogut generar. " +
                                 "Consulta l'error i prem Play per reintentar-los."
