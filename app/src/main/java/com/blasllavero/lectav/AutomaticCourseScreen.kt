@@ -40,6 +40,19 @@ private fun isNameResolutionFailure(cause:Throwable):Boolean {
     return false
 }
 
+// Quota, account authorization and HTTP errors are not recoverable by
+// skipping to the next document. Stop instead of multiplying paid requests.
+private fun isTerminalGenerationFailure(cause:Throwable):Boolean {
+    if(cause is SecurityException)return true
+    val message=generateSequence(cause) { it.cause }
+        .mapNotNull { it.message }.joinToString(" ").lowercase()
+    return listOf("error http", "quota", "subscription_sharing",
+        "límit de chatgpt", "limit de chatgpt",
+        "chatgpt authorization", "autorització de chatgpt",
+        "chatgpt consent", "no hi ha autorització",
+        "insufficient_quota", "unauthorized").any { it in message }
+}
+
 private fun isRetryableTransportFailure(cause:Throwable):Boolean {
     var current:Throwable?=cause
     var depth=0
@@ -578,6 +591,8 @@ internal fun AutomaticCourseScreen(
                             exportRevision++
                         }
                         for(task in queued) {
+                            currentCoroutineContext().ensureActive()
+                            AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                             // A failure in a single document must not terminate
                             // all other independent sessions.
                             try {
@@ -587,7 +602,6 @@ internal fun AutomaticCourseScreen(
                                 delay(180)
                                 currentCoroutineContext().ensureActive()
                             }
-                            AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                             if(!AutomaticRunControl.internetAvailable &&
                                 task.kind !in setOf("audio","video","podcast")) {
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
@@ -1005,6 +1019,7 @@ internal fun AutomaticCourseScreen(
                             } catch(e: CancellationException) {
                                 throw e
                             } catch(e: Exception) {
+                                if(isTerminalGenerationFailure(e))throw e
                                 // Exercises may need a missing theory source,
                                 // or a single response may fail after being
                                 // received. Preserve that file as pending,
