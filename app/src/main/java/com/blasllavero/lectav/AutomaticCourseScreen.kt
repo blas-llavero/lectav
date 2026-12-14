@@ -454,6 +454,7 @@ internal fun AutomaticCourseScreen(
                 AutomaticRunControl.totalInRun=batchSize
                 AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
+                    var firstOrphanNotice: String? = null
                     try {
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
@@ -482,6 +483,7 @@ internal fun AutomaticCourseScreen(
                                 // intact, but don't let an orphan block all other sessions.
                                 progress=context.getString(R.string.auto_orphan_notice,item.name)
                                 AutoGenerationConfig.recordProgress(context,progress)
+                                if(firstOrphanNotice == null) firstOrphanNotice = progress
                                 continue
                             }
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
@@ -801,6 +803,7 @@ internal fun AutomaticCourseScreen(
                             "Bloc acabat. Comprovant següent sessió o trimestre.",
                             "Batch finished. Checking next session or term.",
                             "Lote terminado. Comprobando siguiente sesión o trimestre."))
+                        currentCoroutineContext().ensureActive()
                         progress=when {
                             moreBatches -> AppLanguageSupport.status(context,
                                 "Bloc completat. Continuen automàticament els materials pendents.",
@@ -810,6 +813,7 @@ internal fun AutomaticCourseScreen(
                                 "PDF desats. Multimèdia pendent de veus locals; reintenta la descàrrega quan hi hagi connexió.",
                                 "PDFs saved. Media is pending local voices; retry the download when online.",
                                 "PDF guardados. Contenido multimedia pendiente de voces locales; reintenta la descarga con conexión.")
+                            firstOrphanNotice != null -> firstOrphanNotice
                             else -> AppLanguageSupport.status(context,
                                 "Cua de materials completada. Documents i multimèdia disponibles.",
                                 "Material queue completed. Documents and media available.",
