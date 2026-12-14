@@ -121,7 +121,7 @@
     <string name="automatic_mode">Modo automático</string>
     <string name="work_mode_explanation">Manual: genera y revisa los materiales uno a uno. Automático: continúa con los cursos y sesiones configurados.</string>
     <string name="automatic_generation_settings">Configuración de generación automática</string>
-    <string name="automatic_storage_info">Los materiales se guardan automáticamente en LECTAV, organizados por itinerario, curso, asignatura, trimestre, unidad y sesión. No hace falta seleccionar una carpeta.</string>
+    <string name="automatic_storage_info">Los materiales se guardan automáticamente en Download/Lectav, organizados por itinerario, curso, asignatura, trimestre, unidad y sesión. No hace falta seleccionar una carpeta.</string>
     <string name="global_chatgpt_model">Modelo global de ChatGPT</string>
     <string name="generate_trimester_plan">Generar programación trimestral con ChatGPT</string>
     <string name="syllabus">Temario</string>
@@ -190,7 +190,7 @@
     <string name="settings_chatgpt_account">Cuenta ChatGPT · conexión opcional</string>
     <string name="settings_folder_heading">Carpeta para guardar el contenido</string>
     <string name="settings_folder_selected">Carpeta seleccionada: %1$s</string>
-    <string name="settings_folder_private">Carpeta privada de LECTAV (predeterminada)</string>
+    <string name="settings_folder_private">Carpeta predeterminada: Download/Lectav</string>
     <string name="settings_folder_select">Seleccionar carpeta</string>
     <string name="settings_folder_default">Usar carpeta predeterminada</string>
     <string name="settings_model_explanation">Selecciona el modelo predeterminado para todos los cursos. Los modelos por tipo o sesión tienen prioridad. Las preferencias se incluyen en las copias cifradas.</string>
@@ -227,7 +227,7 @@
     <string name="avatar_theory_missing">Todavía no se ha generado el PDF de teoría de esta sesión.</string>
     <string name="avatar_follow_document">Seguir al avatar en el documento</string>
     <string name="auto_mode_heading">Modo automático</string>
-    <string name="auto_storage_description">Los materiales se guardan automáticamente dentro de LECTAV o en la carpeta seleccionada, ordenados por curso y sesión.</string>
+    <string name="auto_storage_description">Los materiales se guardan automáticamente en Download/Lectav o en la carpeta seleccionada, ordenados por curso y sesión.</string>
     <string name="auto_queue_description">Cola de cursos: Teoría → Ejercicios → Soluciones → Transcripción → Audio WAV → Avatar MP4 → Pódcast (si están seleccionados). Los archivos se vinculan automáticamente a cada sesión.</string>
     <string name="auto_available_voices">Voces disponibles: %1$s</string>
     <string name="auto_install_voices_explanation">LECTAV descargará automáticamente las voces locales compatibles con el idioma seleccionado. Se necesita conexión para descargarlas.</string>
