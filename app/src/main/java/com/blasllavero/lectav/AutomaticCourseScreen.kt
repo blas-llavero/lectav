@@ -1029,6 +1029,11 @@ internal fun AutomaticCourseScreen(
                                 it.courseKey==courseKey(task.course) &&
                                 it.sessionKey==task.sessionId && it.type==task.kind
                             } ?: error("S'ha creat el PDF però no apareix a la biblioteca.")
+                            // Keep a stable per-material source keyed by library
+                            // ID. Exercises, solutions, audio and transcripts
+                            // must be able to read it even if the PDF URI or
+                            // export destination changes in a later version.
+                            LocalPdfSource.saveForMaterial(context,generated,generatedText)
                             AutomaticRunControl.currentTaskProgress=0.9f
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
                                 "Exportant PDF a la carpeta: ","Exporting PDF to folder: ",
