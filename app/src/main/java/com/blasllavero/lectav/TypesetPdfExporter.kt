@@ -68,7 +68,8 @@ internal object TypesetPdfExporter {
         }
     }
 
-    suspend fun save(context: Context, documentTitle: String, body: String): Uri =
+    suspend fun save(context: Context, documentTitle: String, body: String,
+        onPageProgress: (Float) -> Unit = {}): Uri =
         withContext(Dispatchers.Main) {
             check(exportMutex.tryLock()) {
                 "Ja hi ha un PDF en procés de desament. Espera que finalitzi."
@@ -227,6 +228,9 @@ internal object TypesetPdfExporter {
                             browser.draw(canvas)
                             canvas.restore()
                             pdf.finishPage(page)
+                            // Report actual rendered pages instead of pretending
+                            // the whole PDF has completed while WebView is drawing.
+                            onPageProgress((index+1).toFloat()/pageCount)
                             delay(24)
                         }
                         // Disk I/O and PDF verification were previously run on
