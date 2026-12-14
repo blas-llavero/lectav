@@ -476,23 +476,29 @@ private fun LectavApp() {
                         textAlign=TextAlign.End
                     )
                 }
-                // Display exactly one global progress indicator. While actively
-                // processing it animates to show activity; while paused it
-                // freezes at the actual completed/total ratio. Do not stack
-                // an activity bar with a second completion bar.
+                // Exactly one bar: a bounded completion ratio for document
+                // generation (including verified PDF pages within one task).
+                // Use activity animation only for syllabus planning, when the
+                // total number of jobs is still unknown.
                 val isProcessing=AutomaticRunControl.running ||
                     AutomaticRunControl.planning
                 val total=AutomaticRunControl.totalInRun
-                val done=AutomaticRunControl.completedInRun
+                val fraction=AutomaticRunControl.generationFraction()
                 if(isProcessing || AutomaticRunControl.paused) {
-                    if(AutomaticRunControl.paused) {
+                    if(total>0) {
                         LinearProgressIndicator(
-                            progress={
-                                if(total>0) (done.toFloat()/total).coerceIn(0f,1f)
-                                else 0f
-                            },
+                            progress={ fraction },
                             modifier=Modifier.fillMaxWidth()
                                 .padding(horizontal=16.dp,vertical=2.dp)
+                        )
+                        Text(
+                            String.format(java.util.Locale.forLanguageTag(
+                                if(AppLanguageSupport.languageCode(context)=="ca") "ca-ES"
+                                else if(AppLanguageSupport.languageCode(context)=="es") "es-ES"
+                                else "en-US"),"%.1f %%",fraction*100f),
+                            modifier=Modifier.padding(horizontal=16.dp),
+                            style=MaterialTheme.typography.labelSmall,
+                            color=MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
                         LinearProgressIndicator(
