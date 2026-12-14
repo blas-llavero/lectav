@@ -484,7 +484,9 @@ private fun LectavApp() {
                     AutomaticRunControl.planning
                 val total=AutomaticRunControl.totalInRun
                 val fraction=AutomaticRunControl.generationFraction()
-                if(isProcessing || AutomaticRunControl.paused) {
+                // Preserve the last known completion after a network error,
+                // stop, or navigation instead of making progress disappear.
+                if(isProcessing || AutomaticRunControl.paused || total>0) {
                     if(total>0) {
                         LinearProgressIndicator(
                             progress={ fraction },
