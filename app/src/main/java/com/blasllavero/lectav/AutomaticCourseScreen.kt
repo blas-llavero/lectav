@@ -444,7 +444,7 @@ internal fun AutomaticCourseScreen(
                 AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
                 AutoGenerationConfig.setMaxRequests(context,cap)
                 AutomaticRunControl.running=true
-                AutomaticRunControl.paused=false
+                // Preserve Pause requested while the index was being generated.
                 completed=0
                 batchSize=queued.size + files.count {
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
