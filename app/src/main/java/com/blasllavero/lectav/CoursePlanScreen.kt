@@ -203,7 +203,7 @@ internal fun CoursePlanScreen(
                     TextButton(onClick={
                         val globalIndex=plan.topics.indexOfFirst { it.id==unit.id }
                         val relative=AutomaticExportFolder.relativePath(
-                            course,unit,globalIndex,1).dropLast(1)
+                            context,course,unit,globalIndex,1).dropLast(1)
                         folderRelative=relative
                         folderFiles=files.filter { file ->
                             file.sessionKey.startsWith("$term|${unit.id}|")
@@ -251,7 +251,7 @@ internal fun CoursePlanScreen(
                                 }
                                 TextButton(onClick={
                                     folderRelative=AutomaticExportFolder.relativePath(
-                                        course,unit,unitNumber-1,number)
+                                        context,course,unit,unitNumber-1,number)
                                     folderFiles=attached
                                     folderError=""
                                     openFolderLabel="Carpeta UD$unitNumber · Sessió $sessionNumber"
