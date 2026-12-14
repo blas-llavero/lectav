@@ -32,6 +32,10 @@ internal object AutomaticRunControl {
     var lastSavedMaterialId by mutableStateOf("")
     var lastSavedName by mutableStateOf("")
     var lastError by mutableStateOf("")
+    // Updated by Android's default-network callback. Network-dependent work
+    // remains pending until a validated connection is available again.
+    var internetAvailable by mutableStateOf(true)
+    var serviceConnectionWarning by mutableStateOf("")
     // Shared progress remains visible across all screens, including Home.
     var completedInRun by mutableStateOf(0)
     var totalInRun by mutableStateOf(0)
