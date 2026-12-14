@@ -383,7 +383,10 @@ internal fun AutomaticCourseScreen(
         Text(stringResource(R.string.auto_connect_chatgpt),color=MaterialTheme.colorScheme.error)
         OutlinedButton(onClick=onConnect) { Text(stringResource(R.string.auto_configure_chatgpt)) }
     }
-    if(loading || !startupModelReady) LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+    // The persistent header owns progress during planning, generation and pause.
+    if((loading || !startupModelReady) && !active && !paused && !AutomaticRunControl.planning) {
+        LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+    }
     if(error.isNotBlank()) Text(error,color=MaterialTheme.colorScheme.error)
     if(syllabusError.isNotBlank()) Text(syllabusError,color=MaterialTheme.colorScheme.error)
     if(refresh == -1) Text("Model actualitzat")
@@ -858,9 +861,6 @@ internal fun AutomaticCourseScreen(
     if(invalid) Text(stringResource(R.string.auto_invalid_models),color=MaterialTheme.colorScheme.error)
     if(progress.isNotBlank()) Text(stringResource(R.string.auto_status,progress))
     if(active) {
-        LinearProgressIndicator(
-            progress={if(batchSize==0) 0f else completed.toFloat()/batchSize},
-            modifier=Modifier.fillMaxWidth())
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={
                 AutomaticRunControl.paused=!AutomaticRunControl.paused
