@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -810,6 +811,19 @@ internal fun AutomaticCourseScreen(
                                         AutomaticRunControl.currentTaskProgress=
                                             0.20f+0.60f*rendered.coerceIn(0f,1f)
                                     })
+                            } catch(e: TimeoutCancellationException) {
+                                // An inner WebView layout timeout does not mean
+                                // that the user cancelled the entire run.
+                                currentCoroutineContext().ensureActive()
+                                pdfFailures++
+                                AutomaticRunControl.fail(e)
+                                progress=AppLanguageSupport.status(context,
+                                    "PDF pendent perquè s'ha esgotat el temps de conversió: ",
+                                    "PDF pending after conversion timeout: ",
+                                    "PDF pendiente por tiempo de conversión agotado: ")+stepPrefix
+                                AutoGenerationConfig.recordProgress(context,progress)
+                                AutomaticRunControl.currentTaskProgress=0f
+                                continue
                             } catch(e: CancellationException) {
                                 throw e
                             } catch(e: Exception) {
