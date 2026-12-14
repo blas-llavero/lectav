@@ -201,6 +201,21 @@ internal object PublicDownloadsStore {
         }
     }
 
+    fun hasLegacyGradePath(ctx:Context,uri:Uri):Boolean {
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || uri.scheme!="content")
+            return false
+        return runCatching {
+            ctx.contentResolver.query(uri,
+                arrayOf(MediaStore.MediaColumns.RELATIVE_PATH),
+                null,null,null)?.use { cursor ->
+                    if(!cursor.moveToFirst()) return@use false
+                    val path=cursor.getString(0).orEmpty()
+                    Regex("""/(?:ESO/eso[1-4]|Batxillerat/batx[12])/""")
+                        .containsMatchIn("/"+path)
+                } ?: false
+        }.getOrDefault(false)
+    }
+
     private fun openSource(ctx:Context,uri:Uri): InputStream =
         if(uri.scheme=="file") File(uri.path
             ?:throw IOException("Source file path is missing.")).inputStream()
