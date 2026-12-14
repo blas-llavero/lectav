@@ -475,7 +475,14 @@ private fun LectavApp() {
                         modifier=Modifier.weight(1f),
                         style=MaterialTheme.typography.bodySmall)
                     Text(
-                        stringResource(R.string.auto_completed,
+                        if(AutomaticRunControl.totalInRun==0 &&
+                            (!internetAvailable ||
+                                AutomaticRunControl.serviceConnectionWarning.isNotBlank()))
+                            AppLanguageSupport.status(context,
+                                "Pendent de connexió",
+                                "Waiting for connection",
+                                "Esperando conexión")
+                        else stringResource(R.string.auto_completed,
                             AutomaticRunControl.completedInRun,
                             AutomaticRunControl.totalInRun),
                         style=MaterialTheme.typography.bodySmall,
