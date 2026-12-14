@@ -48,15 +48,31 @@ internal object AutomaticExportFolder {
         .replace(Regex("""\s+"""),"_")
         .trim('.', '_',' ').take(72).ifBlank{"Unspecified"}
 
+    // Export folder names are user-facing, but the internal course identifiers
+    // remain unchanged (course keys, saved courses and plans must not migrate).
+    private fun gradeFolder(course:SavedCourse):String=when(course.course) {
+        "eso1" -> "1er"
+        "eso2" -> "2on"
+        "eso3" -> "3er"
+        "eso4" -> "4rt"
+        "batx1" -> "1er"
+        "batx2" -> "2on"
+        else -> safeSegment(course.course)
+    }
+
+    private fun courseFolder(course:SavedCourse):List<String> {
+        val pathway=when(course.pathway) {
+            "eso" -> "ESO"
+            "batx" -> "Batxillerat"
+            else -> safeSegment(course.pathway)
+        }
+        return listOf(pathway,gradeFolder(course),safeSegment(course.subject))
+    }
+
     fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> {
         require(index>=0 && n in 1..unit.sessions)
-        val pathway=when(course.pathway) {
-            "eso"->"ESO";"batx"->"Batxillerat"
-            else->safeSegment(course.pathway)
-        }
-        return listOf(pathway,safeSegment(course.course),safeSegment(course.subject),
-            "Trimester_"+unit.trimester,
-            "UD"+(index+1),
+        return courseFolder(course)+listOf(
+            "Trimester_"+unit.trimester,"UD"+(index+1),
             "Session_"+n.toString().padStart(2,'0'))
     }
 
@@ -247,7 +263,7 @@ internal object AutomaticExportFolder {
         val markdown=buildString {
             appendLine("# Índex didàctic — Trimestre $term")
             appendLine()
-            appendLine("Curs: ${course.course}")
+            appendLine("Curs: ${gradeFolder(course)} ${if(course.pathway=="eso") "ESO" else if(course.pathway=="batx") "Batxillerat" else course.pathway}")
             appendLine()
             appendLine("Matèria: ${course.subject}")
             appendLine()
@@ -263,22 +279,11 @@ internal object AutomaticExportFolder {
             }
         }
         val source=TypesetPdfExporter.save(ctx,
-            "Index_${course.course}_T$term",markdown)
-        AutomaticRunControl.destinationPath=displayFolder(ctx,listOf(
-            if(course.pathway=="eso")"ESO" else if(course.pathway=="batx")
-                "Batxillerat" else safeSegment(course.pathway),
-            safeSegment(course.course),safeSegment(course.subject),"Trimester_$term"
-        ))
+            "Index_${gradeFolder(course)}_T$term",markdown)
+        val path=courseFolder(course)+listOf("Trimester_$term")
+        AutomaticRunControl.destinationPath=displayFolder(ctx,path)
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
-            val path=listOf(
-                when(course.pathway) {
-                    "eso"->"ESO"; "batx"->"Batxillerat"
-                    else -> safeSegment(course.pathway)
-                },
-                safeSegment(course.course),safeSegment(course.subject),
-                "Trimester_$term"
-            )
             val tree=selectedTree(ctx)
             if(tree==null) {
                 // Place index PDFs in the same visible Downloads tree as sessions.
