@@ -558,6 +558,7 @@ internal fun AutomaticCourseScreen(
                     var pdfFailures=0
                     var skippedDependencies=0
                     var otherFailures=0
+                    var exportFailures=0
                     try {
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
@@ -565,6 +566,9 @@ internal fun AutomaticCourseScreen(
                                 !AutomaticExportFolder.wasExported(context,it)
                         }
                         for(item in stored) {
+                            // A legacy or missing exported PDF must not prevent
+                            // generation of other, independent new materials.
+                            try {
                             currentCoroutineContext().ensureActive()
                             while(AutomaticRunControl.paused) {
                                 delay(180)
@@ -597,6 +601,20 @@ internal fun AutomaticCourseScreen(
                             AutomaticRunControl.completedInRun=completed
                             AutomaticRunControl.currentTaskProgress=0f
                             exportRevision++
+                            } catch(e: CancellationException) {
+                                throw e
+                            } catch(e: Exception) {
+                                exportFailures++
+                                AutomaticRunControl.fail(e)
+                                progress=AppLanguageSupport.status(context,
+                                    "Exportació pendent: ",
+                                    "Pending export: ",
+                                    "Exportación pendiente: ")+item.name+
+                                    " — "+(e.localizedMessage ?: e.javaClass.simpleName)
+                                AutoGenerationConfig.recordProgress(context,progress)
+                                AutomaticRunControl.currentTaskProgress=0f
+                                continue
+                            }
                         }
                         for(task in queued) {
                             currentCoroutineContext().ensureActive()
@@ -1079,12 +1097,13 @@ internal fun AutomaticCourseScreen(
                         // retries or repeated chargeable requests.
                         continueBatches=completed>alreadyCompleted
                         if((pdfFailures>0 || skippedDependencies>0 ||
-                            otherFailures>0) && tasks.isNotEmpty()) {
+                            otherFailures>0 || exportFailures>0) &&
+                            (tasks.isNotEmpty() || stored.isNotEmpty())) {
                             progress=AppLanguageSupport.status(context,
                                 "S'han desat els documents completats. Hi ha ",
                                 "Completed documents were saved. ",
                                 "Los documentos completados se han guardado. Hay ")+
-                                (pdfFailures+skippedDependencies+otherFailures)+
+                                (pdfFailures+skippedDependencies+otherFailures+exportFailures)+
                                 AppLanguageSupport.status(context,
                                     if(continueBatches)
                                         " materials pendents. Es reintentaran automàticament després dels altres documents."
