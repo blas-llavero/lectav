@@ -21,25 +21,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.io.EOFException
-import java.io.IOException
-import java.net.SocketException
-import java.net.SocketTimeoutException
-import java.net.UnknownHostException
-
-// Only transient transport failures are retryable. HTTP quota, consent,
-// authentication, model and content errors must never be retried automatically.
-private fun isRetryableTransportFailure(cause:Throwable):Boolean {
-    var current:Throwable?=cause
-    var depth=0
-    while(current!=null && depth++<6) {
-        if(current is SocketException || current is SocketTimeoutException ||
-            current is UnknownHostException || current is EOFException) return true
-        if(current is IOException) return true
-        current=current.cause
-    }
-    return cause.message?.contains("La connexió s'ha interromput abans de completar",ignoreCase=true)==true
-}
 
 private data class AutoPdfTask(
     val course: SavedCourse, val sessionId: String, val stem: String,
@@ -728,40 +709,23 @@ internal fun AutomaticCourseScreen(
                             // preserving already indexed PDFs and respecting Pause/Stop.
                             // The server might have processed a failed request, so
                             // retries can consume additional ChatGPT usage.
-                            var networkAttempt=0
-                            var generatedText:String
-                            while(true) {
-                                currentCoroutineContext().ensureActive()
-                                try {
-                                    val result=ChatGPTInference.generate(
-                                        selected,
-                                        DraftRequest(task.course.course,subject,task.topic,
-                                            AutoGenerationConfig.generationLanguage(context),instruction),
-                                        usageGuard,customPrompt=custom
-                                    )
-                                    generatedText=result
-                                    break
-                                } catch(e: CancellationException) {
-                                    throw e
-                                } catch(e: Exception) {
-                                    if(!isRetryableTransportFailure(e) || networkAttempt>=3) throw e
-                                    networkAttempt++
-                                    val waitMs=listOf(2_000L,5_000L,10_000L)[networkAttempt-1]
+                            val generatedText = generateWithTransportRetry(
+                                paused = { AutomaticRunControl.paused },
+                                stopped = { AutomaticRunControl.stoppedByUser },
+                                reportRetry = { attempt, limit ->
                                     AutomaticRunControl.report(AppLanguageSupport.status(context,
                                         "Connexió interrompuda. Reintentant ChatGPT (",
                                         "Connection interrupted. Retrying ChatGPT (",
                                         "Conexión interrumpida. Reintentando ChatGPT (")+
-                                        "$networkAttempt/3): "+stepPrefix)
-                                    delay(waitMs)
-                                    while(AutomaticRunControl.paused) {
-                                        delay(180)
-                                        currentCoroutineContext().ensureActive()
-                                    }
-                                    currentCoroutineContext().ensureActive()
-                                    if(AutomaticRunControl.stoppedByUser) {
-                                        throw CancellationException("Generation stopped by user")
-                                    }
+                                        "$attempt/$limit): "+stepPrefix)
                                 }
+                            ) {
+                                ChatGPTInference.generate(
+                                    selected,
+                                    DraftRequest(task.course.course,subject,task.topic,
+                                        AutoGenerationConfig.generationLanguage(context),instruction),
+                                    usageGuard,customPrompt=custom
+                                )
                             }
                             require(generatedText.length >= 80) {
                                 "El material generat és massa curt per crear-ne el PDF."
