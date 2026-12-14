@@ -128,6 +128,79 @@ internal object PublicDownloadsStore {
         return result
     }
 
+    /**
+     * Copy files exported by earlier LECTAV versions from directories named
+     * after internal IDs (ESO/eso3) into the human-readable grade folders
+     * (ESO/3er). The operation is repeatable and SHA-256 verified; it never
+     * removes or overwrites older materials. In particular it also migrates
+     * trimester-index PDFs, which are not entries in the material library.
+     */
+    suspend fun migrateLegacyGradeFolders(ctx:Context) = withContext(Dispatchers.IO) {
+        val replacements=mapOf(
+            "eso1" to "1er", "eso2" to "2on",
+            "eso3" to "3er", "eso4" to "4rt",
+            "batx1" to "1er", "batx2" to "2on"
+        )
+        suspend fun migrate(uri:Uri, name:String, mime:String, relative:String) {
+            val parts=relative.trim('/').split('/').filter { it.isNotBlank() }
+            if(parts.size<4 || parts[0]!=Environment.DIRECTORY_DOWNLOADS ||
+                parts[1]!=ROOT_NAME) return
+            val pathway=parts[2]
+            if(pathway!="ESO" && pathway!="Batxillerat") return
+            val grade=parts[3]
+            val friendly=replacements[grade] ?: return
+            if(pathway=="ESO" && !grade.startsWith("eso")) return
+            if(pathway=="Batxillerat" && !grade.startsWith("batx")) return
+            val extension=name.substringAfterLast('.', "").lowercase()
+            if(extension !in setOf("pdf","wav","mp3","mp4")) return
+            val safeTail=parts.drop(4)
+            if(safeTail.any { it==".." || it=="." || it.contains('\\') }) return
+            export(ctx,uri,name,mime.ifBlank {
+                if(extension=="pdf") "application/pdf" else "application/octet-stream"
+            },listOf(pathway,friendly)+safeTail)
+        }
+
+        if(Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            checkLegacyPermission(ctx)
+            for((grade,friendly) in replacements) {
+                val pathway=if(grade.startsWith("eso")) "ESO" else "Batxillerat"
+                val old=File(root(),"$pathway/$grade")
+                if(!old.isDirectory) continue
+                old.walkTopDown().filter { it.isFile }.take(1000).forEach { file ->
+                    coroutineContext.ensureActive()
+                    val sub=file.parentFile?.relativeTo(old)?.invariantSeparatorsPath.orEmpty()
+                    val tail=if(sub.isBlank() || sub==".") "" else "/$sub"
+                    migrate(Uri.fromFile(file),file.name,"",
+                        "${Environment.DIRECTORY_DOWNLOADS}/$ROOT_NAME/$pathway/$grade$tail/")
+                }
+            }
+        } else {
+            val collection=MediaStore.Downloads.getContentUri(
+                MediaStore.VOLUME_EXTERNAL_PRIMARY
+            )
+            val prefix="${Environment.DIRECTORY_DOWNLOADS}/$ROOT_NAME/"
+            val records=mutableListOf<Triple<Uri,Pair<String,String>,String>>()
+            ctx.contentResolver.query(collection,arrayOf(
+                MediaStore.MediaColumns._ID,
+                MediaStore.MediaColumns.DISPLAY_NAME,
+                MediaStore.MediaColumns.MIME_TYPE,
+                MediaStore.MediaColumns.RELATIVE_PATH
+            ),"${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?",
+                arrayOf("$prefix%"),null)?.use { cursor ->
+                while(cursor.moveToNext() && records.size<1000) {
+                    val uri=ContentUris.withAppendedId(collection,cursor.getLong(0))
+                    records.add(Triple(uri,
+                        cursor.getString(1).orEmpty() to cursor.getString(2).orEmpty(),
+                        cursor.getString(3).orEmpty()))
+                }
+            }
+            for((uri,metadata,relative) in records) {
+                coroutineContext.ensureActive()
+                migrate(uri,metadata.first,metadata.second,relative)
+            }
+        }
+    }
+
     private fun openSource(ctx:Context,uri:Uri): InputStream =
         if(uri.scheme=="file") File(uri.path
             ?:throw IOException("Source file path is missing.")).inputStream()
