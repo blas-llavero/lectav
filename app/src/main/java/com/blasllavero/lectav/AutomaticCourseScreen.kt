@@ -845,7 +845,25 @@ internal fun AutomaticCourseScreen(
                                 } catch(e: CancellationException) {
                                     throw e
                                 } catch(e: Exception) {
-                                    if(!isRetryableTransportFailure(e) || networkAttempt>=3) throw e
+                                    if(!isRetryableTransportFailure(e)) throw e
+                                    // Do not exhaust all network retries while the
+                                    // tablet is offline. Suspend this exact task
+                                    // until Android confirms that Internet is back.
+                                    if(!AutomaticRunControl.internetAvailable) {
+                                        AutomaticRunControl.report(
+                                            AppLanguageSupport.status(context,
+                                                "Sense Internet. Esperant la recuperació per reprendre: ",
+                                                "No Internet. Waiting to resume: ",
+                                                "Sin Internet. Esperando para continuar: ")+stepPrefix)
+                                        while(!AutomaticRunControl.internetAvailable) {
+                                            delay(1_000L)
+                                            currentCoroutineContext().ensureActive()
+                                            if(AutomaticRunControl.stoppedByUser) {
+                                                throw CancellationException("Generation stopped by user")
+                                            }
+                                        }
+                                    }
+                                    if(networkAttempt>=3) throw e
                                     networkAttempt++
                                     val waitMs=listOf(2_000L,5_000L,10_000L)[networkAttempt-1]
                                     AutomaticRunControl.report(AppLanguageSupport.status(context,
