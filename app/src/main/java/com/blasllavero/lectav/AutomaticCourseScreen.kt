@@ -345,6 +345,7 @@ internal fun AutomaticCourseScreen(
         AutomaticRunControl.keepAlive=true
         AutomaticRunControl.planning=true
         AutomaticRunControl.planningJob=currentCoroutineContext()[Job]
+        var indexExportedAwaitingPlan=false
         try {
             val (course,term)=stage
             while(AutomaticRunControl.paused) {
@@ -366,12 +367,14 @@ internal fun AutomaticCourseScreen(
                 course.course+" · "+course.subject+" · T$term")
             AutomaticExportFolder.exportTrimesterIndex(
                 context,course,term,proposed)
+            indexExportedAwaitingPlan=true
             AutomaticRunControl.report(AppLanguageSupport.status(context,
                 "Desant sessions del trimestre: ","Saving term sessions: ",
                 "Guardando sesiones del trimestre: ")+
                 course.course+" · "+course.subject+" · T$term")
             planningRepository.saveTrimesterProposal(
                 course,term,proposed,reviewed=false)
+            indexExportedAwaitingPlan=false
             AutomaticRunControl.report(AppLanguageSupport.status(context,
                 "Índex i sessions desats: ","Index and sessions saved: ",
                 "Índice y sesiones guardados: ")+
@@ -380,8 +383,16 @@ internal fun AutomaticCourseScreen(
         } catch(e: CancellationException) {
             throw e
         } catch(e: Exception) {
-            syllabusError=e.localizedMessage ?: "Error generant l'índex."
-            progress="No s'ha pogut completar l'índex: "+syllabusError
+            syllabusError=if(indexExportedAwaitingPlan) {
+                val detail=e.localizedMessage?.takeIf { it.isNotBlank() }
+                AppLanguageSupport.status(context,
+                    "El PDF de l'índex s'ha exportat, però no s'han pogut desar les sessions del trimestre. Encara no es poden generar els materials.",
+                    "The index PDF was exported, but the term sessions could not be saved. Materials cannot be generated yet.",
+                    "El PDF del índice se ha exportado, pero no se han podido guardar las sesiones del trimestre. Todavía no se pueden generar los materiales.")+
+                    (detail?.let { " $it" } ?: "")
+            } else e.localizedMessage ?: "Error generant l'índex."
+            progress=if(indexExportedAwaitingPlan) syllabusError
+                else "No s'ha pogut completar l'índex: "+syllabusError
             AutomaticRunControl.fail(syllabusError)
             AutoGenerationConfig.recordProgress(context,progress)
         } finally {
