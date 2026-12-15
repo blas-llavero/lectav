@@ -906,10 +906,22 @@ internal fun AutomaticCourseScreen(
                             // The server might have processed a failed request, so
                             // retries can consume additional ChatGPT usage.
                             var networkAttempt=0
+                            var dnsAttempt=0
                             val textProgressHandler=Handler(Looper.getMainLooper())
                             var generatedText:String
                             while(true) {
                                 currentCoroutineContext().ensureActive()
+                                // Recheck both controls after backoff or reconnection.
+                                while(AutomaticRunControl.paused || !AutomaticRunControl.internetAvailable) {
+                                    if(AutomaticRunControl.stoppedByUser) {
+                                        throw CancellationException("Generation stopped by user")
+                                    }
+                                    delay(1_000L)
+                                    currentCoroutineContext().ensureActive()
+                                }
+                                if(AutomaticRunControl.stoppedByUser) {
+                                    throw CancellationException("Generation stopped by user")
+                                }
                                 try {
                                     val result=ChatGPTInference.generate(
                                         selected,
@@ -986,13 +998,8 @@ internal fun AutomaticCourseScreen(
                                                 "Esperant ChatGPT per continuar: ",
                                                 "Waiting for ChatGPT to continue: ",
                                                 "Esperando ChatGPT para continuar: ")+stepPrefix)
-                                        delay(if(networkAttempt<3) 10_000L else 60_000L)
-                                        networkAttempt=(networkAttempt+1).coerceAtMost(3)
-                                        while(AutomaticRunControl.paused ||
-                                            !AutomaticRunControl.internetAvailable) {
-                                            delay(1_000L)
-                                            currentCoroutineContext().ensureActive()
-                                        }
+                                        delay(if(dnsAttempt<3) 10_000L else 60_000L)
+                                        dnsAttempt=(dnsAttempt+1).coerceAtMost(3)
                                         continue
                                     }
                                     if(networkAttempt>=3) throw e
@@ -1004,14 +1011,6 @@ internal fun AutomaticCourseScreen(
                                         "Conexión interrumpida. Reintentando ChatGPT (")+
                                         "$networkAttempt/3): "+stepPrefix)
                                     delay(waitMs)
-                                    while(AutomaticRunControl.paused) {
-                                        delay(180)
-                                        currentCoroutineContext().ensureActive()
-                                    }
-                                    currentCoroutineContext().ensureActive()
-                                    if(AutomaticRunControl.stoppedByUser) {
-                                        throw CancellationException("Generation stopped by user")
-                                    }
                                 }
                             }
                             require(generatedText.length >= 80) {
