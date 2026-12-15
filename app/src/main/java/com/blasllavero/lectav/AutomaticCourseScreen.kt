@@ -258,10 +258,15 @@ internal fun AutomaticCourseScreen(
             check(EmbeddedSpeech.installedForLanguage(context).size>=countNeeded) {
                 "Falten models de veu instal·lats."
             }
-            AutomaticRunControl.report(AppLanguageSupport.status(context,
-                "Veus locals preparades per a àudio i multimèdia.",
-                "Local voices ready for audio and multimedia.",
-                "Voces locales listas para audio y multimedia."))
+            // Voice installation runs in parallel with PDF generation.
+            // Never replace the actual lesson-generation step shown in the
+            // persistent header with a voice-installation status.
+            if(!AutomaticRunControl.running && !AutomaticRunControl.planning) {
+                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                    "Veus locals preparades per a àudio i multimèdia.",
+                    "Local voices ready for audio and multimedia.",
+                    "Voces locales listas para audio y multimedia."))
+            }
         } catch(e: CancellationException) {
             throw e
         } catch(e: Exception) {
@@ -553,6 +558,10 @@ internal fun AutomaticCourseScreen(
                     else remainingInBatch
                 AutomaticRunControl.completedInRun=completed
                 AutomaticRunControl.totalInRun=batchSize
+                AutomaticRunControl.report(AppLanguageSupport.status(context,
+                    "Preparant les sessions del curs: ",
+                    "Preparing course sessions: ",
+                    "Preparando las sesiones del curso: ")+queued.size)
                 AutomaticRunControl.job=AutomaticRunControl.scope.launch {
                     var continueBatches=false
                     var pdfFailures=0
