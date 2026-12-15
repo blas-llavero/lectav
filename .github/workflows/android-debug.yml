@@ -9,7 +9,7 @@ on:
       - 'gradle.properties'
       - '.github/workflows/android-debug.yml'
   push:
-    branches: [ main ]
+    branches: [ main, dot/lectav-0927-ca-retry-candidate ]
     paths:
       - 'app/**'
       - 'build.gradle.kts'
@@ -51,7 +51,7 @@ jobs:
           test -s "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
       - name: Upload test APK (debug signature; no secrets)
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dot/lectav-0927-ca-retry-candidate')
         uses: actions/upload-artifact@v4
         with:
           name: lectav-debug-apk
