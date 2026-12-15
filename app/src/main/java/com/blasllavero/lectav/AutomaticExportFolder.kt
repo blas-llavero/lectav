@@ -89,15 +89,17 @@ internal object AutomaticExportFolder {
         termFolder(AppLanguageSupport.languageCode(ctx),term)
 
     fun relativePath(course:SavedCourse,unit:TopicPlan,index:Int,n:Int,
-        languageCode:String):List<String> {
+        languageCode:String,legacySession:Boolean=false):List<String> {
         require(index>=0 && n in 1..unit.sessions)
+        // Custom trees reopen by reconstructed path, Downloads by stored URI.
+        val sessionLabel=if(!legacySession && languageCode=="ca") "Sessió" else "Session"
         return courseFolder(course)+listOf(
             termFolder(languageCode,unit.trimester),"UD"+(index+1),
-            "Session_"+n.toString().padStart(2,'0'))
+            sessionLabel+"_"+n.toString().padStart(2,'0'))
     }
 
     fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> =
-        relativePath(course,unit,index,n,AppLanguageSupport.languageCode(ctx))
+        relativePath(course,unit,index,n,AppLanguageSupport.languageCode(ctx),legacySession=selectedTree(ctx)!=null)
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
@@ -221,7 +223,7 @@ internal object AutomaticExportFolder {
         unitIndex:Int,session:Int):Uri {
         val root=File(ctx.filesDir,"automatic_exports").canonicalFile
         var dir=root
-        for(segment in relativePath(ctx,course,unit,unitIndex,session)) {
+        for(segment in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),legacySession=true)) {
             coroutineContext.ensureActive()
             dir=File(dir,segment)
             require(dir.isDirectory || dir.mkdirs()) { "Cannot create internal export folder." }
@@ -402,7 +404,7 @@ internal object AutomaticExportFolder {
             require(dir.isDirectory && dir.canWrite()) {
                 "The export folder cannot be written to; select it again."
             }
-            for(name in relativePath(ctx,course,unit,unitIndex,session)) {
+            for(name in relativePath(course,unit,unitIndex,session,AppLanguageSupport.languageCode(ctx),legacySession=true)) {
                 coroutineContext.ensureActive()
                 dir=ensureFolder(dir,name)
             }
