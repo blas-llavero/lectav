@@ -1,0 +1,37 @@
+name: Check intact LECTAV f467d0e without publishing
+on:
+  push:
+    branches: [dot/lectav-f467d0e-compile-only]
+    paths: ['.github/workflows/check-f467d0e.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: f467d0e66552f57b10007d11db54e043458ca6c0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline mathematical renderer (KaTeX + Markdown-it)
+        run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          build-scan-publish: false
+      - name: Test mathematical speech normalization
+        run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
