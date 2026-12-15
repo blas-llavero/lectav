@@ -501,11 +501,31 @@ private fun LectavApp() {
                 // stop, or navigation instead of making progress disappear.
                 if(isProcessing || AutomaticRunControl.paused || total>0) {
                     if(total>0) {
-                        LinearProgressIndicator(
-                            progress={ fraction },
+                        // A single bar whose purple fill grows from the LEFT.
+                        // Material3's default stop indicator draws a second
+                        // purple dot at the right even at 0%; do not use it
+                        // for overall document completion.
+                        Box(
                             modifier=Modifier.fillMaxWidth()
                                 .padding(horizontal=16.dp,vertical=2.dp)
-                        )
+                                .height(5.dp)
+                                .background(
+                                    MaterialTheme.colorScheme.primary.copy(alpha=0.16f),
+                                    RoundedCornerShape(50))
+                        ) {
+                            if(fraction>0f) {
+                                Box(
+                                    modifier=Modifier.fillMaxWidth(fraction.coerceIn(0f,1f))
+                                        .fillMaxHeight()
+                                        .background(MaterialTheme.colorScheme.primary,
+                                            RoundedCornerShape(50))
+                                )
+                            } else {
+                                Box(modifier=Modifier.size(5.dp)
+                                    .background(MaterialTheme.colorScheme.primary,
+                                        RoundedCornerShape(50)))
+                            }
+                        }
                         Text(
                             String.format(java.util.Locale.forLanguageTag(
                                 if(AppLanguageSupport.languageCode(context)=="ca") "ca-ES"
@@ -516,10 +536,20 @@ private fun LectavApp() {
                             color=MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     } else {
-                        LinearProgressIndicator(
+                        // Index planning has no known denominator yet: show
+                        // an empty bar with ONLY the start marker.
+                        Box(
                             modifier=Modifier.fillMaxWidth()
                                 .padding(horizontal=16.dp,vertical=2.dp)
-                        )
+                                .height(5.dp)
+                                .background(
+                                    MaterialTheme.colorScheme.primary.copy(alpha=0.16f),
+                                    RoundedCornerShape(50))
+                        ) {
+                            Box(modifier=Modifier.size(5.dp)
+                                .background(MaterialTheme.colorScheme.primary,
+                                    RoundedCornerShape(50)))
+                        }
                     }
                 }
                 // Network status stays directly under the single progress bar.
