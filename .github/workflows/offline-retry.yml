@@ -1,0 +1,190 @@
+name: Android offline coroutine pause and stop regression
+on:
+  push:
+    branches: ['dot/lectav-android-retry-d144dfa']
+    paths: ['.github/workflows/offline-retry.yml']
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Require runner KVM
+        run: |
+          set -eu
+          test -c /dev/kvm || { echo "::error::Runner has no KVM device"; exit 1; }
+          if ! test -w /dev/kvm; then
+            echo "KERNEL==\"kvm\", GROUP=\"$(id -gn)\", MODE=\"0660\", OPTIONS+=\"static_node=kvm\"" | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle
+          fi
+          test -w /dev/kvm || { echo "::error::Runner cannot access KVM"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline mathematical renderer (KaTeX + Markdown-it)
+        run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          dependency-graph: disabled
+          add-job-summary: never
+      - name: Inject synthetic transport into the extracted retry loop only
+        run: |
+          set -eu
+          src=app/src/main/java/com/blasllavero/lectav
+          test "$(grep -Fc 'setContent { LectavApp() }' "$src/MainActivity.kt")" = 1
+          sed -i 's/setContent { LectavApp() }/runRetryFixture(this)/' "$src/MainActivity.kt"
+          python3 - <<'PY'
+          from pathlib import Path
+          src=Path('app/src/main/java/com/blasllavero/lectav')
+          lines=(src/'AutomaticCourseScreen.kt').read_text().splitlines()
+          loop='\n'.join(lines[896:913]+['val result=fakeGenerate()']+lines[919:975])
+          assert 'ChatGPTInference' not in loop and 'dnsAttempt' in loop
+          fixture="""package com.blasllavero.lectav
+          import kotlinx.coroutines.*
+          import android.util.Log
+          import android.os.Looper
+          import java.net.*
+          import java.io.EOFException
+          import java.io.IOException
+          internal fun runRetryFixture(context: MainActivity) {
+              val ctl=AutomaticRunControl
+              ctl.scope.launch {
+                  try {
+                      for(mode in listOf("dns_pause","socket_pause","dns_stop","socket_stop")) {
+                          ctl.running=true
+                          ctl.internetAvailable=true
+                          ctl.play()
+                          var calls=0
+                          var finished=false
+                          val stepPrefix="Example"
+                          suspend fun fakeGenerate():String {
+                              check(Looper.myLooper()==Looper.getMainLooper())
+                              calls++
+                              check(!ctl.paused && ctl.internetAvailable && !ctl.stoppedByUser)
+                              if(calls==1){
+                                  ctl.internetAvailable=false
+                                  if(mode.startsWith("dns")) throw UnknownHostException()
+                                  throw SocketException("Socket closed")
+                              }
+                              return "x".repeat(90)
+                          }
+                          val job=ctl.scope.async {
+          @@LOOP@@
+                              finished=true
+                          }
+                          ctl.job=job
+                          delay(400)
+                          check(calls==1 && !ctl.internetAvailable && !finished)
+                          ctl.pause()
+                          check(ctl.paused)
+                          ctl.internetAvailable=true
+                          delay(1800)
+                          check(calls==1 && job.isActive)
+                          if(mode.endsWith("stop")){
+                              ctl.stop()
+                              withTimeout(1500L) { job.join() }
+                              check(job.isCancelled && !finished && ctl.stoppedByUser)
+                              delay(1100L)
+                              check(calls==1)
+                          } else {
+                              delay(if(mode.startsWith("dns")) 11000L else 3000L)
+                              check(calls==1 && ctl.paused && job.isActive)
+                              ctl.play()
+                              withTimeout(3500L){job.await()}
+                              check(finished && calls==2)
+                          }
+                          Log.i("RetryFixture","verified $mode calls=$calls finished=$finished")
+                          ctl.job=null
+                          ctl.running=false
+                      }
+                      Log.i("RetryFixture","RETRY_OK")
+                  } catch(e: Throwable) { Log.e("RetryFixture","RETRY_FAILED",e) }
+              }
+          }"""
+          fixture=fixture.replace('@@LOOP@@',loop).replace('internal fun runRetryFixture','\n'.join(lines[30:66])+'\ninternal fun runRetryFixture')
+          (src/'RetryFixture.kt').write_text(fixture)
+          PY
+      - name: Assemble fresh debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Install Android 34 AOSP emulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+      - name: Check real controls and coroutine delays across synthetic reconnections
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
+          }
+          assert_offline
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          pkg=com.blasllavero.lectav
+          assert_offline
+          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
+          grep -F 'Status: ok' "$RUNNER_TEMP/start"
+          for i in {1..70}; do
+            adb logcat -d -s RetryFixture:I AndroidRuntime:E > "$RUNNER_TEMP/log"
+            if grep -Eq 'RETRY_OK|RETRY_FAILED|FATAL EXCEPTION' "$RUNNER_TEMP/log"; then break; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/log"
+          assert_offline
+          grep -F 'RETRY_OK' "$RUNNER_TEMP/log"
