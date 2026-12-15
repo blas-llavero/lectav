@@ -296,11 +296,7 @@ internal fun BackupScreen(
             title = { Text("Confirma la restauració") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(
-                        "Es verificaran la contrasenya i els documents abans de " +
-                        "substituir la configuració i la biblioteca actuals. " +
-                        "Torna a iniciar sessió amb ChatGPT després."
-                    )
+                    Text(stringResource(R.string.backup_restore_scope_notice))
                     OutlinedTextField(
                         value = restorePassword,
                         onValueChange = { restorePassword = it.take(200) },
