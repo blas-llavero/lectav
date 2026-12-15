@@ -6,6 +6,8 @@
 package com.blasllavero.lectav
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
@@ -904,6 +906,7 @@ internal fun AutomaticCourseScreen(
                             // The server might have processed a failed request, so
                             // retries can consume additional ChatGPT usage.
                             var networkAttempt=0
+                            val textProgressHandler=Handler(Looper.getMainLooper())
                             var generatedText:String
                             while(true) {
                                 currentCoroutineContext().ensureActive()
@@ -912,7 +915,38 @@ internal fun AutomaticCourseScreen(
                                         selected,
                                         DraftRequest(task.course.course,subject,task.topic,
                                             AutoGenerationConfig.generationLanguage(context),instruction),
-                                        usageGuard,customPrompt=custom
+                                        usageGuard,customPrompt=custom,
+                                        onTextProgress={ received ->
+                                            textProgressHandler.post {
+                                                if(AutomaticRunControl.running &&
+                                                    AutomaticRunControl.currentStage.contains(stepPrefix) &&
+                                                    AutomaticRunControl.currentStage.contains(
+                                                        AppLanguageSupport.status(context,
+                                                            "Consultant ChatGPT",
+                                                            "Calling ChatGPT",
+                                                            "Consultando ChatGPT"))) {
+                                                    // Byte/character reception is REAL
+                                                    // partial work, not a fictional
+                                                    // completed PDF. Cap at 19% until
+                                                    // the full response is confirmed.
+                                                    AutomaticRunControl.currentTaskProgress=
+                                                        0.05f+0.14f*
+                                                        (received.toFloat()/16_000f)
+                                                            .coerceIn(0f,1f)
+                                                    AutomaticRunControl.report(
+                                                        AppLanguageSupport.status(context,
+                                                            "Consultant ChatGPT: ",
+                                                            "Calling ChatGPT: ",
+                                                            "Consultando ChatGPT: ")+
+                                                            stepPrefix+" · "+
+                                                            "$received "+
+                                                            AppLanguageSupport.status(context,
+                                                                "caràcters rebuts",
+                                                                "characters received",
+                                                                "caracteres recibidos"))
+                                                }
+                                            }
+                                        }
                                     )
                                     generatedText=result
                                     break
