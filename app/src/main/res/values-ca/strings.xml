@@ -261,4 +261,5 @@
     <string name="status_previous_file">Fitxer anterior: %1$s</string>
     <string name="session_folder_title">Fitxers de la carpeta de la sessió</string>
     <string name="viewer_hide">Oculta</string>
+    <string name="backup_restore_scope_notice">Abans de restaurar, es verificaran la contrasenya i els fitxers. Una còpia selectiva manté els elements que no coincideixen, però pot substituir els cursos i els registres de materials coincidents per les versions de la còpia. Una còpia completa substitueix la configuració i les llistes de la biblioteca actuals. Torna a iniciar sessió amb ChatGPT després de restaurar.</string>
 </resources>
