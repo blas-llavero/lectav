@@ -897,9 +897,6 @@ internal fun AutomaticCourseScreen(
                                     "\n\nMATERIAL PREVI:\n"+reviewedSource.take(12000))
                             } else null
                             AutomaticRunControl.currentTaskProgress=0.05f
-                            AutomaticRunControl.report(AppLanguageSupport.status(context,
-                                "Consultant ChatGPT: ","Calling ChatGPT: ",
-                                "Consultando ChatGPT: ")+stepPrefix)
                             // A remote stream may close after part of a response
                             // (e.g. "Socket closed"). Retry only transport failures,
                             // preserving already indexed PDFs and respecting Pause/Stop.
@@ -923,6 +920,9 @@ internal fun AutomaticCourseScreen(
                                     throw CancellationException("Generation stopped by user")
                                 }
                                 try {
+                                    AutomaticRunControl.report(AppLanguageSupport.status(context,
+                                        "Consultant ChatGPT: ","Calling ChatGPT: ",
+                                        "Consultando ChatGPT: ")+stepPrefix)
                                     val result=ChatGPTInference.generate(
                                         selected,
                                         DraftRequest(task.course.course,subject,task.topic,
@@ -942,9 +942,9 @@ internal fun AutomaticCourseScreen(
                                                     // completed PDF. Cap at 19% until
                                                     // the full response is confirmed.
                                                     AutomaticRunControl.currentTaskProgress=
-                                                        0.05f+0.14f*
-                                                        (received.toFloat()/16_000f)
-                                                            .coerceIn(0f,1f)
+                                                        maxOf(AutomaticRunControl.currentTaskProgress,
+                                                            0.05f+0.14f*(received.toFloat()/16_000f)
+                                                                .coerceIn(0f,1f))
                                                     AutomaticRunControl.report(
                                                         AppLanguageSupport.status(context,
                                                             "Consultant ChatGPT: ",
