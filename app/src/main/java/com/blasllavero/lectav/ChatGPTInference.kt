@@ -46,7 +46,8 @@ internal object ChatGPTInference {
         request: DraftRequest,
         usageGuard: ChatGPTUsageGuard,
         curriculumContext: String = "",
-        customPrompt: String? = null
+        customPrompt: String? = null,
+        onTextProgress: (Int) -> Unit = {}
     ): String =
         withContext(Dispatchers.IO) {
             val token = ChatGPTAuth.bearerToken()
@@ -136,6 +137,7 @@ internal object ChatGPTInference {
                     error("Error HTTP $status. Comprova la quota de ChatGPT.")
                 }
                 val output = StringBuilder()
+                var lastReportedChars=0
                 var completed = false
                 connection.inputStream.bufferedReader(Charsets.UTF_8).use { input ->
                     while (true) {
@@ -147,7 +149,13 @@ internal object ChatGPTInference {
                         when (event.optString("type")) {
                             "response.output_text.delta" -> {
                                 val delta = event.optString("delta")
-                                if (output.length + delta.length <= 100_000) output.append(delta)
+                                if (output.length + delta.length <= 100_000) {
+                                    output.append(delta)
+                                    if(output.length-lastReportedChars>=1_000) {
+                                        lastReportedChars=output.length
+                                        onTextProgress(output.length)
+                                    }
+                                }
                             }
                             "response.completed" -> {
                                 completed = true
