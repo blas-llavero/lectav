@@ -484,6 +484,16 @@ internal fun AutomaticCourseScreen(
         Text(stringResource(R.string.auto_pending_materials,tasks.size),
             style=MaterialTheme.typography.titleMedium)
     }
+    if(tasks.any { task ->
+        (task.kind=="podcast" && !podcastAvailable) ||
+            (task.kind in setOf("audio","video") && !voiceAvailable)
+    }) {
+        Text(AppLanguageSupport.status(context,
+            "Alguns materials estan pendents de veus locals. La resta pot continuar.",
+            "Some materials are waiting for local voices. Other materials can continue.",
+            "Algunos materiales están pendientes de voces locales. Los demás pueden continuar."),
+            style=MaterialTheme.typography.bodySmall)
+    }
     Text(stringResource(R.string.auto_model_auto_select))
     if(voicePreparing) Text(stringResource(R.string.auto_preparing_voices),
         style=MaterialTheme.typography.bodySmall)
