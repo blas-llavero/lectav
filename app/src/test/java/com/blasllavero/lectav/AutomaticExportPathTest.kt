@@ -21,10 +21,32 @@ class AutomaticExportPathTest {
         assertEquals("Matemàtiques",path[2])
         assertEquals("Trimestre_1",path[3])
         assertEquals("UD1",path[4])
-        assertEquals("Session_02",path[5])
+        assertEquals("Sessió_02",path[5])
         assertEquals("UD2",AutomaticExportFolder.relativePath(course,unit,1,1,"ca")[4])
         assertEquals("Trimester_1",
             AutomaticExportFolder.relativePath(course,unit,0,2,"en")[3])
+    }
+
+    @get:org.junit.Rule val temporary = org.junit.rules.TemporaryFolder()
+
+    @Test fun legacyAndLocalizedDownloadsCoexistWithoutMovingSavedFiles() {
+        val course=SavedCourse("id","teacher","eso","eso3","Demo",0L)
+        val unit=TopicPlan(id="a",title="Demo",sessions=2,source="teacher",trimester=1)
+        val root=temporary.newFolder("Lectav")
+        val old=root.resolve("ESO/3er/Demo/Trimestre_1/UD1/Session_02/demo.pdf")
+        assertTrue(old.parentFile.mkdirs())
+        old.writeText("old")
+        val saved=old.toURI()
+        val legacy=AutomaticExportFolder.relativePath(course,unit,0,2,"ca",legacySession=true)
+        assertEquals(old.parentFile,root.resolve(legacy.joinToString("/")))
+        val fresh=AutomaticExportFolder.relativePath(course,unit,0,2,"ca")
+        val target=root.resolve(fresh.joinToString("/")).resolve("demo.pdf")
+        assertEquals("Sessió_02",target.parentFile.name)
+        assertTrue(target.parentFile.mkdirs())
+        target.writeText("new")
+        assertEquals("old",java.io.File(saved).readText())
+        assertEquals("new",target.readText())
+        assertEquals("Session_02",AutomaticExportFolder.relativePath(course,unit,0,2,"en").last())
     }
 
     @Test fun maliciousPathSymbolsAreSanitized() {
