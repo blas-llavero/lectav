@@ -1,0 +1,230 @@
+name: Offline plan persistence and first queue
+on:
+  push:
+    branches: [dot/lectav-index-plan-offline-fixture]
+    paths: [.github/workflows/index-plan-offline-fixture.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Require runner KVM
+        run: |
+          test -c /dev/kvm
+          sudo chmod 666 /dev/kvm
+      - uses: actions/checkout@v4
+        with:
+          ref: f467d0e66552f57b10007d11db54e043458ca6c0
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Generate the temporary harness from exact production source boundaries
+        run: |
+          test "$(git rev-parse HEAD)" = f467d0e66552f57b10007d11db54e043458ca6c0
+          cat > /tmp/plan_fixture_template <<'KOTLIN'
+          package com.blasllavero.lectav
+          
+          import android.content.Context
+          import android.content.res.Configuration
+          import android.util.Log
+          import java.io.File
+          import java.util.Locale
+          import org.json.JSONArray
+          import org.json.JSONObject
+          import kotlinx.coroutines.*
+          import kotlinx.coroutines.flow.first
+          
+          // TASK_TYPE
+          
+          private fun parseSyntheticResponse(response:String,trimester:Int):List<TopicPlan> {
+          // PARSER
+          }
+          
+          private suspend fun persistHandoff(context:Context, course:SavedCourse, term:Int,
+              proposed:List<TopicPlan>, planningRepository:CoursePlanningRepository,
+              recordTestExport:()->Unit):Pair<Boolean,String> {
+              var syllabusReady=false
+              var syllabusError=""
+              var progress=""
+              var indexExportedAwaitingPlan=false
+              try {
+          // HANDOFF
+              return syllabusReady to syllabusError
+          }
+          
+          private fun firstQueue(context:Context, course:SavedCourse, plans:List<CoursePlan>):
+              Pair<Boolean,List<FixturePdfTask>> {
+              val courses=listOf(course)
+              val files=emptyList<LocalMaterial>()
+              val selectedKinds=listOf("lesson","exercise")
+              val availableKinds=selectedKinds
+              val voiceAvailable=false
+              val podcastAvailable=false
+              val cap=6
+          // STAGE
+              val tasks=
+          // TASKS
+          // QUEUE
+              return stageHasIndex to queued
+          }
+          
+          internal fun runPlanFixture(activity:MainActivity) {
+              val context=activity.createConfigurationContext(Configuration(activity.resources.configuration)
+                  .apply { setLocale(Locale.forLanguageTag("ca-ES")) })
+              CoroutineScope(Dispatchers.Main).launch {
+                  try {
+                      check(AppLanguageSupport.languageCode(context)=="ca")
+                      val course=SavedCourse("fixture","teacher","eso","eso3","Geometria fictícia",1L)
+                      val term=1
+                      val units=JSONArray()
+                      val expected=(1..30).map { "Activitat de geometria núm. "+it }
+                      for(i in 0..2) units.put(JSONObject().put("title","Unitat didàctica "+(i+1))
+                          .put("sessions",JSONArray(expected.subList(i*10,i*10+10))))
+                      val proposed=parseSyntheticResponse(JSONObject().put("units",units).toString(),term)
+                      check(proposed.flatMap { it.sessionTitles } == expected)
+                      val repo=CoursePlanningRepository(context)
+                      val old=JSONArray()
+                      for(i in 1..28) old.put(JSONObject().put("id","old-"+i).put("title","Tema antic "+i)
+                          .put("trimester",2).put("sessions",1).put("lessons",JSONArray(listOf("Sessió antiga "+i))))
+                      repo.restoreBackup(JSONArray().put(JSONObject().put("key",courseKey(course))
+                          .put("topics",old)).toString())
+                      val before=repo.snapshotRaw()
+                      check(firstQueue(context,course,repo.plans.first()) == (false to emptyList<FixturePdfTask>()))
+                      var exports=0
+                      val failed=persistHandoff(context,course,term,proposed,repo) { exports++ }
+                      val diagnostic="El PDF de l'índex s'ha exportat, però no s'han pogut desar les sessions del trimestre. Encara no es poden generar els materials."
+                      check(!failed.first && failed.second.startsWith(diagnostic)) { failed.second }
+                      check(AutoGenerationConfig.lastProgress(context)==failed.second)
+                      check(exports==1 && repo.snapshotRaw()==before)
+                      check(firstQueue(context,course,repo.plans.first()) == (false to emptyList<FixturePdfTask>()))
+                      Log.i("PlanFixture","PLAN_REJECTION_OK; no changed plan or queued files")
+          
+                      repo.restoreBackup("[]")
+                      val success=persistHandoff(context,course,term,proposed,repo) { exports++ }
+                      check(success==(true to "") && exports==2)
+                      val persisted=repo.plans.first().single { it.courseKey==courseKey(course) }.topics
+                      check(persisted.flatMap { it.sessionTitles }==expected)
+                      check(persisted.all { it.id.startsWith("t1-u") && it.source=="ai-generated-unreviewed" })
+                      check(File(context.filesDir,"datastore/lectav_learning_plan.preferences_pb").length()>0)
+                      val (hasIndex,queue)=firstQueue(context,course,repo.plans.first())
+                      check(hasIndex && queue.size==6)
+                      check(queue.map { it.topic }==expected.take(3).flatMap { listOf(it,it) })
+                      check(queue.map { it.kind }==List(3) { listOf("lesson","exercise") }.flatten())
+                      check(queue.first().sessionId=="1|"+persisted.first().id+"|1")
+                      Log.i("PlanFixture","PLAN_HANDOFF_OK; 30 saved Catalan titles and six first-batch jobs")
+                  } catch(e:Exception) {
+                      Log.e("PlanFixture","PLAN_FIXTURE_FAILED",e)
+                  }
+              }
+          }
+          KOTLIN
+          python3 - <<'PY'
+          
+          from pathlib import Path
+          src=Path("app/src/main/java/com/blasllavero/lectav")
+          main=src/"MainActivity.kt"
+          screen=(src/"AutomaticCourseScreen.kt").read_text().splitlines()
+          parser=(src/"AutomaticIndexGenerator.kt").read_text()
+          def lines(start,end):
+              return "\n".join(screen[start-1:end])
+          task_start=next(i for i,l in enumerate(screen) if l.startswith("private data class AutoPdfTask("))
+          parser=parser[parser.index("        val cleaned=response.trim()"):parser.index("        return topics")+len("        return topics")]
+          handoff=lines(365,401)
+          export="AutomaticExportFolder.exportTrimesterIndex(\n                context,course,term,proposed)"
+          assert handoff.count(export)==1
+          handoff=handoff.replace(export, "recordTestExport()")
+          assert lines(296,330).startswith("    val stage:") and lines(296,330).endswith("} ?: false")
+          assert lines(438,465).strip().startswith("buildList {") and lines(520,531).startswith("    val queued=buildList {")
+          fixture_template=Path("/tmp/plan_fixture_template").read_text()
+          data_class="\n".join(screen[task_start:task_start+4]).replace("AutoPdfTask","FixturePdfTask")
+          for key,val in {
+              "TASK_TYPE":data_class,"PARSER":parser,"HANDOFF":handoff,"STAGE":lines(296,330),
+              "TASKS":lines(438,465).replace("AutoPdfTask(","FixturePdfTask("),"QUEUE":lines(520,531)
+          }.items():
+              assert fixture_template.count("// "+key)==1
+              fixture_template=fixture_template.replace("// "+key,val)
+          (src/"PlanFixture.kt").write_text(fixture_template)
+          main_source=main.read_text()
+          assert main_source.count("setContent { LectavApp() }")==1
+          main.write_text(main_source.replace("setContent { LectavApp() }","runPlanFixture(this)"))
+          PY
+      - run: gradle --no-daemon :app:assembleDebug
+      - name: Install Android 34 AOSP emulator
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+      - name: Verify the offline DataStore handoff
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
+          }
+          assert_offline
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          pkg=com.blasllavero.lectav
+          assert_offline
+          adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.MainActivity" | tee "$RUNNER_TEMP/start"
+          grep -F 'Status: ok' "$RUNNER_TEMP/start"
+          for i in {1..70}; do
+            adb logcat -d -s PlanFixture:I AndroidRuntime:E > "$RUNNER_TEMP/log"
+            if grep -Eq 'PLAN_HANDOFF_OK|PLAN_FIXTURE_FAILED|FATAL EXCEPTION' "$RUNNER_TEMP/log"; then break; fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/log"
+          assert_offline
+          grep -F 'PLAN_REJECTION_OK' "$RUNNER_TEMP/log"
+          grep -F 'PLAN_HANDOFF_OK' "$RUNNER_TEMP/log"
