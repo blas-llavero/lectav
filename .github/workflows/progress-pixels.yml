@@ -1,0 +1,166 @@
+name: Offline Compose bar pixel regression
+on:
+  push:
+    branches: ['dot/lectav-progress-pixels-570']
+    paths: ['.github/workflows/progress-pixels.yml']
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Require runner KVM
+        run: |
+          set -eu
+          test -c /dev/kvm || { echo "::error::Runner has no KVM device"; exit 1; }
+          if ! test -w /dev/kvm; then
+            echo "KERNEL==\"kvm\", GROUP=\"$(id -gn)\", MODE=\"0660\", OPTIONS+=\"static_node=kvm\"" | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle
+          fi
+          test -w /dev/kvm || { echo "::error::Runner cannot access KVM"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline mathematical renderer (KaTeX + Markdown-it)
+        run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          dependency-graph: disabled
+          add-job-summary: never
+      - name: Run exact header block with fixture counts only
+        run: |
+          set -eu
+          src=app/src/main/java/com/blasllavero/lectav
+          test "$(grep -Fc 'setContent { LectavApp() }' "$src/MainActivity.kt")" = 1
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("app/src/main/java/com/blasllavero/lectav/MainActivity.kt")
+          s=p.read_text()
+          block="\n".join(s.splitlines()[495:554])
+          assert 'val fraction=AutomaticRunControl.generationFraction()' in block
+          patch="""AutomaticRunControl.totalInRun=4
+                  AutomaticRunControl.completedInRun=intent.getIntExtra("done",0)
+                  setContent {
+                      val context=LocalContext.current
+                      MaterialTheme(colorScheme=lightColorScheme(primary=androidx.compose.ui.graphics.Color(0xFF673AB7))) {
+                          Column(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color.White).padding(top=80.dp)) {
+          """ + block + """
+                          }
+                      }
+                  }"""
+          p.write_text(s.replace('setContent { LectavApp() }',patch))
+          PY
+      - name: Assemble fresh debug APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Install Android 34 AOSP emulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+      - name: Sample actual Compose output in the offline guest
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
+          }
+          assert_offline
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          pkg=com.blasllavero.lectav
+          assert_offline
+          for doneCount in 0 1 4; do
+            adb shell am force-stop "$pkg"
+            adb shell am start -W -n "$pkg/.MainActivity" --ei done "$doneCount"
+            sleep 4
+            adb exec-out screencap -p > "$RUNNER_TEMP/$doneCount.png"
+          done
+          assert_offline
+          cd "$RUNNER_TEMP"
+          cat > Check.java <<'JAVA'
+          import javax.imageio.ImageIO;
+          import java.io.File;
+          class Check {
+            public static void main(String[] args) throws Exception {
+              int full=0, left=0,row=0;
+              for (int n:new int[]{4,1,0}) {
+                var img=ImageIO.read(new File(n+".png"));
+                int width=img.getWidth(), best=0;
+                for(int y=0;y<img.getHeight();y++){
+                  if(n!=4 && y!=row)continue;
+                  int count=0,start=-1,end=-1;
+                  for(int x=0;x<width;x++) {
+                    int c=img.getRGB(x,y);
+                    if(Math.abs(((c>>16)&255)-103)<=3 && Math.abs(((c>>8)&255)-58)<=3 && Math.abs((c&255)-183)<=3) {
+                      if(start<0) start=x;
+                      count++; end=x;
+                    }
+                  }
+                  if(count>best){
+                    best=count;
+                    if(n==4){full=count;left=start;row=y;}
+                    if(end-start+1!=count || Math.abs(start-left)>3)throw new AssertionError("Extra marker or offset");
+                  }
+                }
+                System.out.printf("%d/4: %d solid pixels; full=%d, left=%d, row=%d%n",n,best,full,left,row);
+                if(full<width*0.65 || best==0 || (n==1 && Math.abs(best-full*.25)>4) || (n==0 && best>0.04*full)) throw new AssertionError();
+              }
+            }
+          }
+          JAVA
+          java Check.java
