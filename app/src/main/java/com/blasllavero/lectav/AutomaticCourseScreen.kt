@@ -528,7 +528,7 @@ internal fun AutomaticCourseScreen(
     val canGenerate=authorized &&
         (queued.isNotEmpty() || files.any {
             it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
-        }) && !invalid && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
+        }) && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
         models.isNotEmpty() && internetAvailable
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
@@ -1195,7 +1195,12 @@ internal fun AutomaticCourseScreen(
         if(canGenerate && !active && !autoStarted &&
             !AutomaticRunControl.stoppedByUser) startQueue()
     }
-    if(invalid) Text(stringResource(R.string.auto_invalid_models),color=MaterialTheme.colorScheme.error)
+    if(invalid) Text(
+        AppLanguageSupport.status(context,
+            "Alguns models seleccionats ja no estan disponibles. LECTAV utilitzarà el millor model accessible perquè la generació no quedi bloquejada.",
+            "Some selected models are unavailable. LECTAV will fall back to the strongest accessible model rather than block generation.",
+            "Algunos modelos seleccionados ya no están disponibles. LECTAV utilizará el mejor modelo accesible para no bloquear la generación."),
+        color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(progress.isNotBlank()) Text(stringResource(R.string.auto_status,progress))
     if(active) {
         // The global header owns the only progress bar. Keep pause/stop
