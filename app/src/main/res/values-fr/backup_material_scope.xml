@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">La sauvegarde .lectavbak ne contient que les fichiers de la bibliothèque que LECTAV peut lire. Ouvrez les fichiers restaurés dans la bibliothèque, pas dans Téléchargements.</string>
+</resources>

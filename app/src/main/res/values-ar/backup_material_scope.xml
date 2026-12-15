@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">تتضمن نسخة ‎.lectavbak‎ الاحتياطية فقط ملفات المكتبة التي يستطيع LECTAV قراءتها. افتح الملفات المستعادة من المكتبة، وليس من التنزيلات.</string>
+</resources>

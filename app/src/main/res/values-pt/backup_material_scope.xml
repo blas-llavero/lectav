@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">A cópia .lectavbak só inclui os ficheiros da biblioteca que o LECTAV consegue ler. Abra os ficheiros restaurados na biblioteca, não em Transferências.</string>
+</resources>

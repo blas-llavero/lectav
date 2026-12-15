@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">La còpia .lectavbak només inclou fitxers de la biblioteca que LECTAV pot llegir. Obre els fitxers restaurats a la biblioteca, no a Descàrregues.</string>
+</resources>

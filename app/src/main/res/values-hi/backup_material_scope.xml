@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">‎.lectavbak बैकअप में सिर्फ़ लाइब्रेरी की वे फ़ाइलें शामिल हैं जिन्हें LECTAV पढ़ सकता है। बहाल की गई फ़ाइलें लाइब्रेरी में खोलें, डाउनलोड में नहीं।</string>
+</resources>

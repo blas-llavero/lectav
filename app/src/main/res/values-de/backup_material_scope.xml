@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">Die .lectavbak-Sicherung enthält nur Dateien in der Bibliothek, die LECTAV lesen kann. Öffne wiederhergestellte Dateien in der Bibliothek, nicht unter Downloads.</string>
+</resources>

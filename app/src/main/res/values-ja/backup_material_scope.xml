@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">.lectavbak バックアップには、ライブラリ内で LECTAV が読み取れるファイルのみが含まれます。復元したファイルはダウンロードフォルダではなく、ライブラリから開いてください。</string>
+</resources>

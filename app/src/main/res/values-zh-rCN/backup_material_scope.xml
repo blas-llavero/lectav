@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_material_scope_hint">.lectavbak 备份只包含资料库中 LECTAV 可读取的文件。请在资料库中打开恢复的文件，而不是在下载文件夹中。</string>
+</resources>

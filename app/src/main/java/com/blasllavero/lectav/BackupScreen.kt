@@ -138,6 +138,7 @@ internal fun BackupScreen(
         style = MaterialTheme.typography.bodySmall
     )
 
+    Text(stringResource(R.string.backup_material_scope_hint), style = MaterialTheme.typography.bodySmall)
     OutlinedTextField(
         modifier = Modifier.fillMaxWidth(),
         value = password, onValueChange = { password = it.take(200) },
