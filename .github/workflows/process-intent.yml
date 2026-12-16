@@ -1,0 +1,188 @@
+name: Offline process intent proof
+on:
+  push:
+    branches: ['dot/lectav-process-intent-d21d59b']
+    paths: ['.github/workflows/process-intent.yml']
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Require runner KVM
+        run: |
+          set -eu
+          test -c /dev/kvm || { echo "::error::Runner has no KVM device"; exit 1; }
+          if ! test -w /dev/kvm; then
+            echo "KERNEL==\"kvm\", GROUP=\"$(id -gn)\", MODE=\"0660\", OPTIONS+=\"static_node=kvm\"" | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle
+          fi
+          test -w /dev/kvm || { echo "::error::Runner cannot access KVM"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          dependency-graph: disabled
+          add-job-summary: never
+      - name: Build only the controller and a disposable no-permission Activity
+        run: |
+          set -euo pipefail
+          src=app/src/main/java/com/blasllavero/lectav/AutomaticRunControl.kt
+          test "$(git hash-object "$src")" = 3091ea9029aa45fc899fa5b9e95139c82d523d4c
+          mkdir -p "$RUNNER_TEMP/probe/src/main/java"
+          cp "$src" "$RUNNER_TEMP/probe/src/main/java/"
+          cd "$RUNNER_TEMP/probe"
+          echo android.useAndroidX=true > gradle.properties
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = 'probe'
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins {
+            id 'com.android.application' version '8.13.2'
+            id 'org.jetbrains.kotlin.android' version '2.3.21'
+          }
+          android {
+            namespace 'com.blasllavero.lectav'
+            compileSdk 36
+            defaultConfig { applicationId 'org.example.intentproof'; minSdk 26; targetSdk 34 }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+          }
+          kotlin { jvmToolchain(17) }
+          dependencies {
+            implementation 'androidx.compose.runtime:runtime:1.7.8'
+            implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+          }
+          EOF
+          cat > src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:allowBackup="false">
+              <activity android:name="com.blasllavero.lectav.Probe" android:exported="true"/>
+            </application>
+          </manifest>
+          EOF
+          cat > src/main/java/Probe.kt <<'EOF'
+          package com.blasllavero.lectav
+          // The fallback must never run: start with a synthetic stopped record.
+          object AutoGenerationConfig {
+              fun homeMode(context:android.content.Context):String = error("missing preference")
+          }
+          class Probe:android.app.Activity() {
+              override fun onCreate(saved:android.os.Bundle?) {
+                  super.onCreate(saved)
+                  val prefs=getSharedPreferences("lectav_automatic_execution",0)
+                  val action=intent.getStringExtra("action")!!
+                  val mode=intent.getStringExtra("mode")!!
+                  if(action=="write" && mode=="running")
+                      check(prefs.edit().putString("execution_state","stopped").commit())
+                  val c=AutomaticRunControl
+                  c.initialize(this)
+                  with(c) {
+                      if(action=="write") {
+                          play()
+                          when(mode) {
+                              "paused" -> { running=true; pause() }
+                              "stopped" -> stop()
+                          }
+                      } else {
+                          check(!running && !planning && runRequest==0)
+                          check(resumeOnOpen==(mode=="running"))
+                          check(paused==(mode=="paused"))
+                          check(stoppedByUser==(mode=="stopped"))
+                          check(keepAlive==(mode!="stopped"))
+                          requestForegroundResume()
+                          check(runRequest==(if(mode=="running") 1 else 0))
+                      }
+                      check(prefs.getString("execution_state",null)==mode)
+                      android.util.Log.i("ProofIntent","OK $action $mode pid="+android.os.Process.myPid()+" requests="+runRequest)
+                  }
+              }
+          }
+          EOF
+          gradle --no-daemon assembleDebug
+      - name: Install Android 34 AOSP emulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+      - name: Force-stop and verify persisted intent in the offline guest
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
+          }
+          assert_offline
+          adb install "$RUNNER_TEMP/probe/build/outputs/apk/debug/probe-debug.apk"
+          pkg=org.example.intentproof
+          for mode in running paused stopped; do
+            before=''
+            for action in write read; do
+              assert_offline
+              adb shell am force-stop "$pkg"
+              test -z "$(adb shell pidof "$pkg" | tr -d '\r' || true)"
+              adb shell am start -W -n "$pkg/com.blasllavero.lectav.Probe" --es action "$action" --es mode "$mode"
+              sleep 1
+              current="$(adb shell pidof "$pkg" | tr -d '\r')"
+              test -n "$current" && test "$current" != "$before" || exit 1
+              adb logcat -d -s ProofIntent:I AndroidRuntime:E > "$RUNNER_TEMP/result"
+              grep -F "OK $action $mode pid=$current " "$RUNNER_TEMP/result" || { cat "$RUNNER_TEMP/result"; exit 1; }
+              before="$current"
+            done
+          done
+          assert_offline
