@@ -1,0 +1,85 @@
+name: Offline automatic queue start check
+on:
+  push:
+    branches: [dot/lectav-recoverable-session-start-77159c3]
+    paths: ['.github/workflows/offline-queue-start-proof.yml']
+permissions:
+  contents: read
+jobs:
+  kotlin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Extract exact queue predicates and run fictional cases
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, re
+          src=pathlib.Path('app/src/main/java/com/blasllavero/lectav/AutomaticCourseScreen.kt').read_text()
+          assert hashlib.sha1(f'blob {len(src.encode())}\0'.encode()+src.encode()).hexdigest()=='b6f978418506edb8e7ed8a8aba7cea46450971a7'
+          def exact(p):
+              found=re.search(p,src,re.S|re.M)
+              assert found, p
+              return found[0]
+          helper=exact(r'^    fun isPendingSessionExport\(.+?^\s*!AutomaticExportFolder\.wasExported\(context,item\)')
+          gate=exact(r'^    val canGenerate=authorized.+?models\.isNotEmpty\(\) && internetAvailable')
+          effect=exact(r'^        if\(canGenerate && !active && !autoStarted &&\n\s*!AutomaticRunControl\.stoppedByUser\) startQueue\(\)')
+          pathlib.Path('/tmp/QueueCheck.kt').write_text("""
+          data class LocalMaterial(val origin: String, val sessionKey: String, val exported: Boolean=false)
+          object AutomaticExportFolder {
+              fun wasExported(ctx: Unit,item: LocalMaterial): Boolean = item.exported
+          }
+          object AutomaticRunControl { var stoppedByUser = false }
+          class Harness {
+              var autoStarted=false
+              val starts=mutableListOf<List<String>>()
+              fun render(files: List<LocalMaterial>, queued: List<String>, authorized: Boolean=true, active: Boolean=false): Pair<Int,Int> {
+                  val context=Unit
+                  val loading=false
+                  val syllabusReady=true
+                  val startupModelReady=true
+                  val connected=true
+                  val inferenceAllowed=true
+                  val models=listOf("fictional")
+                  val internetAvailable=true
+          """+helper+"\n"+gate+"""
+                  val startQueue: () -> Unit = { autoStarted=true; starts.add(queued) }
+          """+effect+"""
+                  return files.count(::isPendingSessionExport) to files.filter(::isPendingSessionExport).size
+              }
+          }
+          fun main() {
+              val index=LocalMaterial("generated","")
+              val whitespace=LocalMaterial("generated"," \t")
+              val valid=LocalMaterial("generated","1|unit|1")
+              val exported=valid.copy(exported=true)
+              val imported=valid.copy(origin="imported")
+              val tasks=listOf("T1 theory","T1 exercises","T2 theory")
+              val late=Harness()
+              check(late.render(listOf(index),emptyList())==(0 to 0) && late.starts.isEmpty())
+              repeat(2) { late.render(listOf(index),tasks) }
+              check(late.starts==listOf(tasks))
+              val recovery=Harness()
+              check(recovery.render(listOf(index,valid,exported,imported,whitespace),emptyList())==(1 to 1))
+              check(recovery.starts==listOf(emptyList<String>()))
+              val noRecords=Harness()
+              check(noRecords.render(emptyList(),emptyList())==(0 to 0) && noRecords.starts.isEmpty())
+              val excluded=Harness()
+              check(excluded.render(listOf(exported,imported,whitespace),emptyList())==(0 to 0) && excluded.starts.isEmpty())
+              val unauthorized=Harness()
+              unauthorized.render(emptyList(),tasks,authorized=false)
+              check(unauthorized.starts.isEmpty())
+              AutomaticRunControl.stoppedByUser=true
+              val stopped=Harness()
+              stopped.render(emptyList(),tasks)
+              check(stopped.starts.isEmpty())
+              println("PASS: delayed ordered queue exactly once; recoverable exports; empty library; excluded records; authorization; stop")
+          }
+          """)
+          PY
+          compiler="$(command -v kotlinc || echo "$HOME/.sdkman/candidates/kotlin/current/bin/kotlinc")"
+          "$compiler" /tmp/QueueCheck.kt -include-runtime -d /tmp/queue-check.jar
+          java -jar /tmp/queue-check.jar
