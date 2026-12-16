@@ -1,0 +1,37 @@
+name: Check intact LECTAV 77159c3 without publishing
+on:
+  push:
+    branches: [dot/lectav-export-preview-compile-only]
+    paths: ['.github/workflows/check-77159c3.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: 77159c3f9c44545e84dc6b15cb38ab3d3de563cc
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline mathematical renderer (KaTeX + Markdown-it)
+        run: bash scripts/prepare_pdf_math_assets.sh
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          build-scan-publish: false
+      - name: Test mathematical speech normalization
+        run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Build debug APK
+        run: gradle --no-daemon :app:assembleDebug
