@@ -73,6 +73,21 @@ private fun coursesFor(pathway: String): List<Choice> = when (pathway) {
 }
 
 class MainActivity : AppCompatActivity() {
+    private var wasBackgrounded=false
+
+    override fun onPause() {
+        wasBackgrounded=true
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if(wasBackgrounded) {
+            wasBackgrounded=false
+            AutomaticRunControl.requestForegroundResume()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Recreate the queue intent before the first Compose frame. Finished
