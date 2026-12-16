@@ -1,0 +1,56 @@
+name: Offline title diagnostic Kotlin
+on:
+  push:
+    branches: [dot/lectav-title-diagnostic-kotlin-test]
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("app/src/main/java/com/blasllavero/lectav/AutomaticCourseScreen.kt").read_text()
+          section=s[s.index("        var titleBlocked=false"):s.index('    Text(stringResource(R.string.auto_mode_heading)')]
+          body=section[:section.index("        runnable to titleBlocked")]
+          cond="tasks.isEmpty() && blockedBySessionTitle"
+          assert "else if("+cond+")" in s
+          target='''data class Course(val role:String="teacher")
+          data class UnitPlan(val id:String,val title:String,val trimester:Int=1,val sessions:Int=1) { fun sessionTitle(n:Int)=title }
+          data class Plan(val courseKey:String="test", val topics:List<UnitPlan>)
+          data class File(val courseKey:String,val sessionKey:String,val type:String)
+          data class AutoPdfTask(val course:Course,val sessionId:String,val stem:String,val topic:String,val kind:String)
+          object AutoGenerationConfig { fun skipTrimesterReview(c:Int,k:String,t:Int)=true }
+          object MaterialFileNames { fun sessionStem(i:Int,n:Int,t:String)=t }
+          fun courseKey(c:Course)="test"
+          fun fixture(titles:List<String>,saved:List<File>,selectedKinds:List<String>,hasIndex:Boolean=true):Pair<Int,Boolean> {
+              val context=0
+              val course=Course()
+              val courses=listOf(course)
+              val stage=course to 1
+              val plans=listOf(Plan(topics=titles.mapIndexed { i,t -> UnitPlan(i.toString(),t) }))
+              val files=saved
+          '''+body+'''
+              val (tasks, blockedBySessionTitle)=runnable to titleBlocked
+              val stageHasIndex=hasIndex
+              return tasks.size to (if(stage!=null && !stageHasIndex) false else COND)
+          }
+          fun main() {
+              val both=listOf("lesson","exercise")
+              check(fixture(listOf("Hi","Contingut pendent de concretar","Fractions"), emptyList(),both)==(2 to false))
+              check(fixture(emptyList(),emptyList(),both,false)==(0 to false))
+              check(fixture(listOf("Hi"),both.map { File("test","1|0|1",it) },both)==(0 to false))
+              check(fixture(listOf("Fractions"),emptyList(),listOf("audio"))==(1 to false))
+              check(fixture(listOf("Contingut pendent de concretar"),emptyList(),both)==(0 to true))
+              check(fixture(listOf("Hi"),listOf(File("test","1|0|1","lesson")),both)==(0 to true))
+              check(fixture(listOf("Fractions"),listOf(File("test","1|0|1","lesson")),both)==(1 to false))
+              println("Seven fictional title-queue cases passed")
+          }
+          '''.replace("COND",cond)
+          Path("/tmp/TitleFixture.kt").write_text(target)
+          PY
+          kotlinc /tmp/TitleFixture.kt -include-runtime -d /tmp/title-fixture.jar
+          java -jar /tmp/title-fixture.jar
