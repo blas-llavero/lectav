@@ -1191,9 +1191,16 @@ internal fun AutomaticCourseScreen(
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
     LaunchedEffect(canGenerate,models,batchEpoch,
-        AutomaticRunControl.runRequest,AutomaticRunControl.running) {
+        AutomaticRunControl.runRequest,AutomaticRunControl.running,
+        AutomaticRunControl.resumeOnOpen,AutomaticRunControl.paused) {
+        // App process was recreated: resume the incomplete queue automatically
+        // once saved plans, files, account and models are ready. Never restart
+        // after an explicit Pause/Stop or in manual mode.
         if(canGenerate && !active && !autoStarted &&
-            !AutomaticRunControl.stoppedByUser) startQueue()
+            AutomaticRunControl.resumeOnOpen &&
+            !AutomaticRunControl.paused &&
+            !AutomaticRunControl.stoppedByUser &&
+            AutoGenerationConfig.homeMode(context)=="automatic") startQueue()
     }
     if(invalid) Text(
         AppLanguageSupport.status(context,
@@ -1207,7 +1214,8 @@ internal fun AutomaticCourseScreen(
         // controls here without rendering a competing indicator.
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
             OutlinedButton(onClick={
-                AutomaticRunControl.paused=!AutomaticRunControl.paused
+                if(AutomaticRunControl.paused) AutomaticRunControl.play()
+                else AutomaticRunControl.pause()
                 progress=if(AutomaticRunControl.paused)
                     context.getString(R.string.auto_pausing)
                     else context.getString(R.string.auto_resuming)
@@ -1220,7 +1228,10 @@ internal fun AutomaticCourseScreen(
     } else {
         Button(modifier=Modifier.fillMaxWidth(),
             enabled=canGenerate,
-            onClick=startQueue) { Text(stringResource(R.string.auto_start_continue)) }
+            onClick={
+                AutomaticRunControl.play()
+                startQueue()
+            }) { Text(stringResource(R.string.auto_start_continue)) }
     }
     Text(stringResource(R.string.auto_background_warning),
         style=MaterialTheme.typography.bodySmall)
