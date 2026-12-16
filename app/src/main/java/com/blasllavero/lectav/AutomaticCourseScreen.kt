@@ -216,7 +216,12 @@ internal fun AutomaticCourseScreen(
             if(!AutomaticRunControl.stoppedByUser) voiceAttempt++
         }
     }
-    LaunchedEffect(selectedKinds,voiceAttempt,internetAvailable) {
+    LaunchedEffect(selectedKinds,voiceAttempt,internetAvailable,
+        AutomaticRunControl.paused,AutomaticRunControl.stoppedByUser) {
+        // Respect a pause or deliberate Stop even while voice assets are
+        // downloading. They will be checked again after Play resumes.
+        if(AutomaticRunControl.paused || AutomaticRunControl.stoppedByUser)
+            return@LaunchedEffect
         val audioRequested=selectedKinds.any {
             it in setOf("audio","video","podcast")
         }
