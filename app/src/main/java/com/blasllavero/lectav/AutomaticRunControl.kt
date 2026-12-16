@@ -5,6 +5,7 @@
  */
 package com.blasllavero.lectav
 
+import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -27,6 +28,36 @@ internal object AutomaticRunControl {
     var stoppedByUser by mutableStateOf(false)
     var runRequest by mutableStateOf(0)
     var keepAlive by mutableStateOf(false)
+    // Unlike the in-memory Job, the user's intent to continue survives a
+    // process restart. A paused or manually stopped queue never auto-starts.
+    private const val PREFS="lectav_automatic_execution"
+    private const val KEY_STATE="execution_state"
+    private var applicationContext:Context?=null
+    var resumeOnOpen by mutableStateOf(false)
+        private set
+
+    fun initialize(context:Context) {
+        // Do not reset a live coroutine after Activity recreation/rotation.
+        if(applicationContext!=null) return
+        applicationContext=context.applicationContext
+        val state=context.getSharedPreferences(PREFS,Context.MODE_PRIVATE)
+            .getString(KEY_STATE,null)
+            ?: if(AutoGenerationConfig.homeMode(context)=="automatic") "running"
+                else "stopped"
+        resumeOnOpen=state=="running"
+        paused=state=="paused"
+        stoppedByUser=state=="stopped"
+        keepAlive=state=="running" || state=="paused"
+        if(resumeOnOpen) {
+            currentStage="Reprenent la generació automàtica des dels fitxers desats."
+        }
+    }
+
+    private fun saveExecutionState(state:String) {
+        applicationContext?.getSharedPreferences(PREFS,Context.MODE_PRIVATE)
+            ?.edit()?.putString(KEY_STATE,state)?.commit()
+    }
+
     var currentStage by mutableStateOf("Preparat per generar continguts.")
     var destinationPath by mutableStateOf("Encara no s’ha exportat cap fitxer.")
     var lastSavedMaterialId by mutableStateOf("")
@@ -72,13 +103,24 @@ internal object AutomaticRunControl {
         stoppedByUser=false
         lastError=""
         paused=false
+        resumeOnOpen=true
         keepAlive=true
+        saveExecutionState("running")
         if(restarting) runRequest++
     }
-    fun pause() { if(running || planning) paused=true }
+    fun pause() {
+        if(running || planning) {
+            paused=true
+            resumeOnOpen=false
+            keepAlive=true
+            saveExecutionState("paused")
+        }
+    }
     fun stop() {
         stoppedByUser=true
+        resumeOnOpen=false
         keepAlive=false
+        saveExecutionState("stopped")
         job?.cancel()
         planningJob?.cancel()
         paused=false
