@@ -204,7 +204,12 @@ internal fun MaterialViewer(
     onHide: () -> Unit = {}
 ) {
     val context=LocalContext.current
-    if(file.name.endsWith(".pdf",ignoreCase=true)) {
+    val isPdf=file.name.endsWith(".pdf",ignoreCase=true)
+    val canPreviewExport=isPdf && file.lastExportUri.startsWith("content://") &&
+        file.lastExportUri!=file.uri
+    var showExport by remember(file.id,file.uri,file.lastExportUri){mutableStateOf(false)}
+    val previewUri=if(showExport && canPreviewExport) file.lastExportUri else file.uri
+    if(isPdf) {
         Row(
             modifier=Modifier.fillMaxWidth(),
             horizontalArrangement=Arrangement.SpaceBetween,
@@ -222,12 +227,23 @@ internal fun MaterialViewer(
     Text(MaterialLocation.source(context, file), style=MaterialTheme.typography.bodySmall)
     if (file.lastExportUri.isNotBlank()) {
         Text(
-            "Darrera còpia exportada: " +
+            AppLanguageSupport.status(context,"Darrera còpia exportada: ",
+                "Last exported copy: ","Última copia exportada: ") +
                 MaterialLocation.selectedLocation(file.lastExportUri),
             style=MaterialTheme.typography.bodySmall
         )
     }
-    ExportDocumentButton(
+    if(canPreviewExport) {
+        OutlinedButton(onClick={showExport=!showExport}) {
+            Text(if(showExport) AppLanguageSupport.status(context,
+                "Torna a l’original","Back to original","Volver al original")
+            else AppLanguageSupport.status(context,
+                "Obre la còpia exportada","Open exported copy","Abrir la copia exportada"))
+        }
+        if(showExport) Text(AppLanguageSupport.status(context,
+            "Vista de la còpia exportada","Exported copy preview","Vista de la copia exportada"))
+    }
+    if(!showExport) ExportDocumentButton(
         sourceUri=file.uri,
         displayName=MaterialFileNames.forMaterial(file,plan),
         mime=materialMime(file.type,file.name),
@@ -261,15 +277,15 @@ internal fun MaterialViewer(
         AndroidView(factory={video},modifier=Modifier.fillMaxWidth().height(290.dp))
         if(failed) Text(stringResource(R.string.material_open_error))
     } else {
-        var pageIndex by remember(file.id){mutableIntStateOf(0)}
-        var totalPages by remember(file.id){mutableIntStateOf(0)}
-        var image by remember(file.id){mutableStateOf<Bitmap?>(null)}
-        var error by remember(file.id){mutableStateOf(false)}
-        LaunchedEffect(file.uri,pageIndex){
+        var pageIndex by remember(file.id,previewUri){mutableIntStateOf(0)}
+        var totalPages by remember(file.id,previewUri){mutableIntStateOf(0)}
+        var image by remember(file.id,previewUri){mutableStateOf<Bitmap?>(null)}
+        var error by remember(file.id,previewUri){mutableStateOf(false)}
+        LaunchedEffect(previewUri,pageIndex){
             image=null;error=false
             val result=runCatching {
                 withContext(Dispatchers.IO){
-                    val fd=context.contentResolver.openFileDescriptor(Uri.parse(file.uri),"r")
+                    val fd=context.contentResolver.openFileDescriptor(Uri.parse(previewUri),"r")
                         ?:kotlin.error("No PDF")
                     fd.use { descriptor ->
                         PdfRenderer(descriptor).use { renderer ->
