@@ -430,7 +430,7 @@ private fun LectavApp() {
                             }
                         }
                     }, enabled=!(AutomaticRunControl.running && !AutomaticRunControl.paused) &&
-                            !AutomaticRunControl.planning) {
+                            !(AutomaticRunControl.planning && !AutomaticRunControl.paused)) {
                         if((AutomaticRunControl.running ||
                                 AutomaticRunControl.planning) &&
                             !AutomaticRunControl.paused &&
