@@ -509,6 +509,17 @@ internal fun AutomaticCourseScreen(
         Text(stringResource(R.string.auto_pending_materials,tasks.size),
             style=MaterialTheme.typography.titleMedium)
     }
+    val waitingForVoices=tasks.count { task ->
+        (task.kind=="podcast" && !podcastAvailable) ||
+            ((task.kind=="audio" || task.kind=="video") && !voiceAvailable)
+    }
+    val voiceWaitMessage=AppLanguageSupport.status(context,
+        "Hi ha materials multimèdia pendents de veus locals. Això no bloqueja els PDF.",
+        "Some media are waiting for local voices. This does not block PDFs.",
+        "Hay materiales multimedia pendientes de voces locales. Esto no bloquea los PDF.")
+    if(waitingForVoices>0 && stageHasIndex) {
+        Text(voiceWaitMessage,style=MaterialTheme.typography.bodySmall)
+    }
     Text(stringResource(R.string.auto_model_auto_select))
     if(voicePreparing) Text(stringResource(R.string.auto_preparing_voices),
         style=MaterialTheme.typography.bodySmall)
@@ -1141,7 +1152,7 @@ internal fun AutomaticCourseScreen(
                                 continue
                             }
                         }
-                        val moreBatches=tasks.size>queued.size
+                        val moreBatches=tasks.size-waitingForVoices>queued.size
                         AutomaticRunControl.report(AppLanguageSupport.status(context,
                             "Bloc acabat. Comprovant següent sessió o trimestre.",
                             "Batch finished. Checking next session or term.",
@@ -1151,10 +1162,7 @@ internal fun AutomaticCourseScreen(
                                 "Bloc completat. Continuen automàticament els materials pendents.",
                                 "Batch complete. Continuing pending materials automatically.",
                                 "Lote completado. Continúan automáticamente los materiales pendientes.")
-                            tasks.size>queued.size -> AppLanguageSupport.status(context,
-                                "PDF desats. Multimèdia pendent de veus locals; reintenta la descàrrega quan hi hagi connexió.",
-                                "PDFs saved. Media is pending local voices; retry the download when online.",
-                                "PDF guardados. Contenido multimedia pendiente de voces locales; reintenta la descarga con conexión.")
+                            waitingForVoices>0 -> voiceWaitMessage
                             else -> AppLanguageSupport.status(context,
                                 "Cua de materials completada. Documents i multimèdia disponibles.",
                                 "Material queue completed. Documents and media available.",
