@@ -75,6 +75,9 @@ private fun coursesFor(pathway: String): List<Choice> = when (pathway) {
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Recreate the queue intent before the first Compose frame. Finished
+        // files remain in MaterialLibrary; no in-memory Job can be restored.
+        AutomaticRunControl.initialize(applicationContext)
         enableEdgeToEdge()
         setContent { LectavApp() }
     }
@@ -428,7 +431,9 @@ private fun LectavApp() {
                         }
                     }, enabled=!(AutomaticRunControl.running && !AutomaticRunControl.paused) &&
                             !AutomaticRunControl.planning) {
-                        if(AutomaticRunControl.keepAlive && !AutomaticRunControl.paused &&
+                        if((AutomaticRunControl.running ||
+                                AutomaticRunControl.planning) &&
+                            !AutomaticRunControl.paused &&
                             !AutomaticRunControl.stoppedByUser)
                             ButtonTextActive("▶ Play")
                         else Text("▶ Play")
@@ -1016,6 +1021,8 @@ private fun LectavApp() {
                                     val selected = if(enabled) "automatic" else "manual"
                                     AutoGenerationConfig.saveHomeMode(context,selected)
                                     homeMode=selected
+                                    if(enabled) AutomaticRunControl.play()
+                                    else AutomaticRunControl.stop()
                                 }
                             )
                             Text(stringResource(R.string.automatic_mode))
