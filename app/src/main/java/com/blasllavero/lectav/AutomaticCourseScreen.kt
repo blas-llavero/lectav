@@ -514,6 +514,9 @@ internal fun AutomaticCourseScreen(
             Text(stringResource(R.string.settings))
         }
     }
+    val onlineGenerationReady=authorized && connected && inferenceAllowed &&
+        startupModelReady && models.isNotEmpty() && internetAvailable && !loading
+    val localKinds=setOf("audio","video","podcast")
     val queued=buildList {
         var chatgptCalls=0
         for(task in tasks) {
@@ -521,9 +524,12 @@ internal fun AutomaticCourseScreen(
             // or attempt media tasks whose required on-device voices are absent.
             if(task.kind=="podcast" && !podcastAvailable) continue
             if(task.kind in setOf("audio","video") && !voiceAvailable) continue
-            if(task.kind !in setOf("audio","video","podcast") && chatgptCalls>=cap) break
+            // Local audio and MP4 conversion must resume from saved text even
+            // if OpenAI is temporarily unreachable after process recreation.
+            if(task.kind !in localKinds && !onlineGenerationReady) continue
+            if(task.kind !in localKinds && chatgptCalls>=cap) continue
             add(task)
-            if(task.kind !in setOf("audio","video","podcast")) chatgptCalls++
+            if(task.kind !in localKinds) chatgptCalls++
         }
     }
     val invalid=queued.any { task ->
@@ -533,11 +539,9 @@ internal fun AutomaticCourseScreen(
         model.isNotBlank() && models.none { it.slug==model }
         }
     }
-    val canGenerate=authorized &&
-        (queued.isNotEmpty() || files.any {
-            it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
-        }) && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
-        models.isNotEmpty() && internetAvailable
+    val canGenerate=(queued.isNotEmpty() || files.any {
+        it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
+    }) && syllabusReady
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
         if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
@@ -548,7 +552,9 @@ internal fun AutomaticCourseScreen(
         if(!AutomaticRunControl.running && !AutomaticRunControl.stoppedByUser && canGenerate) {
             AutomaticRunControl.keepAlive=true
             autoStarted=true
-                AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
+                if(queued.any { it.kind !in localKinds }) {
+                    AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
+                }
                 AutoGenerationConfig.setMaxRequests(context,cap)
                 AutomaticRunControl.running=true
                 AutomaticRunControl.paused=false
@@ -658,7 +664,9 @@ internal fun AutomaticCourseScreen(
                         }
                         for(task in queued) {
                             currentCoroutineContext().ensureActive()
-                            AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
+                            if(task.kind !in localKinds) {
+                                AutoGenerationConfig.requireChatGPTAuthorized(context,accountEmail)
+                            }
                             // A failure in a single document must not terminate
                             // all other independent sessions.
                             try {
