@@ -339,14 +339,17 @@ internal fun AutomaticCourseScreen(
         AutomaticRunControl.stoppedByUser,AutomaticRunControl.runRequest) {
         syllabusReady=false
         syllabusError=""
-        if (!connected || !inferenceAllowed || !startupModelReady ||
-            !internetAvailable || AutomaticRunControl.stoppedByUser ||
-            models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
-                context,accountEmail)) return@LaunchedEffect
+        // Existing plans and saved session materials can be resumed locally,
+        // even while the ChatGPT model catalogue is offline or still loading.
         if(stage==null || stageHasIndex) {
             syllabusReady=true
             return@LaunchedEffect
         }
+        // Only generating a NEW index needs ChatGPT and network access.
+        if (!connected || !inferenceAllowed || !startupModelReady ||
+            !internetAvailable || AutomaticRunControl.stoppedByUser ||
+            models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
+                context,accountEmail)) return@LaunchedEffect
         AutomaticRunControl.keepAlive=true
         AutomaticRunControl.planning=true
         AutomaticRunControl.planningJob=currentCoroutineContext()[Job]
