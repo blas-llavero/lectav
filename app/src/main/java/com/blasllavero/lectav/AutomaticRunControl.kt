@@ -108,6 +108,14 @@ internal object AutomaticRunControl {
         saveExecutionState("running")
         if(restarting) runRequest++
     }
+    // The Activity can be backgrounded without Android killing its process.
+    // Retry an idle, previously automatic queue when it comes to foreground,
+    // but never interrupt a still-running request or override Pause/Stop.
+    fun requestForegroundResume() {
+        if(resumeOnOpen && !running && !planning && !paused && !stoppedByUser)
+            runRequest++
+    }
+
     fun pause() {
         if(running || planning) {
             paused=true
