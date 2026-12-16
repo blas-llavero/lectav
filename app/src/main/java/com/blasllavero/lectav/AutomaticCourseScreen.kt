@@ -433,9 +433,10 @@ internal fun AutomaticCourseScreen(
             }
         }
     }
-    val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
+    val (tasks, blockedBySessionTitle)=remember(courses,plans,files,voiceAvailable,podcastAvailable,
         selectedKinds,trimesterRevision,stage) {
-        buildList {
+        var titleBlocked=false
+        val runnable=buildList<AutoPdfTask> {
             courses.filter { it.role=="teacher" &&
                 stage?.first?.let { selected -> courseKey(it)==courseKey(selected) }==true
             }.forEach { c ->
@@ -450,8 +451,13 @@ internal fun AutomaticCourseScreen(
                     val offset=termUnits.takeWhile { it.id!=unit.id }.sumOf { it.sessions }
                     for(n in 1..unit.sessions) {
                         val topic=unit.sessionTitle(n)
-                        if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
+                        if(topic.length<3 || "Contingut pendent de concretar" in topic) {
+                            if(selectedKinds.any { kind -> files.none {
+                                it.courseKey==courseKey(c) && it.sessionKey==sessionId && it.type==kind
+                            } }) titleBlocked=true
+                            continue
+                        }
                         val stem=MaterialFileNames.sessionStem(unitIndex+1,offset+n,topic)
                         val kinds=selectedKinds
                         kinds.forEach { kind ->
@@ -463,6 +469,7 @@ internal fun AutomaticCourseScreen(
                 }
             }
         }
+        runnable to titleBlocked
     }
 
     Text(stringResource(R.string.auto_mode_heading),style=MaterialTheme.typography.titleLarge)
@@ -491,6 +498,13 @@ internal fun AutomaticCourseScreen(
             "Pending material count unknown: the term index must be generated first.",
             "Materiales pendientes de calcular: primero debe generarse el índice del trimestre."),
             style=MaterialTheme.typography.titleMedium)
+    } else if(tasks.isEmpty() && blockedBySessionTitle) {
+        Text(AppLanguageSupport.status(context,
+            "Hi ha materials pendents, però les sessions corresponents no tenen un títol vàlid. Revisa els títols del pla del trimestre.",
+            "Materials are still pending, but their sessions do not have valid titles. Review the titles in the term plan.",
+            "Hay materiales pendientes, pero sus sesiones no tienen un título válido. Revisa los títulos del plan del trimestre."),
+            style=MaterialTheme.typography.titleMedium,
+            color=MaterialTheme.colorScheme.error)
     } else {
         Text(stringResource(R.string.auto_pending_materials,tasks.size),
             style=MaterialTheme.typography.titleMedium)
