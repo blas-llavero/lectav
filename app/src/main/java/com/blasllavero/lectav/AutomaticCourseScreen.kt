@@ -548,6 +548,15 @@ internal fun AutomaticCourseScreen(
             autoStarted=false
     }
     var batchEpoch by remember { mutableIntStateOf(0) }
+    LaunchedEffect(onlineGenerationReady) {
+        // An offline-only batch may have exhausted its local work. Reset the
+        // one-shot guard when ChatGPT connectivity/models return, so pending
+        // theory and exercises resume without another tap on Play.
+        if(onlineGenerationReady && AutomaticRunControl.resumeOnOpen &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning) {
+            autoStarted=false
+        }
+    }
     val startQueue: () -> Unit = {
         if(!AutomaticRunControl.running && !AutomaticRunControl.stoppedByUser && canGenerate) {
             AutomaticRunControl.keepAlive=true
@@ -1227,7 +1236,7 @@ internal fun AutomaticCourseScreen(
     }
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
-    LaunchedEffect(canGenerate,models,batchEpoch,
+    LaunchedEffect(canGenerate,models,batchEpoch,autoStarted,
         AutomaticRunControl.runRequest,AutomaticRunControl.running,
         AutomaticRunControl.resumeOnOpen,AutomaticRunControl.paused) {
         // App process was recreated: resume the incomplete queue automatically
