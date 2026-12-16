@@ -544,20 +544,41 @@ internal fun AutomaticCourseScreen(
                 AutoGenerationConfig.setMaxRequests(context,cap)
                 AutomaticRunControl.running=true
                 AutomaticRunControl.paused=false
-                // A new internal batch must not reset the percentage or
-                // document counter already earned in this automatic run.
-                val alreadyCompleted=if(batchEpoch>0)
-                    AutomaticRunControl.completedInRun else 0
+                // Rebuild completion from the on-disk library after an app
+                // restart, not from an in-memory counter that resets to zero.
+                // Include all planned terms of saved teacher courses, so the
+                // bar grows across units, terms and separate queue batches.
+                val teacherCourseKeys=courses.filter { it.role=="teacher" }
+                    .map { courseKey(it) }.toSet()
+                val plannedTotal=plans.filter { it.courseKey in teacherCourseKeys }
+                    .sumOf { plan ->
+                        plan.topics.filter { unit ->
+                            AutoGenerationConfig.skipTrimesterReview(
+                                context,plan.courseKey,unit.trimester)
+                        }.sumOf { unit ->
+                            (1..unit.sessions).count { session ->
+                                val topic=unit.sessionTitle(session)
+                                topic.length>=3 &&
+                                    "Contingut pendent de concretar" !in topic
+                            }*selectedKinds.size
+                        }
+                    }
+                val alreadySaved=files.count { file ->
+                    file.origin=="generated" && file.sessionKey.isNotBlank() &&
+                        file.courseKey in teacherCourseKeys &&
+                        file.type in selectedKinds &&
+                        AutomaticExportFolder.wasExported(context,file)
+                }
+                val alreadyCompleted=maxOf(
+                    AutomaticRunControl.completedInRun,alreadySaved)
                 completed=alreadyCompleted
                 AutomaticRunControl.currentTaskProgress=0f
                 val remainingInBatch=queued.size + files.count {
                     it.origin=="generated" && it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
-                batchSize=if(batchEpoch>0)
-                    maxOf(AutomaticRunControl.totalInRun,
-                        alreadyCompleted+remainingInBatch)
-                    else remainingInBatch
+                batchSize=maxOf(AutomaticRunControl.totalInRun,
+                    plannedTotal,alreadyCompleted+remainingInBatch)
                 AutomaticRunControl.completedInRun=completed
                 AutomaticRunControl.totalInRun=batchSize
                 AutomaticRunControl.report(AppLanguageSupport.status(context,
