@@ -1,0 +1,82 @@
+name: Offline Kotlin startup gate
+on:
+  push:
+    branches: [dot/lectav-0928-session-export-gate]
+    paths: [.github/workflows/offline-0928-gate.yml]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Run exact extracted startup branches
+        run: |
+          cd "$RUNNER_TEMP"
+          cat > Gate.kt <<'KOTLIN'
+          data class Task(val kind:String)
+          data class LocalMaterial(val origin:String,val sessionKey:String,val exported:Boolean=false)
+          object AutomaticExportFolder { fun wasExported(context:Unit,item:LocalMaterial)=item.exported }
+          object AutoGenerationConfig { fun homeMode(context:Unit)="automatic" }
+          data class Control(val resumeOnOpen:Boolean,val paused:Boolean,val stoppedByUser:Boolean)
+          fun tick(candidate:Boolean,saved:String,voiceAvailable:Boolean,audio:Boolean,files:List<LocalMaterial>,autoStarted:Boolean=false,active:Boolean=false):Boolean {
+           val context=Unit
+           val AutomaticRunControl=Control(saved=="running",saved=="paused",saved=="stopped")
+           val tasks=if(audio) listOf(Task("audio")) else emptyList()
+           val onlineGenerationReady=false
+           val podcastAvailable=false
+           val cap=0
+           val syllabusReady=true
+           val localKinds=setOf("audio","video","podcast")
+              val queued=buildList {
+                  var chatgptCalls=0
+                  for(task in tasks) {
+                      // Voice installation may be offline. Never block independent PDF jobs
+                      // or attempt media tasks whose required on-device voices are absent.
+                      if(task.kind=="podcast" && !podcastAvailable) continue
+                      if(task.kind in setOf("audio","video") && !voiceAvailable) continue
+                      // Local audio and MP4 conversion must resume from saved text even
+                      // if OpenAI is temporarily unreachable after process recreation.
+                      if(task.kind !in localKinds && !onlineGenerationReady) continue
+                      if(task.kind !in localKinds && chatgptCalls>=cap) continue
+                      add(task)
+                      if(task.kind !in localKinds) chatgptCalls++
+                  }
+              }
+           fun isPendingSessionExport(item: LocalMaterial): Boolean =
+                  item.origin=="generated" && item.sessionKey.isNotBlank() &&
+                      !AutomaticExportFolder.wasExported(context,item)
+           fun legacy():Boolean {
+           val canGenerate=(queued.isNotEmpty() || files.any {
+                  it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
+              }) && syllabusReady
+           return canGenerate
+           }
+           val next=(queued.isNotEmpty() || files.any(::isPendingSessionExport)) && syllabusReady
+           val canGenerate=if(candidate) next else legacy()
+           var started=false
+           fun startQueue(){ started=true }
+           if(canGenerate && !active && !autoStarted &&
+                      AutomaticRunControl.resumeOnOpen &&
+                      !AutomaticRunControl.paused &&
+                      !AutomaticRunControl.stoppedByUser &&
+                      AutoGenerationConfig.homeMode(context)=="automatic") startQueue()
+           return started
+          }
+          fun main(){
+           val index=listOf(LocalMaterial("generated",""))
+           val session=listOf(LocalMaterial("generated","session"))
+           val empty=emptyList<LocalMaterial>()
+           check(tick(true,"running",true,true,empty))
+           check(!tick(true,"running",false,true,empty))
+           check(tick(false,"running",false,false,index))
+           check(!tick(true,"running",false,false,index))
+           check(tick(true,"running",true,true,index))
+           check(tick(true,"running",false,false,session))
+           check(!tick(true,"paused",true,true,session))
+           check(!tick(true,"stopped",true,true,session))
+           check(!tick(true,"running",true,true,session,autoStarted=true))
+           check(!tick(true,"running",true,true,session,active=true))
+           println("PASS: 10 offline startup assertions (synthetic inputs)")
+          }
+          KOTLIN
+          kotlinc Gate.kt -include-runtime -d gate.jar
+          java -jar gate.jar
