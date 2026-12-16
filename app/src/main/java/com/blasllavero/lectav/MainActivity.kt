@@ -182,10 +182,22 @@ private fun LectavApp() {
     }
     val fileRepository = remember(context.applicationContext) { MaterialLibrary(context.applicationContext) }
     val files by fileRepository.files.collectAsState(initial=emptyList())
+    // Never start the restored queue against the initial empty placeholder
+    // values: DataStore needs to emit its persisted library and plan first.
+    var filesHydrated by remember(fileRepository) { mutableStateOf(false) }
+    LaunchedEffect(fileRepository) {
+        fileRepository.files.first()
+        filesHydrated=true
+    }
     val planningRepository = remember(context.applicationContext) {
         CoursePlanningRepository(context.applicationContext)
     }
     val allPlans by planningRepository.plans.collectAsState(initial=emptyList())
+    var plansHydrated by remember(planningRepository) { mutableStateOf(false) }
+    LaunchedEffect(planningRepository) {
+        planningRepository.plans.first()
+        plansHydrated=true
+    }
     var speechSessionKey by rememberSaveable { mutableStateOf("") }
     var speechFileStem by rememberSaveable { mutableStateOf("") }
     var speechSessionTitle by rememberSaveable { mutableStateOf("") }
@@ -1178,7 +1190,8 @@ private fun LectavApp() {
                 }
                 // A single, stable composition keeps the automatic state machine
                 // mounted while the user visits other app screens.
-                if(screen=="automatic" || AutomaticRunControl.keepAlive) {
+                if((screen=="automatic" || AutomaticRunControl.keepAlive) &&
+                    filesHydrated && plansHydrated) {
                     saved?.let { snapshot ->
                         Box(
                             modifier=if(screen=="automatic") Modifier.fillMaxWidth()
