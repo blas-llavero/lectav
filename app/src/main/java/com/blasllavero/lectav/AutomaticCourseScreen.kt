@@ -561,10 +561,13 @@ internal fun AutomaticCourseScreen(
         model.isNotBlank() && models.none { it.slug==model }
         }
     }
+    // The automatic trigger must only count exports the queue can recover.
+    fun isPendingSessionExport(item: LocalMaterial): Boolean =
+        item.origin=="generated" && item.sessionKey.isNotBlank() &&
+            !AutomaticExportFolder.wasExported(context,item)
+
     val canGenerate=authorized &&
-        (queued.isNotEmpty() || files.any {
-            it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
-        }) && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
+        (queued.isNotEmpty() || files.any(::isPendingSessionExport)) && !loading && syllabusReady && startupModelReady && connected && inferenceAllowed &&
         models.isNotEmpty() && internetAvailable
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
@@ -586,10 +589,7 @@ internal fun AutomaticCourseScreen(
                     AutomaticRunControl.completedInRun else 0
                 completed=alreadyCompleted
                 AutomaticRunControl.currentTaskProgress=0f
-                val remainingInBatch=queued.size + files.count {
-                    it.origin=="generated" && it.sessionKey.isNotBlank() &&
-                        !AutomaticExportFolder.wasExported(context,it)
-                }
+                val remainingInBatch=queued.size + files.count(::isPendingSessionExport)
                 batchSize=if(batchEpoch>0)
                     maxOf(AutomaticRunControl.totalInRun,
                         alreadyCompleted+remainingInBatch)
@@ -608,10 +608,7 @@ internal fun AutomaticCourseScreen(
                     var exportFailures=0
                     try {
                         // Export already indexed materials on a resumed run.
-                        val stored=library.files.first().filter {
-                            it.origin=="generated" && it.sessionKey.isNotBlank() &&
-                                !AutomaticExportFolder.wasExported(context,it)
-                        }
+                        val stored=library.files.first().filter(::isPendingSessionExport)
                         for(item in stored) {
                             // A legacy or missing exported PDF must not prevent
                             // generation of other, independent new materials.
