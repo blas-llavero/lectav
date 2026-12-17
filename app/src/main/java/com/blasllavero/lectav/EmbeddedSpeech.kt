@@ -62,8 +62,9 @@ internal object EmbeddedSpeech {
         val tok=fs.firstOrNull{it.name=="tokens.txt" && it.length()>0}?:return null
         return onnx to tok
     }
+    private fun hasPronunciationData(dir:File)=dir.resolve("phontab").let { it.isFile && it.length()>0 }
     fun installed(ctx:Context)=catalog.filter{
-        model(voiceDir(ctx,it.id))!=null && espeak(ctx).resolve("phontab").isFile
+        model(voiceDir(ctx,it.id))!=null && hasPronunciationData(espeak(ctx))
     }
 
     private suspend fun download(url:String,dest:File)=withContext(Dispatchers.IO){
@@ -130,20 +131,22 @@ internal object EmbeddedSpeech {
         val temp=File(ctx.cacheDir,"voice-"+UUID.randomUUID())
         check(temp.mkdirs())
         try{
-            if(!espeak(ctx).resolve("phontab").isFile){
+            if(!hasPronunciationData(espeak(ctx))){
                 val compressed=File(temp,"espeak.tar.bz2")
                 download(HOST+"espeak-ng-data.tar.bz2",compressed)
                 val expanded=File(temp,"espeak")
                 expand(compressed,expanded)
                 val correct=expanded.walkTopDown().maxDepth(6).firstOrNull{
-                    it.isDirectory && File(it,"phontab").isFile
+                    it.isDirectory && hasPronunciationData(it)
                 }?:error("Dades de pronunciació incompletes.")
                 val staged=File(ctx.filesDir,"espeak-ng-data.tmp")
                 staged.deleteRecursively()
                 check(correct.copyRecursively(staged,overwrite=true))
+                check(hasPronunciationData(staged)){"Dades de pronunciació incompletes."}
                 espeak(ctx).deleteRecursively()
                 check(staged.renameTo(espeak(ctx)))
             }
+            if(installed(ctx).any { it.id==id }) return@withLock
             val compressed=File(temp,"model.tar.bz2")
             download(HOST+voice.file,compressed)
             val expanded=File(temp,"model")
@@ -180,7 +183,7 @@ internal object EmbeddedSpeech {
             require(languageVoices(ctx).any { it.id==id }) {
                 "Voice does not match the selected application language."
             }
-            require(espeak(ctx).resolve("phontab").isFile){"Descarrega una veu a LECTAV."}
+            require(hasPronunciationData(espeak(ctx))){"Descarrega una veu a LECTAV."}
             val files=model(voiceDir(ctx,id))?:error("Veu no instal·lada.")
             val engine=VoiceEngine()
             val output=File(ctx.filesDir,"generated").apply{
