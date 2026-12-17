@@ -1,0 +1,72 @@
+name: Offline narration writer check
+on:
+  push:
+    branches: [dot/lectav-wav-output-0928]
+permissions:
+  contents: read
+jobs:
+  wav:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production narration chunks and PCM writer with synthetic input
+        shell: bash
+        run: |
+          set -eu
+          src=app/src/main/java/com/blasllavero/lectav
+          test "$(git hash-object "$src/EmbeddedSpeech.kt")" = a8471b9e67322a0e71c27b220ce28fee2b859fd0
+          test "$(git hash-object "$src/MathSpeechNormalizer.kt")" = ad8015dde4bdca745241e86aebbd37ded75d56f4
+          cp "$src/MathSpeechNormalizer.kt" .
+          python3 - <<'PY'
+          from pathlib import Path
+          s=Path("app/src/main/java/com/blasllavero/lectav/EmbeddedSpeech.kt").read_text()
+          chunks=s[s.index("private fun chunks"):s.index("suspend fun synthesize(")]
+          body=s[s.index('RandomAccessFile(output'):s.index("FileProvider.getUriForFile")]
+          Path("Test.kt").write_text("""
+          package com.blasllavero.lectav
+          import java.io.*
+          object AppLanguageSupport {fun languageCode(x:Int)="ca"}
+          object coroutineContext {fun ensureActive(){}}
+          class Fake(val mode:Int){
+              var calls=0
+              fun generateAudioPCM(s:String,a:Float,b:Float):ByteArray? {
+                  calls++
+                  check(s.isNotBlank())
+                  if(calls==2) when(mode){1->return null;2->return byteArrayOf();3->return byteArrayOf(1)}
+                  return byteArrayOf(calls.toByte(),0,1,0)
+              }
+          }
+          """+chunks+"""
+          fun write(output:File,engine:Fake) {
+              val sampleRate=22050;val ctx=0;val script="Una sessió fictícia de prova. ".repeat(50)
+          """+body+"""
+          }
+          fun main(){
+              val f=File("sample.wav")
+              val ok=Fake(0)
+              write(f,ok)
+              check(ok.calls>1)
+              println("MULTI_PART="+ok.calls)
+              for(i in 1..3) {
+                  val bad=Fake(i)
+                  check(runCatching{write(File("bad$i.wav"),bad)}.isFailure && bad.calls==2)
+              }
+              println("Rejected null, empty and odd PCM on second chunk")
+              println("LONG_TOKEN_MAX="+chunks("a".repeat(600),"ca").maxOf{it.length})
+          }
+          """)
+          PY
+          kotlinc Test.kt MathSpeechNormalizer.kt -include-runtime -d check.jar
+          java -jar check.jar
+          python3 - <<'PY'
+          import wave,os
+          with wave.open("sample.wav") as f:
+              assert (f.getframerate(),f.getsampwidth(),f.getnchannels())==(22050,2,1)
+              n=f.getnframes()
+              assert n>2 and n%2==0 and os.path.getsize("sample.wav")==44+2*n
+              assert f.readframes(n)==b"".join(bytes([x,0,1,0]) for x in range(1,n//2+1))
+              print("WAV_OK 22050 Hz, mono, PCM16, ordered chunks:",n//2)
+          PY
