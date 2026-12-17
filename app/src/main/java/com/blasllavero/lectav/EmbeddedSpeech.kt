@@ -157,6 +157,18 @@ internal object EmbeddedSpeech {
         val chunks=mutableListOf<String>()
         var current=""
         for(word in txt.split(" ")){
+            if(word.length>280){
+                if(current.isNotBlank()) chunks.add(current)
+                var start=0
+                while(word.length-start>280){
+                    var end=start+280
+                    if(Character.isSurrogatePair(word[end-1],word[end])) end--
+                    chunks.add(word.substring(start,end))
+                    start=end
+                }
+                current=word.substring(start)
+                continue
+            }
             if(current.isNotBlank() && current.length+word.length+1>280){
                 chunks.add(current);current=""
             }
