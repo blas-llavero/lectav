@@ -1,0 +1,66 @@
+name: Offline voice reuse decision
+on:
+  push:
+    branches: [dot/lectav-local-pack-proof-029]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eu
+          d=app/src/main/java/com/blasllavero/lectav
+          {
+          cat <<'EOF'
+          import java.io.File
+          class Context(val filesDir:File,val lang:String="ca")
+          object AppLanguageSupport { fun languageCode(ctx:Context)=ctx.lang }
+          object EmbeddedSpeech {
+          EOF
+          sed -n '27,45p;58,67p' "$d/EmbeddedSpeech.kt"
+          cat <<'EOF'
+          }
+          fun needs(context:Context, selectedKinds:Set<String>):List<String>{
+          val preferred="ca-ona"
+          var voiceError=""
+          EOF
+          sed -n '225,233p;245p;247p;253,256p' "$d/AutomaticCourseScreen.kt" | sed 's/return@LaunchedEffect/return emptyList()/g'
+          cat <<'EOF'
+          return toInstall.map{it.id}
+          }
+          fun main(args:Array<String>){
+          val dir=File(args[0])
+          val ph=dir.resolve("espeak-ng-data/phontab");ph.parentFile.mkdirs()
+          val files=dir.resolve("embedded-tts/voice-ca-ona");files.mkdirs()
+          val model=files.resolve("sample.onnx");val tokens=files.resolve("tokens.txt")
+          fun requests(k:String="audio")=needs(Context(dir),setOf(k))
+          val missing=listOf("ca-ona")
+          if(args[1]=="setup"){
+           check(requests()==missing);check(requests("theory").isEmpty())
+           model.writeBytes(ByteArray(1025));tokens.writeText("a")
+           check(requests()==missing)
+           ph.writeText("x")
+           check(requests().isEmpty())
+           println("STAGED synthetic structural match")
+          }else{
+           check(requests().isEmpty() && requests("video").isEmpty())
+           check(requests("podcast")==listOf("ca-pau"))
+           check(needs(Context(dir,"es"),setOf("audio"))==listOf("es-miro"))
+           println("NEW JVM audio/video skip, podcast requests second, locale differs")
+           tokens.writeText("");check(requests()==missing);tokens.writeText("a")
+           model.writeBytes(ByteArray(1024));check(requests()==missing)
+           model.writeBytes(ByteArray(1025));ph.writeText("");check(requests().isEmpty())
+           println("LIMIT zero-filled 1025-byte model and empty phontab accepted by presence gate")
+          }
+          }
+          EOF
+          } > Proof.kt
+          kotlinc Proof.kt -include-runtime -d proof.jar
+          f=$(mktemp -d)
+          java -jar proof.jar "$f" setup
+          java -jar proof.jar "$f" reopen
