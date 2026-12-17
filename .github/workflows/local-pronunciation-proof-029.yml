@@ -1,0 +1,56 @@
+name: Offline pronunciation presence and reuse decision
+on:
+  push:
+    branches: [dot/lectav-voice-nonempty-phontab]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eu
+          d=app/src/main/java/com/blasllavero/lectav/EmbeddedSpeech.kt
+          test "$(git hash-object "$d")" = 77b11cf59b5d276d5b3ef5721f45f73c8d5774ad
+          grep -Fq 'if(!hasPronunciationData(espeak(ctx)))' "$d"
+          grep -Fq 'it.isDirectory && hasPronunciationData(it)' "$d"
+          grep -Fq 'check(hasPronunciationData(staged))' "$d"
+          test "$(grep -Fc 'if(installed(ctx).any { it.id==id }) return@withLock' "$d")" = 2
+          {
+          cat <<'EOF'
+          import java.io.File
+          class Context(val filesDir:File,val lang:String="ca")
+          object AppLanguageSupport { fun languageCode(ctx:Context)=ctx.lang }
+          object EmbeddedSpeech {
+          EOF
+          sed -n '27,45p' "$d"
+          sed -n '/    private fun model(/,/    private suspend fun download(/{ /    private suspend fun download(/!p; }' "$d"
+          cat <<'EOF'
+          fun run(root: File) {
+            val ctx=Context(root)
+            val shared=espeak(ctx).resolve("phontab"); shared.parentFile.mkdirs()
+            val voice=voiceDir(ctx,"ca-ona");voice.mkdirs()
+            voice.resolve("a.onnx").writeBytes(ByteArray(1025))
+            voice.resolve("tokens.txt").writeText("a")
+            val staged=root.resolve("staged"); staged.mkdirs()
+            val phon=staged.resolve("phontab");phon.writeText("");shared.writeText("")
+            check(installedForLanguage(ctx).isEmpty())
+            check(!hasPronunciationData(staged))
+            phon.writeText("a");check(hasPronunciationData(staged));phon.copyTo(shared,true)
+            check(installedForLanguage(ctx).map{it.id}==listOf("ca-ona"))
+            check(installed(ctx).any { it.id=="ca-ona" })
+            check(!installed(ctx).any { it.id=="ca-pau" })
+            voice.resolve("tokens.txt").writeText("")
+            check(installedForLanguage(ctx).isEmpty())
+            println("EMPTY_PHONTAB_REJECTED repaired shared file reuses matching voice only; empty tokens still rejected")
+          }
+          }
+          fun main(args:Array<String>)=EmbeddedSpeech.run(File(args[0]))
+          EOF
+          } > Proof.kt
+          kotlinc Proof.kt -include-runtime -d proof.jar
+          java -jar proof.jar "$(mktemp -d)"
