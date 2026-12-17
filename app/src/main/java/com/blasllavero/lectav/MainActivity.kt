@@ -1481,7 +1481,6 @@ private fun SettingsScreen(
             ?: "system"
     var expanded by remember { mutableStateOf(false) }
     val context=LocalContext.current
-    val voiceInstallScope=rememberCoroutineScope()
     var voicePackExpanded by remember { mutableStateOf(false) }
     var voiceDownloadingId by remember { mutableStateOf("") }
     var voiceDownloadMessage by remember { mutableStateOf("") }
@@ -1598,6 +1597,10 @@ private fun SettingsScreen(
                     onClick={
                         voicePackExpanded=false
                         if(pack.id in installedVoiceIds) {
+                            if(pack.id.substringBefore('-')==
+                                AppLanguageSupport.languageCode(context)) {
+                                EmbeddedSpeech.setPreferredVoiceId(context,pack.id)
+                            }
                             voiceDownloadMessage=AppLanguageSupport.status(context,
                                 "Aquest paquet de veu ja està instal·lat i es reutilitzarà.",
                                 "This voice pack is already installed and will be reused.",
@@ -1605,7 +1608,9 @@ private fun SettingsScreen(
                         } else {
                             voiceDownloadingId=pack.id
                             voiceDownloadMessage=""
-                            voiceInstallScope.launch {
+                            // Keep the transfer running while the user
+                            // navigates between screens in the same process.
+                            AutomaticRunControl.scope.launch {
                                 try {
                                     EmbeddedSpeech.install(context.applicationContext,pack.id)
                                     if(pack.id.substringBefore('-')==
