@@ -1481,6 +1481,14 @@ private fun SettingsScreen(
             ?: "system"
     var expanded by remember { mutableStateOf(false) }
     val context=LocalContext.current
+    val voiceInstallScope=rememberCoroutineScope()
+    var voicePackExpanded by remember { mutableStateOf(false) }
+    var voiceDownloadingId by remember { mutableStateOf("") }
+    var voiceDownloadMessage by remember { mutableStateOf("") }
+    var voiceInstalledRevision by remember { mutableIntStateOf(0) }
+    val installedVoiceIds=remember(voiceInstalledRevision) {
+        EmbeddedSpeech.installed(context).map { it.id }.toSet()
+    }
     var models by remember { mutableStateOf(emptyList<ChatGPTModel>()) }
     var modelError by remember { mutableStateOf("") }
     var revision by remember { mutableIntStateOf(0) }
@@ -1546,6 +1554,101 @@ private fun SettingsScreen(
         }
     }
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
+    // Voice packs are optional offline assets. Selecting a pack here starts its
+    // installation immediately, independently of automatic course generation.
+    // Previously installed and verified ONNX files are reused on future runs.
+    Text(AppLanguageSupport.status(context,
+        "Paquets de veu locals (català, castellà i anglès)",
+        "Offline voice packs (Catalan, Spanish and English)",
+        "Paquetes de voz locales (catalán, castellano e inglés)"),
+        style=MaterialTheme.typography.titleSmall)
+    Text(AppLanguageSupport.status(context,
+        "Selecciona un paquet per descarregar-lo ara. Quedarà instal·lat al dispositiu i LECTAV no el tornarà a descarregar quan generi àudio o podcasts.",
+        "Select a pack to download it now. It stays installed on this device and will be reused when generating audio or podcasts.",
+        "Selecciona un paquete para descargarlo ahora. Quedará instalado en el dispositivo y se reutilizará para generar audio o pódcasts."),
+        style=MaterialTheme.typography.bodySmall)
+    Box(modifier=Modifier.fillMaxWidth()) {
+        OutlinedButton(
+            modifier=Modifier.fillMaxWidth(),
+            enabled=voiceDownloadingId.isBlank(),
+            onClick={voicePackExpanded=true}
+        ) {
+            Text(if(voiceDownloadingId.isNotBlank())
+                AppLanguageSupport.status(context,
+                    "Descarregant el paquet de veu…",
+                    "Downloading voice pack…",
+                    "Descargando paquete de voz…")
+                else AppLanguageSupport.status(context,
+                    "Selecciona el paquet de veu",
+                    "Choose a voice pack",
+                    "Selecciona el paquete de voz"))
+        }
+        DropdownMenu(
+            expanded=voicePackExpanded,
+            onDismissRequest={voicePackExpanded=false}
+        ) {
+            EmbeddedSpeech.catalog.forEach { pack ->
+                DropdownMenuItem(
+                    text={
+                        Text(pack.label + if(pack.id in installedVoiceIds)
+                            AppLanguageSupport.status(context,
+                                " · Instal·lat", " · Installed", " · Instalado")
+                            else "")
+                    },
+                    onClick={
+                        voicePackExpanded=false
+                        if(pack.id in installedVoiceIds) {
+                            voiceDownloadMessage=AppLanguageSupport.status(context,
+                                "Aquest paquet de veu ja està instal·lat i es reutilitzarà.",
+                                "This voice pack is already installed and will be reused.",
+                                "Este paquete de voz ya está instalado y se reutilizará.")
+                        } else {
+                            voiceDownloadingId=pack.id
+                            voiceDownloadMessage=""
+                            voiceInstallScope.launch {
+                                try {
+                                    EmbeddedSpeech.install(context.applicationContext,pack.id)
+                                    if(pack.id.substringBefore('-')==
+                                        AppLanguageSupport.languageCode(context)) {
+                                        EmbeddedSpeech.setPreferredVoiceId(context,pack.id)
+                                    }
+                                    voiceInstalledRevision++
+                                    voiceDownloadMessage=AppLanguageSupport.status(context,
+                                        "Paquet instal·lat correctament: ",
+                                        "Voice pack installed successfully: ",
+                                        "Paquete instalado correctamente: ")+pack.label
+                                } catch(e:kotlinx.coroutines.CancellationException) {
+                                    throw e
+                                } catch(e:Exception) {
+                                    voiceDownloadMessage=AppLanguageSupport.status(context,
+                                        "No s'ha pogut descarregar el paquet de veu: ",
+                                        "Could not download the voice pack: ",
+                                        "No se pudo descargar el paquete de voz: ")+
+                                        (e.localizedMessage ?: e.javaClass.simpleName)
+                                } finally {
+                                    voiceDownloadingId=""
+                                }
+                            }
+                        }
+                    }
+                )
+            }
+        }
+    }
+    if(voiceDownloadingId.isNotBlank()) {
+        LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+        Text(EmbeddedSpeech.catalog.firstOrNull {
+            it.id==voiceDownloadingId
+        }?.label.orEmpty(),style=MaterialTheme.typography.bodySmall)
+    }
+    if(voiceDownloadMessage.isNotBlank()) {
+        Text(voiceDownloadMessage,
+            color=if(voiceDownloadMessage.startsWith("No ") ||
+                voiceDownloadMessage.startsWith("Could not"))
+                MaterialTheme.colorScheme.error
+            else MaterialTheme.colorScheme.onSurfaceVariant,
+            style=MaterialTheme.typography.bodySmall)
+    }
     HorizontalDivider()
     OutlinedButton(onClick = onChatGPT, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.settings_chatgpt_account))
