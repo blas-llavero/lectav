@@ -1,0 +1,311 @@
+name: Offline cold queue proof
+on:
+  push:
+    branches: ['dot/lectav-cold-queue-proof-52d4f1f']
+    paths: ['.github/workflows/cold-queue.yml']
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Require runner KVM
+        run: |
+          set -eu
+          test -c /dev/kvm || { echo "::error::Runner has no KVM device"; exit 1; }
+          if ! test -w /dev/kvm; then
+            echo "KERNEL==\"kvm\", GROUP=\"$(id -gn)\", MODE=\"0660\", OPTIONS+=\"static_node=kvm\"" | sudo tee /etc/udev/rules.d/99-kvm-runner.rules
+            sudo udevadm control --reload-rules
+            sudo udevadm trigger --name-match=kvm
+            sudo udevadm settle
+          fi
+          test -w /dev/kvm || { echo "::error::Runner cannot access KVM"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - name: Install Android SDK API 36
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-disabled: true
+          dependency-graph: disabled
+          add-job-summary: never
+      - name: Build only the controller and a disposable no-permission Activity
+        run: |
+          set -euo pipefail
+          src=app/src/main/java/com/blasllavero/lectav/AutomaticRunControl.kt
+          test "$(git hash-object "$src")" = 3091ea9029aa45fc899fa5b9e95139c82d523d4c
+          mkdir -p "$RUNNER_TEMP/probe/src/main/java"
+          cp "$src" "$RUNNER_TEMP/probe/src/main/java/"
+          cd "$RUNNER_TEMP/probe"
+          echo android.useAndroidX=true > gradle.properties
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = 'probe'
+          EOF
+          cat > build.gradle <<'EOF'
+          plugins {
+            id 'com.android.application' version '8.13.2'
+            id 'org.jetbrains.kotlin.android' version '2.3.21'
+          }
+          android {
+            namespace 'com.blasllavero.lectav'
+            compileSdk 36
+            defaultConfig { applicationId 'org.example.intentproof'; minSdk 26; targetSdk 34 }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+          }
+          kotlin { jvmToolchain(17) }
+          dependencies {
+            implementation 'androidx.compose.runtime:runtime:1.7.8'
+            implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0'
+          }
+          EOF
+          cat > src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:allowBackup="false">
+              <activity android:name="com.blasllavero.lectav.Probe" android:exported="true"/>
+            </application>
+          </manifest>
+          EOF
+          cat > src/main/java/Probe.kt <<'EOF'
+          package com.blasllavero.lectav
+          // The fallback must never run: start with a synthetic stopped record.
+          object AutoGenerationConfig {
+              fun homeMode(context:android.content.Context):String = "automatic"
+              fun skipTrimesterReview(ctx:Any,key:String,t:Int)=t==1
+          }
+          data class SavedCourse(val id:String,val role:String="teacher")
+          fun courseKey(c:SavedCourse)=c.id
+          data class U(val id:String,val trimester:Int=1,val sessions:Int=1){fun sessionTitle(n:Int)="Prova local"}
+          data class P(val courseKey:String,val topics:List<U>)
+          data class LocalMaterial(val courseKey:String,val sessionKey:String,val type:String,val origin:String="generated")
+          data class AutoPdfTask(val course:SavedCourse,val sessionId:String,val stem:String,val topic:String,val kind:String)
+          object MaterialFileNames{fun sessionStem(i:Int,n:Int,t:String)=t}
+          object AutomaticExportFolder{fun wasExported(ctx:Any,m:LocalMaterial)=true}
+          fun dispatch(context:android.content.Context, voiceAvailable:Boolean):List<String>{
+          val rec=context.getSharedPreferences("fiction",0).getString("saved",null)!!.split(",")
+          val courses=listOf(SavedCourse(rec[0]))
+          val plans=listOf(P(rec[0],listOf(U(rec[1]))))
+          val files=listOf(LocalMaterial(rec[0],rec[2],rec[3]))
+          val selectedKinds=listOf("lesson","audio")
+          val availableKinds=selectedKinds
+          val onlineGenerationReady=false
+          val podcastAvailable=false
+          val cap=1
+          val active=AutomaticRunControl.running
+          val autoStarted=false
+              val stage: Pair<SavedCourse,Int>?=run {
+                  var next: Pair<SavedCourse,Int>?=null
+                  courseLoop@ for(c in courses.filter { it.role=="teacher" }) {
+                      val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
+                      for(term in 1..3) {
+                          if(!AutoGenerationConfig.skipTrimesterReview(
+                              context,courseKey(c),term)) continue
+                          val units=plan?.topics.orEmpty().filter { it.trimester==term }
+                          if(units.isEmpty()) {
+                              next=c to term
+                              break@courseLoop
+                          }
+                          val unfinished=units.any { unit ->
+                              (1..unit.sessions).any { n ->
+                                  val sessionId="$term|${unit.id}|$n"
+                                  availableKinds.any { kind ->
+                                      files.none { file ->
+                                          file.courseKey==courseKey(c) &&
+                                              file.sessionKey==sessionId && file.type==kind
+                                      }
+                                  }
+                              }
+                          }
+                          if(unfinished) {
+                              next=c to term
+                              break@courseLoop
+                          }
+                      }
+                  }
+                  next
+              }
+              val stageHasIndex=stage?.let { (c,t) ->
+                  plans.firstOrNull { it.courseKey==courseKey(c) }?.topics
+                      ?.any { it.trimester==t }==true
+              } ?: false
+          check(stageHasIndex)
+          val syllabusReady=stageHasIndex
+          val tasks=
+                  buildList {
+                      courses.filter { it.role=="teacher" &&
+                          stage?.first?.let { selected -> courseKey(it)==courseKey(selected) }==true
+                      }.forEach { c ->
+                          val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
+                              ?: return@forEach
+                          plan.topics.forEachIndexed { unitIndex,unit ->
+                              if(unit.trimester!=stage?.second) return@forEachIndexed
+                              // A trimester awaiting review is held back, never discarded.
+                              if(!AutoGenerationConfig.skipTrimesterReview(
+                                  context,courseKey(c),unit.trimester)) return@forEachIndexed
+                              val termUnits=plan.topics.filter { it.trimester==unit.trimester }
+                              val offset=termUnits.takeWhile { it.id!=unit.id }.sumOf { it.sessions }
+                              for(n in 1..unit.sessions) {
+                                  val topic=unit.sessionTitle(n)
+                                  if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
+                                  val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
+                                  val stem=MaterialFileNames.sessionStem(unitIndex+1,offset+n,topic)
+                                  val kinds=selectedKinds
+                                  kinds.forEach { kind ->
+                                      if(files.none { it.courseKey==courseKey(c) &&
+                                          it.sessionKey==sessionId && it.type==kind })
+                                          add(AutoPdfTask(c,sessionId,stem,topic,kind))
+                                  }
+                              }
+                          }
+                      }
+                  }
+              val localKinds=setOf("audio","video","podcast")
+              val queued=buildList {
+                  var chatgptCalls=0
+                  for(task in tasks) {
+                      // Voice installation may be offline. Never block independent PDF jobs
+                      // or attempt media tasks whose required on-device voices are absent.
+                      if(task.kind=="podcast" && !podcastAvailable) continue
+                      if(task.kind in setOf("audio","video") && !voiceAvailable) continue
+                      // Local audio and MP4 conversion must resume from saved text even
+                      // if OpenAI is temporarily unreachable after process recreation.
+                      if(task.kind !in localKinds && !onlineGenerationReady) continue
+                      if(task.kind !in localKinds && chatgptCalls>=cap) continue
+                      add(task)
+                      if(task.kind !in localKinds) chatgptCalls++
+                  }
+              }
+              fun isPendingSessionExport(item: LocalMaterial): Boolean =
+                  item.origin=="generated" && item.sessionKey.isNotBlank() &&
+                      !AutomaticExportFolder.wasExported(context,item)
+          
+              val canGenerate=(queued.isNotEmpty() || files.any(::isPendingSessionExport)) && syllabusReady
+          val got=mutableListOf<String>()
+          fun startQueue(){got.addAll(queued.map{it.kind})}
+                  if(canGenerate && !active && !autoStarted &&
+                      AutomaticRunControl.resumeOnOpen &&
+                      !AutomaticRunControl.paused &&
+                      !AutomaticRunControl.stoppedByUser &&
+                      AutoGenerationConfig.homeMode(context)=="automatic") startQueue()
+          return got
+          }
+          class Probe:android.app.Activity() {
+              override fun onCreate(saved:android.os.Bundle?) {
+                  super.onCreate(saved)
+                  val prefs=getSharedPreferences("lectav_automatic_execution",0)
+                  val action=intent.getStringExtra("action")!!
+                  val mode=intent.getStringExtra("mode")!!
+                  if(action=="write" && mode=="running")
+                      check(prefs.edit().putString("execution_state","stopped").commit())
+                  val c=AutomaticRunControl
+                  c.initialize(this)
+                  with(c) {
+                      if(action=="write") {
+                          check(getSharedPreferences("fiction",0).edit().putString("saved","C1,U1,1|U1|1,lesson").commit())
+                          play()
+                          when(mode) {
+                              "paused" -> { running=true; pause() }
+                              "stopped" -> stop()
+                          }
+                      } else {
+                          check(!running && !planning && runRequest==0)
+                          check(resumeOnOpen==(mode=="running"))
+                          check(paused==(mode=="paused"))
+                          check(stoppedByUser==(mode=="stopped"))
+                          check(keepAlive==(mode!="stopped"))
+                          requestForegroundResume()
+                          check(dispatch(this@Probe,false).isEmpty())
+                          val got=dispatch(this@Probe,true)
+                          check(got==(if(mode=="running") listOf("audio") else emptyList<String>()))
+                          android.util.Log.i("ProofIntent","COLD "+mode+" noVoice=[] ready="+got)
+                          check(runRequest==(if(mode=="running") 1 else 0))
+                      }
+                      check(prefs.getString("execution_state",null)==mode)
+                      android.util.Log.i("ProofIntent","OK $action $mode pid="+android.os.Process.myPid()+" requests="+runRequest)
+                  }
+              }
+          }
+          EOF
+          gradle --no-daemon assembleDebug
+      - name: Install Android 34 AOSP emulator
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          image='system-images;android-34;default;x86_64'
+          sdkmanager 'emulator' 'platform-tools' "$image"
+          "$ANDROID_HOME/emulator/emulator" -accel-check
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/lectav-avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n smoke -k "$image"
+          test -s "$ANDROID_AVD_HOME/smoke.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx smoke
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> "$GITHUB_ENV"
+      - name: Force-stop and verify persisted intent in the offline guest
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          export ANDROID_SERIAL=emulator-5554
+          adb start-server
+          "$ANDROID_HOME/emulator/emulator" @smoke -port 5554 -accel on -gpu swiftshader -no-window -no-audio -no-snapshot -no-boot-anim -memory 2048 > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..75}; do
+            kill -0 "$pid" || { tail -30 "$RUNNER_TEMP/emulator.log"; exit 1; }
+            if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 || { echo "::error::Boot timed out"; exit 1; }
+          adb shell cmd connectivity airplane-mode enable
+          adb shell svc wifi disable
+          adb shell svc data disable
+          adb shell input keyevent KEYCODE_WAKEUP
+          adb shell wm dismiss-keyguard
+          # Only modify the disposable AOSP guest. Never rely on airplane mode alone.
+          adb root
+          timeout 25 adb wait-for-device
+          test "$(adb shell id -u | tr -d '\r')" = 0
+          for fw in iptables ip6tables; do
+            adb shell "$fw -w 5 -I OUTPUT 1 -j DROP"
+            adb shell "$fw -w 5 -I OUTPUT 1 -o lo -j ACCEPT"
+          done
+          assert_offline() {
+            test "$(adb shell settings get global airplane_mode_on | tr -d '\r')" = 1
+            for fw in iptables ip6tables; do
+              rules="$(adb shell "$fw -w 5 -S OUTPUT" | tr -d '\r')"
+              first="$(sed -n '/^-A OUTPUT /p' <<< "$rules" | sed -n '1,2p')"
+              if [[ "$first" != $'-A OUTPUT -o lo -j ACCEPT\n-A OUTPUT -j DROP' ]]; then
+                echo "::error::Cannot verify guest $fw OUTPUT isolation"
+                exit 1
+              fi
+              echo "Guest $fw OUTPUT: loopback only, then DROP"
+            done
+          }
+          assert_offline
+          adb install "$RUNNER_TEMP/probe/build/outputs/apk/debug/probe-debug.apk"
+          pkg=org.example.intentproof
+          for mode in running paused stopped; do
+            before=''
+            for action in write read; do
+              assert_offline
+              adb shell am force-stop "$pkg"
+              test -z "$(adb shell pidof "$pkg" | tr -d '\r' || true)"
+              adb shell am start -W -n "$pkg/com.blasllavero.lectav.Probe" --es action "$action" --es mode "$mode"
+              sleep 1
+              current="$(adb shell pidof "$pkg" | tr -d '\r')"
+              test -n "$current" && test "$current" != "$before" || exit 1
+              adb logcat -d -s ProofIntent:I AndroidRuntime:E > "$RUNNER_TEMP/result"
+              if [ "$action" = read ]; then grep -F "COLD $mode" "$RUNNER_TEMP/result"; fi
+              grep -F "OK $action $mode pid=$current " "$RUNNER_TEMP/result" || { cat "$RUNNER_TEMP/result"; exit 1; }
+              before="$current"
+            done
+          done
+          assert_offline
