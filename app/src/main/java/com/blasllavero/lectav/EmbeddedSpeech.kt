@@ -6,6 +6,8 @@ import com.CodeBySonu.VoxSherpa.VoiceEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.apache.commons.compress.compressors.bzip2.BZip2CompressorInputStream
 import java.io.File
@@ -19,6 +21,9 @@ import kotlin.coroutines.coroutineContext
  * never bundled, re-uploaded or sent to a service. */
 internal object EmbeddedSpeech {
     private const val HOST="https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/"
+    // The automatic runner and Settings can request the same package at the
+    // same time. Serialize the installation and re-check the verified files.
+    private val installMutex=Mutex()
     data class Voice(val id:String,val label:String,val file:String)
     val catalog=listOf(
         Voice("ca-ona","Català · Ona (INT8)","vits-piper-ca_ES-upc_ona-x_low-int8.tar.bz2"),
@@ -119,7 +124,9 @@ internal object EmbeddedSpeech {
     }
 
     suspend fun install(ctx:Context,id:String)=withContext(Dispatchers.IO){
+        installMutex.withLock {
         val voice=catalog.firstOrNull{it.id==id}?:error("Veu desconeguda")
+        if(installed(ctx).any { it.id==id }) return@withLock
         val temp=File(ctx.cacheDir,"voice-"+UUID.randomUUID())
         check(temp.mkdirs())
         try{
@@ -149,6 +156,7 @@ internal object EmbeddedSpeech {
             target.deleteRecursively()
             check(staged.renameTo(target))
         }finally{temp.deleteRecursively()}
+        }
     }
 
     private fun chunks(original:String, language:String, minLength:Int=10):List<String>{
