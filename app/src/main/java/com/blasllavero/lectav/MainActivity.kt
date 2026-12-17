@@ -1641,7 +1641,8 @@ private fun SettingsScreen(
         }
     }
     if(voiceDownloadingId.isNotBlank()) {
-        LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+        // Keep the single global course-progress bar. Voice downloads use a
+        // text status, not another potentially confusing full-width bar.
         Text(EmbeddedSpeech.catalog.firstOrNull {
             it.id==voiceDownloadingId
         }?.label.orEmpty(),style=MaterialTheme.typography.bodySmall)
