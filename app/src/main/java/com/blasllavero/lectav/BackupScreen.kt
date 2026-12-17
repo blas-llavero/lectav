@@ -303,7 +303,11 @@ internal fun BackupScreen(
                     )
                     OutlinedTextField(
                         value = restorePassword,
-                        onValueChange = { restorePassword = it.take(200) },
+                        onValueChange = {
+                            restorePassword = it.take(200)
+                            inspection = null
+                            inspectionError = ""
+                        },
                         visualTransformation = PasswordVisualTransformation(),
                         label = { Text("Contrasenya del fitxer seleccionat") },
                         supportingText = {
@@ -325,10 +329,14 @@ internal fun BackupScreen(
                                 runCatching {
                                     LectavBackup.inspect(context,selected,secret)
                                 }.onSuccess {
-                                    inspection=it
+                                    if (selectedBackup == selected && restorePassword == secret) {
+                                        inspection = it
+                                    }
                                 }.onFailure {
-                                    inspectionError=it.localizedMessage
-                                        ?: context.getString(R.string.backup_audit_inspect_failed)
+                                    if (selectedBackup == selected && restorePassword == secret) {
+                                        inspectionError = it.localizedMessage?.takeIf { msg -> msg.isNotBlank() }
+                                            ?: context.getString(R.string.backup_audit_inspect_failed)
+                                    }
                                 }
                                 inspecting=false
                             }
@@ -358,7 +366,8 @@ internal fun BackupScreen(
             },
             confirmButton = {
                 TextButton(
-                    enabled = !busy && restorePassword.length >= 10 && !chatGPTStatus.connected,
+                    enabled = !busy && !inspecting && inspectionError.isBlank() &&
+                        restorePassword.length >= 10 && !chatGPTStatus.connected,
                     onClick = {
                     val uri = selectedBackup!!
                     selectedBackup = null
@@ -390,7 +399,7 @@ internal fun BackupScreen(
                                 )
                             }
                         }.onFailure {
-                            error = it.localizedMessage
+                            error = it.localizedMessage?.takeIf { msg -> msg.isNotBlank() }
                                 ?: "No s'ha pogut restaurar la còpia."
                         }
                         busy = false
