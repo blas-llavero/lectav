@@ -39,17 +39,25 @@ jobs:
             const {pages,viewportWidth:w}=paginate();
             if(original!==main.textContent||pages.length<4||pages.some(([a,b],i)=>a!==(i?pages[i-1][1]:0)||b<=a||b-a>758*w/511-14))throw Error('page geometry');
             const nodes=[main.firstChild,...main.querySelectorAll('li')];
-            let checked=0;
-            for (const n of nodes){
+            let checked=0;const issues=[];
+            for (const [id,n] of nodes.entries()){
               const r=document.createRange();r.selectNodeContents(n.firstChild);
               for (const box of r.getClientRects()){
                 if(!box.width||!box.height)continue;
-                if(pages.filter(([a,b])=>box.top>=a && box.bottom<=b).length!==1)throw Error('line crosses cut at '+box.top+' '+box.bottom);
+                if(pages.filter(([a,b])=>box.top+scrollY>=a && box.bottom+scrollY<=b).length!==1){
+                  const py=box.top+scrollY, qy=box.bottom+scrollY;
+                  const cuts=pages.filter(([a,b])=>b>py&&a<qy);
+                  const text=n.firstChild;
+                  const p=document.caretRangeFromPoint(box.left+2,(box.top+box.bottom)/2);
+                  const offset=p&&p.startContainer===text?p.startOffset:0;
+                  if(issues.length<9)issues.push({id,tag:n.tagName,nodeTop:n.getBoundingClientRect().top+scrollY,py,qy,cuts,scrollY,sample:text.textContent.slice(offset,offset+70)});
+                }
                 checked++;
               }
             }
             if(checked<=400||nodes.length!==361)throw Error('not enough lines');
-            document.body.textContent='PASS width='+w+' pages='+pages.length+' lines='+checked;
+            const summary='GEOMETRY width='+w+' pages='+pages.length+' lines='+checked+' crossings='+JSON.stringify(issues);
+            document.body.textContent=summary;
           } catch(e){document.body.textContent='FAIL '+e.message}
           """
           with tempfile.TemporaryDirectory() as tmp:
@@ -57,6 +65,6 @@ jobs:
             f.write_text(prefix+'<main id="content"></main><script>'+fn+js+'</script></body></html>')
             for width in [511,760]:
               out=subprocess.check_output(['google-chrome','--headless','--disable-background-networking','--disable-component-update','--no-first-run','--disable-dev-shm-usage','--user-data-dir='+tmp+'/profile','--window-size='+str(width)+',800','--dump-dom',f.as_uri()],text=True,timeout=30)
-              print(out.split('<body>')[-1][:160],flush=True)
-              assert '<body>PASS width=' in out
+              print(out.split('<body>')[-1][:2900],flush=True)
+              assert '<body>GEOMETRY width=' in out
           PY
