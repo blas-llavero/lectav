@@ -87,27 +87,76 @@
         /(?:següents|siguientes|following|a continuació|a continuación|below|exemples|ejemplos)\\s*[.!]?$/i.test(text);
     }
     const candidates = [0];
+    // Long lists, quotations and paragraphs cannot be treated as indivisible
+    // top-level Markdown blocks. Their child/line boundaries are safe page
+    // cuts and avoid throwing away otherwise valid long course materials.
+    function addInteriorCuts(element) {
+      const initialCount = candidates.length;
+      const allowedChildren = new Set([
+        "LI", "P", "PRE", "BLOCKQUOTE", "DIV", "UL", "OL", "SECTION",
+        "ARTICLE", "H1", "H2", "H3", "H4", "H5", "H6"
+      ]);
+      // A child is a safe cut when it starts a new block-level line;
+      // never split a KaTeX formula or a table row midway.
+      function walk(parent, depth) {
+        if (depth > 8) return;
+        for (const child of parent.children) {
+          if (child.closest(".katex, .math-block, table")) continue;
+          if (allowedChildren.has(child.tagName)) {
+            const y = Math.floor(top(child));
+            if (y > top(element) + 3 && y < bottom(element) - 3)
+              candidates.push(y);
+          }
+          walk(child, depth + 1);
+        }
+      }
+      walk(element, 0);
+      // A single very long paragraph / code block may wrap across many
+      // lines. Range rectangles expose visual line bottoms while retaining
+      // original inline formatting and text; no content is discarded.
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+      let textNode;
+      let emitted = 0;
+      while ((textNode = walker.nextNode()) && emitted < 6000) {
+        const owner = textNode.parentElement;
+        if (!owner || owner.closest(".katex, .math-block, table")) continue;
+        if (!textNode.nodeValue || !textNode.nodeValue.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(textNode);
+        for (const rect of range.getClientRects()) {
+          const y = Math.ceil(rect.bottom + window.scrollY + 2);
+          if (y > top(element) + 8 && y < bottom(element) - 8) {
+            candidates.push(y);
+            emitted++;
+          }
+        }
+        range.detach();
+      }
+      return candidates.length > initialCount;
+    }
     let groupStart = null;
     let previousKeep = false;
     for (const el of nodes) {
       const elementTop = top(el);
       const elementBottom = bottom(el);
       const blockHeight = elementBottom - elementTop;
-      if (blockHeight > pageHeight - 4) {
-        throw new Error(el.tagName === "TABLE"
-          ? "La taula no cap sencera en una pàgina. Divideix-la en dues taules."
-          : "Hi ha un bloc massa llarg. Divideix-lo en fragments més curts.");
-      }
-      // New independent blocks may start a new page; a linked block may not.
+      // New independent blocks may start a new page; a linked block is
+      // kept with the following content when both fit on one page.
       if (groupStart === null || !previousKeep) {
         groupStart = elementTop;
         if (elementTop > 0) candidates.push(Math.floor(elementTop));
       }
       if (elementBottom - groupStart > pageHeight - 4) {
-        throw new Error(
-          "Un títol o una introducció i el contingut següent no caben junts. " +
-          "Divideix el bloc abans de desar el PDF."
-        );
+        // If a heading + a full block would overflow, break BEFORE that
+        // block rather than reject the entire PDF.
+        if (previousKeep && elementTop > 0) {
+          candidates.push(Math.floor(elementTop));
+          groupStart = elementTop;
+        }
+      }
+      if (blockHeight > pageHeight - 4 && !addInteriorCuts(el)) {
+        throw new Error("Un bloc no conté salts de línia o fragments segurs " +
+          "per distribuir-lo entre pàgines.");
       }
       previousKeep = keepWithNext(el);
     }
@@ -117,7 +166,7 @@
     const pages = [];
     let start = 0;
     while (totalHeight - start > pageHeight) {
-      const options = candidates.filter(y => y > start + 5 && y <= start + pageHeight);
+      const options = candidates.filter(y => y > start + 5 && y <= start + pageHeight - 2);
       const next = options.length ? Math.max(...options) : -1;
       if (next <= start + 5) {
         throw new Error("No hi ha un salt de pàgina segur. Divideix el bloc més llarg.");
