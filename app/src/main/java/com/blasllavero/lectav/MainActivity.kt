@@ -287,6 +287,7 @@ private fun LectavApp() {
     var viewerBackScreen by rememberSaveable { mutableStateOf("materials") }
     var selectedCourseId by rememberSaveable { mutableStateOf("") }
     var selectedFileId by rememberSaveable { mutableStateOf("") }
+    var studyFileId by rememberSaveable { mutableStateOf("") }
     var screen by rememberSaveable { mutableStateOf("home") }
     val screenHistory=remember { mutableStateListOf("home") }
     LaunchedEffect(screen) {
@@ -785,6 +786,11 @@ private fun LectavApp() {
                                 screen = "viewer"
                                 scope.launch { fileRepository.update(id,opened=true) }
                             },
+                            onStudy = { id ->
+                                studyFileId=id
+                                screen="study"
+                                scope.launch { fileRepository.update(id,opened=true) }
+                            },
                             onUpdate = { id,value ->
                                 scope.launch { fileRepository.update(id,completed=value) }
                             },
@@ -825,6 +831,11 @@ private fun LectavApp() {
                                 selectedFileId=id
                                 viewerBackScreen="course-plan"
                                 screen="viewer"
+                                scope.launch { fileRepository.update(id,opened=true) }
+                            },
+                            onStudyMaterial={ id ->
+                                studyFileId=id
+                                screen="study"
                                 scope.launch { fileRepository.update(id,opened=true) }
                             },
                             onLinkMaterial={ id,sessionId ->
@@ -1036,6 +1047,21 @@ private fun LectavApp() {
                             )
                         } else Text(stringResource(R.string.material_unavailable))
                     }
+                    "study" -> {
+                        val material=files.firstOrNull { it.id==studyFileId }
+                        if(material!=null && material.name.endsWith(".pdf",true)) {
+                            StudentStudyScreen(
+                                source=material,
+                                relatedFiles=files.filter {
+                                    it.courseKey==material.courseKey &&
+                                        it.sessionKey==material.sessionKey
+                                },
+                                usageGuard=chatGPTGuard)
+                        } else Text(AppLanguageSupport.status(context,
+                            "No hi ha cap PDF per repassar.",
+                            "No PDF available for study.",
+                            "No hay PDF para repasar."))
+                    }
                     "viewer" -> {
                         val file = files.firstOrNull { it.id == selectedFileId }
                         if(file != null) MaterialViewer(
@@ -1044,6 +1070,10 @@ private fun LectavApp() {
                             relatedMaterials=files,
                             onExported = { destination ->
                                 scope.launch { fileRepository.recordExport(file.id, destination) }
+                            },
+                            onStudy = {
+                                studyFileId=file.id
+                                screen="study"
                             },
                             onHide = {
                                 selectedFileId=""
