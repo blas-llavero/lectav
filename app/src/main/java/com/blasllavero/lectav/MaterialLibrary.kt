@@ -112,7 +112,7 @@ internal class MaterialLibrary(context: Context) {
         return added
     }
 
-
+    suspend fun restoreBackup(items: List<LocalMaterial>) {
         require(items.size <= 5000)
         require(items.all {
             it.id.isNotBlank() && it.courseKey.length in 1..200 &&
