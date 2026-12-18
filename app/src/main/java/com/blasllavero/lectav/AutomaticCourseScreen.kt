@@ -587,7 +587,8 @@ internal fun AutomaticCourseScreen(
                         }
                     }
                 val alreadySaved=files.count { file ->
-                    file.origin=="generated" && file.sessionKey.isNotBlank() &&
+                    file.origin in setOf("generated","restored") &&
+                        file.sessionKey.isNotBlank() &&
                         file.courseKey in teacherCourseKeys &&
                         file.type in selectedKinds &&
                         AutomaticExportFolder.wasExported(context,file)
@@ -597,7 +598,8 @@ internal fun AutomaticCourseScreen(
                 completed=alreadyCompleted
                 AutomaticRunControl.currentTaskProgress=0f
                 val remainingInBatch=queued.size + files.count {
-                    it.origin=="generated" && it.sessionKey.isNotBlank() &&
+                    it.origin in setOf("generated","restored") &&
+                        it.sessionKey.isNotBlank() &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
                 batchSize=maxOf(AutomaticRunControl.totalInRun,
