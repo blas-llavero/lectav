@@ -46,6 +46,9 @@ internal object AvatarVideoRenderer {
     // Keep a practical upper bound and the existing 100 MiB WAV safeguard.
     private const val MAX_VIDEO_SECONDS = 3600L
 
+    internal fun supportsDuration(durationUs:Long):Boolean =
+        durationUs in 100_000L..(MAX_VIDEO_SECONDS * 1_000_000L)
+
     private data class Wav(val pcm: ByteArray, val rate: Int) {
         val durationUs: Long get() = pcm.size.toLong() * 1_000_000L / (2L * rate)
         fun mouthAt(timeUs: Long): Float {
@@ -97,7 +100,7 @@ internal object AvatarVideoRenderer {
         val size = bb.getInt(40)
         require(size > 0 && size % 2 == 0 && size <= bytes.size - 44)
         return Wav(bytes.copyOfRange(44, 44 + size), rate).also {
-            require(it.durationUs in 100_000L..(MAX_VIDEO_SECONDS * 1_000_000L)) {
+            require(supportsDuration(it.durationUs)) {
                 "La durada de l'àudio d'avatar ha d'estar entre 0,1 segons i 60 minuts."
             }
         }
