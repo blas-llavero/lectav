@@ -41,6 +41,10 @@ internal object AvatarVideoRenderer {
     private const val WIDTH = 640
     private const val HEIGHT = 368
     private const val FPS = 10
+    // A teaching session may legitimately contain more than 15 minutes
+    // of narration. Android's encoder has no fixed 900-second MP4 limit.
+    // Keep a practical upper bound and the existing 100 MiB WAV safeguard.
+    private const val MAX_VIDEO_SECONDS = 3600L
 
     private data class Wav(val pcm: ByteArray, val rate: Int) {
         val durationUs: Long get() = pcm.size.toLong() * 1_000_000L / (2L * rate)
@@ -93,8 +97,8 @@ internal object AvatarVideoRenderer {
         val size = bb.getInt(40)
         require(size > 0 && size % 2 == 0 && size <= bytes.size - 44)
         return Wav(bytes.copyOfRange(44, 44 + size), rate).also {
-            require(it.durationUs in 100_000L..900_000_000L) {
-                "El vídeo d'avatar ha de durar entre 0,1 i 900 segons."
+            require(it.durationUs in 100_000L..(MAX_VIDEO_SECONDS * 1_000_000L)) {
+                "La durada de l'àudio d'avatar ha d'estar entre 0,1 segons i 60 minuts."
             }
         }
     }
@@ -267,7 +271,8 @@ internal object AvatarVideoRenderer {
         }
     }
 
-    suspend fun render(context: Context, wavUri: String): String =
+    suspend fun render(context: Context, wavUri: String,
+        onProgress: (Float) -> Unit = {}): String =
         withContext(Dispatchers.IO) {
             val wav = readWav(context, wavUri)
             currentCoroutineContext().ensureActive()
@@ -348,6 +353,11 @@ internal object AvatarVideoRenderer {
                     val timeUs = frame.toLong() * 1_000_000L / FPS
                     gl.draw(wav.mouthAt(timeUs), timeUs)
                     drain(false)
+                    // Throttle feedback to avoid flooding Compose while
+                    // rendering tens of thousands of actual video frames.
+                    if(frame % maxOf(FPS * 5,1) == 0) {
+                        onProgress((frame + 1).toFloat() / frames)
+                    }
                 }
                 encoder.signalEndOfInputStream()
                 while(!end) {
@@ -355,6 +365,7 @@ internal object AvatarVideoRenderer {
                     drain(true)
                 }
                 check(started && file.length() > 4096L)
+                onProgress(0.98f)
                 muxer.stop()
                 muxer.release()
                 muxer = null
@@ -373,6 +384,7 @@ internal object AvatarVideoRenderer {
                 } finally {
                     extractor.release()
                 }
+                onProgress(1f)
                 FileProvider.getUriForFile(context,
                     context.packageName + ".files", file).toString()
             } catch (e: Exception) {
