@@ -814,8 +814,31 @@ internal fun AutomaticCourseScreen(
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
                                     "Generant MP4: ","Generating MP4: ",
                                     "Generando MP4: ")+stepPrefix)
+                                val videoProgressHandler=Handler(Looper.getMainLooper())
+                                AutomaticRunControl.currentTaskProgress=0.05f
                                 val uri=try {
-                                    AvatarVideoRenderer.render(context,audio.uri)
+                                    AvatarVideoRenderer.render(context,audio.uri,
+                                        onProgress={ fraction ->
+                                            videoProgressHandler.post {
+                                                if(AutomaticRunControl.running &&
+                                                    AutomaticRunControl.currentStage.contains(stepPrefix) &&
+                                                    AutomaticRunControl.currentStage.contains(
+                                                        AppLanguageSupport.status(context,
+                                                            "Generant MP4",
+                                                            "Generating MP4",
+                                                            "Generando MP4"))) {
+                                                    AutomaticRunControl.currentTaskProgress=
+                                                        0.05f+0.85f*fraction.coerceIn(0f,1f)
+                                                    AutomaticRunControl.report(
+                                                        AppLanguageSupport.status(context,
+                                                            "Generant MP4: ",
+                                                            "Generating MP4: ",
+                                                            "Generando MP4: ")+stepPrefix+
+                                                            " · "+(fraction*100f).toInt()+
+                                                            " %")
+                                                }
+                                            }
+                                        })
                                 } catch(e: CancellationException) {
                                     throw e
                                 } catch(e: Exception) {
@@ -828,6 +851,7 @@ internal fun AutomaticCourseScreen(
                                     AutoGenerationConfig.recordProgress(context,progress)
                                     continue
                                 }
+                                AutomaticRunControl.currentTaskProgress=0.93f
                                 check(library.add(task.course,uri,filename,"video",
                                     "generated",task.sessionId)) {
                                     "No s'ha pogut indexar el vídeo d'avatar de "+jobName
@@ -844,7 +868,14 @@ internal fun AutomaticCourseScreen(
                                     "Desat: ","Saved: ","Guardado: ")+stepPrefix)
                                 exportRevision++
                                 completed++
-                            AutomaticRunControl.completedInRun=completed
+                                AutomaticRunControl.completedInRun=completed
+                                AutomaticRunControl.currentTaskProgress=0f
+                                // A previously failed MP4 for this session
+                                // should no longer remain red after success.
+                                if(AutomaticRunControl.lastError.contains("MP4") &&
+                                    AutomaticRunControl.lastError.contains(jobName)) {
+                                    AutomaticRunControl.lastError=""
+                                }
                                 continue
                             }
                             if(task.kind=="audio") {
