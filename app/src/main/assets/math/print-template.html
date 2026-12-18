@@ -166,7 +166,7 @@
     // themselves must never fall inside a protected activity.
     const activityHead = element => {
       const text = (element.textContent || "").trim();
-      if (!/^(?:activitat|actividad|activity|exercici|ejercicio|exercise|problema|problem|pràctica|practica|practice|tasca|tarea|task)\\s*(?:n[úu]m\\.?\\s*)?\\d+\\s*[.:)\\-]?/i.test(text))
+      if (!/^(?:activitat|actividad|activity|exercici|ejercicio|exercise|problema|problem|pràctica|practica|practice|tasca|tarea|task)\s*(?:n[úu]m\.?\s*)?\d+\s*[.:)\-]?/i.test(text))
         return false;
       if (/^H[1-6]$/.test(element.tagName)) return true;
       return element.tagName === "P" &&
@@ -190,6 +190,9 @@
       const group = nodes.slice(i, endIndex);
       if (group.length < 2) continue;
       const startY = Math.floor(top(heading));
+      // Always allow a page to end BEFORE an activity. The previous section
+      // might otherwise have linked its final sentence to this heading.
+      if(startY > 0) candidates.push(startY);
       const lastY = Math.ceil(bottom(group[group.length - 1]));
       let keepUntil = lastY;
       if (lastY - startY > pageHeight - 4) {
