@@ -33,6 +33,15 @@ class RecoveredLectavPathTest {
             old,"U03_S01_Exemple_Audio.wav")?.term)
     }
 
+    @Test fun androidDuplicateSuffixStillRecognizesTheoryAndCleanSessionTitle() {
+        val root=listOf("Download","Lectav","ESO","3er","matematiques",
+            "Trimestre_1","UD1","Session_01")
+        val parsed=RecoveredLectavPath.parse(root,
+            "U01_S01_Dels_nombres_enters_als_nombres_racionals_Teoria (1).pdf")
+        assertEquals("lesson",parsed?.materialType)
+        assertEquals("Dels nombres enters als nombres racionals",parsed?.sessionTitle)
+    }
+
     @Test fun identifiesTermIndexAndBatxMaterials() {
         val root=listOf("Download","Lectav","Batxillerat","1er","fisica","Trimestre_3")
         val index=RecoveredLectavPath.parse(root,"Index_Trimestre_3.pdf")
