@@ -41,6 +41,12 @@ internal data class CoursePlan(
     val topics: List<TopicPlan>
 )
 
+/** A recovered unit is anchored by the exported UD number, not by a guess about PDF text. */
+internal data class RecoveredUnit(
+    val courseKey:String, val trimester:Int, val unitNumber:Int,
+    val id:String, val title:String, val sessionTitles:Map<Int,String>
+)
+
 private fun decodePlans(raw: String): List<CoursePlan> = runCatching {
     val array = JSONArray(raw)
     buildList {
@@ -113,6 +119,62 @@ internal class CoursePlanningRepository(context: Context) {
             previous.forEach { merged[it.courseKey]=it }
             incoming.forEach { merged[it.courseKey]=it }
             require(merged.size<=100)
+            prefs[key]=encodePlans(merged.values.toList())
+        }
+    }
+
+    /**
+     * Merge recovered exported units without replacing existing teacher plans.
+     * Preserve unit identifiers referenced by saved session materials.
+     */
+    suspend fun mergeRecoveredUnits(units:List<RecoveredUnit>) {
+        if(units.isEmpty())return
+        require(units.size<=100 && units.all {
+            it.courseKey.length in 1..200 && it.trimester in 1..3 &&
+                it.unitNumber in 1..100 && it.id.isNotBlank() &&
+                it.title.isNotBlank() && it.sessionTitles.keys.all { n -> n in 1..60 }
+        })
+        store.edit { prefs ->
+            val previous=decodePlans(prefs[key] ?: "[]")
+            val merged=previous.associateBy { it.courseKey }.toMutableMap()
+            for((courseKey,recovered) in units.groupBy { it.courseKey }) {
+                val current=merged[courseKey]
+                val topics=current?.topics.orEmpty().toMutableList()
+                for(unit in recovered.sortedWith(compareBy<RecoveredUnit> { it.trimester }
+                    .thenBy { it.unitNumber })) {
+                    val known=topics.getOrNull(unit.unitNumber-1)
+                        ?.takeIf { it.trimester==unit.trimester }
+                        ?:topics.firstOrNull { it.id==unit.id && it.trimester==unit.trimester }
+                    val end=unit.sessionTitles.keys.maxOrNull() ?:continue
+                    if(known!=null) {
+                        val count=maxOf(known.sessions,end).coerceAtMost(60)
+                        val names=(1..count).map { number ->
+                            val old=known.sessionTitles.getOrNull(number-1).orEmpty()
+                            if(old.isNotBlank() && !old.contains(
+                                "Contingut pendent de concretar")) old
+                            else unit.sessionTitles[number] ?: old.ifBlank {
+                                "Sessió "+number+" · Contingut pendent de concretar"
+                            }
+                        }
+                        val index=topics.indexOfFirst { it.id==known.id }
+                        if(index>=0)topics[index]=known.copy(sessions=count,sessionTitles=names)
+                    } else {
+                        if(topics.size>=100) continue
+                        val sessions=end.coerceAtMost(60)
+                        topics.add(TopicPlan(
+                            id=unit.id,title=unit.title.take(150),
+                            sessions=sessions,source="recovered",
+                            trimester=unit.trimester,
+                            sessionTitles=(1..sessions).map { number ->
+                                unit.sessionTitles[number]?.take(150) ?:
+                                    "Sessió "+number+" · Contingut pendent de concretar"
+                            }
+                        ))
+                    }
+                }
+                merged[courseKey]=CoursePlan(courseKey,topics)
+            }
+            require(merged.size<=100) { "S'ha superat el límit de programacions." }
             prefs[key]=encodePlans(merged.values.toList())
         }
     }
