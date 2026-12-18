@@ -263,6 +263,26 @@ internal object RecoveredCourseFolderImporter {
                 ))
             }
         }
+        // Capacity checks must happen BEFORE modifying any DataStore.
+        // Otherwise an oversized folder could save plans but fail to attach
+        // their files, making a partially imported course look complete.
+        val existingFiles=library.files.first()
+        val knownUris=existingFiles.map { it.uri }.toSet()
+        val knownNames=existingFiles.map {
+            listOf(it.courseKey,it.sessionKey,it.type,it.name.lowercase())
+        }.toSet()
+        val prospectiveNew=entries.distinctBy {
+            listOf(it.courseKey,it.sessionKey,it.type,it.name.lowercase())
+        }.count {
+            it.uri !in knownUris &&
+                listOf(it.courseKey,it.sessionKey,it.type,it.name.lowercase()) !in knownNames
+        }
+        require(entries.size<=5000 && existingFiles.size+prospectiveNew<=5000) {
+            "La biblioteca admet 5000 fitxers. Selecciona una subcarpeta més petita."
+        }
+        require((existingCourses.map { it.id }+restoredCourses.map { it.id }).distinct().size<=500) {
+            "S'ha superat el límit de 500 cursos."
+        }
         settings.mergeBackupCourses(restoredCourses.filter { c ->
             existingCourses.none { it.id==c.id }
         })
