@@ -161,6 +161,18 @@ internal object AutomaticExportFolder {
 
     fun wasExported(ctx:Context,item:LocalMaterial):Boolean {
         val last=item.lastExportUri
+        // The user explicitly imported an already-exported file from a SAF
+        // folder. There is NO per-material "saved_ID" preference because the
+        // export happened before the import. Re-exporting it would create
+        // another (1) / _revision_2 duplicate. Check readability instead.
+        if(item.origin=="restored" && last==item.uri &&
+            last.startsWith("content://")) {
+            return runCatching {
+                ctx.contentResolver.openInputStream(Uri.parse(last))?.use {
+                    it.read()>=0
+                } == true
+            }.getOrDefault(false)
+        }
         val tree=selectedTree(ctx)
         if(tree==null) {
             // Previous app-private copies are intentionally NOT considered
