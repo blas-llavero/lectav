@@ -36,6 +36,7 @@ internal fun MaterialsScreen(
     plan: CoursePlan?,
     onAdd: suspend (String,String,String) -> Boolean,
     onOpen: (String) -> Unit,
+    onStudy: (String) -> Unit,
     onUpdate: (String,Boolean) -> Unit,
     onRemove: (String) -> Unit,
     onGenerate: () -> Unit,
@@ -166,6 +167,15 @@ internal fun MaterialsScreen(
                         Text(stringResource(R.string.library_remove))
                     }
                 }
+                if(file.name.endsWith(".pdf",true)) {
+                    OutlinedButton(onClick={onStudy(file.id)},
+                        modifier=Modifier.fillMaxWidth()) {
+                        Text(AppLanguageSupport.status(context,
+                            "Repassa amb preguntes i PDF",
+                            "Study with quiz and PDF",
+                            "Repasa con preguntas y PDF"))
+                    }
+                }
                 ExportDocumentButton(
                     sourceUri = file.uri,
                     displayName = MaterialFileNames.forMaterial(file, plan),
@@ -201,6 +211,7 @@ internal fun MaterialViewer(
     plan: CoursePlan? = null,
     relatedMaterials: List<LocalMaterial> = emptyList(),
     onExported: (String) -> Unit = {},
+    onStudy: () -> Unit = {},
     onHide: () -> Unit = {}
 ) {
     val context=LocalContext.current
@@ -218,6 +229,14 @@ internal fun MaterialViewer(
         }
     } else {
         Text(file.name,style=MaterialTheme.typography.titleMedium)
+    }
+    if(file.name.endsWith(".pdf",true)) {
+        OutlinedButton(onClick=onStudy,modifier=Modifier.fillMaxWidth()) {
+            Text(AppLanguageSupport.status(context,
+                "Repassa amb test i consulta el PDF",
+                "Practice with questions beside the PDF",
+                "Practica con preguntas junto al PDF"))
+        }
     }
     Text(MaterialLocation.source(context, file), style=MaterialTheme.typography.bodySmall)
     if (file.lastExportUri.isNotBlank()) {
