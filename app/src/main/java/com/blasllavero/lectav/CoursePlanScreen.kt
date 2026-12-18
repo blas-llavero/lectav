@@ -29,6 +29,7 @@ internal fun CoursePlanScreen(
     onDone: (String, Int, Boolean) -> Unit,
     onGenerateMaterial: (String, String, String) -> Unit,
     onOpenMaterial: (String) -> Unit,
+    onStudyMaterial: (String) -> Unit,
     onLinkMaterial: (String, String) -> Unit,
     onImportVideo: (String, String, String) -> Unit,
     onImportAudio: (String, String, String, String) -> Unit,
@@ -248,6 +249,19 @@ internal fun CoursePlanScreen(
                                 val fileStem = MaterialFileNames.sessionStem(unitNumber,sessionNumber,lesson)
                                 val attached=files.filter {
                                     it.sessionKey == sessionId
+                                }
+                                attached.firstOrNull {
+                                    it.type=="lesson" && it.name.endsWith(".pdf",true)
+                                }?.let { theory ->
+                                    OutlinedButton(
+                                        onClick={onStudyMaterial(theory.id)},
+                                        modifier=Modifier.fillMaxWidth()
+                                    ) {
+                                        Text(AppLanguageSupport.status(context,
+                                            "Repassa la sessió amb un test interactiu",
+                                            "Practice this session with an interactive quiz",
+                                            "Repasa la sesión con un test interactivo"))
+                                    }
                                 }
                                 TextButton(onClick={
                                     folderRelative=AutomaticExportFolder.relativePath(
