@@ -73,7 +73,12 @@ internal object RecoveredLectavPath {
             ?:return null
         val ext=filename.substringAfterLast('.', "").lowercase()
         if(ext !in setOf("pdf","wav","mp3","mp4"))return null
+        // Android file managers may append "(1)", "(2)" and earlier LECTAV
+        // builds appended "_revision_2". These indicate a copy/revision,
+        // not a different kind of educational material.
         val name=filename.substringBeforeLast('.',filename)
+            .replace(Regex("""\s*\(\d+\)$"""),"")
+            .replace(Regex("""(?i)_revision_\d+$"""),"")
         val isIndex=name.startsWith("Index_",true) ||
             name.startsWith("Index-",true) || name.startsWith("Índex_",true)
         if(isIndex && ext=="pdf" && slice.size==4)
@@ -192,10 +197,25 @@ internal object RecoveredCourseFolderImporter {
             }
         }
         if(recognized.isEmpty())return@withContext RecoverySummary(0,0,0,0,0,0,unsupported,inspected)
-        // Prefer exports with localized folder names over old eso3/Trimester copies.
+        // A folder may hold several historical revisions for the same
+        // session and kind (different titles, or Android "(1)" copies).
+        // Keep ONE current entry, favouring the newest file. The originals
+        // stay intact on disk; no automatic deletion is ever performed.
+        val selected=recognized.groupBy { found ->
+            val d=found.descriptor
+            listOf(d.pathway,d.course,RecoveredLectavPath.normalize(d.subjectFolder),
+                d.term.toString(),d.unitNumber?.toString().orEmpty(),
+                d.sessionNumber?.toString().orEmpty(),d.materialType)
+        }.values.mapNotNull { alternatives ->
+            alternatives.maxWithOrNull(
+                compareBy<Found> { it.document.lastModified() }
+                    .thenBy { !it.document.name.orEmpty().contains(Regex("""\(\d+\)""")) }
+            )
+        }
+        val alternativeVersions=recognized.size-selected.size
         val existingCourses=settings.settings.first().savedCourses
         val existingPlans=plans.plans.first()
-        val indexed=recognized.groupBy {
+        val indexed=selected.groupBy {
             Triple(it.descriptor.pathway,it.descriptor.course,it.descriptor.subjectFolder)
         }
         val restoredCourses=mutableListOf<SavedCourse>()
@@ -255,8 +275,9 @@ internal object RecoveredCourseFolderImporter {
                     courseKey=key,uri=found.document.uri.toString(),
                     name=found.document.name.orEmpty().take(160),
                     type=rawType,opened=false,completed=false,
-                    // Restored LECTAV exports count as previously generated.
-                    origin=if(d.materialType=="index")"imported" else "generated",
+                    // Recovered exports are already present in the selected folder.
+                    // They must NOT be exported a second time on the next run.
+                    origin=if(d.materialType=="index")"imported" else "restored",
                     lastExportUri=found.document.uri.toString(),
                     sessionKey=sessionKey,
                     createdAt=found.document.lastModified().coerceAtLeast(0L)
@@ -290,6 +311,6 @@ internal object RecoveredCourseFolderImporter {
         val added=library.mergeRecoveredMaterials(entries)
         RecoverySummary(restoredCourses.size,restoredUnits.size,
             restoredUnits.sumOf { it.sessionTitles.size },
-            added,indexCount,entries.size-added,unsupported,inspected)
+            added,indexCount,entries.size-added+alternativeVersions,unsupported,inspected)
     }
 }
