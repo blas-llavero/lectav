@@ -78,7 +78,41 @@ internal class MaterialLibrary(context: Context) {
         }
     }
 
-    suspend fun restoreBackup(items: List<LocalMaterial>) {
+    /**
+     * Bulk import of already-exported materials; preserve existing generated
+     * files and user flags. Re-running the same folder is idempotent.
+     */
+    suspend fun mergeRecoveredMaterials(incoming:List<LocalMaterial>):Int {
+        require(incoming.size<=5000 && incoming.all {
+            it.id.isNotBlank() && it.courseKey.length in 1..200 &&
+                it.uri.startsWith("content://") && it.name.length in 1..160 &&
+                it.type in setOf("lesson","exercise","solutions","transcript",
+                    "audio","video","podcast") && it.sessionKey.length<=150
+        })
+        var added=0
+        store.edit { prefs ->
+            val old=decode(prefs[key] ?: "[]")
+            val merged=old.toMutableList()
+            val knownUris=old.map { it.uri }.toMutableSet()
+            val knownNames=old.map {
+                listOf(it.courseKey,it.sessionKey,it.type,it.name.lowercase())
+            }.toMutableSet()
+            for(entry in incoming) {
+                val semantic=listOf(entry.courseKey,entry.sessionKey,entry.type,
+                    entry.name.lowercase())
+                if(entry.uri in knownUris || semantic in knownNames)continue
+                require(merged.size<5000) { "La biblioteca supera els 5000 materials." }
+                merged.add(entry)
+                knownUris.add(entry.uri)
+                knownNames.add(semantic)
+                added++
+            }
+            if(added>0)prefs[key]=encode(merged)
+        }
+        return added
+    }
+
+
         require(items.size <= 5000)
         require(items.all {
             it.id.isNotBlank() && it.courseKey.length in 1..200 &&
