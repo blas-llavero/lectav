@@ -160,13 +160,75 @@
       }
       previousKeep = keepWithNext(el);
     }
+    // Keep an exercise's title, instructions and answers together whenever
+    // they fit on a single PDF page. CSS break-after:avoid is not enough:
+    // PdfDocument draws fixed coordinate slices of the WebView, so the cuts
+    // themselves must never fall inside a protected activity.
+    const activityHead = element => {
+      const text = (element.textContent || "").trim();
+      if (!/^(?:activitat|actividad|activity|exercici|ejercicio|exercise|problema|problem|pràctica|practica|practice|tasca|tarea|task)\\s*(?:n[úu]m\\.?\\s*)?\\d+\\s*[.:)\\-]?/i.test(text))
+        return false;
+      if (/^H[1-6]$/.test(element.tagName)) return true;
+      return element.tagName === "P" &&
+        !!element.querySelector(":scope > strong, :scope > b");
+    };
+    const isHeading = element => /^H[1-6]$/.test(element.tagName);
+    const headingLevel = element => isHeading(element)
+      ? Number(element.tagName.slice(1)) : 6;
+    const activityRanges = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const heading = nodes[i];
+      if (!activityHead(heading)) continue;
+      const titleLevel = headingLevel(heading);
+      let endIndex = i + 1;
+      while (endIndex < nodes.length) {
+        const next = nodes[endIndex];
+        if (activityHead(next) ||
+            (isHeading(next) && headingLevel(next) <= titleLevel)) break;
+        endIndex++;
+      }
+      const group = nodes.slice(i, endIndex);
+      if (group.length < 2) continue;
+      const startY = Math.floor(top(heading));
+      const lastY = Math.ceil(bottom(group[group.length - 1]));
+      let keepUntil = lastY;
+      if (lastY - startY > pageHeight - 4) {
+        // For a multi-page activity, always keep at least its title,
+        // instruction and FIRST exercise on the same page. Later questions
+        // may continue across pages without losing the activity heading.
+        const firstList = group.find(element =>
+          element.matches("ol, ul") || element.querySelector("ol > li, ul > li"));
+        const firstItem = firstList &&
+          (firstList.matches("li") ? firstList :
+            firstList.querySelector("li"));
+        const firstItemEnd = firstItem ? Math.ceil(bottom(firstItem)) : 0;
+        if (firstItemEnd && firstItemEnd - startY <= pageHeight - 4) {
+          keepUntil = firstItemEnd;
+        } else {
+          // A single oversized answer may not fit. Keep the introductory
+          // lines together, then permit natural cuts inside long content.
+          const intro = group.slice(0, Math.min(3, group.length));
+          keepUntil = Math.ceil(bottom(intro[intro.length - 1]));
+          if (keepUntil - startY > pageHeight - 4) {
+            keepUntil = Math.ceil(bottom(heading));
+          }
+        }
+      }
+      if (keepUntil > startY + 5)
+        activityRanges.push([startY, keepUntil]);
+      i = endIndex - 1;
+    }
+    const safeCandidates = [...new Set(candidates)].filter(y =>
+      !activityRanges.some(([from, to]) => y > from + 2 && y < to - 2)
+    );
     const totalHeight = Math.ceil(Math.max(
       document.documentElement.scrollHeight, document.body.scrollHeight
     ));
     const pages = [];
     let start = 0;
     while (totalHeight - start > pageHeight) {
-      const options = candidates.filter(y => y > start + 5 && y <= start + pageHeight - 2);
+      const options = safeCandidates.filter(y =>
+        y > start + 5 && y <= start + pageHeight - 2);
       const next = options.length ? Math.max(...options) : -1;
       if (next <= start + 5) {
         throw new Error("No hi ha un salt de pàgina segur. Divideix el bloc més llarg.");
