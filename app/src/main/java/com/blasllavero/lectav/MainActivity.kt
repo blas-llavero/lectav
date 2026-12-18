@@ -208,6 +208,69 @@ private fun LectavApp() {
         CoursePlanningRepository(context.applicationContext)
     }
     val allPlans by planningRepository.plans.collectAsState(initial=emptyList())
+    var importFolderBusy by remember { mutableStateOf(false) }
+    var importFolderProgress by remember { mutableIntStateOf(0) }
+    var importFolderMessage by remember { mutableStateOf("") }
+    val recoveredFolderPicker=rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri ->
+        if(uri!=null && !importFolderBusy) {
+            val granted=runCatching {
+                // A persistent read grant is essential: otherwise restored
+                // PDFs stop opening after the process/device restarts.
+                context.contentResolver.takePersistableUriPermission(
+                    uri,Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            }
+            if(granted.isFailure) {
+                importFolderMessage=AppLanguageSupport.status(context,
+                    "No s'ha pogut conservar l'accés a la carpeta: ",
+                    "Unable to keep access to the folder: ",
+                    "No se ha podido conservar el acceso a la carpeta: ")+
+                    (granted.exceptionOrNull()?.localizedMessage.orEmpty())
+            } else {
+                importFolderBusy=true
+                importFolderProgress=0
+                importFolderMessage=""
+                scope.launch {
+                    try {
+                        val report=RecoveredCourseFolderImporter.importTree(
+                            context.applicationContext,uri,repository,
+                            planningRepository,fileRepository
+                        ) { scanned -> importFolderProgress=scanned }
+                        importFolderMessage=AppLanguageSupport.status(context,
+                            "Importació acabada: ",
+                            "Import completed: ",
+                            "Importación terminada: ")+report.courses+
+                            AppLanguageSupport.status(context,
+                                " cursos, "," courses, "," cursos, ")+report.units+
+                            AppLanguageSupport.status(context,
+                                " unitats, "," units, "," unidades, ")+report.sessions+
+                            AppLanguageSupport.status(context,
+                                " sessions, "," sessions, "," sesiones, ")+report.addedMaterials+
+                            AppLanguageSupport.status(context,
+                                " fitxers nous. "," new files. "," archivos nuevos. ")+
+                            report.duplicates+
+                            AppLanguageSupport.status(context,
+                                " ja existien. "," already present. "," ya existían. ")+
+                            report.unrecognized+
+                            AppLanguageSupport.status(context,
+                                " no reconeguts."," unrecognized."," no reconocidos.")
+                    } catch(e:kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch(e:Exception) {
+                        importFolderMessage=AppLanguageSupport.status(context,
+                            "No s'ha pogut completar la importació: ",
+                            "Import could not be completed: ",
+                            "No se ha podido completar la importación: ")+
+                            (e.localizedMessage ?: e.javaClass.simpleName)
+                    } finally {
+                        importFolderBusy=false
+                    }
+                }
+            }
+        }
+    }
     var plansHydrated by remember(planningRepository) { mutableStateOf(false) }
     LaunchedEffect(planningRepository) {
         planningRepository.plans.first()
@@ -690,6 +753,10 @@ private fun LectavApp() {
                                 scope.launch { repository.removeSavedCourse(id) }
                             },
                             onPickCourse = { screen = "home" },
+                            onImportFolder = { recoveredFolderPicker.launch(null) },
+                            importing = importFolderBusy,
+                            importedProgress = importFolderProgress,
+                            importMessage = importFolderMessage,
                             onAiProgramme = { id ->
                                 selectedCourseId = id
                                 screen = "term-plan"
@@ -1338,6 +1405,10 @@ private fun SavedCoursesScreen(
     onOpen: (String) -> Unit,
     onRemove: (String) -> Unit,
     onPickCourse: () -> Unit,
+    onImportFolder: () -> Unit,
+    importing: Boolean,
+    importedProgress: Int,
+    importMessage: String,
     onAiProgramme: (String) -> Unit
 ) {
     var pendingRemoval by remember { mutableStateOf<SavedCourse?>(null) }
@@ -1371,6 +1442,35 @@ private fun SavedCoursesScreen(
     )
     Button(onClick = onPickCourse, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.library_choose_course))
+    }
+    OutlinedButton(
+        modifier=Modifier.fillMaxWidth(),
+        enabled=!importing && !AutomaticRunControl.running &&
+            !AutomaticRunControl.planning,
+        onClick=onImportFolder
+    ) {
+        Text(AppLanguageSupport.status(
+            androidx.compose.ui.platform.LocalContext.current,
+            "Importa tots els cursos d'una carpeta",
+            "Import all courses from a folder",
+            "Importa todos los cursos de una carpeta"))
+    }
+    Text(AppLanguageSupport.status(
+        androidx.compose.ui.platform.LocalContext.current,
+        "Selecciona la carpeta Lectav o una carpeta superior. S'exploraran totes les subcarpetes, es reconstruiran els cursos, les unitats i les sessions i es conservaran els materials existents. No es copiaran ni s'esborraran els originals.",
+        "Select the Lectav folder or a parent folder. All subfolders will be scanned to recover courses, units and sessions while preserving existing materials. Originals are not copied or deleted.",
+        "Selecciona la carpeta Lectav o una carpeta superior. Se explorarán las subcarpetas para recuperar cursos, unidades y sesiones sin borrar los materiales existentes."),
+        style=MaterialTheme.typography.bodySmall)
+    if(importing) {
+        Text(AppLanguageSupport.status(
+            androidx.compose.ui.platform.LocalContext.current,
+            "Explorant la carpeta: ",
+            "Scanning folder: ",
+            "Explorando carpeta: ")+importedProgress,
+            style=MaterialTheme.typography.bodyMedium)
+    }
+    if(importMessage.isNotBlank()) {
+        Text(importMessage,style=MaterialTheme.typography.bodyMedium)
     }
     if (entries.isEmpty()) {
         Text(stringResource(R.string.library_empty))
