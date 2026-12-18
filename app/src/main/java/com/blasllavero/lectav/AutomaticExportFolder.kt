@@ -415,6 +415,25 @@ internal object AutomaticExportFolder {
             }
             val base=safeSegment(raw.substringBeforeLast('.',raw))
             val mime=materialMime(material.type,raw)
+            // Treat renamed session materials as the same logical slot when
+            // their CONTENT is identical. Never delete or replace older PDFs.
+            val slot=ExportDuplicateKeys.key(base+"."+ext)
+            if(slot!=null) {
+                for(candidate in dir.listFiles()) {
+                    coroutineContext.ensureActive()
+                    if(!candidate.isFile ||
+                        ExportDuplicateKeys.key(candidate.name.orEmpty())!=slot ||
+                        candidate.length()!=sourceHash.first)continue
+                    val digest=runCatching { hash(ctx,candidate.uri) }.getOrNull()
+                    if(digest!=null && digest.first==sourceHash.first &&
+                        digest.second.contentEquals(sourceHash.second)) {
+                        library.recordExport(material.id,candidate.uri.toString())
+                        check(prefs(ctx).edit().putString("saved_"+material.id,
+                            tree.toString()+"|"+candidate.uri).commit())
+                        return@withContext candidate.uri
+                    }
+                }
+            }
             var name=base+"."+ext
             var revision=2
             var existing:DocumentFile?=null
