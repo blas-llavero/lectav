@@ -271,6 +271,22 @@ internal object PublicDownloadsStore {
             check(dir.isDirectory || dir.mkdirs()) { "Cannot create Download/Lectav folder." }
             val stem=name.substringBeforeLast('.')
             val ext=name.substringAfterLast('.')
+            // A re-generated lesson might have a new TITLE but the same
+            // session/type. Reuse an identical export regardless of its name.
+            val slot=ExportDuplicateKeys.key(name)
+            if(slot!=null) {
+                for(candidate in dir.listFiles().orEmpty()) {
+                    coroutineContext.ensureActive()
+                    if(!candidate.isFile || candidate.length()!=expected.first ||
+                        ExportDuplicateKeys.key(candidate.name)!=slot)continue
+                    val digest=runCatching {
+                        sha256(ctx,Uri.fromFile(candidate))
+                    }.getOrNull()
+                    if(digest!=null && digest.first==expected.first &&
+                        digest.second.contentEquals(expected.second))
+                        return@withContext Uri.fromFile(candidate)
+                }
+            }
             var revision=1
             var target=File(dir,name)
             while(target.exists()) {
@@ -301,6 +317,36 @@ internal object PublicDownloadsStore {
             val directory=relativePath(segments)
             val stem=name.substringBeforeLast('.')
             val ext=name.substringAfterLast('.')
+            // MediaStore normally exposes the app-owned Downloads records.
+            // Compare size first, then SHA-256, to avoid reading huge PDFs
+            // needlessly. Never infer identity from a filename alone.
+            val slot=ExportDuplicateKeys.key(name)
+            if(slot!=null) {
+                val columns=arrayOf(MediaStore.MediaColumns._ID,
+                    MediaStore.MediaColumns.DISPLAY_NAME,
+                    MediaStore.MediaColumns.SIZE)
+                val possible=mutableListOf<Uri>()
+                ctx.contentResolver.query(collection,columns,
+                    "${MediaStore.MediaColumns.RELATIVE_PATH}=?",
+                    arrayOf(directory),null)?.use { cursor ->
+                    while(cursor.moveToNext() && possible.size<1000) {
+                        val candidateName=cursor.getString(1).orEmpty()
+                        val size=if(cursor.isNull(2)) -1L else cursor.getLong(2)
+                        if(size==expected.first &&
+                            ExportDuplicateKeys.key(candidateName)==slot) {
+                            possible.add(ContentUris.withAppendedId(
+                                collection,cursor.getLong(0)))
+                        }
+                    }
+                }
+                for(candidate in possible) {
+                    coroutineContext.ensureActive()
+                    val digest=runCatching { sha256(ctx,candidate) }.getOrNull()
+                    if(digest!=null && digest.first==expected.first &&
+                        digest.second.contentEquals(expected.second))
+                        return@withContext candidate
+                }
+            }
             var revision=1
             var requestedName=name
             while(true) {
