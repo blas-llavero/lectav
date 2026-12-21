@@ -267,7 +267,7 @@ internal object AutoGenerationConfig {
     val backupKeys: List<String> = listOf(
         "language","kind","mode","endpoint","ollamaModel","chatgptModel",
         "homeMode","autoGlobalModel","autoMaxRequests","autoOverrides",
-        "autoLastProgress"
+        "autoLastProgress","contentLanguageCode"
     ) + materialTypes.map { "autoKind_$it" } +
         materialTypes.map { "automaticType_$it" }
 }
