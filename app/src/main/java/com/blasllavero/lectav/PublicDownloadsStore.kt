@@ -36,7 +36,11 @@ internal object PublicDownloadsStore {
     private const val MAX_REVISIONS = 99
     private val markerContent = (
         "LECTAV - generated educational materials\n" +
-        "Materials are organized by pathway, course, subject, term, unit and session.\n"
+        "This public Download/Lectav folder is independent of the installed app.\n" +
+        "Do not delete this folder when uninstalling or upgrading LECTAV.\n" +
+        "Files are organized by pathway, course, subject, term, unit and session.\n" +
+        "After reinstalling LECTAV: My courses > Import all courses from a folder > select Download/Lectav.\n" +
+        "The app's internal preferences, quizzes and unsaved temporary drafts are not preserved by uninstalling.\n"
     ).toByteArray(Charsets.UTF_8)
 
     fun root(): File = File(
