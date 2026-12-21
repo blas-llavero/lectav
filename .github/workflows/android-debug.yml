@@ -37,6 +37,8 @@ jobs:
         run: bash scripts/prepare_pdf_math_assets.sh
       - name: Test PDF activity pagination (avoid orphan headings)
         run: node scripts/test_activity_pagination.js
+      - name: Test PDF table wrapping and A4 width
+        run: node scripts/test_pdf_table_layout.js
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
