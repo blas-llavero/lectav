@@ -205,7 +205,10 @@ internal fun AutomaticCourseScreen(
     var voicePreparing by remember { mutableStateOf(false) }
     var voiceError by remember { mutableStateOf("") }
     val selectedKinds=AutoGenerationConfig.requestedAutomaticTypes(context)
-    val installedVoices=remember(voiceRevision) { EmbeddedSpeech.installedForLanguage(context) }
+    val contentCode=AppLanguageSupport.contentLanguageCode(context)
+    val installedVoices=remember(voiceRevision,contentCode) {
+        EmbeddedSpeech.installedForLanguage(context)
+    }
     val voiceAvailable=installedVoices.isNotEmpty()
     val podcastAvailable=installedVoices.size>=2
     // Keep multimedia in the outstanding queue even before voice packages are
@@ -221,7 +224,7 @@ internal fun AutomaticCourseScreen(
             if(!AutomaticRunControl.stoppedByUser) voiceAttempt++
         }
     }
-    LaunchedEffect(selectedKinds,voiceAttempt,internetAvailable,
+    LaunchedEffect(selectedKinds,contentCode,voiceAttempt,internetAvailable,
         AutomaticRunControl.paused,AutomaticRunControl.stoppedByUser) {
         // Respect a pause or deliberate Stop even while voice assets are
         // downloading. They will be checked again after Play resumes.
