@@ -221,9 +221,57 @@
         activityRanges.push([startY, keepUntil]);
       i = endIndex - 1;
     }
-    const safeCandidates = [...new Set(candidates)].filter(y =>
-      !activityRanges.some(([from, to]) => y > from + 2 && y < to - 2)
-    );
+    // Link titles to their nearby first paragraph, but allow a fallback
+    // cut if strict activity grouping would leave an otherwise valid page
+    // without any boundary. Never cut inside an actual math/table row.
+    const withinActivity = y => activityRanges.some(([from, to]) =>
+      y > from + 2 && y < to - 2);
+    const safeCandidates = [...new Set(candidates)]
+      .filter(y => y >= 0 && !withinActivity(y));
+    let fallbackCandidates = null;
+    function buildFallbackCandidates() {
+      if (fallbackCandidates !== null) return fallbackCandidates;
+      const emergency = [];
+      // Top-level boundaries are safe even for short paragraphs following
+      // linked headings. Prefer strict cuts first; this is only an escape path.
+      for (const element of nodes) {
+        const y = Math.floor(top(element));
+        if (y > 0) emergency.push(y);
+      }
+      // Large nested blocks (lists, blockquotes, ordinary paragraphs)
+      // can be separated at whole-child boundaries.
+      const all = document.querySelectorAll("#content p, #content li, #content pre, " +
+        "#content blockquote, #content ul, #content ol, #content div");
+      for (const element of all) {
+        if (element.closest(".katex, .math-block, table")) continue;
+        const y = Math.floor(top(element));
+        if (y > 0) emergency.push(y);
+      }
+      // Text ranges provide line ends when a long paragraph wraps but no
+      // list item / top-level block boundary is within the printable area.
+      // Avoid cuts through unbreakable mathematical formulae and table rows.
+      const walker = document.createTreeWalker(
+        document.getElementById("content"), NodeFilter.SHOW_TEXT);
+      let node;
+      let seen = 0;
+      while ((node = walker.nextNode()) && seen < 10000) {
+        const parent = node.parentElement;
+        if (!parent || parent.closest(".katex, .math-block, table") ||
+            parent.closest("h1, h2, h3, h4, h5, h6")) continue;
+        if (!node.nodeValue || !node.nodeValue.trim()) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        for (const rectangle of range.getClientRects()) {
+          const y = Math.ceil(rectangle.bottom + window.scrollY + 2);
+          if (y > 0) emergency.push(y);
+        }
+        range.detach();
+        seen++;
+      }
+      fallbackCandidates = [...new Set(emergency)]
+        .filter(y => !withinActivity(y)).sort((a,b) => a-b);
+      return fallbackCandidates;
+    }
     const totalHeight = Math.ceil(Math.max(
       document.documentElement.scrollHeight, document.body.scrollHeight
     ));
@@ -232,9 +280,15 @@
     while (totalHeight - start > pageHeight) {
       const options = safeCandidates.filter(y =>
         y > start + 5 && y <= start + pageHeight - 2);
-      const next = options.length ? Math.max(...options) : -1;
+      // A linked title/intro can mask every primary cut on a page. Resolve
+      // the real block/line layout rather than abort the 180-document queue.
+      const secondary = options.length ? [] : buildFallbackCandidates().filter(y =>
+        y > start + 5 && y <= start + pageHeight - 2);
+      const next = options.length ? Math.max(...options) :
+        secondary.length ? secondary[secondary.length-1] : -1;
       if (next <= start + 5) {
-        throw new Error("No hi ha un salt de pàgina segur. Divideix el bloc més llarg.");
+        throw new Error("No s'ha pogut dividir un element indivisible "+
+          "(taula, fórmula o imatge) dins una pàgina A4.");
       }
       pages.push([start, next]);
       start = next;
