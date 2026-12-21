@@ -884,7 +884,19 @@ private fun LectavApp() {
                             },
 
                             onCurriculum={ screen="curriculum" },
-                            onAiProgramme={ screen="term-plan" }
+                            onAiProgramme={ screen="term-plan" },
+                            onGenerateBatch={
+                                val count=allPlans.firstOrNull {
+                                    it.courseKey==courseKey(selected)
+                                }?.let {
+                                    GenerationSelectionStore.selectedCount(
+                                        context,courseKey(selected),it)
+                                } ?:0
+                                if(count>0) {
+                                    AutomaticRunControl.requestManualBatch(courseKey(selected))
+                                    screen="automatic"
+                                }
+                            }
                         )
                     }
                     "session-speech" -> saved?.let { state ->
