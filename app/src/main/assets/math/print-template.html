@@ -217,8 +217,15 @@
           }
         }
       }
-      if (keepUntil > startY + 5)
+      if (keepUntil > startY + 5) {
         activityRanges.push([startY, keepUntil]);
+        // A protected activity can finish just before the bottom margin
+        // while the following element starts on the next page. Offer a cut
+        // AFTER the last protected line, rather than reporting no safe cut.
+        // Never allow a heading alone to become a whole PDF page.
+        if (keepUntil > bottom(heading) + 3)
+          candidates.push(Math.ceil(keepUntil) + 2);
+      }
       i = endIndex - 1;
     }
     // Link titles to their nearby first paragraph, but allow a fallback
@@ -237,6 +244,12 @@
       for (const element of nodes) {
         const y = Math.floor(top(element));
         if (y > 0) emergency.push(y);
+        // Ending a full paragraph is also safe, even if its next sibling
+        // starts beyond the page limit and therefore has no usable TOP.
+        if (!keepWithNext(element)) {
+          const after = Math.ceil(bottom(element)) + 2;
+          if (after > 0) emergency.push(after);
+        }
       }
       // Large nested blocks (lists, blockquotes, ordinary paragraphs)
       // can be separated at whole-child boundaries.
