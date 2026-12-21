@@ -1683,6 +1683,54 @@ private fun SettingsScreen(
         }
     }
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
+    // The application locale controls buttons, menus and status text ONLY.
+    // Course language is separately persisted and reused by every generator.
+    var contentLanguage by remember {
+        mutableStateOf(AppLanguageSupport.selectedContentLanguage(context))
+    }
+    var contentLanguageExpanded by remember { mutableStateOf(false) }
+    Text(AppLanguageSupport.status(context,
+        "Idioma del contingut dels cursos",
+        "Course content language",
+        "Idioma del contenido de los cursos"),
+        style=MaterialTheme.typography.labelLarge)
+    Box(modifier=Modifier.fillMaxWidth()) {
+        OutlinedButton(modifier=Modifier.fillMaxWidth(),
+            onClick={contentLanguageExpanded=true}) {
+            Text(if(contentLanguage=="interface")
+                AppLanguageSupport.status(context,
+                    "Igual que l'idioma de l'aplicació",
+                    "Same as application language",
+                    "Igual que el idioma de la aplicación")
+            else appLanguages.firstOrNull {
+                it.code.substringBefore("-")==contentLanguage
+            }?.name ?: contentLanguage)
+        }
+        DropdownMenu(expanded=contentLanguageExpanded,
+            onDismissRequest={contentLanguageExpanded=false}) {
+            DropdownMenuItem(
+                text={Text(AppLanguageSupport.status(context,
+                    "Igual que l'aplicació","Same as app","Igual que la aplicación"))},
+                onClick={
+                    AppLanguageSupport.setContentLanguage(context,"interface")
+                    contentLanguage="interface"
+                    contentLanguageExpanded=false
+                })
+            appLanguages.forEach { lang ->
+                val code=lang.code.substringBefore("-")
+                DropdownMenuItem(text={Text(lang.name)},onClick={
+                    AppLanguageSupport.setContentLanguage(context,code)
+                    contentLanguage=code
+                    contentLanguageExpanded=false
+                })
+            }
+        }
+    }
+    Text(AppLanguageSupport.status(context,
+        "La interfície pot ser en anglès i el temari, les preguntes, els PDF i les veus en català. La selecció s'aplica al material nou; no tradueix documents que ja existeixen.",
+        "The app can be in English while lessons, questions, PDFs and voice use Catalan. The new choice applies to newly generated material, not existing documents.",
+        "La aplicación puede estar en inglés y el temario, preguntas, PDF y voces en catalán. La elección se aplica al nuevo material."),
+        style=MaterialTheme.typography.bodySmall)
     // Voice packs are optional offline assets. Selecting a pack here starts its
     // installation immediately, independently of automatic course generation.
     // Previously installed and verified ONNX files are reused on future runs.
