@@ -376,12 +376,40 @@
       .replace(/LECTAVMATHTOKEN(\d+)END/g,
         function (_, index) { return tokens[Number(index)] || ""; });
     document.getElementById("content").innerHTML = rendered;
-    // Natural table layout lets "Fracció" and "Comprovació" occupy the
-    // columns they actually need. Never split a word merely to honour a
-    // hardcoded 13% column width.
+    // Remove widths inherited from Markdown colgroups. The CSS above
+    // distributes columns inside the physical A4 capture area.
     document.querySelectorAll("#content table colgroup").forEach(function (colgroup) {
       colgroup.remove();
     });
+    function fitTablesToPage() {
+      const area = document.getElementById("content");
+      const contentWidth = area.getBoundingClientRect().width;
+      document.querySelectorAll("#content table").forEach(function (table) {
+        const cells = table.querySelectorAll("th, td");
+        cells.forEach(function (cell) {
+          if (cell.scrollWidth <= cell.clientWidth + 2) return;
+          // Some KaTeX formulae are unbreakable. Shrink only an overflowing
+          // formula rather than zooming the entire table or clipping text.
+          cell.querySelectorAll(".katex").forEach(function (expression) {
+            for (let attempt = 0; attempt < 7 &&
+                 cell.scrollWidth > cell.clientWidth + 2; attempt++) {
+              const size = parseFloat(window.getComputedStyle(expression).fontSize);
+              if (!isFinite(size) || size <= 7) break;
+              expression.style.fontSize = Math.max(7, size * 0.82) + "px";
+            }
+          });
+        });
+        if (table.getBoundingClientRect().width > contentWidth + 2 ||
+            table.scrollWidth > table.clientWidth + 2 ||
+            Array.from(cells).some(cell =>
+              cell.scrollWidth > cell.clientWidth + 3)) {
+          // Explicit failure is preferable to silently writing a PDF
+          // with hidden final columns. User may then shorten a huge formula.
+          throw new Error("Una taula conté un element massa ample per al PDF " +
+            "A4. Divideix la fórmula o la cel·la llarga.");
+        }
+      });
+    }
 
     // A tall table must be continued as consecutive tables, not rejected.
     // Repeating the header ensures the continuation remains intelligible.
@@ -434,11 +462,16 @@
     Promise.resolve(document.fonts.ready).then(function () {
       requestAnimationFrame(function () {
         try {
+          // Measure and resolve overflow BEFORE splitting tall table rows:
+          // wrapped headers can increase row heights considerably.
+          fitTablesToPage();
           splitLongTables();
           // Reflow after creating multiple header-preserving table segments.
           requestAnimationFrame(function () {
-            try { report("", paginate()); }
-            catch (error) { report(error.message || "No es pot paginar el PDF."); }
+            try {
+              fitTablesToPage();
+              report("", paginate());
+            } catch (error) { report(error.message || "No es pot paginar el PDF."); }
           });
         } catch (error) {
           report(error.message || "No es pot dividir la taula.");
