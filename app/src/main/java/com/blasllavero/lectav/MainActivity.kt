@@ -1743,6 +1743,25 @@ private fun SettingsScreen(
         "The app can be in English while lessons, questions, PDFs and voice use Catalan. The new choice applies to newly generated material, not existing documents.",
         "La aplicación puede estar en inglés y el temario, preguntas, PDF y voces en catalán. La elección se aplica al nuevo material."),
         style=MaterialTheme.typography.bodySmall)
+    var reviewAfterIndex by remember {
+        mutableStateOf(GenerationSelectionStore.reviewSelectionAfterIndex(context))
+    }
+    Row(verticalAlignment=Alignment.CenterVertically) {
+        Checkbox(checked=reviewAfterIndex,onCheckedChange={ checked ->
+            GenerationSelectionStore.setReviewSelectionAfterIndex(context,checked)
+            reviewAfterIndex=checked
+        })
+        Text(AppLanguageSupport.status(context,
+            "Pausa la generació després de cada índex per seleccionar unitats i sessions",
+            "Pause after each new index to select units and sessions",
+            "Pausar después de cada índice para seleccionar unidades y sesiones"),
+            style=MaterialTheme.typography.bodyMedium)
+    }
+    Text(AppLanguageSupport.status(context,
+        "Per defecte, el mode automàtic continua amb totes les sessions. Si marques aquesta opció, esperarà que confirmis les caselles després de generar un índex nou.",
+        "By default automatic generation continues with every session. Enable this to confirm checkboxes after each new index.",
+        "Por defecto el modo automático continúa con todas las sesiones. Actívalo para confirmar la selección después de cada índice."),
+        style=MaterialTheme.typography.bodySmall)
     // Voice packs are optional offline assets. Selecting a pack here starts its
     // installation immediately, independently of automatic course generation.
     // Previously installed and verified ONNX files are reused on future runs.
