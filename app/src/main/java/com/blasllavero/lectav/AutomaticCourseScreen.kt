@@ -407,12 +407,15 @@ internal fun AutomaticCourseScreen(
                 "Desant sessions del trimestre: ","Saving term sessions: ",
                 "Guardando sesiones del trimestre: ")+
                 course.course+" · "+course.subject+" · T$term")
-            planningRepository.saveTrimesterProposal(
-                course,term,proposed,reviewed=false)
+            // Install the review gate BEFORE publishing the new plan into
+            // DataStore. Otherwise Compose could start the material queue
+            // on a recompose before the pending-review flag was written.
             if(GenerationSelectionStore.reviewSelectionAfterIndex(context)) {
                 GenerationSelectionStore.setReviewPending(
                     context,courseKey(course),term,true)
             }
+            planningRepository.saveTrimesterProposal(
+                course,term,proposed,reviewed=false)
             AutomaticRunControl.report(AppLanguageSupport.status(context,
                 "Índex i sessions desats: ","Index and sessions saved: ",
                 "Índice y sesiones guardados: ")+
