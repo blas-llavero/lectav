@@ -1978,12 +1978,21 @@ private fun HelpScreen() {
         style=MaterialTheme.typography.titleMedium)
     Text("Els meus cursos → selecciona el curs → Temari → " +
         "Mostra l'índex de sessions → selecciona la sessió → obre el material.")
-    Text("Les còpies de la carpeta interna de LECTAV són privades i no " +
-        "sempre es poden veure a l'explorador de fitxers d'Android. " +
-        "Per veure-les a l'explorador, selecciona una carpeta pública a " +
-        "Configuració → Carpeta on es desarà el contingut. " +
-        "Des del temari pots obrir les carpetes UD1, UD2 i les sessions " +
-        "sense sortir de l'aplicació.",
+    Text("Els documents exportats a Download/Lectav es desen a la memòria " +
+        "pública del dispositiu, fora de la carpeta privada de l'app. " +
+        "Per això es conserven quan desinstal·les LECTAV, sempre que no " +
+        "esborris manualment Download/Lectav ni formategis el dispositiu. " +
+        "En canvi, els esborranys encara no exportats i les preferències " +
+        "internes d'Android poden desaparèixer en desinstal·lar.", 
+        style=MaterialTheme.typography.bodySmall)
+    Text("Per recuperar els cursos després d'una reinstal·lació: " +
+        "Els meus cursos → Importa tots els cursos d'una carpeta → " +
+        "selecciona Download/Lectav. Es reconstruiran les unitats, " +
+        "les sessions i els materials compatibles sense esborrar els originals.",
+        style=MaterialTheme.typography.bodySmall)
+    Text("Si has configurat una carpeta personalitzada, comprova que sigui " +
+        "pública i no estigui dins Android/data o una carpeta privada d'una app. " +
+        "Per a més seguretat, fes una còpia dels materials importants en un altre suport.",
         style=MaterialTheme.typography.bodySmall)
     Text("En mode manual, primer genera l'àudio WAV d'una sessió, " +
         "després pots generar el vídeo MP4 de l'avatar. " +
