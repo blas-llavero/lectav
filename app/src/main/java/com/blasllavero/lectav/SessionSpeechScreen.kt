@@ -37,7 +37,7 @@ internal fun SessionSpeechScreen(
     var voiceList by remember { mutableStateOf<List<OnDeviceSpeech.OfflineVoice>>(emptyList()) }
     var voiceA by remember { mutableStateOf("") }
     var voiceB by remember { mutableStateOf("") }
-    val voiceLanguage=AppLanguageSupport.languageCode(context)
+    val voiceLanguage=AppLanguageSupport.contentLanguageCode(context)
     val availableLocalVoices=EmbeddedSpeech.languageVoices(context)
     var offlineVoice by remember(voiceLanguage,sessionKey) {
         mutableStateOf(EmbeddedSpeech.preferredVoiceId(context))
