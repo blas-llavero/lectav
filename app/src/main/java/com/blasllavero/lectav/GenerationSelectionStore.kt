@@ -11,6 +11,17 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import java.security.MessageDigest
 
+/** Pure queue selection rule, shared by manual and automatic generation. */
+internal object GenerationSelectionPolicy {
+    fun chosenSessions(unit:TopicPlan, selected:(Int)->Boolean):List<Int> =
+        (1..unit.sessions).filter(selected)
+    fun pendingTypes(unit:TopicPlan, types:List<String>,
+        selected:(Int)->Boolean, exists:(Int,String)->Boolean
+    ):List<Pair<Int,String>> = chosenSessions(unit,selected).flatMap { session ->
+        types.filter { kind -> !exists(session,kind) }.map { kind -> session to kind }
+    }
+}
+
 internal object GenerationSelectionStore {
     private const val PREFS="lectav_generation_selection"
     /** Revision is Compose-observable, so an imported/new index updates the queue UI. */
