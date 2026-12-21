@@ -120,6 +120,11 @@ internal fun AutomaticCourseScreen(
     onOpenMaterialFolder:(LocalMaterial)->Unit
 ) {
     val context=LocalContext.current
+    // A selected course in manual mode uses the same verified export pipeline.
+    val manualMode=AutoGenerationConfig.homeMode(context)=="manual"
+    val manualCourse=if(manualMode)AutomaticRunControl.manualCourseKey else ""
+    val manualRunRequest=AutomaticRunControl.manualRunRequest
+    val selectionRevision=GenerationSelectionStore.revision
     var models by remember { mutableStateOf(emptyList<ChatGPTModel>()) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
@@ -300,20 +305,43 @@ internal fun AutomaticCourseScreen(
     // next trimester index. Saved files determine the resumable checkpoint.
     val stage: Pair<SavedCourse,Int>?=run {
         var next: Pair<SavedCourse,Int>?=null
-        courseLoop@ for(c in courses.filter { it.role=="teacher" }) {
+        courseLoop@ for(c in courses.filter {
+            it.role=="teacher" && (!manualMode || courseKey(it)==manualCourse)
+        }) {
             val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
             for(term in 1..3) {
                 if(!AutoGenerationConfig.skipTrimesterReview(
                     context,courseKey(c),term)) continue
-                val units=plan?.topics.orEmpty().filter { it.trimester==term }
-                if(units.isEmpty()) {
+                val units=plan?.topics.orEmpty().filter {
+                    it.trimester==term
+                }
+                // A new automatic syllabus can pause here so the teacher can
+                // select units/sessions BEFORE the PDF queue starts.
+                if(units.isNotEmpty() &&
+                    GenerationSelectionStore.reviewPending(
+                        context,courseKey(c),term)) {
                     next=c to term
                     break@courseLoop
                 }
-                val unfinished=units.any { unit ->
+                val enabledUnits=units.filter {
+                    GenerationSelectionStore.selectedCount(
+                        context,courseKey(c),it)>0
+                }
+                if(enabledUnits.isEmpty()) {
+                    // Manual mode NEVER creates missing trimester indices.
+                    // In automatic mode an absent trimester is still planned.
+                    if(!manualMode && units.isEmpty()) {
+                        next=c to term
+                        break@courseLoop
+                    }
+                    continue
+                }
+                val unfinished=enabledUnits.any { unit ->
                     (1..unit.sessions).any { n ->
-                        val sessionId="$term|${unit.id}|$n"
+                        GenerationSelectionStore.isSelected(
+                            context,courseKey(c),unit.id,n) &&
                         availableKinds.any { kind ->
+                            val sessionId="$term|${unit.id}|$n"
                             files.none { file ->
                                 file.courseKey==courseKey(c) &&
                                     file.sessionKey==sessionId && file.type==kind
@@ -380,6 +408,10 @@ internal fun AutomaticCourseScreen(
                 course.course+" · "+course.subject+" · T$term")
             planningRepository.saveTrimesterProposal(
                 course,term,proposed,reviewed=false)
+            if(GenerationSelectionStore.reviewSelectionAfterIndex(context)) {
+                GenerationSelectionStore.setReviewPending(
+                    context,courseKey(course),term,true)
+            }
             AutomaticRunControl.report(AppLanguageSupport.status(context,
                 "Índex i sessions desats: ","Index and sessions saved: ",
                 "Índice y sesiones guardados: ")+
@@ -431,7 +463,7 @@ internal fun AutomaticCourseScreen(
         }
     }
     val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
-        selectedKinds,trimesterRevision,stage) {
+        selectedKinds,trimesterRevision,stage,selectionRevision,manualCourse) {
         buildList {
             courses.filter { it.role=="teacher" &&
                 stage?.first?.let { selected -> courseKey(it)==courseKey(selected) }==true
@@ -440,12 +472,16 @@ internal fun AutomaticCourseScreen(
                     ?: return@forEach
                 plan.topics.forEachIndexed { unitIndex,unit ->
                     if(unit.trimester!=stage?.second) return@forEachIndexed
+                    if(GenerationSelectionStore.reviewPending(
+                        context,courseKey(c),unit.trimester)) return@forEachIndexed
                     // A trimester awaiting review is held back, never discarded.
                     if(!AutoGenerationConfig.skipTrimesterReview(
                         context,courseKey(c),unit.trimester)) return@forEachIndexed
                     val termUnits=plan.topics.filter { it.trimester==unit.trimester }
                     val offset=termUnits.takeWhile { it.id!=unit.id }.sumOf { it.sessions }
                     for(n in 1..unit.sessions) {
+                        if(!GenerationSelectionStore.isSelected(
+                            context,courseKey(c),unit.id,n))continue
                         val topic=unit.sessionTitle(n)
                         if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
