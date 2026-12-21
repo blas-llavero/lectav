@@ -552,6 +552,20 @@ internal fun AutomaticCourseScreen(
     }
     val onlineGenerationReady=authorized && connected && inferenceAllowed &&
         startupModelReady && models.isNotEmpty() && internetAvailable && !loading
+    // A material is eligible only when its saved unit and session are checked.
+    // In manual mode, never export another course's pending documents.
+    fun eligibleFile(file:LocalMaterial):Boolean {
+        if(manualMode && file.courseKey!=manualCourse) return false
+        val parts=file.sessionKey.split('|')
+        if(parts.size!=3)return false
+        val n=parts[2].toIntOrNull() ?:return false
+        val plan=plans.firstOrNull { it.courseKey==file.courseKey } ?:return false
+        val unit=plan.topics.firstOrNull {
+            it.id==parts[1] && it.trimester.toString()==parts[0]
+        } ?:return false
+        return n in 1..unit.sessions &&
+            GenerationSelectionStore.isSelected(context,file.courseKey,unit.id,n)
+    }
     val localKinds=setOf("audio","video","podcast")
     val queued=buildList {
         var chatgptCalls=0
@@ -575,9 +589,15 @@ internal fun AutomaticCourseScreen(
         model.isNotBlank() && models.none { it.slug==model }
         }
     }
-    val canGenerate=(queued.isNotEmpty() || files.any {
-        it.origin=="generated" && !AutomaticExportFolder.wasExported(context,it)
-    }) && syllabusReady
+    val relevantStored=files.filter {
+        it.origin=="generated" && eligibleFile(it) &&
+            !AutomaticExportFolder.wasExported(context,it)
+    }
+    val heldForReview=stage?.let { (c,t) ->
+        GenerationSelectionStore.reviewPending(context,courseKey(c),t)
+    } ?: false
+    val canGenerate=(queued.isNotEmpty() || relevantStored.isNotEmpty()) &&
+        syllabusReady && !heldForReview
     var autoStarted by remember { mutableStateOf(false) }
     LaunchedEffect(AutomaticRunControl.runRequest) {
         if(!AutomaticRunControl.running && !AutomaticRunControl.planning)
@@ -607,8 +627,9 @@ internal fun AutomaticCourseScreen(
                 // restart, not from an in-memory counter that resets to zero.
                 // Include all planned terms of saved teacher courses, so the
                 // bar grows across units, terms and separate queue batches.
-                val teacherCourseKeys=courses.filter { it.role=="teacher" }
-                    .map { courseKey(it) }.toSet()
+                val teacherCourseKeys=courses.filter {
+                    it.role=="teacher" && (!manualMode || courseKey(it)==manualCourse)
+                }.map { courseKey(it) }.toSet()
                 val plannedTotal=plans.filter { it.courseKey in teacherCourseKeys }
                     .sumOf { plan ->
                         plan.topics.filter { unit ->
@@ -617,7 +638,9 @@ internal fun AutomaticCourseScreen(
                         }.sumOf { unit ->
                             (1..unit.sessions).count { session ->
                                 val topic=unit.sessionTitle(session)
-                                topic.length>=3 &&
+                                GenerationSelectionStore.isSelected(
+                                    context,plan.courseKey,unit.id,session) &&
+                                    topic.length>=3 &&
                                     "Contingut pendent de concretar" !in topic
                             }*selectedKinds.size
                         }
@@ -626,7 +649,7 @@ internal fun AutomaticCourseScreen(
                     file.origin in setOf("generated","restored") &&
                         file.sessionKey.isNotBlank() &&
                         file.courseKey in teacherCourseKeys &&
-                        file.type in selectedKinds &&
+                        file.type in selectedKinds && eligibleFile(file) &&
                         AutomaticExportFolder.wasExported(context,file)
                 }
                 val alreadyCompleted=maxOf(
@@ -635,7 +658,7 @@ internal fun AutomaticCourseScreen(
                 AutomaticRunControl.currentTaskProgress=0f
                 val remainingInBatch=queued.size + files.count {
                     it.origin in setOf("generated","restored") &&
-                        it.sessionKey.isNotBlank() &&
+                        it.sessionKey.isNotBlank() && eligibleFile(it) &&
                         !AutomaticExportFolder.wasExported(context,it)
                 }
                 batchSize=maxOf(AutomaticRunControl.totalInRun,
@@ -656,6 +679,7 @@ internal fun AutomaticCourseScreen(
                         // Export already indexed materials on a resumed run.
                         val stored=library.files.first().filter {
                             it.origin=="generated" && it.sessionKey.isNotBlank() &&
+                                eligibleFile(it) &&
                                 !AutomaticExportFolder.wasExported(context,it)
                         }
                         for(item in stored) {
