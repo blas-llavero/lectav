@@ -64,12 +64,14 @@ private fun trimesterPrompt(
     term: Int,
     count: Int,
     officialExtract: String?,
-    otherTrimesters: String
+    otherTrimesters: String,
+    generationLanguage: String
 ): String {
     val sourceText = officialExtract?.take(11_000).orEmpty()
     return """
         Actua com a professor especialista i dissenyador de programacions
-        didàctiques a Catalunya. Escriu només en català.
+        didàctiques a Catalunya. Escriu els títols i els temes de les
+        unitats i sessions exclusivament en $generationLanguage.
 
         ENSENYAMENT: $courseTitle
         ASSIGNATURA: $subjectTitle
@@ -364,13 +366,14 @@ internal fun TrimesterPlanGeneratorScreen(
                                 .filter { it.trimester != term }
                                 .joinToString("; ") {
                                     "Trimestre ${it.trimester}: ${it.title}"
-                                }.take(3000)
+                                }.take(3000),
+                            AutoGenerationConfig.generationLanguage(context)
                         )
                         val request = DraftRequest(
                             level = courseTitle,
                             subject = subjectTitle,
                             topic = "Índex didàctic del trimestre $term",
-                            language = "Català",
+                            language = AutoGenerationConfig.generationLanguage(context),
                             kind = "Programació de sessions"
                         )
                         val text = ChatGPTInference.generate(
