@@ -36,10 +36,14 @@ internal fun CoursePlanScreen(
     onGenerateSpeech: (String, String, String, String) -> Unit,
     onGenerateAvatar: suspend (String, String) -> Unit,
     onCurriculum: () -> Unit,
-    onAiProgramme: () -> Unit
+    onAiProgramme: () -> Unit,
+    onGenerateBatch: () -> Unit
 ) {
     val context = LocalContext.current
     val automaticMode=AutoGenerationConfig.homeMode(context)=="automatic"
+    val selectionRevision=GenerationSelectionStore.revision
+    val canChangeSelection=course.role=="teacher" &&
+        !AutomaticRunControl.running && !AutomaticRunControl.planning
     val scope = rememberCoroutineScope()
     var generatingAvatarKey by remember { mutableStateOf("") }
     var avatarError by remember { mutableStateOf("") }
@@ -169,6 +173,53 @@ internal fun CoursePlanScreen(
         )
         return
     }
+    if(course.role=="teacher") {
+        val key=courseKey(course)
+        val selectedCount=remember(plan,selectionRevision) {
+            GenerationSelectionStore.selectedCount(context,key,plan)
+        }
+        Text(AppLanguageSupport.status(context,
+            "Selecció de continguts: ","Content selection: ","Selección de contenidos: ")+
+            selectedCount+" / "+plan.topics.sumOf { it.sessions }+
+            AppLanguageSupport.status(context,
+                " sessions marcades"," selected sessions"," sesiones seleccionadas"),
+            style=MaterialTheme.typography.titleSmall)
+        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(
+                enabled=canChangeSelection,
+                onClick={GenerationSelectionStore.setAll(context,key,plan,true)}
+            ) { Text(AppLanguageSupport.status(context,
+                "Marca-ho tot","Select all","Seleccionar todo")) }
+            OutlinedButton(
+                enabled=canChangeSelection,
+                onClick={GenerationSelectionStore.setAll(context,key,plan,false)}
+            ) { Text(AppLanguageSupport.status(context,
+                "Desmarca-ho tot","Clear all","Deseleccionar todo")) }
+        }
+        if(!automaticMode) {
+            Button(
+                enabled=canChangeSelection && selectedCount>0,
+                onClick=onGenerateBatch,
+                modifier=Modifier.fillMaxWidth()
+            ) {
+                Text(AppLanguageSupport.status(context,
+                    "Genera els materials de les sessions marcades",
+                    "Generate selected sessions' materials",
+                    "Generar los materiales de las sesiones seleccionadas"))
+            }
+            Text(AppLanguageSupport.status(context,
+                "Pots marcar una sola sessió, una unitat completa o tot el curs. Es generaran només els materials pendents de la selecció, amb les dependències necessàries.",
+                "Select one session, an entire unit or all sessions. Only pending selected materials and their dependencies will be generated.",
+                "Selecciona una sesión, una unidad o todas. Solo se generarán materiales pendientes y sus dependencias."),
+                style=MaterialTheme.typography.bodySmall)
+        } else {
+            Text(AppLanguageSupport.status(context,
+                "La cua automàtica respecta aquestes caselles. Per modificar-les durant una generació, atura-la i torna a iniciar-la.",
+                "The automatic queue respects these checkboxes. Stop a running queue before changing selection.",
+                "La cola automática respeta estas casillas. Detén la generación para cambiar la selección."),
+                style=MaterialTheme.typography.bodySmall)
+        }
+    }
     val total = plan.topics.sumOf { it.sessions }
     val done = plan.topics.sumOf { it.completedSessions.size }
     Text("Progrés: $done de $total sessions", style = MaterialTheme.typography.titleMedium)
@@ -199,8 +250,36 @@ internal fun CoursePlanScreen(
                     modifier = Modifier.padding(12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text("UD${plan.topics.indexOfFirst { it.id==unit.id }+1} · ${unit.title}",
-                        style = MaterialTheme.typography.titleSmall)
+                    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+                        if(course.role=="teacher") {
+                            val count=remember(selectionRevision,unit.id,unit.sessions) {
+                                GenerationSelectionStore.selectedCount(
+                                    context,courseKey(course),unit)
+                            }
+                            Checkbox(
+                                enabled=canChangeSelection,
+                                checked=count==unit.sessions,
+                                onCheckedChange={ checked ->
+                                    GenerationSelectionStore.setUnit(
+                                        context,courseKey(course),unit,checked)
+                                }
+                            )
+                        }
+                        Column {
+                            Text("UD${plan.topics.indexOfFirst { it.id==unit.id }+1} · ${unit.title}",
+                                style=MaterialTheme.typography.titleSmall)
+                            if(course.role=="teacher") {
+                                val count=GenerationSelectionStore.selectedCount(
+                                    context,courseKey(course),unit)
+                                Text("$count / ${unit.sessions} "+
+                                    AppLanguageSupport.status(context,
+                                        "sessions seleccionades",
+                                        "selected sessions",
+                                        "sesiones seleccionadas"),
+                                    style=MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
                     TextButton(onClick={
                         val globalIndex=plan.topics.indexOfFirst { it.id==unit.id }
                         val relative=AutomaticExportFolder.relativePath(
@@ -240,8 +319,22 @@ internal fun CoursePlanScreen(
                                 mutableStateOf(lesson)
                             }
                             Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text("Sessió ${trimesterSessionOffset + number} · $lesson",
-                                    style = MaterialTheme.typography.bodyMedium)
+                                Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+                                    if(course.role=="teacher") {
+                                        Checkbox(
+                                            enabled=canChangeSelection,
+                                            checked=GenerationSelectionStore.isSelected(
+                                                context,courseKey(course),unit.id,number),
+                                            onCheckedChange={ selected ->
+                                                GenerationSelectionStore.setSession(
+                                                    context,courseKey(course),unit.id,number,
+                                                    selected)
+                                            }
+                                        )
+                                    }
+                                    Text("Sessió ${trimesterSessionOffset + number} · $lesson",
+                                        style=MaterialTheme.typography.bodyMedium)
+                                }
                                 val sessionNumber=trimesterSessionOffset + number
                                 val sessionId="$term|${unit.id}|$number"
                                 val sessionTopic="Sessió $sessionNumber - $lesson"
