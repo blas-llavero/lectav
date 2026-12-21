@@ -36,7 +36,7 @@ internal object EmbeddedSpeech {
     private fun voiceDir(ctx:Context,id:String)=File(ctx.filesDir,"embedded-tts/voice-"+id)
     private fun espeak(ctx:Context)=File(ctx.filesDir,"espeak-ng-data")
     fun languageVoices(ctx:Context):List<Voice> {
-        val language=AppLanguageSupport.languageCode(ctx)
+        val language=AppLanguageSupport.contentLanguageCode(ctx)
         return catalog.filter { it.id.substringBefore('-')==language }
     }
     fun installedForLanguage(ctx:Context):List<Voice> {
@@ -178,7 +178,7 @@ internal object EmbeddedSpeech {
     suspend fun synthesize(ctx:Context,script:String,id:String):String=
         withContext(Dispatchers.IO){
             require(languageVoices(ctx).any { it.id==id }) {
-                "Voice does not match the selected application language."
+                "Voice does not match the selected course content language."
             }
             require(espeak(ctx).resolve("phontab").isFile){"Descarrega una veu a LECTAV."}
             val files=model(voiceDir(ctx,id))?:error("Veu no instal·lada.")
@@ -194,7 +194,7 @@ internal object EmbeddedSpeech {
                 RandomAccessFile(output,"rw").use{wav->
                     wav.setLength(0);wav.write(ByteArray(44))
                     var count=0L
-                    for(part in chunks(script,AppLanguageSupport.languageCode(ctx))){
+                    for(part in chunks(script,AppLanguageSupport.contentLanguageCode(ctx))){
                         coroutineContext.ensureActive()
                         val pcm=engine.generateAudioPCM(part,1.0f,1.0f)
                             ?:error("No s'ha generat un fragment de veu.")
@@ -223,7 +223,7 @@ internal object EmbeddedSpeech {
         withContext(Dispatchers.IO) {
             require(script.length in 10..8000 && voiceA!=voiceB)
             require(languageVoices(ctx).map { it.id }.containsAll(listOf(voiceA,voiceB))) {
-                "Podcast voices must match the selected application language."
+                "Podcast voices must match the selected course content language."
             }
             require(installed(ctx).map { it.id }.containsAll(listOf(voiceA,voiceB))) {
                 "Descarrega dues veus diferents a LECTAV."
@@ -262,7 +262,7 @@ internal object EmbeddedSpeech {
                             currentVoice=id
                         }
                         val current=checkNotNull(engine)
-                        for(part in chunks(line.substring(2).trim(),AppLanguageSupport.languageCode(ctx),1)) {
+                        for(part in chunks(line.substring(2).trim(),AppLanguageSupport.contentLanguageCode(ctx),1)) {
                             coroutineContext.ensureActive()
                             val pcm=current.generateAudioPCM(part,1.0f,1.0f)
                                 ?:error("No s'ha generat un fragment de veu.")
