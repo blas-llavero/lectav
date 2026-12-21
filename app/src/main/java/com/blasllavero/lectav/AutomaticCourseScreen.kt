@@ -462,6 +462,84 @@ internal fun AutomaticCourseScreen(
             }
         }
     }
+    // The automatic screen exposes the same persistent unit/session
+    // checkboxes as the curriculum editor. No selection is lost on navigation.
+    Text(AppLanguageSupport.status(context,
+        "Unitats i sessions que es generaran",
+        "Units and sessions to generate",
+        "Unidades y sesiones que se generarán"),
+        style=MaterialTheme.typography.titleMedium)
+    courses.filter { it.role=="teacher" &&
+        (!manualMode || courseKey(it)==manualCourse) }.forEach { teacher ->
+        key(courseKey(teacher)) {
+            val plan=plans.firstOrNull { it.courseKey==courseKey(teacher) }
+            if(plan!=null && plan.topics.isNotEmpty()) {
+                var expandedSelection by remember { mutableStateOf(
+                    GenerationSelectionStore.reviewPending(
+                        context,courseKey(teacher),1) ||
+                    GenerationSelectionStore.reviewPending(
+                        context,courseKey(teacher),2) ||
+                    GenerationSelectionStore.reviewPending(
+                        context,courseKey(teacher),3)) }
+                val checked=GenerationSelectionStore.selectedCount(
+                    context,courseKey(teacher),plan)
+                OutlinedButton(
+                    onClick={expandedSelection=!expandedSelection},
+                    modifier=Modifier.fillMaxWidth()
+                ) {
+                    Text(teacher.course+" · "+teacher.subject+" — "+
+                        checked+" / "+plan.topics.sumOf { it.sessions }+
+                        AppLanguageSupport.status(context,
+                            " sessions (selecciona)",
+                            " sessions (select)",
+                            " sesiones (seleccionar)"))
+                }
+                if(expandedSelection) {
+                    val enabled=!AutomaticRunControl.running &&
+                        !AutomaticRunControl.planning
+                    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(enabled=enabled,onClick={
+                            GenerationSelectionStore.setAll(
+                                context,courseKey(teacher),plan,true)
+                        }) { Text(AppLanguageSupport.status(context,
+                            "Marca totes","Select all","Seleccionar todas")) }
+                        OutlinedButton(enabled=enabled,onClick={
+                            GenerationSelectionStore.setAll(
+                                context,courseKey(teacher),plan,false)
+                        }) { Text(AppLanguageSupport.status(context,
+                            "Desmarca totes","Clear all","Deseleccionar todas")) }
+                    }
+                    plan.topics.forEach { unit ->
+                        val count=GenerationSelectionStore.selectedCount(
+                            context,courseKey(teacher),unit)
+                        Row(verticalAlignment=Alignment.CenterVertically) {
+                            Checkbox(checked=count==unit.sessions,enabled=enabled,
+                                onCheckedChange={ value ->
+                                    GenerationSelectionStore.setUnit(
+                                        context,courseKey(teacher),unit,value)
+                                })
+                            Text(unit.title+" ($count/${unit.sessions})",
+                                style=MaterialTheme.typography.bodyMedium)
+                        }
+                        (1..unit.sessions).forEach { n ->
+                            Row(verticalAlignment=Alignment.CenterVertically) {
+                                Checkbox(
+                                    checked=GenerationSelectionStore.isSelected(
+                                        context,courseKey(teacher),unit.id,n),
+                                    enabled=enabled,
+                                    onCheckedChange={ value ->
+                                        GenerationSelectionStore.setSession(
+                                            context,courseKey(teacher),unit.id,n,value)
+                                    })
+                                Text(unit.sessionTitle(n),
+                                    style=MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
     val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
         selectedKinds,trimesterRevision,stage,selectionRevision,manualCourse) {
         buildList {
