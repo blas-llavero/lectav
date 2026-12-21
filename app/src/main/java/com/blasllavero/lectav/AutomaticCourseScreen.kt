@@ -1327,6 +1327,15 @@ internal fun AutomaticCourseScreen(
 
         }
     }
+    // In manual mode, the teacher's "generate selected" click is the
+    // SINGLE authorization for this batch. Never start automatically.
+    LaunchedEffect(manualRunRequest,canGenerate,onlineGenerationReady,
+        batchEpoch,autoStarted,AutomaticRunControl.running) {
+        if(manualMode && manualCourse.isNotBlank() && manualRunRequest>0 &&
+            canGenerate && !AutomaticRunControl.running &&
+            !AutomaticRunControl.planning && !autoStarted &&
+            !AutomaticRunControl.stoppedByUser) startQueue()
+    }
     // Automatic mode needs no second Start prompt once settings and consent
     // have been configured. Pause and cancel never implicitly restart.
     LaunchedEffect(canGenerate,models,batchEpoch,autoStarted,
@@ -1340,6 +1349,31 @@ internal fun AutomaticCourseScreen(
             !AutomaticRunControl.paused &&
             !AutomaticRunControl.stoppedByUser &&
             AutoGenerationConfig.homeMode(context)=="automatic") startQueue()
+    }
+    if(heldForReview && stage!=null) {
+        Text(AppLanguageSupport.status(context,
+            "Índex generat. Selecciona les unitats i sessions de sota abans de continuar.",
+            "Index generated. Select the units and sessions below before continuing.",
+            "Índice generado. Selecciona las unidades y sesiones antes de continuar."),
+            style=MaterialTheme.typography.titleMedium)
+        val (heldCourse,heldTerm)=stage
+        val pendingPlan=plans.firstOrNull {
+            it.courseKey==courseKey(heldCourse)
+        }
+        val count=pendingPlan?.topics.orEmpty()
+            .filter { it.trimester==heldTerm }
+            .sumOf { GenerationSelectionStore.selectedCount(
+                context,courseKey(heldCourse),it) }
+        Button(
+            enabled=count>0 && !AutomaticRunControl.running &&
+                !AutomaticRunControl.planning,
+            onClick={GenerationSelectionStore.setReviewPending(
+                context,courseKey(heldCourse),heldTerm,false)},
+            modifier=Modifier.fillMaxWidth()
+        ) {Text(AppLanguageSupport.status(context,
+            "Confirma la selecció i continua",
+            "Confirm selection and continue",
+            "Confirma la selección y continúa"))}
     }
     if(invalid) Text(
         AppLanguageSupport.status(context,
