@@ -42,6 +42,7 @@ function makeDocument(parts, totalHeight) {
     documentElement: { clientWidth: 511, scrollHeight: totalHeight },
     body: { scrollHeight: totalHeight },
     getElementById: name => ({ title, warning, content })[name],
+    querySelectorAll: () => [],
     createTreeWalker: () => ({ nextNode: () => null })
   };
 }
@@ -102,4 +103,23 @@ function doesNotSplit(pages, begin, end) {
     "Long activity's title and first answer must move together");
 }
 
-console.log("LECTAV activity pagination: title, instructions and answers kept together.");
+// Regression: many consecutive "keep with next" paragraphs create a huge
+// group with no STRICT cut in the current page. Previously the entire term
+// failed even though safe paragraph boundaries were visible within the page.
+{
+  const parts=[block("H2","Tema 1",90,115)];
+  for(let i=0;i<8;i++) {
+    const top=125+i*90;
+    parts.push(block("P","Context breu:",top,top+75));
+  }
+  parts.push(block("P","Desenvolupament explicatiu normal",870,1290));
+  const result=paginate(parts,1290);
+  assert.ok(result.pages.length>=2);
+  assert.ok(result.pages.every(([from,to])=>to-from<=744+0.1));
+  assert.equal(result.pages[0][1],90,
+    "The first strict cut must be preserved before the fallback is needed.");
+  assert.ok(result.pages.some(([from,to])=>from===90 && to>90 && to<870),
+    "Recover a safe paragraph boundary when the strict set is empty.");
+}
+
+console.log("LECTAV PDF pagination: activity headings protected and long linked paragraphs handled.");
