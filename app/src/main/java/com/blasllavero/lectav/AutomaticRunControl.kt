@@ -27,6 +27,9 @@ internal object AutomaticRunControl {
     var paused by mutableStateOf(false)
     var stoppedByUser by mutableStateOf(false)
     var runRequest by mutableStateOf(0)
+    var manualRunRequest by mutableStateOf(0)
+    var manualCourseKey by mutableStateOf("")
+        private set
     var keepAlive by mutableStateOf(false)
     // Unlike the in-memory Job, the user's intent to continue survives a
     // process restart. A paused or manually stopped queue never auto-starts.
@@ -116,6 +119,22 @@ internal object AutomaticRunControl {
             runRequest++
     }
 
+    /** Manual mode runs only the teacher's explicitly checked course units/sessions.
+     * It never auto-restarts after app process death; saved files remain resumable.
+     */
+    fun requestManualBatch(courseKey:String) {
+        require(courseKey.isNotBlank())
+        if(running || planning) return
+        manualCourseKey=courseKey
+        stoppedByUser=false
+        paused=false
+        resumeOnOpen=false
+        keepAlive=true
+        saveExecutionState("stopped")
+        runRequest++
+        manualRunRequest++
+    }
+
     fun pause() {
         if(running || planning) {
             paused=true
@@ -125,6 +144,7 @@ internal object AutomaticRunControl {
         }
     }
     fun stop() {
+        manualCourseKey=""
         stoppedByUser=true
         resumeOnOpen=false
         keepAlive=false
