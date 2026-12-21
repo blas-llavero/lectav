@@ -1450,8 +1450,13 @@ internal fun AutomaticCourseScreen(
             .filter { it.trimester==heldTerm }
             .sumOf { GenerationSelectionStore.selectedCount(
                 context,courseKey(heldCourse),it) }
+        Text(count.toString()+AppLanguageSupport.status(context,
+            " sessions marcades. Amb zero se saltarà aquest trimestre.",
+            " sessions selected. Zero skips the term.",
+            " sesiones seleccionadas. Cero omite el trimestre."),
+            style=MaterialTheme.typography.bodySmall)
         Button(
-            enabled=count>0 && !AutomaticRunControl.running &&
+            enabled=!AutomaticRunControl.running &&
                 !AutomaticRunControl.planning,
             onClick={GenerationSelectionStore.setReviewPending(
                 context,courseKey(heldCourse),heldTerm,false)},
