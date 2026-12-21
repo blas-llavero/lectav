@@ -35,11 +35,15 @@ internal object AppLanguageSupport {
 
     /** A separate course-material language, independent from the display locale.
      * "interface" preserves the behavior of older LECTAV installations. */
+    fun resolveContentLanguageCode(preference:String?,interfaceCode:String):String =
+        preference?.takeIf { it in supported } ?:
+            interfaceCode.takeIf { it in supported } ?: "en"
+
     fun contentLanguageCode(context: Context): String {
         val chosen=context.applicationContext.getSharedPreferences(
             "lectav_generator",Context.MODE_PRIVATE
-        ).getString("contentLanguageCode","interface").orEmpty()
-        return if(chosen in supported) chosen else languageCode(context)
+        ).getString("contentLanguageCode","interface")
+        return resolveContentLanguageCode(chosen,languageCode(context))
     }
 
     fun selectedContentLanguage(context:Context):String =
