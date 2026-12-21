@@ -131,6 +131,8 @@ internal object TypesetPdfExporter {
                             val template = context.assets.open(TEMPLATE)
                                 .bufferedReader(Charsets.UTF_8).use { it.readText() }
                             val html = template
+                                .replace("__LECTAV_LANG__",
+                                    AppLanguageSupport.contentLanguageCode(context))
                                 .replace("__LECTAV_TITLE_B64__", encode(documentTitle.take(100)))
                                 .replace("__LECTAV_CONTENT_B64__", encode(body))
                             browser.loadDataWithBaseURL(
