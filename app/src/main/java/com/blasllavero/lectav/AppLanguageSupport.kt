@@ -1,5 +1,5 @@
 /*
- * LECTAV — one shared language decision for app and new materials.
+ * LECTAV — independent UI language and course content language.
  * Copyright (C) 2026 Blas Llavero
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
@@ -33,8 +33,32 @@ internal object AppLanguageSupport {
         return if (code in supported) code else "en"
     }
 
+    /** A separate course-material language, independent from the display locale.
+     * "interface" preserves the behavior of older LECTAV installations. */
+    fun contentLanguageCode(context: Context): String {
+        val chosen=context.applicationContext.getSharedPreferences(
+            "lectav_generator",Context.MODE_PRIVATE
+        ).getString("contentLanguageCode","interface").orEmpty()
+        return if(chosen in supported) chosen else languageCode(context)
+    }
+
+    fun selectedContentLanguage(context:Context):String =
+        context.applicationContext.getSharedPreferences(
+            "lectav_generator",Context.MODE_PRIVATE
+        ).getString("contentLanguageCode","interface").orEmpty()
+            .takeIf { it in supported } ?: "interface"
+
+    fun setContentLanguage(context:Context,code:String) {
+        require(code=="interface" || code in supported)
+        check(context.applicationContext.getSharedPreferences(
+            "lectav_generator",Context.MODE_PRIVATE
+        ).edit().putString("contentLanguageCode",code).commit()) {
+            "No s'ha pogut desar l'idioma del contingut."
+        }
+    }
+
     fun contentLanguage(context: Context): String =
-        supported.getValue(languageCode(context))
+        supported.getValue(contentLanguageCode(context))
 
     /** Fast-path for runtime status messages that include dynamic task names. */
     fun status(context: Context, catalan: String, english: String,
