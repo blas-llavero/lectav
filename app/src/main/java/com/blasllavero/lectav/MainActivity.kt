@@ -1707,8 +1707,11 @@ private fun SettingsScreen(
         "Idioma del contenido de los cursos"),
         style=MaterialTheme.typography.labelLarge)
     Box(modifier=Modifier.fillMaxWidth()) {
-        OutlinedButton(modifier=Modifier.fillMaxWidth(),
-            onClick={contentLanguageExpanded=true}) {
+        OutlinedButton(
+            modifier=Modifier.fillMaxWidth(),
+            enabled=!AutomaticRunControl.running && !AutomaticRunControl.planning,
+            onClick={contentLanguageExpanded=true}
+        ) {
             Text(if(contentLanguage=="interface")
                 AppLanguageSupport.status(context,
                     "Igual que l'idioma de l'aplicació",
