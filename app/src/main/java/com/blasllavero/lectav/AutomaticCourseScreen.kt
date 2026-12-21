@@ -337,17 +337,18 @@ internal fun AutomaticCourseScreen(
                     continue
                 }
                 val unfinished=enabledUnits.any { unit ->
-                    (1..unit.sessions).any { n ->
-                        GenerationSelectionStore.isSelected(
-                            context,courseKey(c),unit.id,n) &&
-                        availableKinds.any { kind ->
+                    GenerationSelectionPolicy.pendingTypes(
+                        unit,availableKinds,
+                        selected={ n -> GenerationSelectionStore.isSelected(
+                            context,courseKey(c),unit.id,n) },
+                        exists={ n,kind ->
                             val sessionId="$term|${unit.id}|$n"
-                            files.none { file ->
+                            files.any { file ->
                                 file.courseKey==courseKey(c) &&
                                     file.sessionKey==sessionId && file.type==kind
                             }
                         }
-                    }
+                    ).isNotEmpty()
                 }
                 if(unfinished) {
                     next=c to term
@@ -557,9 +558,10 @@ internal fun AutomaticCourseScreen(
                         context,courseKey(c),unit.trimester)) return@forEachIndexed
                     val termUnits=plan.topics.filter { it.trimester==unit.trimester }
                     val offset=termUnits.takeWhile { it.id!=unit.id }.sumOf { it.sessions }
-                    for(n in 1..unit.sessions) {
-                        if(!GenerationSelectionStore.isSelected(
-                            context,courseKey(c),unit.id,n))continue
+                    for(n in GenerationSelectionPolicy.chosenSessions(unit) {
+                        GenerationSelectionStore.isSelected(
+                            context,courseKey(c),unit.id,it)
+                    }) {
                         val topic=unit.sessionTitle(n)
                         if(topic.length<3 || "Contingut pendent de concretar" in topic) continue
                         val sessionId=unit.trimester.toString()+"|"+unit.id+"|"+n
