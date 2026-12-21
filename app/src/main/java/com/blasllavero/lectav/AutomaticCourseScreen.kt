@@ -907,7 +907,7 @@ internal fun AutomaticCourseScreen(
                                 val theory=LocalPdfSource.readForMaterial(context,source)
                                     ?: error("No es pot llegir la teoria del podcast.")
                                 val dialogue=SessionSpeech.dialogueDraft(theory.take(6000),
-                                    AppLanguageSupport.languageCode(context))
+                                    AppLanguageSupport.contentLanguageCode(context))
                                 val voices=EmbeddedSpeech.installedForLanguage(context)
                                 if(voices.size<2) error("El podcast necessita dues veus en l'idioma configurat.")
                                 AutomaticRunControl.report(AppLanguageSupport.status(context,
