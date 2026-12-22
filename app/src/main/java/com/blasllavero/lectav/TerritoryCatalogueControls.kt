@@ -33,6 +33,10 @@ internal fun TerritoryCatalogueControls(
     var message by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf(false) }
     var presets by remember { mutableStateOf(false) }
+    var familyFocus by remember(settings.regionCode,pathway) {
+        mutableStateOf("")
+    }
+    var familyMenu by remember { mutableStateOf(false) }
     val version=RegionalCurriculumCatalogue.revision
     val existing=remember(settings.countryCode,settings.regionCode,version) {
         RegionalCurriculumCatalogue.load(context,settings.countryCode,settings.regionCode)
@@ -107,6 +111,35 @@ internal fun TerritoryCatalogueControls(
         "Saved regional catalogue suggestions: ",
         "Propuestas del catálogo territorial guardadas: ")+available,
         style=MaterialTheme.typography.bodySmall)
+    if(pathway in setOf("cfgm","cfgs","cert")) {
+        OutlinedTextField(
+            value=familyFocus,onValueChange={familyFocus=it.take(120)},
+            label={Text(AppLanguageSupport.status(context,
+                "Família professional per completar el catàleg (opcional)",
+                "Professional family to expand (optional)",
+                "Familia profesional para ampliar el catálogo (opcional)"))},
+            modifier=Modifier.fillMaxWidth(),singleLine=true)
+        if(settings.countryCode=="ES" && settings.regionCode=="ES-CT") {
+            Box(modifier=Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick={familyMenu=true},
+                    modifier=Modifier.fillMaxWidth()) {
+                    Text("Tria una de les 24 famílies professionals de Catalunya")
+                }
+                DropdownMenu(expanded=familyMenu,
+                    onDismissRequest={familyMenu=false}) {
+                    FpCatalunyaCatalogue.families.forEach { name ->
+                        DropdownMenuItem(text={Text(name)},onClick={
+                            familyFocus=name;familyMenu=false
+                        })
+                    }
+                }
+            }
+        }
+        TextButton(onClick={
+            context.startActivity(Intent(Intent.ACTION_VIEW,
+                Uri.parse(FpCatalunyaCatalogue.FP_SOURCE)))
+        }) {Text("Catàleg oficial complet d'FP a la XTEC")}
+    }
     if(pathway.isNotBlank()) {
         Button(
             enabled=!busy && authorised && RegionalCurriculumCatalogue.validTerritory(
@@ -153,7 +186,8 @@ internal fun TerritoryCatalogueControls(
             scope.launch {
                 try {
                     val result=RegionCurriculumSync.refresh(
-                        context.applicationContext,c,r,pathway,usageGuard)
+                        context.applicationContext,c,r,pathway,usageGuard,
+                        familyFocus)
                     message=AppLanguageSupport.status(context,
                         "Propostes carregades: ","Suggestions loaded: ",
                         "Propuestas cargadas: ")+result.programmes.size
