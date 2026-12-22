@@ -63,7 +63,7 @@ internal object RegionalCurriculumCatalogue {
             root.optString("region").equals(region,true)
         ) { "El catàleg generat correspon a un territori diferent." }
         val list=root.optJSONArray("programmes") ?:error("No hi ha cursos.")
-        require(list.length() in 1..35)
+        require(list.length() in 1..(if(fromModel)35 else 250))
         val programmes=(0 until list.length()).map { i ->
             val item=list.getJSONObject(i)
             val pathway=item.optString("pathway")
