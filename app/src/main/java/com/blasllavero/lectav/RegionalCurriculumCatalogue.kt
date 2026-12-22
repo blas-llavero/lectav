@@ -1,0 +1,156 @@
+/*
+ * LECTAV — regional FP and education curriculum suggestions.
+ * Copyright (C) 2026 Blas Llavero
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+package com.blasllavero.lectav
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import org.json.JSONArray
+import org.json.JSONObject
+import java.security.MessageDigest
+
+internal data class RegionalSubject(
+    val id:String,val name:String,val raSummary:String,
+    val criteriaSummary:String,val reference:String
+)
+internal data class RegionalProgramme(
+    val id:String,val name:String,val pathway:String,
+    val family:String,val subjects:List<RegionalSubject>,
+    val sourceUrl:String,val aiProposal:Boolean
+)
+internal data class RegionalCatalogue(
+    val country:String,val region:String,val fetchedAt:Long,
+    val programmes:List<RegionalProgramme>,val status:String
+)
+
+internal object RegionalCurriculumCatalogue {
+    var revision by mutableIntStateOf(0)
+        private set
+    private fun prefs(context:Context)=context.applicationContext
+        .getSharedPreferences("lectav_regional_catalogues",Context.MODE_PRIVATE)
+    private fun key(country:String,region:String):String {
+        val raw=(country.uppercase()+"|"+region.uppercase())
+        return "reg_"+MessageDigest.getInstance("SHA-256")
+            .digest(raw.toByteArray()).take(12).joinToString("") {
+                "%02x".format(it)
+            }
+    }
+    fun validTerritory(country:String,region:String):Boolean =
+        country.matches(Regex("""[A-Z]{2}""")) &&
+        region.matches(Regex("""[A-Za-z0-9._-]{2,36}"""))
+    fun load(context:Context,country:String,region:String):RegionalCatalogue? =
+        runCatching {
+            val obj=JSONObject(prefs(context).getString(key(country,region),"") ?: "")
+            parse(obj,country,region,false)
+        }.getOrNull()
+
+    fun parseResponse(json:String,country:String,region:String):RegionalCatalogue {
+        require(validTerritory(country,region))
+        val fenced=Char(96).toString().repeat(3)
+        val clean=json.trim().removePrefix(fenced+"json")
+            .removePrefix(fenced).removeSuffix(fenced).trim()
+        require(clean.length in 60..85_000) { "Resposta del catàleg massa curta o llarga." }
+        return parse(JSONObject(clean),country,region,true)
+    }
+    private fun parse(root:JSONObject,country:String,region:String,
+        fromModel:Boolean):RegionalCatalogue {
+        if(fromModel) require(
+            root.optString("country").uppercase()==country.uppercase() &&
+            root.optString("region").equals(region,true)
+        ) { "El catàleg generat correspon a un territori diferent." }
+        val list=root.optJSONArray("programmes") ?:error("No hi ha cursos.")
+        require(list.length() in 1..35)
+        val programmes=(0 until list.length()).map { i ->
+            val item=list.getJSONObject(i)
+            val pathway=item.optString("pathway")
+            require(pathway in setOf("eso","batx","cfgm","cfgs","cert"))
+            val id=item.optString("id").trim().lowercase()
+            val name=item.optString("name").trim()
+            val family=item.optString("family").trim()
+            val source=item.optString("sourceUrl").trim()
+            require(id.matches(Regex("""[a-z0-9][a-z0-9_-]{1,39}""")) &&
+                name.length in 4..140 && family.length<=120)
+            require(source.isEmpty() || (source.startsWith("https://") &&
+                source.length<=700 && !source.contains('@'))) {
+                "Les fonts han de ser enllaços HTTPS sense credencials."
+            }
+            val modules=item.optJSONArray("subjects") ?: JSONArray()
+            require(modules.length() in 1..40)
+            val subjects=(0 until modules.length()).map { j ->
+                val mod=modules.getJSONObject(j)
+                val code=mod.optString("id").trim().lowercase()
+                val title=mod.optString("name").trim()
+                val reference=mod.optString("sourceUrl").trim()
+                require(code.matches(Regex("""[a-z0-9][a-z0-9_-]{1,49}""")) &&
+                    title.length in 3..150)
+                require(reference.isEmpty() || reference.startsWith("https://"))
+                RegionalSubject(code,title,
+                    mod.optString("raSummary").take(1500),
+                    mod.optString("criteriaSummary").take(1500),
+                    reference.take(700))
+            }
+            require(subjects.map { it.id }.distinct().size==subjects.size)
+            RegionalProgramme(id,name,pathway,family,subjects,source,fromModel)
+        }
+        require(programmes.map { it.pathway+"|"+it.id }.distinct().size ==
+            programmes.size)
+        return RegionalCatalogue(country,region,
+            if(fromModel)System.currentTimeMillis() else root.optLong("fetchedAt"),
+            programmes,"provisional")
+    }
+    fun save(context:Context,value:RegionalCatalogue) {
+        require(validTerritory(value.country,value.region))
+        val old=load(context,value.country,value.region)
+        val merged=(old?.programmes.orEmpty()+value.programmes)
+            .associateBy { it.pathway+"|"+it.id }.values.toList().take(250)
+        val obj=JSONObject()
+            .put("country",value.country)
+            .put("region",value.region)
+            .put("fetchedAt",System.currentTimeMillis())
+            .put("programmes",JSONArray().apply {
+                merged.forEach { p ->
+                    put(JSONObject().apply {
+                        put("pathway",p.pathway);put("id",p.id)
+                        put("name",p.name);put("family",p.family)
+                        put("sourceUrl",p.sourceUrl)
+                        put("subjects",JSONArray().apply {
+                            p.subjects.forEach { m ->
+                                put(JSONObject().put("id",m.id)
+                                    .put("name",m.name)
+                                    .put("raSummary",m.raSummary)
+                                    .put("criteriaSummary",m.criteriaSummary)
+                                    .put("sourceUrl",m.reference))
+                            }
+                        })
+                    })
+                }
+            })
+        check(prefs(context).edit().putString(key(value.country,value.region),
+            obj.toString()).commit())
+        revision++
+    }
+    fun programmes(context:Context,country:String,region:String,
+        pathway:String):List<RegionalProgramme> {
+        val regional=load(context,country,region)?.programmes.orEmpty()
+            .filter { it.pathway==pathway }
+        val local=if(country=="ES" && region=="ES-CT" &&
+            pathway in setOf("cfgm","cfgs")) {
+            FpCatalunyaCatalogue.cycles(pathway).map {
+                RegionalProgramme(it.id,it.title,it.grade,it.family,
+                    it.moduleHints.mapIndexed { i,name ->
+                        RegionalSubject("example_"+(i+1),name,"","",it.officialUrl)
+                    },it.officialUrl,false)
+            }
+        } else emptyList()
+        return (local+regional).associateBy { it.id }.values.toList()
+    }
+    fun getSubject(context:Context,country:String,region:String,
+        pathway:String,course:String,subject:String):RegionalSubject? =
+        programmes(context,country,region,pathway).firstOrNull {
+            it.id==course
+        }?.subjects?.firstOrNull { it.id==subject }
+}
