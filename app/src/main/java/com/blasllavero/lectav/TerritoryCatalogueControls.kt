@@ -88,7 +88,9 @@ internal fun TerritoryCatalogueControls(
                 message=e.localizedMessage.orEmpty()
             }
         }
-    },enabled=!busy && RegionalCurriculumCatalogue.validTerritory(country,region) &&
+    },enabled=!busy && !AutomaticRunControl.running &&
+        !AutomaticRunControl.planning &&
+        RegionalCurriculumCatalogue.validTerritory(country,region) &&
         (country!=settings.countryCode || region!=settings.regionCode),
         modifier=Modifier.fillMaxWidth()) {
         Text(AppLanguageSupport.status(context,
@@ -142,7 +144,9 @@ internal fun TerritoryCatalogueControls(
     }
     if(pathway.isNotBlank()) {
         Button(
-            enabled=!busy && authorised && RegionalCurriculumCatalogue.validTerritory(
+            enabled=!busy && !AutomaticRunControl.running &&
+                !AutomaticRunControl.planning && authorised &&
+                RegionalCurriculumCatalogue.validTerritory(
                 settings.countryCode,settings.regionCode),
             onClick={confirm=true},modifier=Modifier.fillMaxWidth()
         ) {Text(AppLanguageSupport.status(context,
