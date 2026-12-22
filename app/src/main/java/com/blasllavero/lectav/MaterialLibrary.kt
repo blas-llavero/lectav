@@ -22,7 +22,7 @@ internal data class LocalMaterial(
 )
 
 internal fun courseKey(course: SavedCourse) =
-    "ES-CT|"+course.pathway+"|"+course.course+"|"+course.subject
+    course.regionCode+"|"+course.pathway+"|"+course.course+"|"+course.subject
 
 internal class MaterialLibrary(context: Context) {
     private val appContext = context.applicationContext
