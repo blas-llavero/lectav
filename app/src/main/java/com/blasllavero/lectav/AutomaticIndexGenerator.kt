@@ -9,6 +9,10 @@ import android.content.Context
 import org.json.JSONObject
 
 internal object AutomaticIndexGenerator {
+    fun validSessionCount(pathway:String,count:Int):Boolean =
+        if(pathway in setOf("cfgm","cfgs","cert")) count in 6..24
+        else count==30
+
     suspend fun generate(
         context: Context,
         course: SavedCourse,
@@ -38,6 +42,12 @@ internal object AutomaticIndexGenerator {
             officialSource?.sourceUrl+"\n"+curricularFacts
         val regionLabel=course.countryCode+"/"+course.regionCode
         val language = AutoGenerationConfig.generationLanguage(context)
+        val sessionRule=if(course.pathway in setOf("cfgm","cfgs","cert")) {
+            "Create 6 to 24 different draft sessions over 3 to 6 learning "+
+                "units. FP module hours, teaching calendars and RA distribution "+
+                "must follow the verified official curriculum; NEVER assume "+
+                "exactly 30 sessions or invent mandatory hours."
+        } else "Create exactly 30 different lesson titles over 3 to 6 units."
         val prompt = """
             Create an original educational course index in $language.
             Educational level: ${course.course}. Subject: $subject.
@@ -51,15 +61,16 @@ internal object AutomaticIndexGenerator {
             <source>
             $provisional
             </source>
-            Return exactly 30 different lesson titles distributed among 3 to 6
-            learning units in a pedagogically logical order.
+            $sessionRule
+            Organise the units in a pedagogically logical order.
             This is a DRAFT learning plan, not an official approved curriculum.
             Do not claim legal or curricular verification without a source.
             Return ONLY strict JSON without Markdown in this structure:
             {"units":[{"title":"Unit title",
             "sessions":["First session","Second session"]}]}
             Each title must have 3 to 150 characters. The units list must
-            contain 3 to 6 items. The total session count must be exactly 30.
+            contain 3 to 6 items. Validate the session count against
+            the rule above; it is a proposal, not prescribed official hours.
         """.trimIndent()
         val response = ChatGPTInference.generate(
             model,
@@ -93,8 +104,8 @@ internal object AutomaticIndexGenerator {
                 sessionTitles=names
             )
         }
-        require(topics.sumOf { it.sessions }==30) {
-            "La programació generada no conté exactament 30 sessions."
+        require(validSessionCount(course.pathway,topics.sumOf { it.sessions })) {
+            "La programació no compleix el límit de sessions previst per a aquesta etapa."
         }
         return topics
     }
