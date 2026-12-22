@@ -36,11 +36,14 @@ internal data class SavedCourse(
     val pathway: String,
     val course: String,
     val subject: String,
-    val lastOpenedAt: Long
+    val lastOpenedAt: Long,
+    val countryCode: String = "ES",
+    val regionCode: String = "ES-CT"
 )
 
-private fun bookmarkId(role: String, pathway: String, course: String, subject: String) =
-    "$role|ES-CT|$pathway|$course|$subject"
+private fun bookmarkId(role: String, region: String, pathway: String,
+    course: String, subject: String) =
+    "$role|$region|$pathway|$course|$subject"
 
 private fun readSavedCourses(serialized: String): List<SavedCourse> = runCatching {
     val array = JSONArray(serialized)
@@ -52,17 +55,20 @@ private fun readSavedCourses(serialized: String): List<SavedCourse> = runCatchin
             val course = item.optString("course")
             val subject = item.optString("subject")
             if (role !in listOf("teacher", "student") ||
-                pathway !in listOf("eso", "batx") ||
+                pathway !in listOf("eso","batx","cfgm","cfgs","cert") ||
                 subject.isBlank() || course.isBlank()
             ) continue
             add(
                 SavedCourse(
-                    id = bookmarkId(role, pathway, course, subject),
+                    id = bookmarkId(role,item.optString("regionCode","ES-CT"),
+                        pathway,course,subject),
                     role = role,
                     pathway = pathway,
                     course = course,
                     subject = subject,
-                    lastOpenedAt = item.optLong("lastOpenedAt", 0L)
+                    lastOpenedAt = item.optLong("lastOpenedAt", 0L),
+                    countryCode=item.optString("countryCode","ES"),
+                    regionCode=item.optString("regionCode","ES-CT")
                 )
             )
         }
@@ -77,6 +83,8 @@ private fun writeSavedCourses(items: List<SavedCourse>): String {
             put("pathway", entry.pathway)
             put("course", entry.course)
             put("subject", entry.subject)
+            put("countryCode",entry.countryCode)
+            put("regionCode",entry.regionCode)
             put("lastOpenedAt", entry.lastOpenedAt)
         })
     }
@@ -95,6 +103,7 @@ internal data class SavedSettings(
 )
 
 internal class SettingsRepository(context: Context) {
+    private val appContext=context.applicationContext
     private val store = context.applicationContext.lectavDataStore
     private object Keys {
         val country = stringPreferencesKey("country_code")
@@ -158,11 +167,19 @@ internal class SettingsRepository(context: Context) {
 
     suspend fun choosePathway(pathway: String) {
         store.edit {
-            it[Keys.country] = "ES"
-            it[Keys.region] = "ES-CT"
             it[Keys.pathway] = pathway
             it[Keys.course] = ""
             it[Keys.subject] = ""
+        }
+    }
+    suspend fun chooseTerritory(country:String,region:String) {
+        require(RegionalCurriculumCatalogue.validTerritory(country,region))
+        store.edit {
+            it[Keys.country]=country
+            it[Keys.region]=region
+            it[Keys.pathway]=""
+            it[Keys.course]=""
+            it[Keys.subject]=""
         }
     }
     suspend fun chooseCourse(course: String) {
@@ -197,16 +214,23 @@ internal class SettingsRepository(context: Context) {
             val pathway = prefs[Keys.pathway] ?: ""
             val course = prefs[Keys.course] ?: ""
             val subject = prefs[Keys.subject] ?: ""
-            if (pathway !in listOf("eso", "batx") ||
-                course.isBlank() || subject.isBlank() ||
-                catalogueSubjectsFor(course).none { it.id == subject }
+            val country=prefs[Keys.country] ?: "ES"
+            val region=prefs[Keys.region] ?: "ES-CT"
+            val allowed=if(country=="ES" && region=="ES-CT" &&
+                pathway in setOf("eso","batx"))
+                catalogueSubjectsFor(course).any { it.id==subject }
+            else RegionalCurriculumCatalogue.getSubject(appContext,country,region,
+                pathway,course,subject)!=null
+            if (pathway !in listOf("eso","batx","cfgm","cfgs","cert") ||
+                course.isBlank() || subject.isBlank() || !allowed
             ) return@edit
 
-            val id = bookmarkId(role, pathway, course, subject)
+            val id = bookmarkId(role,region,pathway,course,subject)
             val saved = readSavedCourses(prefs[Keys.bookmarks] ?: "[]")
             val updated = SavedCourse(
                 id = id, role = role, pathway = pathway, course = course,
-                subject = subject, lastOpenedAt = System.currentTimeMillis()
+                subject = subject, lastOpenedAt = System.currentTimeMillis(),
+                countryCode=country,regionCode=region
             )
             prefs[Keys.bookmarks] = writeSavedCourses(
                 saved.filterNot { it.id == id } + updated
@@ -218,8 +242,8 @@ internal class SettingsRepository(context: Context) {
         store.edit { prefs ->
             val saved = readSavedCourses(prefs[Keys.bookmarks] ?: "[]")
             val selected = saved.firstOrNull { it.id == id } ?: return@edit
-            prefs[Keys.country] = "ES"
-            prefs[Keys.region] = "ES-CT"
+            prefs[Keys.country] = selected.countryCode
+            prefs[Keys.region] = selected.regionCode
             prefs[Keys.pathway] = selected.pathway
             prefs[Keys.course] = selected.course
             prefs[Keys.subject] = selected.subject
