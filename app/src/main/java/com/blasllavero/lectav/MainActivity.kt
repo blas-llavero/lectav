@@ -1185,7 +1185,11 @@ private fun LectavApp() {
                         }
                         Text(stringResource(R.string.work_mode_explanation),
                             style=MaterialTheme.typography.bodySmall)
-                        Text(stringResource(R.string.catalogue_region), style = MaterialTheme.typography.labelMedium)
+                        TerritoryCatalogueControls(
+                            settings=saved!!,pathway=pathway,
+                            repository=repository,usageGuard=chatGPTGuard,
+                            authorised=chatGPTStatus.inferenceAllowed
+                        )
 
                         ChoiceDropdown(
                             label = stringResource(R.string.select_pathway),
@@ -1193,13 +1197,45 @@ private fun LectavApp() {
                             selectedId = pathway,
                             onChoose = { value -> scope.launch { repository.choosePathway(value) } }
                         )
-                        ChoiceDropdown(
-                            label = stringResource(R.string.select_course),
-                            choices = courses,
-                            selectedId = course,
-                            enabled = courses.isNotEmpty(),
-                            onChoose = { value -> scope.launch { repository.chooseCourse(value) } }
-                        )
+                        if(isCatalanGeneral) {
+                            ChoiceDropdown(
+                                label = stringResource(R.string.select_course),
+                                choices = courses,
+                                selectedId = course,
+                                enabled = courses.isNotEmpty(),
+                                onChoose = { value ->
+                                    scope.launch { repository.chooseCourse(value) }
+                                }
+                            )
+                        } else {
+                            var regionalCourseMenu by remember { mutableStateOf(false) }
+                            Box(modifier=Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    enabled=regionalProgrammes.isNotEmpty(),
+                                    onClick={regionalCourseMenu=true},
+                                    modifier=Modifier.fillMaxWidth()
+                                ) {
+                                    Text(regionalProgrammes.firstOrNull {
+                                        it.id==course
+                                    }?.name ?: AppLanguageSupport.status(context,
+                                        "Selecciona un cicle o curs",
+                                        "Select a programme or grade",
+                                        "Selecciona un ciclo o curso"))
+                                }
+                                DropdownMenu(expanded=regionalCourseMenu,
+                                    onDismissRequest={regionalCourseMenu=false}) {
+                                    regionalProgrammes.forEach { p ->
+                                        DropdownMenuItem(
+                                            text={Text(p.name+" · "+p.family)},
+                                            onClick={
+                                                regionalCourseMenu=false
+                                                scope.launch { repository.chooseCourse(p.id) }
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                        }
                         SubjectDropdown(
                             label = stringResource(R.string.select_subject),
                             choices = subjects,
@@ -1249,11 +1285,12 @@ private fun LectavApp() {
                             }
 
                         }
-                        if (pathway in listOf("cfgm", "cfgs", "cert")) {
-                            Text(
-                                stringResource(R.string.catalogue_pending),
-                                color = MaterialTheme.colorScheme.primary
-                            )
+                        if (!isCatalanGeneral && subjects.isEmpty()) {
+                            Text(AppLanguageSupport.status(context,
+                                "No hi ha mòduls carregats per aquest curs. Actualitza el catàleg amb ChatGPT i verifica les fonts oficials abans de generar contingut.",
+                                "No modules loaded for this programme. Refresh the catalogue with ChatGPT and verify official sources before generating.",
+                                "No hay módulos cargados para este ciclo. Actualiza el catálogo y comprueba las fuentes oficiales."),
+                                style=MaterialTheme.typography.bodySmall)
                         } else {
                             Text(
                                 stringResource(R.string.catalogue_scope_note),
@@ -1265,7 +1302,13 @@ private fun LectavApp() {
                             val chosen = subjects.find { it.id == subject }
                             if (chosen != null) {
                                 Text(
-                                    "${chosen.displayName(context)} · ${stringResource(chosen.kind.labelRes)}",
+                                    (if(isCatalanGeneral) chosen.displayName(context)
+                                      else chosen.officialNameCa)+" · "+
+                                      (if(isCatalanGeneral) stringResource(chosen.kind.labelRes)
+                                       else AppLanguageSupport.status(context,
+                                          "Provisional / confirma RA oficials",
+                                          "Provisional / verify official outcomes",
+                                          "Provisional / verificar RA oficiales")),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
                                 TextButton(onClick = {
