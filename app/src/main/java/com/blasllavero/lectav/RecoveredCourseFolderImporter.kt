@@ -23,7 +23,8 @@ import kotlin.coroutines.coroutineContext
 internal data class RecoveredFolderEntry(
     val pathway:String, val course:String, val subjectFolder:String,
     val term:Int, val unitNumber:Int?, val sessionNumber:Int?,
-    val materialType:String, val sessionTitle:String
+    val materialType:String, val sessionTitle:String,
+    val countryCode:String="ES",val regionCode:String="ES-CT"
 )
 
 internal object RecoveredLectavPath {
@@ -61,13 +62,29 @@ internal object RecoveredLectavPath {
         val normalized=segments.map { it.trim() }
         val start=normalized.indexOfFirst {
             it.equals("ESO",true) || it.equals("Batxillerat",true) ||
-                it.equals("Batx",true)
+                it.equals("Batx",true) || it.equals("cfgm",true) ||
+                it.equals("cfgs",true) || it.equals("cert",true)
         }
         if(start<0 || normalized.size < start+4) return null
         val slice=normalized.drop(start)
-        val pathway=if(slice[0].equals("ESO",true))"eso" else "batx"
-        val grade=if(pathway=="eso") gradeEso[slice[1].lowercase()]
-            else gradeBatx[slice[1].lowercase()]
+        val pathway=when {
+            slice[0].equals("ESO",true)->"eso"
+            slice[0].equals("Batxillerat",true) ||
+                slice[0].equals("Batx",true)->"batx"
+            else->slice[0].lowercase()
+        }
+        val country=normalized.getOrNull(start-2)?.uppercase().orEmpty()
+        val region=normalized.getOrNull(start-1).orEmpty()
+        val tagged=RegionalCurriculumCatalogue.validTerritory(country,region)
+        val countryCode=if(tagged)country else "ES"
+        val regionCode=if(tagged)region else "ES-CT"
+        val grade=when(pathway) {
+            "eso"->gradeEso[slice[1].lowercase()]
+            "batx"->gradeBatx[slice[1].lowercase()]
+            else->slice[1].takeIf {
+                it.matches(Regex("""[A-Za-z0-9_-]{2,40}"""))
+            }
+        }
         if(grade==null || slice[2].isBlank()) return null
         val trimester=term.matchEntire(slice[3])?.groupValues?.get(1)?.toIntOrNull()
             ?:return null
@@ -83,7 +100,7 @@ internal object RecoveredLectavPath {
             name.startsWith("Index-",true) || name.startsWith("Índex_",true)
         if(isIndex && ext=="pdf" && slice.size==4)
             return RecoveredFolderEntry(pathway,grade,slice[2],trimester,
-                null,null,"index","")
+                null,null,"index","",countryCode,regionCode)
         if(slice.size<6)return null
         val unitNo=unit.matchEntire(slice[4])?.groupValues?.get(1)?.toIntOrNull()
             ?:return null
@@ -104,7 +121,7 @@ internal object RecoveredLectavPath {
             .replace('_',' ').replace(Regex("""\s+""")," ")
             .trim().take(150).ifBlank { "Sessió "+localSession }
         return RecoveredFolderEntry(pathway,grade,slice[2],trimester,
-            unitNo,localSession,kind,title)
+            unitNo,localSession,kind,title,countryCode,regionCode)
     }
 }
 
@@ -203,7 +220,8 @@ internal object RecoveredCourseFolderImporter {
         // stay intact on disk; no automatic deletion is ever performed.
         val selected=recognized.groupBy { found ->
             val d=found.descriptor
-            listOf(d.pathway,d.course,RecoveredLectavPath.normalize(d.subjectFolder),
+            listOf(d.countryCode,d.regionCode,d.pathway,d.course,
+                RecoveredLectavPath.normalize(d.subjectFolder),
                 d.term.toString(),d.unitNumber?.toString().orEmpty(),
                 d.sessionNumber?.toString().orEmpty(),d.materialType)
         }.values.mapNotNull { alternatives ->
@@ -215,19 +233,21 @@ internal object RecoveredCourseFolderImporter {
         val alternativeVersions=recognized.size-selected.size
         val existingCourses=settings.settings.first().savedCourses
         val existingPlans=plans.plans.first()
-        val indexed=selected.groupBy {
-            Triple(it.descriptor.pathway,it.descriptor.course,it.descriptor.subjectFolder)
+        val indexed=selected.groupBy { found ->
+            val d=found.descriptor
+            listOf(d.countryCode,d.regionCode,d.pathway,d.course,d.subjectFolder)
         }
         val restoredCourses=mutableListOf<SavedCourse>()
         val restoredUnits=mutableListOf<RecoveredUnit>()
         val entries=mutableListOf<LocalMaterial>()
         var indexCount=0
         for((courseDescriptor,docs) in indexed) {
-            val (pathway,grade,subjectFolder)=courseDescriptor
+            val (countryCode,regionCode,pathway,grade,subjectFolder)=courseDescriptor
             val subject=subjectId(context,grade,subjectFolder)
-            val id="teacher|ES-CT|"+pathway+"|"+grade+"|"+subject
+            val id="teacher|"+regionCode+"|"+pathway+"|"+grade+"|"+subject
             val course=existingCourses.firstOrNull { it.id==id } ?:
-                SavedCourse(id,"teacher",pathway,grade,subject,System.currentTimeMillis())
+                SavedCourse(id,"teacher",pathway,grade,subject,
+                    System.currentTimeMillis(),countryCode,regionCode)
             restoredCourses.add(course)
             val key=courseKey(course)
             val currentPlan=existingPlans.firstOrNull { it.courseKey==key }
