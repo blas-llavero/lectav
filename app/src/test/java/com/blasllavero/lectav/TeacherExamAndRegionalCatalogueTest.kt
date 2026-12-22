@@ -45,6 +45,14 @@ class TeacherExamAndRegionalCatalogueTest {
         assertFalse(opposition.contains("90 min"))
     }
 
+    @Test fun fpPlansDoNotClaimThirtyMandatorySessions() {
+        assertTrue(AutomaticIndexGenerator.validSessionCount("cfgm",12))
+        assertTrue(AutomaticIndexGenerator.validSessionCount("cfgs",24))
+        assertFalse(AutomaticIndexGenerator.validSessionCount("cfgm",30))
+        assertTrue(AutomaticIndexGenerator.validSessionCount("eso",30))
+        assertFalse(AutomaticIndexGenerator.validSessionCount("eso",12))
+    }
+
     @Test fun rejectsUnsafeTerritoryCodes() {
         assertTrue(RegionalCurriculumCatalogue.validTerritory("ES","ES-CT"))
         assertTrue(RegionalCurriculumCatalogue.validTerritory("US","US-CA"))
