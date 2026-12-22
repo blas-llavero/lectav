@@ -54,6 +54,30 @@ class RecoveredLectavPathTest {
         assertEquals(2,session?.sessionNumber)
     }
 
+    @Test fun recoversRegionalFpCourseWithoutMixingCountries() {
+        val folders=listOf("Download","Lectav","US","US-CA","cfgm",
+            "course_a","mod_a","Trimestre_1","UD1","Session_02")
+        val item=RecoveredLectavPath.parse(folders,
+            "U01_S02_Introduccio_a_les_xarxes_Teoria.pdf")
+        assertNotNull(item)
+        assertEquals("US",item!!.countryCode)
+        assertEquals("US-CA",item.regionCode)
+        assertEquals("cfgm",item.pathway)
+        assertEquals("course_a",item.course)
+        assertEquals("mod_a",item.subjectFolder)
+        assertEquals(2,item.sessionNumber)
+    }
+
+    @Test fun recoversCatalanMiddleGradeWithoutRegionPrefix() {
+        val folders=listOf("Download","Lectav","cfgm","ic10",
+            "example_1","Trimestre_2","UD1","Session_03")
+        val item=RecoveredLectavPath.parse(folders,
+            "U01_S03_Muntatge_dequips_Exercicis.pdf")
+        assertEquals("ES-CT",item?.regionCode)
+        assertEquals("cfgm",item?.pathway)
+        assertEquals("exercise",item?.materialType)
+    }
+
     @Test fun rejectsUnrelatedFoldersAndMismatchedFiles() {
         assertNull(RecoveredLectavPath.parse(
             listOf("Photos","Vacation"),"any.pdf"))
