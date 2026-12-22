@@ -1306,7 +1306,12 @@ private fun LectavApp() {
                                 style=MaterialTheme.typography.bodySmall)
                         } else {
                             Text(
-                                stringResource(R.string.catalogue_scope_note),
+                                if(isCatalanGeneral)
+                                    stringResource(R.string.catalogue_scope_note)
+                                else AppLanguageSupport.status(context,
+                                    "Currículum territorial: les propostes d'IA s'han de contrastar amb els RA, mòduls i normes del país seleccionat.",
+                                    "Regional curriculum: verify AI suggestions against official learning outcomes, modules and regulations.",
+                                    "Currículo territorial: contrasta las propuestas de IA con los módulos, RA y normativa oficial."),
                                 style = MaterialTheme.typography.bodySmall
                             )
                             if (course == "batx2") {
@@ -1602,7 +1607,10 @@ private fun SavedCoursesScreen(
         entries.forEach { entry ->
             val title = catalogueSubjectsFor(entry.course)
                 .firstOrNull { it.id == entry.subject }?.displayName(androidx.compose.ui.platform.LocalContext.current)
-                ?: entry.subject
+                ?:RegionalCurriculumCatalogue.getSubject(
+                    androidx.compose.ui.platform.LocalContext.current,
+                    entry.countryCode,entry.regionCode,entry.pathway,
+                    entry.course,entry.subject)?.name ?: entry.subject
             val level = coursesFor(entry.pathway)
                 .firstOrNull { it.id == entry.course }?.let { stringResource(it.label) }
                 ?: entry.course
