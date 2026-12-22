@@ -777,6 +777,10 @@ private fun LectavApp() {
                             onAiProgramme = { id ->
                                 selectedCourseId = id
                                 screen = "term-plan"
+                            },
+                            onTeacherPrep = { id ->
+                                selectedCourseId=id
+                                screen="teacher-preparation"
                             }
                         )
                     }
@@ -937,12 +941,13 @@ private fun LectavApp() {
                             it.id == selectedCourseId
                         } ?: run {
                             val role = state.activeRole
-                            val currentId = "$role|ES-CT|${state.pathway}|" +
+                            val currentId = "$role|${state.regionCode}|${state.pathway}|" +
                                 "${state.course}|${state.subject}"
                             if(currentId == selectedCourseId && state.subject.isNotBlank())
                                 SavedCourse(
                                     currentId, role, state.pathway, state.course,
-                                    state.subject, System.currentTimeMillis()
+                                    state.subject, System.currentTimeMillis(),
+                                    state.countryCode,state.regionCode
                                 )
                             else null
                         }
@@ -990,6 +995,14 @@ private fun LectavApp() {
                                 }
                             )
                         }
+                    }
+                    "teacher-preparation" -> saved?.let { state ->
+                        val chosen=state.savedCourses.firstOrNull {
+                            it.id==selectedCourseId && it.role=="teacher"
+                        }
+                        if(chosen!=null) TeacherExamPreparationScreen(
+                            course=chosen,usageGuard=chatGPTGuard)
+                        else Text("Selecciona una assignatura del teu espai de professor.")
                     }
                     "curriculum" -> saved?.let { state ->
                         val selected = state.savedCourses.firstOrNull { it.id==selectedCourseId }
@@ -1514,7 +1527,8 @@ private fun SavedCoursesScreen(
     importing: Boolean,
     importedProgress: Int,
     importMessage: String,
-    onAiProgramme: (String) -> Unit
+    onAiProgramme: (String) -> Unit,
+    onTeacherPrep: (String) -> Unit
 ) {
     var pendingRemoval by remember { mutableStateOf<SavedCourse?>(null) }
     val entries = settings.savedCourses.filter { it.role == settings.activeRole }
@@ -1613,6 +1627,16 @@ private fun SavedCoursesScreen(
                             onClick = { onAiProgramme(entry.id) },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text(stringResource(R.string.generate_trimester_plan)) }
+                        OutlinedButton(
+                            onClick={onTeacherPrep(entry.id)},
+                            modifier=Modifier.fillMaxWidth()
+                        ) {
+                            Text(AppLanguageSupport.status(
+                                androidx.compose.ui.platform.LocalContext.current,
+                                "Prepara proves d'idoneïtat i oposicions",
+                                "Prepare teacher eligibility and examinations",
+                                "Preparar pruebas de idoneidad y oposiciones"))
+                        }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(onClick = { onMaterials(entry.id) }) {
