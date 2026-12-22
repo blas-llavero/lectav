@@ -48,4 +48,7 @@ dependencies {
     // Apache-2.0: safe streaming extraction of official .tar.bz2 voice packages.
     implementation("org.apache.commons:commons-compress:1.27.1")
     testImplementation("junit:junit:4.13.2")
+    // JVM tests need a real JSON parser; the Android SDK's org.json stubs
+    // throw "Method not mocked" outside a device runtime.
+    testImplementation("org.json:json:20240303")
 }
