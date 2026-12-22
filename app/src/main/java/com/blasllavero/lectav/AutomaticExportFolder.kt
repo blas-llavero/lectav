@@ -66,7 +66,9 @@ internal object AutomaticExportFolder {
             "batx" -> "Batxillerat"
             else -> safeSegment(course.pathway)
         }
-        return listOf(pathway,gradeFolder(course),safeSegment(course.subject))
+        val base=listOf(pathway,gradeFolder(course),safeSegment(course.subject))
+        return if(course.regionCode=="ES-CT")base else
+            listOf(safeSegment(course.countryCode),safeSegment(course.regionCode))+base
     }
 
     // Export folder terminology follows the app's selected/device language.
