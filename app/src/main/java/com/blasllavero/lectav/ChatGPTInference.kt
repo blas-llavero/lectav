@@ -47,7 +47,8 @@ internal object ChatGPTInference {
         usageGuard: ChatGPTUsageGuard,
         curriculumContext: String = "",
         customPrompt: String? = null,
-        onTextProgress: (Int) -> Unit = {}
+        onTextProgress: (Int) -> Unit = {},
+        useWebSearch: Boolean = false
     ): String =
         withContext(Dispatchers.IO) {
             val token = ChatGPTAuth.bearerToken()
@@ -101,6 +102,14 @@ internal object ChatGPTInference {
                 ))
                 .put("store", false)
                 .put("stream", true)
+                .apply {
+                    // Optional, explicit curriculum refresh. Web search may
+                    // incur extra API/tool charges. Never enable on ordinary
+                    // theory/exercise generation or silently at app startup.
+                    if(useWebSearch) put("tools",JSONArray().put(
+                        JSONObject().put("type","web_search")
+                    ))
+                }
                 .toString()
             // No artificial per-installation weekly limit in LECTAV.
             // OpenAI enforces the real quota; its quota/usage errors still
