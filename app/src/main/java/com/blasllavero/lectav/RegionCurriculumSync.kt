@@ -9,7 +9,8 @@ import android.content.Context
 
 internal object RegionCurriculumSync {
     suspend fun refresh(context:Context,country:String,region:String,
-        pathway:String,guard:ChatGPTUsageGuard):RegionalCatalogue {
+        pathway:String,guard:ChatGPTUsageGuard,
+        familyFocus:String=""):RegionalCatalogue {
         require(RegionalCurriculumCatalogue.validTerritory(country,region))
         require(pathway in setOf("eso","batx","cfgm","cfgs","cert"))
         require(ChatGPTAuth.state.value.inferenceAllowed) {
@@ -18,12 +19,26 @@ internal object RegionCurriculumSync {
         val model=AutoGenerationConfig.strongestAvailableModel(
             ChatGPTInference.availableModels()) ?: error("No hi ha models disponibles.")
         val language=AppLanguageSupport.contentLanguage(context)
+        require(familyFocus.length<=120)
+        val already=RegionalCurriculumCatalogue.programmes(
+            context,country,region,pathway).map { it.id }.take(100)
+        val familyContext=if(familyFocus.isBlank())
+            "Totes les famílies / assignatures d'aquesta etapa."
+            else "CENTRA LA CONSULTA EN AQUESTA FAMÍLIA: "+familyFocus+
+                ". No incloguis programes d'altres famílies."
         val prompt="""
             Consulta fonts OFICIALS ACTUALITZADES amb web_search i proposa
             un catàleg educatiu per al país ISO 3166-1 $country, regió
             $region i etapa $pathway. Escriu els títols i les denominacions
             en $language quan hi hagi una denominació oficial local,
             conserva el nom oficial original. Curs acadèmic 2026-2027.
+            Família / àmbit: $familyContext
+            Codis ja desats: $already
+            Prioritza programes nous no presents a la llista; si un cicle
+            existent no té mòduls, RA o criteris documentats, cerca'n la
+            font oficial i completa'l. No repeteixis sense motiu.
+            Potser caldran diverses consultes per carregar un catàleg
+            complet d'un territori; cada petició ha de ser delimitada.
             Retorna EXCLUSIVAMENT UN OBJECTE JSON (sense Markdown):
             {
              "country":"$country","region":"$region",
