@@ -336,8 +336,24 @@ private fun LectavApp() {
     val pathway = saved?.pathway ?: ""
     val course = saved?.course ?: ""
     val subject = saved?.subject ?: ""
-    val courses = coursesFor(pathway)
-    val subjects = catalogueSubjectsFor(course)
+    // The local ESO/Batx selection is reviewed. FP and other territories
+    // are retrieved from a separate provenance-labelled curriculum catalogue.
+    val catalogueRevision=RegionalCurriculumCatalogue.revision
+    val isCatalanGeneral=saved?.countryCode=="ES" &&
+        saved?.regionCode=="ES-CT" && pathway in setOf("eso","batx")
+    val regionalProgrammes=remember(saved?.countryCode,saved?.regionCode,
+        pathway,catalogueRevision) {
+        RegionalCurriculumCatalogue.programmes(
+            context,saved?.countryCode ?: "ES",saved?.regionCode ?: "ES-CT",pathway)
+    }
+    val courses = if(isCatalanGeneral) coursesFor(pathway) else emptyList()
+    val subjects = if(isCatalanGeneral) catalogueSubjectsFor(course) else
+        regionalProgrammes.firstOrNull { it.id==course }?.subjects.orEmpty()
+            .map { entry -> SubjectOption(entry.id,entry.name,
+                SubjectKind.COMMON,entry.reference.ifBlank {
+                    regionalProgrammes.firstOrNull { p -> p.id==course }
+                        ?.sourceUrl.orEmpty()
+                }) }
     var homeFolderRevision by remember { mutableIntStateOf(0) }
     var homeFolderError by remember { mutableStateOf("") }
     val homeFolderPicker=rememberLauncherForActivityResult(
@@ -363,7 +379,7 @@ private fun LectavApp() {
             autoSelection!=lastAutoSelection &&
             saved?.activeRole=="teacher" && pathway.isNotBlank() &&
             course.isNotBlank() && subject.isNotBlank() &&
-            catalogueSubjectsFor(course).any { it.id==subject } &&
+            subjects.any { it.id==subject } &&
             chatGPTStatus.connected && chatGPTStatus.inferenceAllowed &&
             AutoGenerationConfig.isChatGPTAuthorized(
                 context,chatGPTStatus.email)) {
@@ -492,7 +508,7 @@ private fun LectavApp() {
                         val hasSelection=saved?.activeRole=="teacher" &&
                             pathway.isNotBlank() && course.isNotBlank() &&
                             subject.isNotBlank() &&
-                            catalogueSubjectsFor(course).any { it.id==subject }
+                            subjects.any { it.id==subject }
                         val hasSelectedSavedCourse=selectedCourseId.isNotBlank() &&
                             saved?.savedCourses.orEmpty().any {
                                 it.id==selectedCourseId && it.role=="teacher"
@@ -1269,7 +1285,7 @@ private fun LectavApp() {
                                                 // opening its own term planner.
                                                 repository.saveCurrentCourse()
                                                 selectedCourseId =
-                                                    "${saved?.activeRole ?: "teacher"}|ES-CT|" +
+                                                    "${saved?.activeRole ?: "teacher"}|${saved?.regionCode ?: "ES-CT"}|" +
                                                     "$pathway|$course|$subject"
                                                 screen = "term-plan"
                                             }
