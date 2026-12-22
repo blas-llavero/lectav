@@ -120,6 +120,20 @@ internal fun CurriculumSourceScreen(
                 Uri.parse("https://xtec.gencat.cat/ca/curriculum/eso/curriculum-175-2022/")))
         }) { Text("Consulta l'índex oficial d'ESO (XTEC)") }
     }
+    if(course.pathway in setOf("cfgm","cfgs")) {
+        val link=FpCatalunyaCatalogue.officialLink(
+            course.pathway,course.course)
+        OutlinedButton(onClick={
+            context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(link)))
+        },modifier=Modifier.fillMaxWidth()) {
+            Text("Consulta mòduls, RA i criteris oficials d'FP (XTEC)")
+        }
+        Text("Els RA, criteris d'avaluació i continguts han de provenir del "+
+            "PDF oficial del mòdul professional. Obre l'enllaç, escull el "+
+            "document curricular vigent i enganxa'n aquí l'URL HTTPS directe. "+
+            "Les propostes d'IA no són RA certificats.",
+            style=MaterialTheme.typography.bodySmall)
+    }
     Text(
         "Fonts admeses en aquesta prova: portals oficials XTEC, DOGC, " +
         "BOE, gob.es i gov.uk. Per a altres territoris cal ampliar i " +
@@ -238,7 +252,7 @@ internal fun CurriculumSourceScreen(
                             level=courseTitle + " · " + academicYear,
                             subject=subjectTitle,
                             topic="Proposta de programació didàctica amb unitats",
-                            language="Català",
+                            language=AppLanguageSupport.contentLanguage(context),
                             kind="Proposta de temari a partir de la font proporcionada"
                         )
                         val answer=ChatGPTInference.generate(
