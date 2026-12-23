@@ -267,6 +267,13 @@ internal object AutoGenerationConfig {
     fun generationLanguage(context: Context): String =
         AppLanguageSupport.contentLanguage(context)
 
+    /** A content-only reset must not show stale "completed in this run"
+     * state on the next launch, but it keeps all user preferences.
+     */
+    fun clearLastContentProgress(context:Context) {
+        check(prefs(context).edit().remove("autoLastProgress").commit())
+    }
+
     fun lastProgress(context: Context): String =
         prefs(context).getString("autoLastProgress","").orEmpty()
 
