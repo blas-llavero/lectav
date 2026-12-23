@@ -197,6 +197,22 @@ internal class SettingsRepository(context: Context) {
     /** Reset editable app choices while retaining the user's saved courses.
      * Never delete any PDFs, audio or other exported content.
      */
+    /** Full in-app reset clears course bookmarks as well as options.
+     * It never accesses public Downloads or deletes any generated document.
+     */
+    suspend fun resetOptionsAndSavedCourses() {
+        store.edit { p ->
+            p[Keys.country]="ES"
+            p[Keys.region]="ES-CT"
+            p[Keys.pathway]=""
+            p[Keys.course]=""
+            p[Keys.subject]=""
+            p[Keys.subtitle]=0.25f
+            p[Keys.activeRole]="teacher"
+            p[Keys.bookmarks]="[]"
+        }
+    }
+
     suspend fun resetOptionsKeepingCourses() {
         store.edit { p ->
             p[Keys.country]="ES"
