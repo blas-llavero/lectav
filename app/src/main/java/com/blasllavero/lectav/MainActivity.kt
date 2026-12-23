@@ -1201,15 +1201,64 @@ private fun LectavApp() {
                         TerritoryCatalogueControls(
                             settings=saved!!,pathway=pathway,
                             repository=repository,usageGuard=chatGPTGuard,
+                            planningRepository=planningRepository,
                             authorised=chatGPTStatus.inferenceAllowed
                         )
 
-                        ChoiceDropdown(
-                            label = stringResource(R.string.select_pathway),
-                            choices = pathways,
-                            selectedId = pathway,
-                            onChoose = { value -> scope.launch { repository.choosePathway(value) } }
-                        )
+                        val stageRevision=TerritoryCurriculumPolicy.revision
+                        val territorialStages=remember(saved?.countryCode,
+                            saved?.regionCode,stageRevision) {
+                            TerritoryCurriculumPolicy.allowedPathways(context,
+                                saved?.countryCode ?: "ES",
+                                saved?.regionCode ?: "ES-CT")
+                        }
+                        val knownStages=territorialStages.map { it.id }.toSet()
+                        if(isCatalanGeneral) {
+                            ChoiceDropdown(
+                                label=stringResource(R.string.select_pathway),
+                                choices=pathways.filter { it.id in knownStages },
+                                selectedId=pathway,
+                                onChoose={ value ->
+                                    scope.launch { repository.choosePathway(value) }
+                                }
+                            )
+                        } else {
+                            var stagesExpanded by remember { mutableStateOf(false) }
+                            Box(modifier=Modifier.fillMaxWidth()) {
+                                OutlinedButton(
+                                    enabled=territorialStages.isNotEmpty(),
+                                    onClick={stagesExpanded=true},
+                                    modifier=Modifier.fillMaxWidth()
+                                ) {
+                                    Text(territorialStages.firstOrNull {
+                                        it.id==pathway
+                                    }?.name ?: AppLanguageSupport.status(context,
+                                        "Selecciona un itinerari del territori",
+                                        "Select a pathway available in this region",
+                                        "Selecciona un itinerario del territorio"))
+                                }
+                                DropdownMenu(expanded=stagesExpanded,
+                                    onDismissRequest={stagesExpanded=false}) {
+                                    territorialStages.forEach { stage ->
+                                        DropdownMenuItem(
+                                            text={Text(stage.name)},
+                                            onClick={
+                                                stagesExpanded=false
+                                                scope.launch {
+                                                    repository.choosePathway(stage.id)
+                                                }
+                                            }
+                                        )
+                                    }
+                                }
+                            }
+                            if(territorialStages.isEmpty())Text(
+                                AppLanguageSupport.status(context,
+                                    "Actualitza primer la normativa del territori per carregar els itineraris disponibles.",
+                                    "Refresh this region's legislation to load available pathways.",
+                                    "Actualiza primero la normativa territorial para cargar itinerarios."),
+                                style=MaterialTheme.typography.bodySmall)
+                        }
                         if(isCatalanGeneral) {
                             ChoiceDropdown(
                                 label = stringResource(R.string.select_course),
@@ -1281,6 +1330,8 @@ private fun LectavApp() {
                             val alreadySaved = saved?.savedCourses?.any { entry ->
                                 entry.role == saved?.activeRole &&
                                 entry.pathway == pathway &&
+                                entry.countryCode == saved?.countryCode &&
+                                entry.regionCode == saved?.regionCode &&
                                 entry.course == course &&
                                 entry.subject == subject
                             } == true
