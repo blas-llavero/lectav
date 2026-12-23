@@ -116,14 +116,24 @@ internal object RegionalCurriculumCatalogue {
     fun save(context:Context,value:RegionalCatalogue) {
         require(validTerritory(value.country,value.region))
         val old=load(context,value.country,value.region)
-        val merged=(old?.programmes.orEmpty()+value.programmes)
-            .associateBy { it.pathway+"|"+it.id }.values.toList().take(250)
+        val merged=LinkedHashMap<String,RegionalProgramme>()
+        (old?.programmes.orEmpty()+value.programmes).forEach { proposal ->
+            val key=proposal.pathway+"|"+proposal.id
+            val previous=merged[key]
+            merged[key]=if(previous==null)proposal else proposal.copy(
+                subjects=(previous.subjects+proposal.subjects)
+                    .associateBy { it.id }.values.toList().take(40),
+                // Never discard an official source URL because a later
+                // incremental AI response has an empty sourceUrl.
+                sourceUrl=proposal.sourceUrl.ifBlank { previous.sourceUrl })
+        }
+        val programs=merged.values.toList().take(250)
         val obj=JSONObject()
             .put("country",value.country)
             .put("region",value.region)
             .put("fetchedAt",System.currentTimeMillis())
             .put("programmes",JSONArray().apply {
-                merged.forEach { p ->
+                programs.forEach { p ->
                     put(JSONObject().apply {
                         put("pathway",p.pathway);put("id",p.id)
                         put("name",p.name);put("family",p.family)
