@@ -249,6 +249,21 @@ internal object AutoGenerationConfig {
             .putString("autoMaxRequests",n.toString()).commit())
     }
 
+    /** Clear app preferences/models without removing account consent or
+     * secrets; sign-in is independent and requires explicit logout.
+     */
+    fun resetUserOptions(context:Context) {
+        val current=prefs(context)
+        val editor=current.edit()
+        current.all.keys.filterNot { key ->
+            key=="chatgptConsentAccount" ||
+            key=="chatgptConsentGranted" ||
+            key.contains("token",ignoreCase=true) ||
+            key.contains("oauth",ignoreCase=true)
+        }.forEach { editor.remove(it) }
+        check(editor.commit())
+    }
+
     fun generationLanguage(context: Context): String =
         AppLanguageSupport.contentLanguage(context)
 
