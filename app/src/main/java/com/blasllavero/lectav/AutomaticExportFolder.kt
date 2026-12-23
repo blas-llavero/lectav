@@ -39,6 +39,16 @@ internal object AutomaticExportFolder {
         check(prefs(ctx).edit().putString(TREE,tree.toString()).commit())
     }
 
+    /** Discard export bookkeeping for removed library records, never bytes. */
+    fun clearExportTracking(ctx:Context) {
+        val stored=prefs(ctx)
+        val edit=stored.edit()
+        stored.all.keys.filter { it.startsWith("saved_") }.forEach {
+            edit.remove(it)
+        }
+        check(edit.commit())
+    }
+
     fun clear(ctx:Context) {
         check(prefs(ctx).edit().remove(TREE).commit())
     }
