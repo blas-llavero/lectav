@@ -212,6 +212,107 @@ internal fun TerritoryCatalogueControls(
         "Territori actiu: ","Active territory: ","Territorio activo: ")+
         settings.countryCode+" / "+settings.regionCode,
         style=MaterialTheme.typography.bodySmall)
+    Text(AppLanguageSupport.status(context,
+        "Normativa aplicable al territori",
+        "Applicable education regulations",
+        "Normativa aplicable al territorio"),
+        style=MaterialTheme.typography.titleMedium)
+    if(policy==null) Text(AppLanguageSupport.status(context,
+        "No hi ha normativa desada d'aquest territori. Consulta el portal educatiu oficial i actualitza la configuració abans de generar materials.",
+        "No regulations have been saved for this territory. Check official education sources and refresh before generating.",
+        "No hay normativa guardada para este territorio. Consulta fuentes oficiales y actualiza antes de generar."),
+        style=MaterialTheme.typography.bodySmall)
+    else {
+        Text(AppLanguageSupport.status(context,
+            "Enllaços de referència, no certificació automàtica de vigència. Verifica la versió consolidada de cada norma.",
+            "Reference links, not automatic certification of current law. Verify consolidated regulations.",
+            "Enlaces de referencia, no certificación automática de vigencia. Verifica la normativa consolidada."),
+            style=MaterialTheme.typography.bodySmall)
+        policy.laws.take(18).forEach { law ->
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+                Text((if(law.scope=="national")"Estatal"
+                    else if(law.scope=="regional")"Regional" else law.scope)+": "+
+                    law.title,modifier=Modifier.weight(1f),
+                    style=MaterialTheme.typography.bodySmall)
+                TextButton(onClick={
+                    context.startActivity(Intent(Intent.ACTION_VIEW,
+                        Uri.parse(law.url)))
+                }) {Text("Font")}
+            }
+        }
+        Text(AppLanguageSupport.status(context,
+            "Itineraris carregats: ",
+            "Available mapped pathways: ",
+            "Itinerarios cargados: ")+policy.pathways.joinToString(" · ") { it.name },
+            style=MaterialTheme.typography.bodySmall)
+    }
+    Button(
+        enabled=authorised && !busy && !AutomaticRunControl.running &&
+            !AutomaticRunControl.planning,
+        onClick={confirmPolicy=true},modifier=Modifier.fillMaxWidth()
+    ) {
+        Text(AppLanguageSupport.status(context,
+            "Consulta normativa i itineraris actualitzats",
+            "Refresh legislation and educational pathways",
+            "Actualizar normativa e itinerarios educativos"))
+    }
+    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+        Checkbox(checked=autoRefresh,
+            enabled=authorised && !AutomaticRunControl.running &&
+                !AutomaticRunControl.planning,
+            onCheckedChange={ selected ->
+                if(selected)confirmAuto=true
+                else {
+                    TerritoryCurriculumPolicy.setAutoEnabled(context,false)
+                    autoRefresh=false
+                }
+            })
+        Text(AppLanguageSupport.status(context,
+            "Actualitza automàticament la normativa i les matèries en canviar de territori o itinerari",
+            "Auto-refresh laws, pathways and subjects when changing territory or stage",
+            "Actualizar automáticamente la normativa y asignaturas al cambiar territorio o etapa"),
+            style=MaterialTheme.typography.bodySmall)
+    }
+    Text(AppLanguageSupport.status(context,
+        "Requereix autorització. La cerca amb l'API de ChatGPT pot tenir cost; màxim una actualització automàtica cada 7 dies per territori i itinerari. Les fonts d'IA són provisionals.",
+        "Requires your opt-in. ChatGPT API web searches may incur charges; auto-refresh is throttled to once per 7 days per region/stage. AI findings remain provisional.",
+        "Requiere autorización. Las búsquedas web de la API de ChatGPT pueden tener coste; máximo una actualización automática cada 7 días por región/etapa. Las fuentes de IA son provisionales."),
+        style=MaterialTheme.typography.bodySmall)
+    Text(AppLanguageSupport.status(context,
+        "Desa i recupera configuracions curriculars",
+        "Save and restore curriculum configurations",
+        "Guardar y recuperar configuraciones curriculares"),
+        style=MaterialTheme.typography.titleMedium)
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            enabled=policy!=null && !savingConfig && !loadingConfig,
+            onClick={
+                savingConfig=true
+                scope.launch {
+                    try {
+                        message=CurriculumConfigurationArchive.export(
+                            context.applicationContext,settings,planningRepository)
+                    } catch(e:CancellationException) {throw e}
+                    catch(e:Exception) {
+                        message=e.localizedMessage.orEmpty()
+                    } finally { savingConfig=false }
+                }
+            },modifier=Modifier.weight(1f)
+        ) {Text(AppLanguageSupport.status(context,
+            "Desa configuració","Save configuration","Guardar configuración"))}
+        OutlinedButton(enabled=!savingConfig && !loadingConfig &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning,
+            onClick={
+                configPicker.launch(arrayOf("application/json","text/plain"))
+            },modifier=Modifier.weight(1f)) {
+            Text(AppLanguageSupport.status(context,
+                "Carrega configuració","Load configuration",
+                "Cargar configuración"))
+        }
+    }
+    Text("Download/Lectav/Configuracions/PAIS/REGIO/"+
+        "Lectav_config_REGIO_DATA.json",
+        style=MaterialTheme.typography.bodySmall)
     if(settings.countryCode=="ES" && settings.regionCode=="ES-CT") {
         Text(AppLanguageSupport.status(context,
             "ESO/Batxillerat: catàleg local revisat. FP: famílies i primers cicles verificats a XTEC; completa els mòduls i RA amb fonts oficials.",
@@ -292,6 +393,32 @@ internal fun TerritoryCatalogueControls(
                 "Obre la font proposada","Open proposed source","Abrir fuente propuesta"))}
         }
     }
+    if(confirmPolicy) ChatGPTUsageConfirmDialog(
+        guard=usageGuard,
+        onConfirm={
+            confirmPolicy=false;busy=true;message=""
+            val c=settings.countryCode;val r=settings.regionCode
+            scope.launch {
+                try {
+                    val result=RegionCurriculumSync.refreshTerritory(
+                        context.applicationContext,c,r,usageGuard)
+                    TerritoryCurriculumPolicy.markRefreshed(context,c,r)
+                    message=AppLanguageSupport.status(context,
+                        "Normativa actualitzada: ","Regulations updated: ",
+                        "Normativa actualizada: ")+result.laws.size
+                } catch(e:CancellationException) {throw e}
+                catch(e:Exception) {
+                    message=e.localizedMessage.orEmpty()
+                } finally {busy=false}
+            }
+        },onDismiss={confirmPolicy=false})
+    if(confirmAuto) ChatGPTUsageConfirmDialog(
+        guard=usageGuard,
+        onConfirm={
+            confirmAuto=false
+            TerritoryCurriculumPolicy.setAutoEnabled(context,true)
+            autoRefresh=true
+        },onDismiss={confirmAuto=false})
     if(confirm) ChatGPTUsageConfirmDialog(
         guard=usageGuard,
         onConfirm={
