@@ -81,8 +81,8 @@ internal object TerritoryCurriculumPolicy {
         val stamped=prefs(context).getString("year_"+digest,null)
         val cachedAt=if(stage.isEmpty())
             cached(context,country,region)?.fetchedAt ?:0L
-        else RegionalCurriculumCatalogue.load(context,country,region)?.fetchedAt
-            ?:0L
+        else RegionalCurriculumCatalogue.load(context,country,region)
+            ?.fetchedByPathway?.get(stage) ?:0L
         return AcademicCurriculumRefresh.isDue(calendar,
             java.time.LocalDate.now(),stamped,cachedAt)
     }
