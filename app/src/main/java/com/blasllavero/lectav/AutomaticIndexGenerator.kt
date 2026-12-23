@@ -77,7 +77,8 @@ internal object AutomaticIndexGenerator {
             DraftRequest(course.course,subject,
                 "Index trimester $trimester",language,"course planning"),
             usageGuard,
-            customPrompt=prompt
+            customPrompt=prompt,
+            territorialContext=TerritoryCurriculumPolicy.guidance(context,course)
         )
         val cleaned=response.trim().removePrefix("```json")
             .removePrefix("```JSON").removePrefix("```")
