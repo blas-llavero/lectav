@@ -28,6 +28,12 @@ internal object GenerationSelectionStore {
     var revision by mutableIntStateOf(0)
         private set
 
+    fun resetUserSelections(context:Context) {
+        check(context.applicationContext.getSharedPreferences(
+            PREFS,Context.MODE_PRIVATE).edit().clear().commit())
+        revision++
+    }
+
     private fun prefs(context:Context)=context.applicationContext.getSharedPreferences(
         PREFS,Context.MODE_PRIVATE)
 
