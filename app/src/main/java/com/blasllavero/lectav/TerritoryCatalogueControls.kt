@@ -32,7 +32,6 @@ internal fun TerritoryCatalogueControls(
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf(false) }
-    var presets by remember { mutableStateOf(false) }
     var familyFocus by remember(settings.regionCode,pathway) {
         mutableStateOf("")
     }
@@ -46,40 +45,61 @@ internal fun TerritoryCatalogueControls(
         "Country and state / region",
         "País y comunidad autónoma / región"),
         style=MaterialTheme.typography.titleMedium)
-    Box(modifier=Modifier.fillMaxWidth()) {
-        OutlinedButton(onClick={presets=true},modifier=Modifier.fillMaxWidth()) {
-            Text(AppLanguageSupport.status(context,
-                "Territoris habituals","Common territories","Territorios habituales"))
-        }
-        DropdownMenu(expanded=presets,onDismissRequest={presets=false}) {
-            listOf(
-                Triple("ES","ES-CT","Espanya · Catalunya"),
-                Triple("ES","ES-MD","Espanya · Madrid"),
-                Triple("ES","ES-AN","Espanya · Andalusia"),
-                Triple("GB","GB-ENG","Regne Unit · Anglaterra"),
-                Triple("GB","GB-SCT","Regne Unit · Escòcia"),
-                Triple("US","US-CA","Estats Units · Califòrnia"),
-                Triple("US","US-NY","Estats Units · Nova York"),
-                Triple("FR","FR-IDF","França · Illa de França"),
-                Triple("DE","DE-BY","Alemanya · Baviera")
-            ).forEach { (c,r,label) ->
-                DropdownMenuItem(text={Text(label)},onClick={
-                    country=c;region=r;presets=false
-                })
+    WorldTerritoryPicker(
+        country=country,region=region,
+        enabled=!busy && !AutomaticRunControl.running &&
+            !AutomaticRunControl.planning,
+        onSelected={ selectedCountry,selectedRegion ->
+            // The picker commits both codes together. Existing saved
+            // programmes remain stored in their original territory.
+            country=selectedCountry
+            region=selectedRegion
+            message=""
+            scope.launch {
+                runCatching {
+                    repository.chooseTerritory(selectedCountry,selectedRegion)
+                }.onFailure { message=it.localizedMessage.orEmpty() }
             }
         }
-    }
+    )
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
-            value=country,onValueChange={country=it.uppercase().take(2)},
-            label={Text("País (ISO 2)")},modifier=Modifier.weight(1f),
-            singleLine=true)
+            value=country,
+            onValueChange={ entered ->
+                val updated=WorldTerritoryCatalogue.cleanedCountry(entered)
+                if(country!=updated) {
+                    country=updated
+                    // Do not retain a stale code such as US-CA when the
+                    // selected country becomes ES.
+                    region=updated
+                }
+            },
+            enabled=!busy && !AutomaticRunControl.running &&
+                !AutomaticRunControl.planning,
+            label={Text("País (ISO 2)")},
+            modifier=Modifier.weight(1f),singleLine=true
+        )
         OutlinedTextField(
-            value=region,onValueChange={region=it.take(36)},
+            value=region,
+            onValueChange={ entered ->
+                val updated=entered.trim().uppercase(java.util.Locale.ROOT).take(36)
+                region=updated
+                WorldTerritoryCatalogue.countryFromArea(updated)?.let {
+                    country=it
+                }
+            },
+            enabled=!busy && !AutomaticRunControl.running &&
+                !AutomaticRunControl.planning,
             label={Text(AppLanguageSupport.status(context,
                 "Regió (codi)","Region code","Región (código)"))},
-            modifier=Modifier.weight(2f),singleLine=true)
+            modifier=Modifier.weight(2f),singleLine=true
+        )
     }
+    Text(AppLanguageSupport.status(context,
+        "Selecciona un territori a la llista o escriu-ne els codis. Per exemple, ES-CT mostra Espanya — Catalunya. Els codis manuals s'apliquen amb el botó inferior.",
+        "Select a country and area, or enter codes manually. For example, ES-CT displays Spain — Catalonia. Apply manual codes using the button below.",
+        "Selecciona un país y región o escribe los códigos. Por ejemplo, ES-CT muestra España — Cataluña. Aplica los códigos manuales con el botón inferior."),
+        style=MaterialTheme.typography.bodySmall)
     Button(onClick={
         message=""
         scope.launch {
@@ -91,6 +111,7 @@ internal fun TerritoryCatalogueControls(
     },enabled=!busy && !AutomaticRunControl.running &&
         !AutomaticRunControl.planning &&
         RegionalCurriculumCatalogue.validTerritory(country,region) &&
+        WorldTerritoryCatalogue.isCountry(context,country) &&
         (country!=settings.countryCode || region!=settings.regionCode),
         modifier=Modifier.fillMaxWidth()) {
         Text(AppLanguageSupport.status(context,
