@@ -31,6 +31,7 @@ internal object AppDataReset {
             MaterialLibrary(ctx).clearVisibleMaterials()
             CoursePlanningRepository(ctx).clearVisiblePlans()
             AutomaticExportFolder.clearExportTracking(ctx)
+            AutoGenerationConfig.clearLastContentProgress(ctx)
             check(ctx.getSharedPreferences(
                 "lectav_study_answers",Context.MODE_PRIVATE
             ).edit().clear().commit())
