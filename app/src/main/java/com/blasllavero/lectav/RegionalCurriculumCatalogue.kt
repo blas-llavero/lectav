@@ -110,10 +110,16 @@ internal object RegionalCurriculumCatalogue {
     fun mergePortable(context:Context,country:String,region:String,raw:String) {
         require(raw.length in 60..350_000)
         val value=parse(JSONObject(raw),country,region,false)
-        save(context,value)
+        save(context,value,preserveFetchedAt=true)
     }
 
-    fun save(context:Context,value:RegionalCatalogue) {
+    fun clearCached(context:Context) {
+        check(prefs(context).edit().clear().commit())
+        revision++
+    }
+
+    fun save(context:Context,value:RegionalCatalogue,
+        preserveFetchedAt:Boolean=false) {
         require(validTerritory(value.country,value.region))
         val old=load(context,value.country,value.region)
         val merged=LinkedHashMap<String,RegionalProgramme>()
@@ -131,7 +137,9 @@ internal object RegionalCurriculumCatalogue {
         val obj=JSONObject()
             .put("country",value.country)
             .put("region",value.region)
-            .put("fetchedAt",System.currentTimeMillis())
+            .put("fetchedAt",if(preserveFetchedAt)
+                maxOf(value.fetchedAt,old?.fetchedAt ?:0L)
+                else System.currentTimeMillis())
             .put("programmes",JSONArray().apply {
                 programs.forEach { p ->
                     put(JSONObject().apply {
