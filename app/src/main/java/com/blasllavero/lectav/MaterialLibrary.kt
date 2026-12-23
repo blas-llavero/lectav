@@ -219,6 +219,13 @@ internal class MaterialLibrary(context: Context) {
             })
         }
     }
+    /** Clear ONLY in-app library references (including restored/imported).
+     * Public Download/Lectav files and private source bytes are untouched.
+     */
+    suspend fun clearVisibleMaterials() {
+        store.edit { it[key]="[]" }
+    }
+
     suspend fun remove(id: String) {
         store.edit { p ->
             p[key]=encode(decode(p[key] ?: "[]").filterNot { it.id==id })
