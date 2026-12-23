@@ -1153,7 +1153,20 @@ private fun LectavApp() {
                                 authReturnScreen = "settings"
                                 screen = "chatgpt"
                             },
-                            onBackup = { screen = "backup" }
+                            onBackup = { screen = "backup" },
+                            onResetFinished={ mode ->
+                                homeMode=AutoGenerationConfig.homeMode(context)
+                                lastAutoSelection=""
+                                playError=""
+                                selectedCourseId=""
+                                requestedSessionKey=""
+                                screenHistory.clear()
+                                screen="home"
+                                if(mode!=AppResetMode.CONTENT_ONLY) {
+                                    AppCompatDelegate.setApplicationLocales(
+                                        LocaleListCompat.getEmptyLocaleList())
+                                }
+                            }
                         )
                     }
                     "calibration" -> CalibrationScreen(
@@ -1758,7 +1771,8 @@ private fun SettingsScreen(
     onClear: () -> Unit,
     onCalibration: () -> Unit,
     onChatGPT: () -> Unit,
-    onBackup: () -> Unit
+    onBackup: () -> Unit,
+    onResetFinished: (AppResetMode)->Unit
 ) {
     // Subscribe to configuration changes so the picker refreshes after locale changes.
     val config = LocalConfiguration.current
@@ -1769,6 +1783,10 @@ private fun SettingsScreen(
             ?: "system"
     var expanded by remember { mutableStateOf(false) }
     val context=LocalContext.current
+    val resetScope=rememberCoroutineScope()
+    var resetRequest by remember { mutableStateOf<AppResetMode?>(null) }
+    var resetBusy by remember { mutableStateOf(false) }
+    var resetMessage by remember { mutableStateOf("") }
     var voicePackExpanded by remember { mutableStateOf(false) }
     var voiceDownloadingId by remember { mutableStateOf("") }
     var voiceDownloadMessage by remember { mutableStateOf("") }
@@ -2185,6 +2203,109 @@ private fun SettingsScreen(
         style = MaterialTheme.typography.bodySmall
     )
     Text(stringResource(R.string.settings_local_only), style = MaterialTheme.typography.bodySmall)
+    HorizontalDivider()
+    Text(AppLanguageSupport.status(context,
+        "Reinicia opcions i continguts de LECTAV",
+        "Reset LECTAV settings and content",
+        "Reiniciar opciones y contenidos de LECTAV"),
+        style=MaterialTheme.typography.titleMedium)
+    Text(AppLanguageSupport.status(context,
+        "Els tres reinicis només afecten dades internes de l'aplicació. Mai esborren PDF, àudios, vídeos ni configuracions de Download/Lectav. Es podran tornar a importar.",
+        "All three resets affect only internal app data. PDFs, audio, video and backups in Download/Lectav are never deleted and can be re-imported.",
+        "Los tres reinicios solo afectan a datos internos. Nunca borran PDF, audios, vídeos ni copias de Download/Lectav."),
+        style=MaterialTheme.typography.bodySmall)
+    val canReset=!resetBusy && !AutomaticRunControl.running &&
+        !AutomaticRunControl.planning
+    OutlinedButton(
+        modifier=Modifier.fillMaxWidth(),enabled=canReset,
+        onClick={resetRequest=AppResetMode.OPTIONS_ONLY}) {
+        Text(AppLanguageSupport.status(context,
+            "Reinicia només la configuració",
+            "Reset settings only",
+            "Reiniciar solo la configuración"))
+    }
+    OutlinedButton(
+        modifier=Modifier.fillMaxWidth(),enabled=canReset,
+        onClick={resetRequest=AppResetMode.CONTENT_ONLY}) {
+        Text(AppLanguageSupport.status(context,
+            "Esborra només el contingut visible",
+            "Clear visible content only",
+            "Borrar solo el contenido visible"))
+    }
+    OutlinedButton(
+        modifier=Modifier.fillMaxWidth(),enabled=canReset,
+        onClick={resetRequest=AppResetMode.EVERYTHING}) {
+        Text(AppLanguageSupport.status(context,
+            "Reinicia opcions i esborra contingut de l'app",
+            "Reset settings and clear in-app content",
+            "Reiniciar opciones y borrar contenido de la app"))
+    }
+    if(resetBusy)CircularProgressIndicator()
+    if(resetMessage.isNotBlank())Text(resetMessage,
+        style=MaterialTheme.typography.bodySmall)
+    resetRequest?.let { mode ->
+        val heading=when(mode) {
+            AppResetMode.OPTIONS_ONLY->AppLanguageSupport.status(context,
+                "Reiniciar només opcions?",
+                "Reset settings only?",
+                "¿Reiniciar solo las opciones?")
+            AppResetMode.CONTENT_ONLY->AppLanguageSupport.status(context,
+                "Buidar els continguts visibles?",
+                "Clear visible content?",
+                "¿Borrar contenidos visibles?")
+            AppResetMode.EVERYTHING->AppLanguageSupport.status(context,
+                "Reiniciar opcions i continguts interns?",
+                "Reset all in-app settings and content?",
+                "¿Reiniciar opciones y contenido interno?")
+        }
+        val explanation=when(mode) {
+            AppResetMode.OPTIONS_ONLY->AppLanguageSupport.status(context,
+                "Es reiniciaran idiomes, models, opcions de generació, territori actiu i preferències. Els cursos desats i materials de l'app es conservaran.",
+                "Languages, models, generation choices and active region return to defaults. Saved courses and visible materials stay.",
+                "Idiomas, modelos, generación y región vuelven a valores iniciales. Se conservan cursos y materiales.")
+            AppResetMode.CONTENT_ONLY->AppLanguageSupport.status(context,
+                "S'esborraran els registres de materials, programacions, qüestionaris resolts i esborranys visibles. Es mantindran les opcions i la llista de cursos desats.",
+                "Material entries, lesson plans, quiz answers and drafts will disappear from the app. Settings and saved course list remain.",
+                "Se borrarán registros de materiales, programaciones, respuestas y borradores. Se mantienen opciones y cursos.")
+            AppResetMode.EVERYTHING->AppLanguageSupport.status(context,
+                "S'esborraran opcions, seleccions, cursos desats, materials visibles, programacions, respostes i esborranys. No es tancarà la sessió ChatGPT.",
+                "Settings, selections, saved courses, visible materials, lesson plans and drafts are cleared. ChatGPT stays signed in.",
+                "Se borrarán opciones, cursos, materiales visibles, programaciones y borradores. La sesión ChatGPT permanece.")
+        }
+        AlertDialog(
+            onDismissRequest={resetRequest=null},
+            title={Text(heading)},
+            text={Text(explanation+"\n\n"+AppLanguageSupport.status(context,
+                "Tots els fitxers de Download/Lectav es conserven.",
+                "All Download/Lectav files are preserved.",
+                "Se conservan todos los archivos de Download/Lectav."))},
+            confirmButton={
+                Button(
+                    onClick={
+                        resetRequest=null
+                        resetBusy=true
+                        resetScope.launch {
+                            try {
+                                AppDataReset.apply(context.applicationContext,mode)
+                                onResetFinished(mode)
+                            } catch(e:kotlinx.coroutines.CancellationException) {
+                                throw e
+                            } catch(e:Exception) {
+                                resetMessage=e.localizedMessage.orEmpty()
+                            } finally {resetBusy=false}
+                        }
+                    }
+                ) {Text(AppLanguageSupport.status(context,
+                    "Confirma el reinici","Confirm reset","Confirmar reinicio"))}
+            },
+            dismissButton={
+                TextButton(onClick={resetRequest=null}) {
+                    Text(AppLanguageSupport.status(context,
+                        "Cancel·la","Cancel","Cancelar"))
+                }
+            }
+        )
+    }
 }
 
 @Composable
