@@ -2175,15 +2175,32 @@ private fun SettingsScreen(
         style=MaterialTheme.typography.bodySmall)
     HorizontalDivider()
     Text(stringResource(R.string.saved_education), style = MaterialTheme.typography.titleMedium)
-    Text("${stringResource(R.string.settings_country)}: ${stringResource(R.string.settings_spain)}")
-    Text("${stringResource(R.string.settings_territory)}: ${stringResource(R.string.settings_catalonia)}")
-    Text(stringResource(R.string.settings_jurisdiction_note), style = MaterialTheme.typography.bodySmall)
-    val p = pathways.firstOrNull { it.id == settings.pathway }?.let { stringResource(it.label) }
+    Text("${stringResource(R.string.settings_country)}: "+
+        WorldTerritoryCatalogue.countryLabel(context,settings.countryCode))
+    Text("${stringResource(R.string.settings_territory)}: "+
+        WorldTerritoryCatalogue.areaLabel(context,
+            settings.countryCode,settings.regionCode))
+    Text(AppLanguageSupport.status(context,
+        "La normativa i els itineraris corresponen al país i regió seleccionats.",
+        "The applicable curriculum is determined by the selected country and region.",
+        "La normativa depende del país y región seleccionados."),
+        style=MaterialTheme.typography.bodySmall)
+    val p=TerritoryCurriculumPolicy.allowedPathways(context,
+        settings.countryCode,settings.regionCode).firstOrNull {
+            it.id==settings.pathway
+        }?.name ?: stringResource(R.string.please_select)
+    val selectionProgrammes=RegionalCurriculumCatalogue.programmes(context,
+        settings.countryCode,settings.regionCode,settings.pathway)
+    val c=selectionProgrammes.firstOrNull { it.id==settings.course }?.name
+        ?:coursesFor(settings.pathway).firstOrNull { it.id==settings.course }
+            ?.let { stringResource(it.label) }
         ?: stringResource(R.string.please_select)
-    val c = coursesFor(settings.pathway).firstOrNull { it.id == settings.course }
-        ?.let { stringResource(it.label) } ?: stringResource(R.string.please_select)
-    val s = catalogueSubjectsFor(settings.course).firstOrNull { it.id == settings.subject }
-        ?.displayName(androidx.compose.ui.platform.LocalContext.current) ?: stringResource(R.string.please_select)
+    val s=selectionProgrammes.firstOrNull { it.id==settings.course }
+        ?.subjects?.firstOrNull { it.id==settings.subject }?.name
+        ?:catalogueSubjectsFor(settings.course).firstOrNull {
+            it.id==settings.subject
+        }?.displayName(context)
+        ?:stringResource(R.string.please_select)
     Text("${stringResource(R.string.select_pathway)}: $p")
     Text("${stringResource(R.string.select_course)}: $c")
     Text("${stringResource(R.string.select_subject)}: $s")
