@@ -257,6 +257,8 @@ internal fun CurriculumSourceScreen(
                         )
                         val answer=ChatGPTInference.generate(
                             model, req, usageGuard,
+                            territorialContext=TerritoryCurriculumPolicy.guidance(
+                                context,course),
                             curriculumContext="URL: ${document.sourceUrl}\n" +
                                 "Consulta: ${Date(document.fetchedAt)}\n" +
                                 "TEXT: ${document.extractedText}"
