@@ -117,7 +117,7 @@ internal object CurriculumConfigurationArchive {
         }
         val language=root.optString("language","interface")
         require(language=="interface" || language in setOf(
-            "ca","es","en","fr","de","it","pt","zh","ja","ar"))
+            "ca","es","en","fr","de","pt","zh","ja","ar","hi"))
         val stage=root.optString("pathway","")
         require(stage.isEmpty() || stage in setOf("eso","batx","cfgm","cfgs","cert"))
         return CurriculumArchiveContent(country,region,stage,
