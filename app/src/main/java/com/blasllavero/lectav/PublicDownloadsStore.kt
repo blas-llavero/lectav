@@ -57,7 +57,7 @@ internal object PublicDownloadsStore {
 
     private fun safeFileName(raw: String): String {
         val ext = raw.substringAfterLast('.', "").lowercase()
-        require(ext in setOf("pdf", "wav", "mp3", "mp4")) { "Unsupported export file type." }
+        require(ext in setOf("pdf", "wav", "mp3", "mp4", "json")) { "Unsupported export file type." }
         val stem = raw.substringBeforeLast('.', raw).trim()
             .replace(Regex("""[\\/:*?"<>|\u0000-\u001F]"""), "_")
             .replace(Regex("""\s+"""), "_").trim('.', '_', ' ').take(120)
