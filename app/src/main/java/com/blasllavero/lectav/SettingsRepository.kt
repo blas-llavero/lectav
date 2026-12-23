@@ -194,6 +194,22 @@ internal class SettingsRepository(context: Context) {
     suspend fun saveSubtitleHeight(height: Float) {
         store.edit { it[Keys.subtitle] = height.coerceIn(0f, 1f) }
     }
+    /** Reset editable app choices while retaining the user's saved courses.
+     * Never delete any PDFs, audio or other exported content.
+     */
+    suspend fun resetOptionsKeepingCourses() {
+        store.edit { p ->
+            p[Keys.country]="ES"
+            p[Keys.region]="ES-CT"
+            p[Keys.pathway]=""
+            p[Keys.course]=""
+            p[Keys.subject]=""
+            p[Keys.subtitle]=0.25f
+            p[Keys.activeRole]="teacher"
+            // Intentionally keep Keys.bookmarks.
+        }
+    }
+
     suspend fun clearSelection() {
         store.edit {
             it[Keys.pathway] = ""
