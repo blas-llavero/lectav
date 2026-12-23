@@ -65,6 +65,17 @@ class TerritoryCurriculumPolicyTest {
         assertFalse(backup.contains("oauth"))
     }
 
+    @Test fun exportedCountryCalendarIsRestoredWithoutRequiringApi() {
+        val settings=SavedSettings(countryCode="ES",regionCode="ES-CT")
+        val archived=CurriculumConfigurationArchive.makeSnapshot(
+            settings,TerritoryCurriculumPolicy.curated("ES","ES-CT")!!,
+            null,"[]","ca",AcademicCalendarMonths(10,5))
+        val restored=CurriculumConfigurationArchive.parse(archived)
+        assertEquals(10,restored.academicCalendar?.start)
+        assertEquals(5,restored.academicCalendar?.end)
+        assertEquals("ca",restored.selectedLanguage)
+    }
+
     @Test fun unknownBackupVersionRejected() {
         val settings=SavedSettings()
         val backup=CurriculumConfigurationArchive.makeSnapshot(
