@@ -7,6 +7,9 @@ package com.blasllavero.lectav
 
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import kotlinx.coroutines.CancellationException
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -19,6 +22,7 @@ import kotlinx.coroutines.launch
 internal fun TerritoryCatalogueControls(
     settings:SavedSettings, pathway:String,
     repository:SettingsRepository,usageGuard:ChatGPTUsageGuard,
+    planningRepository:CoursePlanningRepository,
     authorised:Boolean
 ) {
     val context=LocalContext.current
@@ -32,13 +36,100 @@ internal fun TerritoryCatalogueControls(
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf(false) }
+    var confirmPolicy by remember { mutableStateOf(false) }
+    var confirmAuto by remember { mutableStateOf(false) }
+    var autoRefresh by remember {
+        mutableStateOf(TerritoryCurriculumPolicy.autoEnabled(context))
+    }
+    var savingConfig by remember { mutableStateOf(false) }
+    var loadingConfig by remember { mutableStateOf(false) }
+
     var familyFocus by remember(settings.regionCode,pathway) {
         mutableStateOf("")
     }
     var familyMenu by remember { mutableStateOf(false) }
+    val policyRevision=TerritoryCurriculumPolicy.revision
+    val policy=remember(settings.countryCode,settings.regionCode,policyRevision) {
+        TerritoryCurriculumPolicy.effective(context,
+            settings.countryCode,settings.regionCode)
+    }
     val version=RegionalCurriculumCatalogue.revision
     val existing=remember(settings.countryCode,settings.regionCode,version) {
         RegionalCurriculumCatalogue.load(context,settings.countryCode,settings.regionCode)
+    }
+    // Android's file picker opens Download/Lectav/Configuracions on request
+    // and grants access only to the specific JSON selected by the user.
+    val configPicker=rememberLauncherForActivityResult(
+        ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if(uri!=null && !loadingConfig) {
+            loadingConfig=true
+            scope.launch {
+                try {
+                    val loaded=CurriculumConfigurationArchive.restore(
+                        context.applicationContext,uri,repository,planningRepository)
+                    country=loaded.country;region=loaded.region
+                    message=AppLanguageSupport.status(context,
+                        "Configuració recuperada: ","Configuration restored: ",
+                        "Configuración recuperada: ")+loaded.country+" / "+loaded.region
+                } catch(e:CancellationException) {
+                    throw e
+                } catch(e:Exception) {
+                    message=e.localizedMessage ?:"No s'ha pogut importar la configuració."
+                } finally { loadingConfig=false }
+            }
+        }
+    }
+    // Paid web search only runs automatically after explicit, persistent
+    // opt-in. Cached national/region references display immediately.
+    LaunchedEffect(settings.countryCode,settings.regionCode,
+        autoRefresh,authorised) {
+        if(autoRefresh && authorised &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning &&
+            TerritoryCurriculumPolicy.shouldRefresh(context,
+                settings.countryCode,settings.regionCode)) {
+            busy=true
+            try {
+                RegionCurriculumSync.refreshTerritory(context.applicationContext,
+                    settings.countryCode,settings.regionCode,usageGuard)
+                TerritoryCurriculumPolicy.markRefreshed(context,
+                    settings.countryCode,settings.regionCode)
+                message=AppLanguageSupport.status(context,
+                    "Normativa i itineraris actualitzats. Escull una etapa.",
+                    "Regional laws and pathways updated. Choose a pathway.",
+                    "Normativa e itinerarios actualizados. Selecciona una etapa.")
+            } catch(e:CancellationException) {
+                throw e
+            } catch(e:Exception) {
+                message=e.localizedMessage.orEmpty()
+            } finally { busy=false }
+        }
+    }
+    LaunchedEffect(settings.countryCode,settings.regionCode,pathway,
+        autoRefresh,authorised,policyRevision) {
+        if(pathway.isNotBlank() && autoRefresh && authorised &&
+            TerritoryCurriculumPolicy.allowedPathways(context,
+                settings.countryCode,settings.regionCode).any {
+                    it.id==pathway
+                } &&
+            TerritoryCurriculumPolicy.shouldRefresh(context,
+                settings.countryCode,settings.regionCode,pathway) &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning) {
+            busy=true
+            try {
+                RegionCurriculumSync.refresh(context.applicationContext,
+                    settings.countryCode,settings.regionCode,pathway,
+                    usageGuard,familyFocus)
+                TerritoryCurriculumPolicy.markRefreshed(context,
+                    settings.countryCode,settings.regionCode,pathway)
+                message=AppLanguageSupport.status(context,
+                    "Cursos i matèries carregats per al territori.",
+                    "Programmes and subjects loaded for this region.",
+                    "Cursos y materias cargados para esta región.")
+            } catch(e:CancellationException) { throw e }
+            catch(e:Exception) { message=e.localizedMessage.orEmpty() }
+            finally {busy=false}
+        }
     }
     Text(AppLanguageSupport.status(context,
         "País i comunitat autònoma / regió",
