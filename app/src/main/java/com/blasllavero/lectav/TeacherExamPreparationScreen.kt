@@ -188,7 +188,9 @@ internal fun TeacherExamPreparationScreen(course:SavedCourse,
                     val generated=ChatGPTInference.generate(chosen,
                         DraftRequest(course.course,subject,targetTopic,
                             language,"teacher_exam_practice"),
-                        usageGuard,customPrompt=prompt)
+                        usageGuard,customPrompt=prompt,
+                        territorialContext=TerritoryCurriculumPolicy.guidance(
+                            context,course))
                     draft=generated.take(45_000)
                     storage.edit().putString(targetKey,draft).apply()
                 } catch(e:Exception) {
