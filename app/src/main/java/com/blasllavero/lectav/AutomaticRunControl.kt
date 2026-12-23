@@ -78,6 +78,20 @@ internal object AutomaticRunControl {
     // is below 1 until the material has been verified and counted as completed.
     var currentTaskProgress by mutableStateOf(0f)
 
+    /** Reset the visible queue and checkpoints, without deleting any files. */
+    fun resetVisibleProgress() {
+        stop()
+        completedInRun=0
+        totalInRun=0
+        currentTaskProgress=0f
+        currentStage="Preparat per generar continguts."
+        lastSavedMaterialId=""
+        lastSavedName=""
+        lastError=""
+        serviceConnectionWarning=""
+        destinationPath="Encara no s’ha exportat cap fitxer."
+    }
+
     fun generationFraction():Float {
         val total=totalInRun
         if(total<=0)return 0f
