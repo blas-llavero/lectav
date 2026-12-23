@@ -8,8 +8,14 @@ package com.blasllavero.lectav
 import android.content.Context
 import kotlinx.coroutines.CancellationException
 
-internal enum class AppResetMode {
-    OPTIONS_ONLY, CONTENT_ONLY, EVERYTHING
+/** Explicit, testable scopes. None permits deleting public files. */
+internal enum class AppResetMode(
+    val clearsOptions:Boolean,val clearsVisibleContent:Boolean,
+    val clearsCurriculumCache:Boolean,val clearsSavedCourses:Boolean
+) {
+    OPTIONS_ONLY(true,false,false,false),
+    CONTENT_ONLY(false,true,false,false),
+    EVERYTHING(true,true,true,true)
 }
 
 internal object AppDataReset {
@@ -21,7 +27,7 @@ internal object AppDataReset {
         // Cancel any paused queue and remove the saved "resume automatically"
         // intent before editing the library, preventing regeneration races.
         AutomaticRunControl.resetVisibleProgress()
-        if(mode!=AppResetMode.OPTIONS_ONLY) {
+        if(mode.clearsVisibleContent) {
             MaterialLibrary(ctx).clearVisibleMaterials()
             CoursePlanningRepository(ctx).clearVisiblePlans()
             AutomaticExportFolder.clearExportTracking(ctx)
@@ -33,15 +39,15 @@ internal object AppDataReset {
             ).edit().clear().commit())
             // Content-only intentionally leaves course bookmarks, curriculum
             // regulations and user options unchanged. No file deletion calls.
-            if(mode==AppResetMode.EVERYTHING) {
+            if(mode.clearsCurriculumCache) {
                 RegionalCurriculumCatalogue.clearCached(ctx)
                 TerritoryCurriculumPolicy.clearCachedPolicies(ctx)
                 CurriculumDocumentLoader.clearCachedSources(ctx)
             }
         }
-        if(mode!=AppResetMode.CONTENT_ONLY) {
+        if(mode.clearsOptions) {
             val settings=SettingsRepository(ctx)
-            if(mode==AppResetMode.EVERYTHING)
+            if(mode.clearsSavedCourses)
                 settings.resetOptionsAndSavedCourses()
             else settings.resetOptionsKeepingCourses()
             AutoGenerationConfig.resetUserOptions(ctx)
