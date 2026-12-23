@@ -117,7 +117,9 @@ internal fun GenerateScreen(
                                 context, chatGPTStatus.email)
                             val selected = availableModels.firstOrNull { it.slug == selectedModel }
                                 ?: error("No hi ha cap model ChatGPT seleccionat.")
-                            ChatGPTInference.generate(selected, request, usageGuard)
+                            ChatGPTInference.generate(selected, request, usageGuard,
+                                territorialContext=TerritoryCurriculumPolicy.guidance(
+                                    context,course))
                         }
                         else -> OnDemandGenerator.demoDraft(request)
                     }
