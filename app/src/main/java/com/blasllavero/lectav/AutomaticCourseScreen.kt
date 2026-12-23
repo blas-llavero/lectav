@@ -1173,6 +1173,8 @@ internal fun AutomaticCourseScreen(
                                         DraftRequest(task.course.course,subject,task.topic,
                                             AutoGenerationConfig.generationLanguage(context),instruction),
                                         usageGuard,customPrompt=custom,
+                                        territorialContext=TerritoryCurriculumPolicy.guidance(
+                                            context,task.course),
                                         onTextProgress={ received ->
                                             textProgressHandler.post {
                                                 if(AutomaticRunControl.running &&
