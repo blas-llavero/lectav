@@ -22,7 +22,8 @@ internal data class CurriculumArchiveContent(
     val country:String,val region:String,val pathway:String,
     val course:String,val subject:String,val selectedLanguage:String,
     val policy:String,val catalogue:String?,val plans:String,
-    val courses:List<SavedCourse>
+    val courses:List<SavedCourse>,
+    val academicCalendar:AcademicCalendarMonths?=null
 )
 
 internal object CurriculumConfigurationArchive {
@@ -31,7 +32,9 @@ internal object CurriculumConfigurationArchive {
     private const val MAX_BYTES=750_000
 
     fun makeSnapshot(settings:SavedSettings,policy:TerritoryPolicy,
-        catalogueRaw:String?,plansRaw:String,contentLanguage:String):String {
+        catalogueRaw:String?,plansRaw:String,contentLanguage:String,
+        calendar:AcademicCalendarMonths=AcademicCurriculumRefresh.defaults(
+            settings.countryCode)):String {
         require(policy.country==settings.countryCode &&
             policy.region==settings.regionCode)
         val matching=settings.savedCourses.filter {
@@ -59,6 +62,8 @@ internal object CurriculumConfigurationArchive {
             .put("course",settings.course)
             .put("subject",settings.subject)
             .put("language",contentLanguage)
+            .put("academicCalendar",JSONObject()
+                .put("start",calendar.start).put("end",calendar.end))
             .put("policy",JSONObject(TerritoryCurriculumPolicy.toJson(policy)))
             .put("catalogue",catalogueRaw?.let { JSONObject(it) })
             .put("savedCourses",courses)
@@ -118,12 +123,15 @@ internal object CurriculumConfigurationArchive {
         val language=root.optString("language","interface")
         require(language=="interface" || language in setOf(
             "ca","es","en","fr","de","pt","zh","ja","ar","hi"))
+        val months=root.optJSONObject("academicCalendar")?.let {
+            AcademicCalendarMonths(it.getInt("start"),it.getInt("end"))
+        }
         val stage=root.optString("pathway","")
         require(stage.isEmpty() || stage in setOf("eso","batx","cfgm","cfgs","cert"))
         return CurriculumArchiveContent(country,region,stage,
             root.optString("course").take(60),
             root.optString("subject").take(100),language,policy,
-            catalogue,savedPlans.toString(),restored)
+            catalogue,savedPlans.toString(),restored,months)
     }
 
     suspend fun export(context:Context,settings:SavedSettings,
@@ -135,7 +143,9 @@ internal object CurriculumConfigurationArchive {
             RegionalCurriculumCatalogue.snapshotRaw(context,
                 settings.countryCode,settings.regionCode),
             repository.snapshotRaw(),
-            AppLanguageSupport.selectedContentLanguage(context))
+            AppLanguageSupport.selectedContentLanguage(context),
+            TerritoryCurriculumPolicy.academicCalendar(
+                context,settings.countryCode,settings.regionCode))
         val temp=File.createTempFile("lectav_curriculum_",".json",context.cacheDir)
         try {
             temp.writeText(raw,Charsets.UTF_8)
@@ -168,6 +178,10 @@ internal object CurriculumConfigurationArchive {
         } ?:error("No es pot obrir el fitxer de configuració.")
         val snapshot=parse(bytes.toString("UTF-8"))
         // Never import API secrets, app login, tokens or automatic paid-search consent.
+        snapshot.academicCalendar?.let {
+            TerritoryCurriculumPolicy.setAcademicCalendar(context,
+                snapshot.country,snapshot.region,it)
+        }
         TerritoryCurriculumPolicy.restore(context,snapshot.policy,
             snapshot.country,snapshot.region)
         if(snapshot.catalogue!=null) {
