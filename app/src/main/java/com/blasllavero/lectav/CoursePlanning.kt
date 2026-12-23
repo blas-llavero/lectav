@@ -188,6 +188,11 @@ internal class CoursePlanningRepository(context: Context) {
         store.edit { it[key] = encodePlans(valid) }
     }
 
+    /** Remove displayed/queued unit plans, not previously exported PDFs. */
+    suspend fun clearVisiblePlans() {
+        store.edit { it[key]="[]" }
+    }
+
     suspend fun initialize(course: SavedCourse): Boolean {
         val defaults = starterTopicsFor(course)
         if (defaults.isEmpty()) return false
