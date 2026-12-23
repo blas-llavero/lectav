@@ -33,6 +33,11 @@ internal object AppDataReset {
             ).edit().clear().commit())
             // Content-only intentionally leaves course bookmarks, curriculum
             // regulations and user options unchanged. No file deletion calls.
+            if(mode==AppResetMode.EVERYTHING) {
+                RegionalCurriculumCatalogue.clearCached(ctx)
+                TerritoryCurriculumPolicy.clearCachedPolicies(ctx)
+                CurriculumDocumentLoader.clearCachedSources(ctx)
+            }
         }
         if(mode!=AppResetMode.CONTENT_ONLY) {
             val settings=SettingsRepository(ctx)
