@@ -32,6 +32,31 @@ internal object TerritoryCurriculumPolicy {
         private set
     private fun prefs(context:Context)=context.applicationContext
         .getSharedPreferences(PREFS,Context.MODE_PRIVATE)
+    /** Opt-in matters: every automatic source refresh may incur API/web-search charges. */
+    fun autoEnabled(context:Context):Boolean =
+        prefs(context).getBoolean("auto_refresh_opt_in",false)
+    fun setAutoEnabled(context:Context,enabled:Boolean) {
+        check(prefs(context).edit().putBoolean(
+            "auto_refresh_opt_in",enabled).commit())
+        revision++
+    }
+    fun shouldRefresh(context:Context,country:String,region:String,
+        stage:String=""):Boolean {
+        val raw=(country+"|"+region+"|"+stage).toByteArray()
+        val key="last_"+MessageDigest.getInstance("SHA-256")
+            .digest(raw).take(10).joinToString("") { "%02x".format(it) }
+        val checked=prefs(context).getLong(key,0L)
+        val age=System.currentTimeMillis()-checked
+        return checked==0L || age>7L*24*60*60*1000
+    }
+    fun markRefreshed(context:Context,country:String,region:String,
+        stage:String="") {
+        val raw=(country+"|"+region+"|"+stage).toByteArray()
+        val key="last_"+MessageDigest.getInstance("SHA-256")
+            .digest(raw).take(10).joinToString("") { "%02x".format(it) }
+        check(prefs(context).edit().putLong(key,
+            System.currentTimeMillis()).commit())
+    }
     private fun key(country:String,region:String):String =
         "policy_"+MessageDigest.getInstance("SHA-256")
             .digest((country+"|"+region).toByteArray())
