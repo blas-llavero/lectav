@@ -102,6 +102,17 @@ internal object RegionalCurriculumCatalogue {
             if(fromModel)System.currentTimeMillis() else root.optLong("fetchedAt"),
             programmes,"provisional")
     }
+    /** Non-secret snapshot for portable Download/Lectav configurations. */
+    fun snapshotRaw(context:Context,country:String,region:String):String? =
+        prefs(context).getString(key(country,region),null)
+
+    /** Import only matching country/region data and merge, never delete courses. */
+    fun mergePortable(context:Context,country:String,region:String,raw:String) {
+        require(raw.length in 60..350_000)
+        val value=parse(JSONObject(raw),country,region,false)
+        save(context,value)
+    }
+
     fun save(context:Context,value:RegionalCatalogue) {
         require(validTerritory(value.country,value.region))
         val old=load(context,value.country,value.region)
