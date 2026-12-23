@@ -24,7 +24,8 @@ internal data class RegionalProgramme(
 )
 internal data class RegionalCatalogue(
     val country:String,val region:String,val fetchedAt:Long,
-    val programmes:List<RegionalProgramme>,val status:String
+    val programmes:List<RegionalProgramme>,val status:String,
+    val fetchedByPathway:Map<String,Long> = emptyMap()
 )
 
 internal object RegionalCurriculumCatalogue {
@@ -98,9 +99,20 @@ internal object RegionalCurriculumCatalogue {
         }
         require(programmes.map { it.pathway+"|"+it.id }.distinct().size ==
             programmes.size)
-        return RegionalCatalogue(country,region,
-            if(fromModel)System.currentTimeMillis() else root.optLong("fetchedAt"),
-            programmes,"provisional")
+        val at=if(fromModel)System.currentTimeMillis()
+            else root.optLong("fetchedAt")
+        val times=root.optJSONObject("fetchedByPathway")
+        val byStage=if(times!=null) {
+            setOf("eso","batx","cfgm","cfgs","cert").mapNotNull { stage ->
+                if(times.has(stage)) stage to times.optLong(stage).coerceAtLeast(0L)
+                else null
+            }.toMap()
+        } else {
+            // Migrate old per-territory caches as accurately as possible.
+            programmes.map { it.pathway }.distinct().associateWith { at }
+        }
+        return RegionalCatalogue(country,region,at,programmes,
+            "provisional",byStage)
     }
     /** Non-secret snapshot for portable Download/Lectav configurations. */
     fun snapshotRaw(context:Context,country:String,region:String):String? =
@@ -134,12 +146,22 @@ internal object RegionalCurriculumCatalogue {
                 sourceUrl=proposal.sourceUrl.ifBlank { previous.sourceUrl })
         }
         val programs=merged.values.toList().take(250)
+        val stageTimes=old?.fetchedByPathway.orEmpty().toMutableMap()
+        value.programmes.map { it.pathway }.distinct().forEach { stage ->
+            val incomingTime=if(preserveFetchedAt)
+                value.fetchedByPathway[stage] ?:value.fetchedAt
+            else System.currentTimeMillis()
+            stageTimes[stage]=maxOf(incomingTime,stageTimes[stage] ?:0L)
+        }
         val obj=JSONObject()
             .put("country",value.country)
             .put("region",value.region)
             .put("fetchedAt",if(preserveFetchedAt)
                 maxOf(value.fetchedAt,old?.fetchedAt ?:0L)
                 else System.currentTimeMillis())
+            .put("fetchedByPathway",JSONObject().apply {
+                stageTimes.forEach { (stage,time) -> put(stage,time) }
+            })
             .put("programmes",JSONArray().apply {
                 programs.forEach { p ->
                     put(JSONObject().apply {
