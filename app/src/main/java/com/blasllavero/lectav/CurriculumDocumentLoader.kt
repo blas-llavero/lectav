@@ -161,6 +161,15 @@ internal object CurriculumDocumentLoader {
         fileLoaderContext = context.applicationContext
     }
 
+    /** Discard cached in-app source excerpts, never the official PDF URLs
+     * saved outside the app or any exported course documents.
+     */
+    fun clearCachedSources(context:Context) {
+        check(context.applicationContext.getSharedPreferences(
+            "lectav_official_curriculum",Context.MODE_PRIVATE)
+            .edit().clear().commit())
+    }
+
     fun cached(context: Context, course: SavedCourse): OfficialCurriculum? {
         val prefs = context.getSharedPreferences("lectav_official_curriculum", Context.MODE_PRIVATE)
         val obj = runCatching {
