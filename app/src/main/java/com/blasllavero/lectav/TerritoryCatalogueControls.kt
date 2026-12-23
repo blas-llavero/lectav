@@ -48,7 +48,19 @@ internal fun TerritoryCatalogueControls(
         mutableStateOf("")
     }
     var familyMenu by remember { mutableStateOf(false) }
+    var startMonthExpanded by remember { mutableStateOf(false) }
+    var endMonthExpanded by remember { mutableStateOf(false) }
     val policyRevision=TerritoryCurriculumPolicy.revision
+    val calendar=remember(settings.countryCode,settings.regionCode,policyRevision) {
+        TerritoryCurriculumPolicy.academicCalendar(
+            context,settings.countryCode,settings.regionCode)
+    }
+    val activeAcademicYear=AcademicCurriculumRefresh.currentCycle(calendar)
+    val shouldUpdatePolicy=TerritoryCurriculumPolicy.shouldRefresh(
+        context,settings.countryCode,settings.regionCode)
+    val shouldUpdateCatalogue=pathway.isNotBlank() &&
+        TerritoryCurriculumPolicy.shouldRefresh(context,
+            settings.countryCode,settings.regionCode,pathway)
     val policy=remember(settings.countryCode,settings.regionCode,policyRevision) {
         TerritoryCurriculumPolicy.effective(context,
             settings.countryCode,settings.regionCode)
@@ -83,7 +95,7 @@ internal fun TerritoryCatalogueControls(
     // Paid web search only runs automatically after explicit, persistent
     // opt-in. Cached national/region references display immediately.
     LaunchedEffect(settings.countryCode,settings.regionCode,
-        autoRefresh,authorised) {
+        autoRefresh,authorised,policyRevision) {
         if(autoRefresh && authorised &&
             !AutomaticRunControl.running && !AutomaticRunControl.planning &&
             TerritoryCurriculumPolicy.shouldRefresh(context,
@@ -108,6 +120,8 @@ internal fun TerritoryCatalogueControls(
     LaunchedEffect(settings.countryCode,settings.regionCode,pathway,
         autoRefresh,authorised,policyRevision) {
         if(pathway.isNotBlank() && autoRefresh && authorised &&
+            !TerritoryCurriculumPolicy.shouldRefresh(context,
+                settings.countryCode,settings.regionCode) &&
             TerritoryCurriculumPolicy.allowedPathways(context,
                 settings.countryCode,settings.regionCode).any {
                     it.id==pathway
@@ -213,6 +227,86 @@ internal fun TerritoryCatalogueControls(
         settings.countryCode+" / "+settings.regionCode,
         style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
+        "Actualització curricular anual",
+        "Annual curriculum update",
+        "Actualización curricular anual"),
+        style=MaterialTheme.typography.titleMedium)
+    Text(AppLanguageSupport.status(context,
+        "Mesos aproximats d'inici i final de curs. Adapta'ls al calendari de l'autoritat educativa d'aquest territori.",
+        "Approximate start and end of the academic year. Adjust to the local education authority's calendar.",
+        "Meses aproximados de inicio y final del curso. Ajústalos al calendario de la autoridad educativa."),
+        style=MaterialTheme.typography.bodySmall)
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        listOf(true,false).forEach { isStart ->
+            val selected=if(isStart)calendar.start else calendar.end
+            val expanded=if(isStart)startMonthExpanded else endMonthExpanded
+            Box(modifier=Modifier.weight(1f)) {
+                OutlinedButton(
+                    enabled=!busy && !AutomaticRunControl.running &&
+                        !AutomaticRunControl.planning,
+                    onClick={
+                        if(isStart)startMonthExpanded=true
+                        else endMonthExpanded=true
+                    },modifier=Modifier.fillMaxWidth()
+                ) {
+                    val month=java.time.Month.of(selected).getDisplayName(
+                        java.time.format.TextStyle.FULL,
+                        java.util.Locale.forLanguageTag(
+                            AppLanguageSupport.languageCode(context)))
+                    Text((if(isStart)
+                        AppLanguageSupport.status(context,
+                            "Inici: ","Start: ","Inicio: ")
+                        else AppLanguageSupport.status(context,
+                            "Final: ","End: ","Final: "))+month)
+                }
+                DropdownMenu(expanded=expanded,onDismissRequest={
+                    if(isStart)startMonthExpanded=false
+                    else endMonthExpanded=false
+                }) {
+                    (1..12).forEach { monthNo ->
+                        DropdownMenuItem(
+                            text={Text(java.time.Month.of(monthNo).getDisplayName(
+                                java.time.format.TextStyle.FULL,
+                                java.util.Locale.forLanguageTag(
+                                    AppLanguageSupport.languageCode(context))))},
+                            onClick={
+                                val newCalendar=if(isStart)
+                                    AcademicCalendarMonths(monthNo,calendar.end)
+                                else AcademicCalendarMonths(calendar.start,monthNo)
+                                TerritoryCurriculumPolicy.setAcademicCalendar(
+                                    context,settings.countryCode,
+                                    settings.regionCode,newCalendar)
+                                if(isStart)startMonthExpanded=false
+                                else endMonthExpanded=false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    }
+    Text(AppLanguageSupport.status(context,
+        "Curs acadèmic actiu: ","Active academic year: ",
+        "Curso académico activo: ")+(activeAcademicYear ?:
+        AppLanguageSupport.status(context,
+            "fora del període lectiu","outside teaching months",
+            "fuera del periodo lectivo")),
+        style=MaterialTheme.typography.bodySmall)
+    Text(AppLanguageSupport.status(context,
+        "Normativa: ","Legislation: ","Normativa: ")+
+        (if(shouldUpdatePolicy)
+            AppLanguageSupport.status(context,
+                "pendent d'actualització anual","annual refresh pending",
+                "actualización anual pendiente")
+         else AppLanguageSupport.status(context,
+                "ja consultada aquest curs o fora del període",
+                "already retrieved this year or outside term",
+                "ya consultada este curso o fuera del periodo"))+
+        " · "+AppLanguageSupport.status(context,
+            "Itinerari: ","Pathway: ","Itinerario: ")+
+        (if(shouldUpdateCatalogue)"pendent" else "—"),
+        style=MaterialTheme.typography.bodySmall)
+    Text(AppLanguageSupport.status(context,
         "Normativa aplicable al territori",
         "Applicable education regulations",
         "Normativa aplicable al territorio"),
@@ -247,7 +341,8 @@ internal fun TerritoryCatalogueControls(
             style=MaterialTheme.typography.bodySmall)
     }
     Button(
-        enabled=authorised && !busy && !AutomaticRunControl.running &&
+        enabled=authorised && !busy && shouldUpdatePolicy &&
+            !AutomaticRunControl.running &&
             !AutomaticRunControl.planning,
         onClick={confirmPolicy=true},modifier=Modifier.fillMaxWidth()
     ) {
@@ -274,9 +369,9 @@ internal fun TerritoryCatalogueControls(
             style=MaterialTheme.typography.bodySmall)
     }
     Text(AppLanguageSupport.status(context,
-        "Requereix autorització. La cerca amb l'API de ChatGPT pot tenir cost; màxim una actualització automàtica cada 7 dies per territori i itinerari. Les fonts d'IA són provisionals.",
-        "Requires your opt-in. ChatGPT API web searches may incur charges; auto-refresh is throttled to once per 7 days per region/stage. AI findings remain provisional.",
-        "Requiere autorización. Las búsquedas web de la API de ChatGPT pueden tener coste; máximo una actualización automática cada 7 días por región/etapa. Las fuentes de IA son provisionales."),
+        "La cerca web amb l'API de ChatGPT requereix autorització i pot tenir cost. Un cop completada, la normativa i la llista de matèries es reutilitzen tot el curs acadèmic i en reobrir l'app, sense tornar a consultar.",
+        "ChatGPT API web searches require opt-in and may incur costs. Once refreshed, rules, pathways and subjects are reused for the entire academic year, including after relaunch.",
+        "La búsqueda web con la API de ChatGPT requiere autorización y puede tener coste. Una vez actualizada, la normativa y las materias se conservan durante todo el curso, incluso al reabrir."),
         style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
         "Desa i recupera configuracions curriculars",
@@ -359,6 +454,7 @@ internal fun TerritoryCatalogueControls(
         Button(
             enabled=!busy && !AutomaticRunControl.running &&
                 !AutomaticRunControl.planning && authorised &&
+                shouldUpdateCatalogue &&
                 RegionalCurriculumCatalogue.validTerritory(
                 settings.countryCode,settings.regionCode),
             onClick={confirm=true},modifier=Modifier.fillMaxWidth()
