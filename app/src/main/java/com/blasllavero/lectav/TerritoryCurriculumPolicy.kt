@@ -96,6 +96,19 @@ internal object TerritoryCurriculumPolicy {
             .commit())
     }
     /** Reset UI preferences, not legally sourced regional cache. */
+    /** Clear downloaded regulatory profiles in a full in-app reset only.
+     * Curated jurisdiction links are bundled and remain available offline.
+     */
+    fun clearCachedPolicies(context:Context) {
+        val stored=prefs(context)
+        val edit=stored.edit()
+        stored.all.keys.filter {
+            it.startsWith("policy_") || it.startsWith("year_") ||
+            it.startsWith("last_")
+        }.forEach { edit.remove(it) }
+        check(edit.commit())
+        revision++
+    }
     fun resetOptions(context:Context) {
         val original=prefs(context)
         val editor=original.edit().remove("auto_refresh_opt_in")
