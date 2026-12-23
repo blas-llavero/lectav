@@ -40,22 +40,70 @@ internal object TerritoryCurriculumPolicy {
             "auto_refresh_opt_in",enabled).commit())
         revision++
     }
+    private fun territoryKey(country:String,region:String,stage:String):String {
+        val raw=(country.uppercase(Locale.ROOT)+"|"+
+            region.uppercase(Locale.ROOT)+"|"+stage).toByteArray()
+        return MessageDigest.getInstance("SHA-256").digest(raw).take(10)
+            .joinToString("") { "%02x".format(it) }
+    }
+    fun academicCalendar(context:Context,country:String,
+        region:String):AcademicCalendarMonths {
+        val default=AcademicCurriculumRefresh.defaults(country)
+        val suffix=territoryKey(country,region,"calendar")
+        val begin=prefs(context).getInt("school_start_"+suffix,default.start)
+        val finish=prefs(context).getInt("school_end_"+suffix,default.end)
+        return runCatching { AcademicCalendarMonths(begin,finish) }
+            .getOrDefault(default)
+    }
+    fun setAcademicCalendar(context:Context,country:String,region:String,
+        calendar:AcademicCalendarMonths) {
+        require(RegionalCurriculumCatalogue.validTerritory(country,region))
+        val suffix=territoryKey(country,region,"calendar")
+        check(prefs(context).edit()
+            .putInt("school_start_"+suffix,calendar.start)
+            .putInt("school_end_"+suffix,calendar.end).commit())
+        revision++
+    }
+    fun academicYear(context:Context,country:String,region:String):String? =
+        AcademicCurriculumRefresh.currentCycle(
+            academicCalendar(context,country,region))
+
+    /** Only one successful refresh per academic year for the legislative
+     * layer AND one per pathway; both persist across process restarts.
+     * Newly restored/older cached data from the same course year also counts.
+     */
     fun shouldRefresh(context:Context,country:String,region:String,
         stage:String=""):Boolean {
-        val raw=(country+"|"+region+"|"+stage).toByteArray()
-        val key="last_"+MessageDigest.getInstance("SHA-256")
-            .digest(raw).take(10).joinToString("") { "%02x".format(it) }
-        val checked=prefs(context).getLong(key,0L)
-        val age=System.currentTimeMillis()-checked
-        return checked==0L || age>7L*24*60*60*1000
+        val calendar=academicCalendar(context,country,region)
+        val cycle=AcademicCurriculumRefresh.currentCycle(calendar)
+            ?:return false
+        val digest=territoryKey(country,region,stage)
+        val stamped=prefs(context).getString("year_"+digest,null)
+        val cachedAt=if(stage.isEmpty())
+            cached(context,country,region)?.fetchedAt ?:0L
+        else RegionalCurriculumCatalogue.load(context,country,region)?.fetchedAt
+            ?:0L
+        return AcademicCurriculumRefresh.isDue(calendar,
+            java.time.LocalDate.now(),stamped,cachedAt)
     }
     fun markRefreshed(context:Context,country:String,region:String,
         stage:String="") {
-        val raw=(country+"|"+region+"|"+stage).toByteArray()
-        val key="last_"+MessageDigest.getInstance("SHA-256")
-            .digest(raw).take(10).joinToString("") { "%02x".format(it) }
-        check(prefs(context).edit().putLong(key,
-            System.currentTimeMillis()).commit())
+        val calendar=academicCalendar(context,country,region)
+        val year=AcademicCurriculumRefresh.currentCycle(calendar)
+            ?:return
+        val digest=territoryKey(country,region,stage)
+        check(prefs(context).edit().putString("year_"+digest,year)
+            .commit())
+    }
+    /** Reset UI preferences, not legally sourced regional cache. */
+    fun resetOptions(context:Context) {
+        val original=prefs(context)
+        val editor=original.edit().remove("auto_refresh_opt_in")
+        original.all.keys.filter {
+            it.startsWith("school_start_") || it.startsWith("school_end_")
+        }.forEach { editor.remove(it) }
+        check(editor.commit())
+        revision++
     }
     private fun key(country:String,region:String):String =
         "policy_"+MessageDigest.getInstance("SHA-256")
