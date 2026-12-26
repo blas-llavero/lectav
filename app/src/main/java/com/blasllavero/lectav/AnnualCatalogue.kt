@@ -38,7 +38,7 @@ internal object AnnualCatalogue {
         return if(date.monthValue>end)date.year else date.year-1
     }
 
-    private fun read(url:String):String {
+    fun read(url:String):String {
         val conn=URL(url).openConnection() as javax.net.ssl.HttpsURLConnection
         conn.connectTimeout=15000
         conn.readTimeout=35000

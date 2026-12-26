@@ -33,6 +33,14 @@ internal object LocalPdfSource {
         return File(dir, filename.removeSuffix(".pdf") + ".source.txt")
     }
 
+    fun pageText(context:Context,uri:Uri):List<String>?=runCatching {
+        val source=sidecarForUri(context,uri) ?:return null
+        val file=File(source.parentFile,uri.lastPathSegment+".pages.json")
+        if(!file.isFile || file.length()>2000000)return null
+        val arr=org.json.JSONArray(file.readText())
+        List(arr.length()) { arr.getString(it) }.takeIf { pages -> pages.any { it.isNotBlank() } }
+    }.getOrNull()
+
     fun sidecarForGeneratedFile(pdf: File): File {
         require(allowedGeneratedPdf.matches(pdf.name)) {
             "El PDF no pertany al generador local."

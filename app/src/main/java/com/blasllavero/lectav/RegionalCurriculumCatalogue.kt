@@ -207,7 +207,9 @@ internal object RegionalCurriculumCatalogue {
                     },it.officialUrl,false)
             }
         } else emptyList()
-        return StageCatalogue.combine(local+StageCatalogue.local(country,region,pathway),regional)
+        val national=if(region=="ES-CT")emptyList() else
+            TerritoryPacks.lookup(country,region)?.programmes.orEmpty().filter { it.pathway==pathway }
+        return StageCatalogue.combine(local+StageCatalogue.local(country,region,pathway)+national,regional)
     }
     fun getSubject(context:Context,country:String,region:String,
         pathway:String,course:String,subject:String):RegionalSubject? =

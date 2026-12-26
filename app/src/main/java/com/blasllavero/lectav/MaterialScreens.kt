@@ -93,9 +93,10 @@ internal fun MaterialsScreen(
         "prem «Desa una còpia a una carpeta…» i escull on vols conservar-los.",
         style=MaterialTheme.typography.bodySmall
     )
-    Button(onClick = onGenerate, modifier = Modifier.fillMaxWidth()) {
+    if(course.role=="teacher")Button(onClick = onGenerate, modifier = Modifier.fillMaxWidth()) {
         Text("Genera teoria, exercicis o solucionari")
     }
+    if(course.role=="teacher") {
     Text(stringResource(R.string.materials_intro),style=MaterialTheme.typography.bodySmall)
     OutlinedButton(onClick={kind="lesson";picker.launch(arrayOf("application/pdf"))}) {
         Text(stringResource(R.string.material_import_lesson))
@@ -114,6 +115,7 @@ internal fun MaterialsScreen(
     }
     OutlinedButton(onClick={kind="transcript";picker.launch(arrayOf("application/pdf"))}) {
         Text("Importa transcripció PDF")
+    }
     }
     if(importError) Text(stringResource(R.string.material_error),color=MaterialTheme.colorScheme.error)
     if(files.isEmpty()) Text(stringResource(R.string.materials_empty))
@@ -163,7 +165,7 @@ internal fun MaterialsScreen(
                             context.startActivity(Intent.createChooser(intent,"Comparteix material"))
                         }
                     }) { Text("Comparteix") }
-                    TextButton(onClick={removeId=file.id}) {
+                    if(course.role=="teacher")TextButton(onClick={removeId=file.id}) {
                         Text(stringResource(R.string.library_remove))
                     }
                 }
@@ -212,6 +214,7 @@ internal fun MaterialViewer(
     relatedMaterials: List<LocalMaterial> = emptyList(),
     onExported: (String) -> Unit = {},
     onStudy: () -> Unit = {},
+    initialPage:Int=0, initialQuery:String="",
     onHide: () -> Unit = {}
 ) {
     val context=LocalContext.current
@@ -264,83 +267,10 @@ internal fun MaterialViewer(
                 it.type=="transcript"
         }
         AvatarLessonPlayback(file,theory,transcript)
-    } else if(file.type=="not-used") {
-        var failed by remember(file.id){mutableStateOf(false)}
-        val video=remember(file.id){
-            VideoView(context).apply {
-                setMediaController(MediaController(context))
-                setOnErrorListener { _,_,_ ->failed=true;true }
-            }
-        }
-        DisposableEffect(video) {
-            video.setVideoURI(Uri.parse(file.uri))
-            video.start()
-            onDispose { video.stopPlayback() }
-        }
-        AndroidView(factory={video},modifier=Modifier.fillMaxWidth().height(290.dp))
-        if(failed) Text(stringResource(R.string.material_open_error))
     } else {
-        var pageIndex by remember(file.id){mutableIntStateOf(0)}
-        var totalPages by remember(file.id){mutableIntStateOf(0)}
-        var image by remember(file.id){mutableStateOf<Bitmap?>(null)}
-        var error by remember(file.id){mutableStateOf(false)}
-        LaunchedEffect(file.uri,pageIndex){
-            image=null;error=false
-            val result=runCatching {
-                withContext(Dispatchers.IO){
-                    val fd=context.contentResolver.openFileDescriptor(Uri.parse(file.uri),"r")
-                        ?:kotlin.error("No PDF")
-                    fd.use { descriptor ->
-                        PdfRenderer(descriptor).use { renderer ->
-                            if(renderer.pageCount<=0) kotlin.error("Empty PDF")
-                            val index=pageIndex.coerceIn(0,renderer.pageCount-1)
-                            renderer.openPage(index).use { pdfPage ->
-                                val w=900
-                                val h=(900f*pdfPage.height/pdfPage.width.coerceAtLeast(1))
-                                    .toInt().coerceIn(100,1600)
-                                val bitmap=Bitmap.createBitmap(w,h,Bitmap.Config.ARGB_8888)
-                                bitmap.eraseColor(android.graphics.Color.WHITE)
-                                pdfPage.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                                bitmap to renderer.pageCount
-                            }
-                        }
-                    }
-                }
-            }
-            val pair=result.getOrNull()
-            image=pair?.first
-            totalPages=pair?.second ?:0
-            error=result.isFailure
-        }
-        if(error) Text(stringResource(R.string.material_open_error),color=MaterialTheme.colorScheme.error)
-        else if(image==null) CircularProgressIndicator()
-        else {
-            @Composable
-            fun PageNavigation() {
-                Row(
-                    modifier=Modifier.fillMaxWidth(),
-                    horizontalArrangement=Arrangement.SpaceBetween,
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
-                    OutlinedButton(enabled=pageIndex>0,onClick={pageIndex--}) {
-                        Text(stringResource(R.string.material_prev))
-                    }
-                    Text(stringResource(R.string.material_page_count,
-                        pageIndex+1,totalPages))
-                    OutlinedButton(enabled=pageIndex<totalPages-1,
-                        onClick={pageIndex++}) {
-                        Text(stringResource(R.string.material_next))
-                    }
-                }
-            }
-            PageNavigation()
-            Image(bitmap=image!!.asImageBitmap(),contentDescription=null,
-                modifier=Modifier.fillMaxWidth())
-            PageNavigation()
-        }
+        LessonReader(file,relatedMaterials,initialPage,initialQuery)
     }
 }
-
 
 /** A live lesson view on tablets. Page and subtitle synchronization use a
  * proportional estimate until timestamps per PDF paragraph are available.

@@ -280,6 +280,11 @@ private fun LectavApp() {
     var requestedSessionKey by rememberSaveable { mutableStateOf("") }
     var generatorBackScreen by rememberSaveable { mutableStateOf("materials") }
     var viewerBackScreen by rememberSaveable { mutableStateOf("materials") }
+    var searchPage by rememberSaveable { mutableIntStateOf(0) }
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(screen) {
+        if(screen!="viewer") { searchPage=0;searchQuery="" }
+    }
     var selectedCourseId by rememberSaveable { mutableStateOf("") }
     var selectedFileId by rememberSaveable { mutableStateOf("") }
     var studyFileId by rememberSaveable { mutableStateOf("") }
@@ -334,10 +339,18 @@ private fun LectavApp() {
     // The local ESO/Batx selection is reviewed. FP and other territories
     // are retrieved from a separate provenance-labelled curriculum catalogue.
     val catalonia=saved?.countryCode=="ES" && saved?.regionCode=="ES-CT"
-    val needCatalogue=catalonia || saved?.savedCourses?.any { it.countryCode=="ES" && it.regionCode=="ES-CT" }==true
+    val needCatalogue=saved!=null
     val statuses=remember { mutableStateMapOf<String,String>() }
     var retry by remember { mutableIntStateOf(0) }
     val policyVersion=TerritoryCurriculumPolicy.revision
+    val packRevision=TerritoryPacks.revision
+    LaunchedEffect(internetAvailable,policyVersion) {
+        try {
+            TerritoryPacks.start(context.applicationContext,false)
+            if(internetAvailable)TerritoryPacks.start(context.applicationContext,true)
+        } catch(e:kotlinx.coroutines.CancellationException) { throw e }
+        catch(e:Exception) { statuses["directory"]="pending" }
+    }
     LaunchedEffect(needCatalogue,internetAvailable,retry,policyVersion) {
         if(needCatalogue) {
             val end=TerritoryCurriculumPolicy.academicCalendar(context,"ES","ES-CT").end
@@ -361,7 +374,7 @@ private fun LectavApp() {
     val isCatalanGeneral=saved?.countryCode=="ES" &&
         saved?.regionCode=="ES-CT" && pathway in setOf("eso","batx") && downloaded.isEmpty()
     val regionalProgrammes=remember(saved?.countryCode,saved?.regionCode,
-        pathway,catalogueRevision,downloaded) {
+        pathway,catalogueRevision,downloaded,packRevision) {
         RegionalCurriculumCatalogue.programmes(
             context,saved?.countryCode ?: "ES",saved?.regionCode ?: "ES-CT",pathway)
     }
@@ -761,6 +774,15 @@ private fun LectavApp() {
                     "about" -> AboutScreen()
                     "help" -> HelpScreen()
                     "library" -> saved?.let {
+                        val visibleKeys=it.libraryCourses().map { entry -> courseKey(entry) }.toSet()
+                        LibrarySearch(files.filter { doc -> doc.courseKey in visibleKeys }) { id,page,query ->
+                            selectedFileId=id
+                            searchPage=page
+                            searchQuery=query
+                            viewerBackScreen="library"
+                            screen="viewer"
+                            scope.launch { fileRepository.update(id,opened=true) }
+                        }
                         SavedCoursesScreen(
                             settings = it,
                             files = files,
@@ -781,7 +803,7 @@ private fun LectavApp() {
                             },
                             onOpen = { id ->
                                 scope.launch {
-                                    repository.openSavedCourse(id)
+                                    repository.openSavedCourse(id,it.activeRole)
                                     screen = "home"
                                 }
                             },
@@ -804,7 +826,7 @@ private fun LectavApp() {
                         )
                     }
                     "materials" -> saved?.let { state ->
-                        val chosen = state.savedCourses.firstOrNull { it.id == selectedCourseId }
+                        val chosen = state.libraryCourses().firstOrNull { it.id == selectedCourseId }
                         if(chosen != null) MaterialsScreen(
                             course = chosen,
                             files = files.filter { it.courseKey == courseKey(chosen) },
@@ -840,7 +862,7 @@ private fun LectavApp() {
                         ) else Text(stringResource(R.string.material_unavailable))
                     }
                     "course-plan" -> saved?.let { state ->
-                        val selected = state.savedCourses.firstOrNull { it.id==selectedCourseId }
+                        val selected = state.libraryCourses().firstOrNull { it.id==selectedCourseId }
                         if (selected == null) Text("Curs no disponible")
                         else CoursePlanScreen(
                             course=selected,
@@ -1138,7 +1160,7 @@ private fun LectavApp() {
                         if(file != null) MaterialViewer(
                             file,
                             plan = allPlans.firstOrNull { it.courseKey==file.courseKey },
-                            relatedMaterials=files,
+                            relatedMaterials=files,initialPage=searchPage,initialQuery=searchQuery,
                             onExported = { destination ->
                                 scope.launch { fileRepository.recordExport(file.id, destination) }
                             },
@@ -1172,7 +1194,7 @@ private fun LectavApp() {
                         SettingsScreen(
                             settings = it,
                             chatGPTStatus=chatGPTStatus,
-                            startupModelReady=startupModelReady && (!needCatalogue || (statuses.size==3 && statuses.values.none { it=="loading" })),
+                            startupModelReady=startupModelReady && (!needCatalogue || (statuses.size>=3 && statuses.values.none { it=="loading" })),
                             onClear = { scope.launch { repository.clearSelection() } },
                             onCalibration = { screen = "calibration" },
                             onChatGPT = {
@@ -1244,9 +1266,17 @@ private fun LectavApp() {
                             authorised=chatGPTStatus.inferenceAllowed
                         )
 
+                        if(!catalonia) {
+                            val pack=TerritoryPacks.lookup(saved!!.countryCode,saved!!.regionCode)
+                            Text(pack?.scope ?: AppLanguageSupport.status(context,
+                                "Sense catàleg automàtic verificat. Es conserven les dades territorials disponibles.",
+                                "No verified automatic catalogue. Available local data is retained.",
+                                "Sin catálogo automático verificado. Se conservan los datos disponibles."),
+                                style=MaterialTheme.typography.bodySmall)
+                        }
                         val stageRevision=TerritoryCurriculumPolicy.revision
                         val territorialStages=remember(saved?.countryCode,
-                            saved?.regionCode,stageRevision) {
+                            saved?.regionCode,stageRevision,packRevision) {
                             TerritoryCurriculumPolicy.allowedPathways(context,
                                 saved?.countryCode ?: "ES",
                                 saved?.regionCode ?: "ES-CT")
@@ -1566,7 +1596,7 @@ private fun LectavApp() {
                                 connected=chatGPTStatus.connected,
                                 accountEmail=chatGPTStatus.email,
                                 inferenceAllowed=chatGPTStatus.inferenceAllowed,
-                                startupModelReady=startupModelReady && (!needCatalogue || (statuses.size==3 && statuses.values.none { it=="loading" })),
+                                startupModelReady=startupModelReady && (!needCatalogue || (statuses.size>=3 && statuses.values.none { it=="loading" })),
                                 onSettings={
                                     settingsReturnScreen="automatic"
                                     authReturnScreen="automatic"
@@ -1684,7 +1714,7 @@ private fun SavedCoursesScreen(
     onTeacherPrep: (String) -> Unit
 ) {
     var pendingRemoval by remember { mutableStateOf<SavedCourse?>(null) }
-    val entries = settings.savedCourses.filter { it.role == settings.activeRole }
+    val entries = settings.libraryCourses()
         .sortedWith(
             compareByDescending<SavedCourse> { entry ->
                 if(settings.activeRole=="teacher") files.count {
@@ -1804,6 +1834,7 @@ private fun SavedCoursesScreen(
                         OutlinedButton(onClick = { onOpen(entry.id) }) {
                             Text(stringResource(R.string.library_open))
                         }
+                        if(settings.savedCourses.any { it.id==entry.id && it.role==settings.activeRole })
                         OutlinedButton(onClick = { pendingRemoval = entry }) {
                             Text(stringResource(R.string.library_remove))
                         }

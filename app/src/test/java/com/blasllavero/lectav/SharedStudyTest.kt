@@ -1,0 +1,37 @@
+package com.blasllavero.lectav
+
+import org.json.JSONObject
+import org.junit.Test
+import org.junit.Assert.*
+
+class SharedStudyTest {
+    private val teacher=SavedCourse("teacher|ES-CT|eso|eso1|math","teacher","eso","eso1","math",0)
+    @Test fun studentSeesTeacherContentWithoutCreatingDuplicates() {
+        val settings=SavedSettings(activeRole="student",savedCourses=listOf(teacher))
+        val view=settings.libraryCourses().single()
+        assertEquals("student",view.role)
+        assertEquals(courseKey(teacher),courseKey(view))
+        assertEquals("teacher",settings.savedCourses.single().role)
+        val student=view.copy(id="student|ES-CT|eso|eso1|math")
+        assertEquals(student,settings.copy(savedCourses=listOf(teacher,student)).libraryCourses().single())
+    }
+    @Test fun videoRequiresBothCourseAndSession() {
+        val pdf=LocalMaterial("p",courseKey(teacher),"content://p","doc.pdf","lesson",false,false,sessionKey="1|a|1")
+        val clip=pdf.copy(id="v",type="video")
+        assertEquals(clip,matchingAvatar(pdf,listOf(clip,clip.copy(sessionKey="2|a|1"),clip.copy(courseKey="other"))))
+        assertNull(matchingAvatar(pdf.copy(sessionKey=""),listOf(clip.copy(sessionKey=""))))
+    }
+    @Test fun pageLookupPrefersPrintedLayout() {
+        val pages=StudyPdfIndex(listOf("Document","Càlcul diferencial","Càlcul integral"),"Càlcul")
+        assertEquals(listOf(2,3),StudyPdfTools.search(pages,"CÀLCUL").map { it.page })
+        assertEquals(3,StudyPdfTools.search(pages,"integral").single().page)
+    }
+    @Test fun nationalDataKeptSeparate() {
+        val data=JSONObject(java.io.File("src/main/assets/territories.json").readText())
+        val fr=TerritoryPacks.parse(data.getJSONObject("FR"))
+        assertTrue(fr.programmes.all { it.subjects.sumOf { m -> m.schedule!!.hours }==864 })
+        val es=TerritoryPacks.parse(data.getJSONObject("ES"))
+        assertEquals(5,es.programmes.size)
+        assertTrue(es.programmes.all { it.sourceUrl.startsWith("https://www.boe.es/") })
+    }
+}

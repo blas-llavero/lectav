@@ -349,7 +349,7 @@ internal object AutomaticExportFolder {
             "Index_${gradeFolder(course)}_T$term",markdown)
         val path=courseFolder(course)+listOf(periodFolder(ctx,course,term))
         AutomaticRunControl.destinationPath=displayFolder(ctx,path)
-        return withContext(Dispatchers.IO) {
+        val exported=withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
             val tree=selectedTree(ctx)
             if(tree==null) {
@@ -389,6 +389,10 @@ internal object AutomaticExportFolder {
                 } finally { if(!verified) target.delete() }
             }
         }
+        val library=MaterialLibrary(ctx)
+        library.add(course,source.toString(),"Índex_${course.course}_${course.subject}_$period.pdf",
+            "lesson",origin="generated",sessionKey="index|$term")
+        return exported
     }
 
     suspend fun exportIndexed(ctx:Context,library:MaterialLibrary,item:LocalMaterial,

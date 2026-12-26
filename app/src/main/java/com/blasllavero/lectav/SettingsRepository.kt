@@ -295,7 +295,7 @@ internal class SettingsRepository(context: Context) {
         }
     }
 
-    suspend fun openSavedCourse(id: String) {
+    suspend fun openSavedCourse(id: String,asRole:String?=null) {
         store.edit { prefs ->
             val saved = readSavedCourses(prefs[Keys.bookmarks] ?: "[]")
             val selected = saved.firstOrNull { it.id == id } ?: return@edit
@@ -304,7 +304,7 @@ internal class SettingsRepository(context: Context) {
             prefs[Keys.pathway] = selected.pathway
             prefs[Keys.course] = selected.course
             prefs[Keys.subject] = selected.subject
-            prefs[Keys.activeRole] = selected.role
+            prefs[Keys.activeRole] = if(asRole=="student")"student" else selected.role
             prefs[Keys.bookmarks] = writeSavedCourses(saved.map {
                 if (it.id == id) it.copy(lastOpenedAt = System.currentTimeMillis())
                 else it

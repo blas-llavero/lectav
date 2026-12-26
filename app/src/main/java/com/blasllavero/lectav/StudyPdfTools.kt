@@ -47,7 +47,9 @@ internal object StudyPdfTools {
             // Generated visual PDFs preserve their original Markdown privately.
             // This text can be searched without falsely claiming PDF page positions.
             val original=LocalPdfSource.readForMaterial(context,material).orEmpty()
-            if(original.isNotBlank())return@withContext StudyPdfIndex(emptyList(),original)
+            LocalPdfSource.pageText(context,Uri.parse(material.uri))?.let {
+                return@withContext StudyPdfIndex(it,original)
+            }
             val temp=File.createTempFile("lectav_study_",".pdf",context.cacheDir)
             try {
                 context.contentResolver.openInputStream(Uri.parse(material.uri))?.use { input ->
@@ -77,16 +79,20 @@ internal object StudyPdfTools {
                         coroutineContext.ensureActive()
                         stripper.startPage=number
                         stripper.endPage=number
-                        pageTexts.add(stripper.getText(pdf).take(16_000))
+                        pageTexts.add(stripper.getText(pdf))
                     }
                 }
-                StudyPdfIndex(pageTexts,"")
+                StudyPdfIndex(pageTexts.takeIf { pages -> pages.any { it.isNotBlank() } }.orEmpty(),original)
+            } catch(e:kotlinx.coroutines.CancellationException) { throw e }
+            catch(e:Exception) {
+                if(original.isBlank())throw e
+                StudyPdfIndex(emptyList(),original)
             } finally { temp.delete() }
         }
 
     fun search(index:StudyPdfIndex,needle:String,maxResults:Int=20):List<StudyPdfMatch> {
         val phrase=needle.trim().take(100).lowercase()
-        if(phrase.length<2)return emptyList()
+        if(phrase.isEmpty())return emptyList()
         val texts=if(index.pages.isNotEmpty())
             index.pages.mapIndexed { i,text -> (i+1) to text }
         else listOf(null to index.originalSource)
@@ -131,15 +137,15 @@ internal object StudyPdfTools {
 
 @Composable
 internal fun SearchableStudyPdf(file:LocalMaterial,index:StudyPdfIndex?,
-    modifier:Modifier=Modifier) {
+    modifier:Modifier=Modifier,initialPage:Int=0,initialQuery:String="") {
     val context=LocalContext.current
-    var page by remember(file.id) { mutableIntStateOf(0) }
+    var page by remember(file.id,initialPage) { mutableIntStateOf(initialPage) }
     var pages by remember(file.id) { mutableIntStateOf(0) }
     var image by remember(file.id) { mutableStateOf<Bitmap?>(null) }
     var pageError by remember(file.id) { mutableStateOf("") }
-    var searchText by remember(file.id) { mutableStateOf("") }
+    var searchText by remember(file.id,initialQuery) { mutableStateOf(initialQuery) }
     val matches=remember(searchText,index) {
-        index?.let { StudyPdfTools.search(it,searchText) }.orEmpty()
+        index?.let { StudyPdfTools.search(it,searchText,Int.MAX_VALUE).distinctBy { hit -> hit.page } }.orEmpty()
     }
     LaunchedEffect(file.uri,page) {
         image=null
@@ -165,7 +171,7 @@ internal fun SearchableStudyPdf(file:LocalMaterial,index:StudyPdfIndex?,
                 "Cerca paraules al document","Search words in document",
                 "Busca palabras en el documento"))}
         )
-        if(searchText.length>=2) {
+        if(searchText.isNotBlank()) {
             if(index==null)Text(AppLanguageSupport.status(context,
                 "Llegint el text del PDF…","Reading PDF text…","Leyendo el texto del PDF…"),
                 style=MaterialTheme.typography.bodySmall)
@@ -207,7 +213,7 @@ internal fun SearchableStudyPdf(file:LocalMaterial,index:StudyPdfIndex?,
             Text(pageError,color=MaterialTheme.colorScheme.error)
         else if(image==null) CircularProgressIndicator()
         else Column(modifier=Modifier.fillMaxWidth().weight(1f)
-            .verticalScroll(rememberScrollState())) {
+            .verticalScroll(remember(file.id,page) { androidx.compose.foundation.ScrollState(0) })) {
             Image(bitmap=image!!.asImageBitmap(),
                 contentDescription=AppLanguageSupport.status(context,
                     "Pàgina del PDF","PDF page","Página del PDF"),

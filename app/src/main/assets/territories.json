@@ -1,0 +1,423 @@
+{
+ "ES": {
+  "scope": "BOE · mínimos estatales por ciclo o etapa",
+  "stages": {
+   "primaria": "Primaria",
+   "eso": "ESO"
+  },
+  "courses": [
+   [
+    "primaria",
+    "boe-1",
+    "Primaria · 1.er ciclo",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv",
+    [
+     [
+      "Conocimiento del Medio Natural, Social y Cultural",
+      160
+     ],
+     [
+      "Educación Artística",
+      120
+     ],
+     [
+      "Educación Física",
+      100
+     ],
+     [
+      "Lengua Castellana y Literatura",
+      280
+     ],
+     [
+      "Lengua Extranjera",
+      120
+     ],
+     [
+      "Matemáticas",
+      180
+     ],
+     [
+      "Religión",
+      70
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "boe-2",
+    "Primaria · 2.º ciclo",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv",
+    [
+     [
+      "Conocimiento del Medio Natural, Social y Cultural",
+      160
+     ],
+     [
+      "Educación Artística",
+      120
+     ],
+     [
+      "Educación Física",
+      100
+     ],
+     [
+      "Lengua Castellana y Literatura",
+      280
+     ],
+     [
+      "Lengua Extranjera",
+      120
+     ],
+     [
+      "Matemáticas",
+      185
+     ],
+     [
+      "Religión",
+      70
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "boe-3",
+    "Primaria · 3.er ciclo",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv",
+    [
+     [
+      "Conocimiento del Medio Natural, Social y Cultural",
+      160
+     ],
+     [
+      "Educación Artística",
+      120
+     ],
+     [
+      "Educación Física",
+      100
+     ],
+     [
+      "Educación en Valores Cívicos y Éticos",
+      50
+     ],
+     [
+      "Lengua Castellana y Literatura",
+      280
+     ],
+     [
+      "Lengua Extranjera",
+      125
+     ],
+     [
+      "Matemáticas",
+      180
+     ],
+     [
+      "Religión",
+      70
+     ]
+    ]
+   ],
+   [
+    "eso",
+    "boe-4",
+    "ESO · 1.º a 3.º (conjunto)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv",
+    [
+     [
+      "Biología y Geología",
+      105
+     ],
+     [
+      "Educación Física",
+      105
+     ],
+     [
+      "Educación Plástica, Visual y Audiovisual",
+      105
+     ],
+     [
+      "Física y Química",
+      105
+     ],
+     [
+      "Geografía e Historia",
+      195
+     ],
+     [
+      "Lengua Castellana y Literatura",
+      325
+     ],
+     [
+      "Lengua Extranjera",
+      290
+     ],
+     [
+      "Matemáticas",
+      260
+     ],
+     [
+      "Música",
+      105
+     ],
+     [
+      "Religión",
+      105
+     ],
+     [
+      "Tecnología y Digitalización",
+      140
+     ]
+    ]
+   ],
+   [
+    "eso",
+    "boe-5",
+    "ESO · 4.º (incluye optativas)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv",
+    [
+     [
+      "Biología y Geología*",
+      65
+     ],
+     [
+      "Digitalización *",
+      65
+     ],
+     [
+      "Economía y Emprendimiento*",
+      65
+     ],
+     [
+      "Educación Física",
+      35
+     ],
+     [
+      "Expresión Artística*",
+      65
+     ],
+     [
+      "Física y Química*",
+      65
+     ],
+     [
+      "Formación y Orientación Personal y Profesional*",
+      65
+     ],
+     [
+      "Geografía e Historia",
+      65
+     ],
+     [
+      "Latín*",
+      65
+     ],
+     [
+      "Lengua Castellana y Literatura",
+      115
+     ],
+     [
+      "Lengua Extranjera",
+      100
+     ],
+     [
+      "Matemáticas A y B",
+      100
+     ],
+     [
+      "Música*",
+      65
+     ],
+     [
+      "Religión",
+      35
+     ],
+     [
+      "Segunda Lengua Extranjera*",
+      65
+     ],
+     [
+      "Tecnología*",
+      65
+     ]
+    ]
+   ]
+  ]
+ },
+ "FR": {
+  "scope": "Éduscol · horaires nationaux indicatifs",
+  "stages": {
+   "primaria": "École élémentaire"
+  },
+  "courses": [
+   [
+    "primaria",
+    "fr-cp",
+    "École élémentaire · CP",
+    "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+    [
+     [
+      "Français",
+      360
+     ],
+     [
+      "Mathématiques",
+      180
+     ],
+     [
+      "Langues vivantes",
+      54
+     ],
+     [
+      "Éducation physique et sportive",
+      108
+     ],
+     [
+      "Enseignements artistiques",
+      72
+     ],
+     [
+      "Questionner le monde et EMC",
+      90
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "fr-ce1",
+    "École élémentaire · CE1",
+    "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+    [
+     [
+      "Français",
+      360
+     ],
+     [
+      "Mathématiques",
+      180
+     ],
+     [
+      "Langues vivantes",
+      54
+     ],
+     [
+      "Éducation physique et sportive",
+      108
+     ],
+     [
+      "Enseignements artistiques",
+      72
+     ],
+     [
+      "Questionner le monde et EMC",
+      90
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "fr-ce2",
+    "École élémentaire · CE2",
+    "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+    [
+     [
+      "Français",
+      360
+     ],
+     [
+      "Mathématiques",
+      180
+     ],
+     [
+      "Langues vivantes",
+      54
+     ],
+     [
+      "Éducation physique et sportive",
+      108
+     ],
+     [
+      "Enseignements artistiques",
+      72
+     ],
+     [
+      "Questionner le monde et EMC",
+      90
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "fr-cm1",
+    "École élémentaire · CM1",
+    "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+    [
+     [
+      "Français",
+      288
+     ],
+     [
+      "Mathématiques",
+      180
+     ],
+     [
+      "Langues vivantes",
+      54
+     ],
+     [
+      "Éducation physique et sportive",
+      108
+     ],
+     [
+      "Enseignements artistiques",
+      72
+     ],
+     [
+      "Sciences et technologie",
+      72
+     ],
+     [
+      "Histoire et géographie et EMC",
+      90
+     ]
+    ]
+   ],
+   [
+    "primaria",
+    "fr-cm2",
+    "École élémentaire · CM2",
+    "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+    [
+     [
+      "Français",
+      288
+     ],
+     [
+      "Mathématiques",
+      180
+     ],
+     [
+      "Langues vivantes",
+      54
+     ],
+     [
+      "Éducation physique et sportive",
+      108
+     ],
+     [
+      "Enseignements artistiques",
+      72
+     ],
+     [
+      "Sciences et technologie",
+      72
+     ],
+     [
+      "Histoire et géographie et EMC",
+      90
+     ]
+    ]
+   ]
+  ]
+ }
+}

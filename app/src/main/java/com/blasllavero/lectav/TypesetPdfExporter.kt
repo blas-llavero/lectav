@@ -190,6 +190,38 @@ internal object TypesetPdfExporter {
                 )
                 browser.layout(0, 0, VIEW_WIDTH, height)
 
+                // Capture word positions in the same CSS coordinate system as the print paginator.
+                // Keep the search map private, alongside the original narration text.
+                val script="""
+                    (function(){
+                      const ranges=$rawPages, pages=ranges.map(()=>[]);
+                      const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+                      const range=document.createRange();
+                      let node;
+                      while((node=walker.nextNode())){
+                        if(node.parentElement.closest('script,style,annotation,.katex-mathml'))continue;
+                        const re=/\S+/gu;
+                        let word;
+                        while((word=re.exec(node.data))){
+                          range.setStart(node,word.index);
+                          range.setEnd(node,re.lastIndex);
+                          const box=range.getBoundingClientRect();
+                          if(!box.height || !box.width)continue;
+                          const y=box.top+window.scrollY+box.height/2;
+                          const page=ranges.findIndex(r=>y>=r[0] && y<r[1]);
+                          if(page>=0)pages[page].push(word[0]);
+                        }
+                      }
+                      return pages.map(p=>p.join(' '));
+                    })()
+                """.trimIndent()
+                val mapJson=kotlinx.coroutines.withTimeoutOrNull(8000L) {
+                    suspendCancellableCoroutine<String> { continuation ->
+                        browser.evaluateJavascript(script) { result ->
+                            if(continuation.isActive)continuation.resume(result ?: "null")
+                        }
+                    }
+                }
                 val destination = withContext(Dispatchers.IO) {
                     File.createTempFile("lectav_", ".pdf", fileFolder)
                 }
@@ -243,6 +275,9 @@ internal object TypesetPdfExporter {
                             // Keep the reviewed source for reliable future narration.
                             // Canvas-drawn PDFs may lack an extractable text layer.
                             LocalPdfSource.saveForGeneratedPdf(destination, body)
+                            if(mapJson!=null && mapJson.startsWith("["))runCatching {
+                                File(destination.parentFile,destination.name+".pages.json").writeText(mapJson)
+                            }
                         }
                     } finally {
                         pdf.close()
