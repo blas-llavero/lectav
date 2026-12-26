@@ -69,7 +69,7 @@ private fun isRetryableTransportFailure(cause:Throwable):Boolean {
 
 private data class AutoPdfTask(
     val course: SavedCourse, val sessionId: String, val stem: String,
-    val topic: String, val kind: String
+    val topic: String, val kind: String, val duration:Int
 )
 
 @Composable
@@ -446,9 +446,9 @@ internal fun AutomaticCourseScreen(
         }
     }
 
-    Text(stringResource(R.string.auto_trimester_review_heading),
+    Text(AppLanguageSupport.status(context,"Revisió per període","Period review","Revisión por período"),
         style=MaterialTheme.typography.titleMedium)
-    Text(stringResource(R.string.auto_trimester_review_help),
+    Text(AppLanguageSupport.status(context,"Marca els períodes que es generaran sense revisió prèvia.","Select periods for generation without prior review.","Marca los períodos que se generarán sin revisión previa."),
         style=MaterialTheme.typography.bodySmall)
     courses.filter { it.role=="teacher" }.forEach { currentCourse ->
         val timing=Timing.resolve(context,currentCourse)
@@ -551,13 +551,14 @@ internal fun AutomaticCourseScreen(
         }
     }
     val tasks=remember(courses,plans,files,voiceAvailable,podcastAvailable,
-        selectedKinds,trimesterRevision,stage,selectionRevision,manualCourse) {
+        selectedKinds,trimesterRevision,stage,selectionRevision,manualCourse,Timing.revision,AnnualCatalogue.version) {
         buildList {
             courses.filter { it.role=="teacher" &&
                 stage?.first?.let { selected -> courseKey(it)==courseKey(selected) }==true
             }.forEach { c ->
                 val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
                     ?: return@forEach
+                val sessionSchedule=Timing.resolve(context,c)
                 plan.topics.forEachIndexed { unitIndex,unit ->
                     if(unit.trimester!=stage?.second) return@forEachIndexed
                     if(GenerationSelectionStore.reviewPending(
@@ -579,7 +580,7 @@ internal fun AutomaticCourseScreen(
                         kinds.forEach { kind ->
                             if(files.none { it.courseKey==courseKey(c) &&
                                 it.sessionKey==sessionId && it.type==kind })
-                                add(AutoPdfTask(c,sessionId,stem,topic,kind))
+                                add(AutoPdfTask(c,sessionId,stem,topic,kind,sessionSchedule.sessionMinutes(unit.trimester,offset+n)))
                         }
                     }
                 }
@@ -1173,9 +1174,9 @@ internal fun AutomaticCourseScreen(
                                 try {
                                     val result=ChatGPTInference.generate(
                                         selected,
-                                        DraftRequest(task.course.teachingLevel(context),subject,task.topic,
+                                        DraftRequest(task.course.teachingLevel(context)+" · ${task.duration} min",subject,task.topic,
                                             AutoGenerationConfig.generationLanguage(context),instruction),
-                                        usageGuard,customPrompt=custom,
+                                        usageGuard,customPrompt=custom?.let { "Durada de la sessió: ${task.duration} minuts. Ajusta la càrrega de treball i el temps de les activitats.\n"+it },
                                         territorialContext=TerritoryCurriculumPolicy.guidance(
                                             context,task.course),
                                         onTextProgress={ received ->

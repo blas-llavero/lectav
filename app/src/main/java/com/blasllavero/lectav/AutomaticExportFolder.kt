@@ -334,11 +334,13 @@ internal object AutomaticExportFolder {
             appendLine()
             appendLine("Programació generada automàticament; revisió docent recomanada.")
             appendLine()
+            var position=0
             units.forEachIndexed { index, unit ->
                 appendLine("## Unitat ${index+1}: ${unit.title}")
                 appendLine()
                 unit.sessionTitles.forEachIndexed { n,title ->
-                    appendLine("${n+1}. $title")
+                    position++
+                    appendLine("${n+1}. $title (${timing.sessionMinutes(term,position)} min)")
                 }
                 appendLine()
             }

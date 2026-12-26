@@ -341,7 +341,8 @@ private fun LectavApp() {
     LaunchedEffect(needCatalogue,internetAvailable,retry,policyVersion) {
         if(needCatalogue) {
             val end=TerritoryCurriculumPolicy.academicCalendar(context,"ES","ES-CT").end
-            val cycle=AnnualCatalogue.cycle(java.time.LocalDate.now(),end)
+            val cycle=AnnualCatalogue.cycle(java.time.LocalDate.now(),end,
+                TerritoryCurriculumPolicy.exactEnd(context,"ES","ES-CT"))
             coroutineScope {
                 listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL).forEach { feed ->
                     launch {
@@ -1068,6 +1069,13 @@ private fun LectavApp() {
                                 course = chosen,
                                 subjectTitle = title,
                                 courseTitle = level,
+                                sessionDuration=allPlans.firstOrNull { it.courseKey==courseKey(chosen) }?.let { plan ->
+                                    val parts=requestedSessionKey.split('|')
+                                    val period=parts.first().toIntOrNull() ?:return@let null
+                                    val n=parts.getOrNull(2)?.toIntOrNull() ?:return@let null
+                                    val offset=plan.topics.filter { it.trimester==period }.takeWhile { it.id!=parts[1] }.sumOf { it.sessions }
+                                    Timing.resolve(context,chosen).sessionMinutes(period,offset+n)
+                                },
                                 chatGPTStatus = chatGPTStatus,
                                 usageGuard = chatGPTGuard,
                                 onChatGPT = {

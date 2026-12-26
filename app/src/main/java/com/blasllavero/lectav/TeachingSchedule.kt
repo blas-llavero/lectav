@@ -26,6 +26,8 @@ internal data class TeachingSchedule(
         require(term in 1..count)
         return distribution.getOrNull(term-1) ?: sessions/count+if(term<=sessions%count)1 else 0
     }
+    fun sessionMinutes(term:Int,position:Int)=
+        if(hours>0 && term==count && position==target(term))last else minutes
     fun label(term:Int)=kind.replaceFirstChar { it.uppercase() }+" $term/$count"
     fun summary()=buildString {
         if(courseHours>0)append("Curs: $courseHours h · ")
@@ -66,9 +68,13 @@ internal object Timing {
         if(override!=null)return override
         val m=RegionalCurriculumCatalogue.getSubject(c,s.countryCode,s.regionCode,s.pathway,s.course,s.subject)
         m?.schedule?.let { return it }
-        return if(s.pathway in setOf("cert","cfgm","cfgs"))
+        return if(s.countryCode!="ES" || s.pathway in setOf("cert","cfgm","cfgs"))
             TeachingSchedule(evidence="Bloc orientatiu")
         else TeachingSchedule(kind="trimestre",count=3,evidence="Distribució orientativa")
+    }
+    fun clear(c:Context) {
+        prefs(c).edit().clear().apply()
+        revision++
     }
     fun save(c:Context,s:SavedCourse,v:TeachingSchedule?) {
         prefs(c).edit().putString(id(s),v?.json()?.toString()).apply()
@@ -93,7 +99,8 @@ internal fun ScheduleEditor(c:Context,s:SavedCourse) {
     val month=TerritoryCurriculumPolicy.academicCalendar(c,s.countryCode,s.regionCode).end
     val today=LocalDate.now()
     var end by remember { mutableStateOf(plan.until.ifBlank {
-        java.time.YearMonth.of(if(today.monthValue>month)today.year+1 else today.year,month).atEndOfMonth().toString()
+        TerritoryCurriculumPolicy.exactEnd(c,s.countryCode,s.regionCode)?.takeIf { it>=today }?.toString()
+            ?: java.time.YearMonth.of(if(today.monthValue>month)today.year+1 else today.year,month).atEndOfMonth().toString()
     }) }
     var menu by remember { mutableStateOf(false) }
     Box {

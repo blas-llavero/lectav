@@ -155,7 +155,7 @@ internal fun TrimesterPlanGeneratorScreen(
         style = MaterialTheme.typography.titleLarge)
     Text("$courseTitle · $subjectTitle", style = MaterialTheme.typography.titleMedium)
     Text(
-        "LECTAV proposarà un índex trimestral amb unitats i el tema específic " +
+        "LECTAV proposarà un índex per període amb unitats i el tema específic " +
         "de cada sessió. No cal precarregar continguts de Biologia, Matemàtiques " +
         "ni cap altra matèria. Revisa els títols abans de desar-los.",
         style = MaterialTheme.typography.bodySmall

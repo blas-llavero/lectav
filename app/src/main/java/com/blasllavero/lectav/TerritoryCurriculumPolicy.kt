@@ -64,6 +64,16 @@ internal object TerritoryCurriculumPolicy {
             .putInt("school_end_"+suffix,calendar.end).commit())
         revision++
     }
+    fun exactEnd(context:Context,country:String,region:String):java.time.LocalDate? =
+        prefs(context).getString("end_date_"+territoryKey(country,region,"calendar"),null)
+            ?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() }
+    fun setExactEnd(context:Context,country:String,region:String,date:java.time.LocalDate?) {
+        val suffix=territoryKey(country,region,"calendar")
+        val edit=prefs(context).edit().putString("end_date_"+suffix,date?.toString())
+        if(date!=null)edit.putInt("school_end_"+suffix,date.monthValue)
+        edit.apply()
+        revision++
+    }
     fun academicYear(context:Context,country:String,region:String):String? =
         AcademicCurriculumRefresh.currentCycle(
             academicCalendar(context,country,region))
@@ -75,6 +85,9 @@ internal object TerritoryCurriculumPolicy {
     fun shouldRefresh(context:Context,country:String,region:String,
         stage:String=""):Boolean {
         val calendar=academicCalendar(context,country,region)
+        val today=java.time.LocalDate.now()
+        val end=exactEnd(context,country,region)
+        if(end!=null && today>end && today.year==end.year && today.monthValue==end.monthValue)return false
         val cycle=AcademicCurriculumRefresh.currentCycle(calendar)
             ?:return false
         val digest=territoryKey(country,region,stage)
@@ -111,9 +124,10 @@ internal object TerritoryCurriculumPolicy {
     }
     fun resetOptions(context:Context) {
         val original=prefs(context)
+        Timing.clear(context)
         val editor=original.edit().remove("auto_refresh_opt_in")
         original.all.keys.filter {
-            it.startsWith("school_start_") || it.startsWith("school_end_")
+            it.startsWith("end_date_") || it.startsWith("school_start_") || it.startsWith("school_end_")
         }.forEach { editor.remove(it) }
         check(editor.commit())
         revision++

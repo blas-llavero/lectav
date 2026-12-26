@@ -293,6 +293,18 @@ internal fun TerritoryCatalogueControls(
             "fora del període lectiu","outside teaching months",
             "fuera del periodo lectivo")),
         style=MaterialTheme.typography.bodySmall)
+    var exact by remember(settings.countryCode,settings.regionCode,policyRevision) {
+        mutableStateOf(TerritoryCurriculumPolicy.exactEnd(context,settings.countryCode,settings.regionCode)?.toString().orEmpty())
+    }
+    OutlinedTextField(value=exact,onValueChange={exact=it.take(10)},singleLine=true,
+        label={Text(AppLanguageSupport.status(context,"Fi de curs del centre (AAAA-MM-DD)",
+            "School year end (YYYY-MM-DD)","Fin de curso del centro (AAAA-MM-DD)"))})
+    val date=runCatching { java.time.LocalDate.parse(exact) }.getOrNull()
+    TextButton(enabled=exact.isBlank() || (date!=null && !date.isBefore(java.time.LocalDate.now())),
+        onClick={TerritoryCurriculumPolicy.setExactEnd(context,settings.countryCode,settings.regionCode,date)}) {
+        Text(AppLanguageSupport.status(context,"Desa la data (en blanc per usar el mes)",
+            "Save date (leave blank to use month)","Guardar fecha (en blanco para usar el mes)"))
+    }
     Text(AppLanguageSupport.status(context,
         "Normativa: ","Legislation: ","Normativa: ")+
         (if(shouldUpdatePolicy)

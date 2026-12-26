@@ -155,7 +155,7 @@ internal fun CoursePlanScreen(
     )
     if (course.role == "teacher" && !automaticMode) {
         Button(onClick = onAiProgramme, modifier = Modifier.fillMaxWidth()) {
-            Text("Genera una programació trimestral amb ChatGPT")
+            Text("Genera una programació per períodes amb ChatGPT")
         }
     }
     OutlinedButton(onClick = onCurriculum, modifier = Modifier.fillMaxWidth()) {

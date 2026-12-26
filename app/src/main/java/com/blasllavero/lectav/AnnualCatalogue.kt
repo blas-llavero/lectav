@@ -24,6 +24,8 @@ internal object AnnualCatalogue {
     private data class Snapshot(val cycle:Int,val courses:List<RegionalProgramme>) {
         val stages=courses.groupBy { it.pathway }
     }
+    var version by mutableIntStateOf(0)
+        private set
     private val cache=mutableStateMapOf<String,Snapshot>()
     fun key(stage:String)=when(stage) {
         "cert" -> SOC
@@ -31,7 +33,10 @@ internal object AnnualCatalogue {
         else -> SCHOOL
     }
     fun get(stage:String)=cache[key(stage)]?.stages?.get(stage).orEmpty()
-    fun cycle(date:LocalDate,end:Int)=if(date.monthValue>end)date.year else date.year-1
+    fun cycle(date:LocalDate,end:Int,exact:LocalDate?=null):Int {
+        if(exact!=null && date.year==exact.year)return if(date>exact)date.year else date.year-1
+        return if(date.monthValue>end)date.year else date.year-1
+    }
 
     private fun read(url:String):String {
         val conn=URL(url).openConnection() as javax.net.ssl.HttpsURLConnection
@@ -130,7 +135,7 @@ internal object AnnualCatalogue {
                     Snapshot(if(json.optInt("schema")==2)json.getInt("cycle") else -1,parse(feed,json.getString("data")))
                 }.getOrNull()
             }
-            if(old!=null)cache[feed]=old
+            if(old!=null) { cache[feed]=old;version++ }
         }
         if(cache[feed]?.cycle==year)return@withLock true
         if(!online)return@withLock false
@@ -146,7 +151,7 @@ internal object AnnualCatalogue {
             catch(t:Throwable) { file.failWrite(stream);throw t }
             Snapshot(year,courses)
         }
-        cache[feed]=fresh
+        cache[feed]=fresh;version++
         true
     }
 

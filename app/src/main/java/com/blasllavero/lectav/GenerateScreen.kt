@@ -27,6 +27,7 @@ internal fun GenerateScreen(
     suggestedTopic: String,
     preferredKind: String = "lesson",
     sessionKey: String = "",
+    sessionDuration:Int?=null,
     sessionFileStem: String = "",
     chatGPTStatus: ChatGPTAuthState,
     usageGuard: ChatGPTUsageGuard,
@@ -100,7 +101,8 @@ internal fun GenerateScreen(
             editorExpanded = false
             savedFileUri = ""
             val request = DraftRequest(
-                level = if(course.pathway in setOf("infantil","primaria"))course.teachingLevel(context) else courseTitle, subject = subjectTitle, topic = topic.trim(),
+                level = (if(course.pathway in setOf("infantil","primaria"))course.teachingLevel(context) else courseTitle)+
+                    (sessionDuration?.let { " · $it min" } ?: ""), subject = subjectTitle, topic = topic.trim(),
                 language = language, kind = when(kind) {
                     "exercise" -> "Exercicis"
                     "solutions" -> "Solucionari"

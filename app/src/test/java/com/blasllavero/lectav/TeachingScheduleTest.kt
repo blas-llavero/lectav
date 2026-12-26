@@ -11,6 +11,11 @@ class TeachingScheduleTest {
         val t=TeachingSchedule(17,50,"semestre",2)
         assertEquals(21,t.sessions)
         assertEquals(20,t.last)
+        assertEquals(20,t.sessionMinutes(2,10))
+        assertEquals(50,t.sessionMinutes(1,10))
+        val end=LocalDate.parse("2027-06-21")
+        assertEquals(2026,AnnualCatalogue.cycle(end,6,end))
+        assertEquals(2027,AnnualCatalogue.cycle(end.plusDays(1),6,end))
         assertEquals(11,t.target(1))
         assertEquals(10,t.target(2))
     }
