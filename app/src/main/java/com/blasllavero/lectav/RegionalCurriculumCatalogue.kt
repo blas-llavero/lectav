@@ -191,7 +191,12 @@ internal object RegionalCurriculumCatalogue {
             .filter { it.pathway==pathway }
         if(country=="ES" && region=="ES-CT") {
             val feed=AnnualCatalogue.get(pathway)
-            if(feed.isNotEmpty())return (feed+regional).distinctBy { it.id }
+            if(feed.isNotEmpty()) {
+                val additions=regional.associateBy { it.id }
+                return (feed.map { p ->
+                    if(p.subjects.isEmpty())additions[p.id] ?:p else p
+                }+regional).distinctBy { it.id }
+            }
         }
         val local=if(country=="ES" && region=="ES-CT" &&
             pathway in setOf("cfgm","cfgs")) {

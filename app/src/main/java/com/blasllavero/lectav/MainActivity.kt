@@ -1345,7 +1345,7 @@ private fun LectavApp() {
                                     LazyColumn(Modifier.weight(1f,fill=false).fillMaxWidth()) {
                                     items(results,key={it.id}) { p ->
                                         DropdownMenuItem(
-                                            text={Text(p.name+if(p.family.isBlank())"" else " · "+p.family)},
+                                            text={Text(listOf(p.name,p.family,"(${p.subjects.size})").filter { it.isNotBlank() }.joinToString(" · "))},
                                             onClick={
                                                 regionalCourseMenu=false
                                                 val batch=p.subjects.isNotEmpty() && vocational && wholeProgramme && homeMode=="automatic" && saved?.activeRole=="teacher"
@@ -1428,10 +1428,15 @@ private fun LectavApp() {
                         }
                         if (!isCatalanGeneral && pathway.isNotBlank() && (course.isNotBlank() || regionalProgrammes.isEmpty()) && subjects.isEmpty()) {
                             Text(AppLanguageSupport.status(context,
-                                "No hi ha mòduls carregats per aquest curs. Actualitza el catàleg amb ChatGPT i verifica les fonts oficials abans de generar contingut.",
-                                "No modules loaded for this programme. Refresh the catalogue with ChatGPT and verify official sources before generating.",
-                                "No hay módulos cargados para este ciclo. Actualiza el catálogo y comprueba las fuentes oficiales."),
+                                "El catàleg no indica els mòduls d’aquest programa. Consulta la fitxa oficial.",
+                                "The catalogue lists no modules for this programme. Check the official record.",
+                                "El catálogo no indica los módulos de este programa. Consulta la ficha oficial."),
                                 style=MaterialTheme.typography.bodySmall)
+                            downloaded.firstOrNull { it.id==course }?.let { record ->
+                                TextButton(onClick={
+                                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(record.sourceUrl))) }
+                                }) { Text(stringResource(R.string.catalogue_source_button)) }
+                            }
                         } else {
                             Text(
                                 if(isCatalanGeneral)

@@ -38,12 +38,12 @@ class AnnualCatalogueTest {
     // Public endpoints can be unavailable. Report live coverage separately from deterministic tests.
     @Test fun publicDataSmokeCheck() {
         if(System.getenv("CI")!="true")return
-        for(feed in listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP)) {
+        for(feed in listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL)) {
             val result=runCatching {
                 val data=AnnualCatalogue.download(feed,AnnualCatalogue.cycle(LocalDate.now(),6))
                 val list=AnnualCatalogue.parse(feed,data)
                 "programmes=${list.size} families=${list.map { it.family }.distinct().size} "+
-                    "empty=${list.count { it.subjects.isEmpty() }} web=${list.find { it.id=="ifcd0110" }?.subjects?.map { it.id }}"
+                    "empty=${list.filter { it.subjects.isEmpty() }.map { it.name }.take(5)} web=${list.find { it.id=="ifcd0110" }?.subjects?.map { it.id }}"
             }.getOrElse { it.toString().take(180) }
             println("LECTAV catalogue $feed $result")
         }

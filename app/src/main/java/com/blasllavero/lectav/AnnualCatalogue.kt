@@ -20,15 +20,17 @@ internal object AnnualCatalogue {
     const val FP="qa4t-5ptr"
     const val SCHOOL="school"
     private const val portal="https://analisi.transparenciacatalunya.cat"
-    private val lock=Mutex()
-    private data class Snapshot(val cycle:Int,val courses:List<RegionalProgramme>)
+    private val locks=listOf(SOC,FP,SCHOOL).associateWith { Mutex() }
+    private data class Snapshot(val cycle:Int,val courses:List<RegionalProgramme>) {
+        val stages=courses.groupBy { it.pathway }
+    }
     private val cache=mutableStateMapOf<String,Snapshot>()
     fun key(stage:String)=when(stage) {
         "cert" -> SOC
         "cfgm","cfgs" -> FP
         else -> SCHOOL
     }
-    fun get(stage:String)=cache[key(stage)]?.courses.orEmpty().filter { it.pathway==stage }
+    fun get(stage:String)=cache[key(stage)]?.stages?.get(stage).orEmpty()
     fun cycle(date:LocalDate,end:Int)=if(date.monthValue>end)date.year else date.year-1
 
     private fun read(url:String):String {
@@ -95,17 +97,20 @@ internal object AnnualCatalogue {
             val module=field(if(cert)"modulformcodi" else "codi_modul")
             val name=if(cert)field("modulformdesccat").ifBlank { field("modulformdesccas") } else field("nom_modul")
             if(code.id().isEmpty() || title.isBlank())continue
-            val url="$portal/d/$feed"
+            val url=if(cert && code.matches(Regex("[A-Z]{4}[0-9]{4}")))
+                "https://www.todofp.es/buscadorcertificados/fichaCP?codCertificado=$code"
+                else "$portal/d/$feed"
             val k=stage+"|"+code.id()
             programmes.getOrPut(k) { RegionalProgramme(code.id(),"$code · $title",stage,family,emptyList(),url,false) }
-            if(module.id().isEmpty() || name.isBlank())continue
-            modules.getOrPut(k) { linkedMapOf() }[module.id()]=RegionalSubject(module.id(),"$module · $name","","",url)
+            if(name.isBlank())continue
+            val moduleId=module.id().ifEmpty { "name-"+name.hashCode().toUInt().toString(16) }
+            modules.getOrPut(k) { linkedMapOf() }[moduleId]=RegionalSubject(moduleId,if(module.isBlank())name else "$module · $name","","",url)
         }
         return programmes.map { (k,p) -> p.copy(subjects=modules[k]?.values.orEmpty().toList()) }
             .sortedBy { it.name }
     }
 
-    suspend fun refresh(context:Context,feed:String,year:Int,online:Boolean):Boolean=lock.withLock {
+    suspend fun refresh(context:Context,feed:String,year:Int,online:Boolean):Boolean=locks.getValue(feed).withLock {
         val file=AtomicFile(File(context.filesDir,"catalogue-ES-CT-$feed.json"))
         if(cache[feed]==null) {
             val old=withContext(Dispatchers.IO) {
