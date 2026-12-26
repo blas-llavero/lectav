@@ -30,6 +30,9 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import kotlinx.coroutines.coroutineScope
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
@@ -330,11 +333,33 @@ private fun LectavApp() {
     val subject = saved?.subject ?: ""
     // The local ESO/Batx selection is reviewed. FP and other territories
     // are retrieved from a separate provenance-labelled curriculum catalogue.
+    val catalonia=saved?.countryCode=="ES" && saved?.regionCode=="ES-CT"
+    val statuses=remember { mutableStateMapOf<String,String>() }
+    var retry by remember { mutableIntStateOf(0) }
+    val policyVersion=TerritoryCurriculumPolicy.revision
+    LaunchedEffect(catalonia,internetAvailable,retry,policyVersion) {
+        if(catalonia) {
+            val end=TerritoryCurriculumPolicy.academicCalendar(context,"ES","ES-CT").end
+            val cycle=AnnualCatalogue.cycle(java.time.LocalDate.now(),end)
+            coroutineScope {
+                listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL).forEach { feed ->
+                    launch {
+                        statuses[feed]="loading"
+                        val ok=try { AnnualCatalogue.refresh(context.applicationContext,feed,cycle,internetAvailable) }
+                            catch(e:kotlinx.coroutines.CancellationException) { throw e }
+                            catch(e:Exception) { false }
+                        statuses[feed]=if(ok)"ready" else "pending"
+                    }
+                }
+            }
+        }
+    }
+    val downloaded=if(catalonia)AnnualCatalogue.get(pathway) else emptyList()
     val catalogueRevision=RegionalCurriculumCatalogue.revision
     val isCatalanGeneral=saved?.countryCode=="ES" &&
-        saved?.regionCode=="ES-CT" && pathway in setOf("eso","batx")
+        saved?.regionCode=="ES-CT" && pathway in setOf("eso","batx") && downloaded.isEmpty()
     val regionalProgrammes=remember(saved?.countryCode,saved?.regionCode,
-        pathway,catalogueRevision) {
+        pathway,catalogueRevision,downloaded) {
         RegionalCurriculumCatalogue.programmes(
             context,saved?.countryCode ?: "ES",saved?.regionCode ?: "ES-CT",pathway)
     }
@@ -342,7 +367,7 @@ private fun LectavApp() {
     val subjects = if(isCatalanGeneral) catalogueSubjectsFor(course) else
         regionalProgrammes.firstOrNull { it.id==course }?.subjects.orEmpty()
             .map { entry -> SubjectOption(entry.id,entry.name,
-                SubjectKind.COMMON,entry.reference.ifBlank {
+                catalogueSubjectsFor(course).firstOrNull { it.id==entry.id }?.kind ?: SubjectKind.COMMON,entry.reference.ifBlank {
                     regionalProgrammes.firstOrNull { p -> p.id==course }
                         ?.sourceUrl.orEmpty()
                 }) }
@@ -365,7 +390,7 @@ private fun LectavApp() {
     // Save the selected course before opening its queue. No click on Start needed.
     LaunchedEffect(homeMode,pathway,course,subject,saved?.activeRole,
         chatGPTStatus.connected,chatGPTStatus.inferenceAllowed,
-        chatGPTStatus.email) {
+        chatGPTStatus.email,subjects) {
         val autoSelection="$pathway|$course|$subject"
         if (screen=="home" && homeMode=="automatic" &&
             autoSelection!=lastAutoSelection &&
@@ -1265,7 +1290,25 @@ private fun LectavApp() {
                                 }
                             )
                         } else {
-                            var regionalCourseMenu by remember { mutableStateOf(false) }
+                            var regionalCourseMenu by remember(pathway,saved?.regionCode) { mutableStateOf(false) }
+                            var search by remember(pathway,regionalCourseMenu) { mutableStateOf("") }
+                            if(catalonia && pathway.isNotEmpty()) {
+                                val feed=AnnualCatalogue.key(pathway)
+                                val source=when(feed) {
+                                    AnnualCatalogue.SOC -> "SOC"
+                                    AnnualCatalogue.FP -> "FP · Generalitat"
+                                    else -> "LECTAV · XTEC"
+                                }
+                                when(statuses[feed]) {
+                                    "ready" -> Text("$source · ${downloaded.size} · "+
+                                        AppLanguageSupport.status(context,"Desat al dispositiu","Saved on device","Guardado en el dispositivo"))
+                                    "pending" -> TextButton(onClick={retry++},enabled=internetAvailable) {
+                                        Text("$source · "+AppLanguageSupport.status(context,
+                                            "Actualització pendent · Torna-ho a provar","Update pending · Retry","Actualización pendiente · Reintentar"))
+                                    }
+                                    else -> LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
+                                }
+                            }
                             val vocational=pathway in setOf("cert","cfgs","cfgm")
                             var wholeProgramme by remember(pathway,saved?.regionCode,homeMode) { mutableStateOf(true) }
                             if(vocational && homeMode=="automatic" && saved?.activeRole=="teacher") {
@@ -1288,14 +1331,24 @@ private fun LectavApp() {
                                         "Select a programme or grade",
                                         "Selecciona un ciclo o curso"))
                                 }
-                                DropdownMenu(expanded=regionalCourseMenu,
+                                if(regionalCourseMenu) androidx.compose.ui.window.Dialog(
                                     onDismissRequest={regionalCourseMenu=false}) {
-                                    regionalProgrammes.forEach { p ->
+                                    Surface(shape=RoundedCornerShape(16.dp)) {
+                                    Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                                    val results=remember(search,regionalProgrammes) {
+                                        regionalProgrammes.filter { AnnualCatalogue.matches(it,search) }
+                                    }
+                                    OutlinedTextField(value=search,onValueChange={search=it},singleLine=true,
+                                        modifier=Modifier.fillMaxWidth(),label={Text(AppLanguageSupport.status(context,
+                                            "Codi, nom, família o mòdul","Code, name, family or module","Código, nombre, familia o módulo"))})
+                                    Text("${results.size} / ${regionalProgrammes.size}")
+                                    LazyColumn(Modifier.weight(1f,fill=false).fillMaxWidth()) {
+                                    items(results,key={it.id}) { p ->
                                         DropdownMenuItem(
-                                            text={Text(p.name+" · "+p.family)},
+                                            text={Text(p.name+if(p.family.isBlank())"" else " · "+p.family)},
                                             onClick={
                                                 regionalCourseMenu=false
-                                                val batch=vocational && wholeProgramme && homeMode=="automatic" && saved?.activeRole=="teacher"
+                                                val batch=p.subjects.isNotEmpty() && vocational && wholeProgramme && homeMode=="automatic" && saved?.activeRole=="teacher"
                                                 scope.launch {
                                                     if(batch) {
                                                         if(!repository.chooseProgramme(pathway,p.id)) {
@@ -1308,6 +1361,12 @@ private fun LectavApp() {
                                                 }
                                             }
                                         )
+                                    }
+                                    }
+                                    TextButton(onClick={regionalCourseMenu=false}) {
+                                        Text(stringResource(android.R.string.cancel))
+                                    }
+                                    }
                                     }
                                 }
                             }

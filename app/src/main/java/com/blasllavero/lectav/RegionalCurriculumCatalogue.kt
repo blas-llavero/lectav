@@ -189,6 +189,10 @@ internal object RegionalCurriculumCatalogue {
         pathway:String):List<RegionalProgramme> {
         val regional=load(context,country,region)?.programmes.orEmpty()
             .filter { it.pathway==pathway }
+        if(country=="ES" && region=="ES-CT") {
+            val feed=AnnualCatalogue.get(pathway)
+            if(feed.isNotEmpty())return (feed+regional).distinctBy { it.id }
+        }
         val local=if(country=="ES" && region=="ES-CT" &&
             pathway in setOf("cfgm","cfgs")) {
             FpCatalunyaCatalogue.cycles(pathway).map {
@@ -205,4 +209,9 @@ internal object RegionalCurriculumCatalogue {
         programmes(context,country,region,pathway).firstOrNull {
             it.id==course
         }?.subjects?.firstOrNull { it.id==subject }
+        ?: if(country=="ES" && region=="ES-CT" && subject.startsWith("example_"))
+            FpCatalunyaCatalogue.cycles(pathway).firstOrNull { it.id==course }?.let { p ->
+                p.moduleHints.getOrNull((subject.removePrefix("example_").toIntOrNull() ?:0)-1)
+                    ?.let { RegionalSubject(subject,it,"","",p.officialUrl) }
+            } else null
 }

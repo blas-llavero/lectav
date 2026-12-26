@@ -274,7 +274,8 @@ internal class SettingsRepository(context: Context) {
             val region=prefs[Keys.region] ?: "ES-CT"
             val allowed=if(country=="ES" && region=="ES-CT" &&
                 pathway in setOf("eso","batx"))
-                catalogueSubjectsFor(course).any { it.id==subject }
+                catalogueSubjectsFor(course).any { it.id==subject } ||
+                    RegionalCurriculumCatalogue.getSubject(appContext,country,region,pathway,course,subject)!=null
             else RegionalCurriculumCatalogue.getSubject(appContext,country,region,
                 pathway,course,subject)!=null
             if (pathway !in supportedStages ||

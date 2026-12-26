@@ -1,0 +1,738 @@
+{
+  "country": "ES",
+  "region": "ES-CT",
+  "programmes": [
+    {
+      "pathway": "infantil",
+      "id": "infantil0",
+      "name": "I0 (0–1 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "infantil",
+      "id": "infantil1",
+      "name": "I1 (1–2 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "infantil",
+      "id": "infantil2",
+      "name": "I2 (2–3 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "infantil",
+      "id": "infantil3",
+      "name": "I3 (3–4 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "infantil",
+      "id": "infantil4",
+      "name": "I4 (4–5 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "infantil",
+      "id": "infantil5",
+      "name": "I5 (5–6 anys)",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+      "subjects": [
+        {
+          "id": "infantil_area_0",
+          "name": "Autonomia i confiança"
+        },
+        {
+          "id": "infantil_area_1",
+          "name": "Comunicació amb diferents llenguatges"
+        },
+        {
+          "id": "infantil_area_2",
+          "name": "Descoberta de l'entorn amb curiositat"
+        },
+        {
+          "id": "infantil_area_3",
+          "name": "Participació en la diversitat del món"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria1",
+      "name": "1r · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria2",
+      "name": "2n · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria3",
+      "name": "3r · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria4",
+      "name": "4t · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria5",
+      "name": "5è · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        },
+        {
+          "id": "primaria_area_7",
+          "name": "Educació en valors cívics i ètics"
+        }
+      ]
+    },
+    {
+      "pathway": "primaria",
+      "id": "primaria6",
+      "name": "6è · Educació primària",
+      "sourceUrl": "https://xtec.gencat.cat/ca/curriculum/primaria/",
+      "subjects": [
+        {
+          "id": "primaria_area_0",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "primaria_area_1",
+          "name": "Llengua catalana i literatura"
+        },
+        {
+          "id": "primaria_area_2",
+          "name": "Llengua castellana i literatura"
+        },
+        {
+          "id": "primaria_area_3",
+          "name": "Llengua estrangera"
+        },
+        {
+          "id": "primaria_area_4",
+          "name": "Coneixement del medi natural, social i cultural"
+        },
+        {
+          "id": "primaria_area_5",
+          "name": "Educació artística"
+        },
+        {
+          "id": "primaria_area_6",
+          "name": "Educació física"
+        },
+        {
+          "id": "primaria_area_7",
+          "name": "Educació en valors cívics i ètics"
+        }
+      ]
+    },
+    {
+      "pathway": "eso",
+      "id": "eso1",
+      "name": "1r · ESO",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/educacio-basica/decret-educacio-basica/",
+      "subjects": [
+        {
+          "id": "geografia-historia",
+          "name": "Ciències Socials: Geografia i Història"
+        },
+        {
+          "id": "educacio-fisica",
+          "name": "Educació Física"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura"
+        },
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "biologia-geologia",
+          "name": "Biologia i Geologia"
+        },
+        {
+          "id": "fisica-quimica",
+          "name": "Física i Química"
+        },
+        {
+          "id": "educacio-plastica",
+          "name": "Educació Plàstica, Visual i Audiovisual"
+        },
+        {
+          "id": "musica",
+          "name": "Música"
+        },
+        {
+          "id": "tecnologia-digitalitzacio",
+          "name": "Tecnologia i Digitalització"
+        },
+        {
+          "id": "segona-llengua",
+          "name": "Segona Llengua Estrangera"
+        },
+        {
+          "id": "cultura-classica",
+          "name": "Cultura Clàssica"
+        },
+        {
+          "id": "emprenedoria",
+          "name": "Emprenedoria"
+        },
+        {
+          "id": "robotica-programacio",
+          "name": "Robòtica i Programació"
+        }
+      ]
+    },
+    {
+      "pathway": "eso",
+      "id": "eso2",
+      "name": "2n · ESO",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/educacio-basica/decret-educacio-basica/",
+      "subjects": [
+        {
+          "id": "geografia-historia",
+          "name": "Ciències Socials: Geografia i Història"
+        },
+        {
+          "id": "educacio-fisica",
+          "name": "Educació Física"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura"
+        },
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "biologia-geologia",
+          "name": "Biologia i Geologia"
+        },
+        {
+          "id": "fisica-quimica",
+          "name": "Física i Química"
+        },
+        {
+          "id": "educacio-plastica",
+          "name": "Educació Plàstica, Visual i Audiovisual"
+        },
+        {
+          "id": "musica",
+          "name": "Música"
+        },
+        {
+          "id": "tecnologia-digitalitzacio",
+          "name": "Tecnologia i Digitalització"
+        },
+        {
+          "id": "segona-llengua",
+          "name": "Segona Llengua Estrangera"
+        },
+        {
+          "id": "cultura-classica",
+          "name": "Cultura Clàssica"
+        },
+        {
+          "id": "emprenedoria",
+          "name": "Emprenedoria"
+        },
+        {
+          "id": "robotica-programacio",
+          "name": "Robòtica i Programació"
+        }
+      ]
+    },
+    {
+      "pathway": "eso",
+      "id": "eso3",
+      "name": "3r · ESO",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/educacio-basica/decret-educacio-basica/",
+      "subjects": [
+        {
+          "id": "geografia-historia",
+          "name": "Ciències Socials: Geografia i Història"
+        },
+        {
+          "id": "educacio-fisica",
+          "name": "Educació Física"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura"
+        },
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "biologia-geologia",
+          "name": "Biologia i Geologia"
+        },
+        {
+          "id": "fisica-quimica",
+          "name": "Física i Química"
+        },
+        {
+          "id": "educacio-plastica",
+          "name": "Educació Plàstica, Visual i Audiovisual"
+        },
+        {
+          "id": "musica",
+          "name": "Música"
+        },
+        {
+          "id": "tecnologia-digitalitzacio",
+          "name": "Tecnologia i Digitalització"
+        },
+        {
+          "id": "segona-llengua",
+          "name": "Segona Llengua Estrangera"
+        },
+        {
+          "id": "cultura-classica",
+          "name": "Cultura Clàssica"
+        },
+        {
+          "id": "emprenedoria",
+          "name": "Emprenedoria"
+        },
+        {
+          "id": "robotica-programacio",
+          "name": "Robòtica i Programació"
+        }
+      ]
+    },
+    {
+      "pathway": "eso",
+      "id": "eso4",
+      "name": "4t · ESO",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/educacio-basica/decret-educacio-basica/",
+      "subjects": [
+        {
+          "id": "geografia-historia",
+          "name": "Ciències Socials: Geografia i Història"
+        },
+        {
+          "id": "valors-civics",
+          "name": "Educació en Valors Cívics i Ètics"
+        },
+        {
+          "id": "educacio-fisica",
+          "name": "Educació Física"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura"
+        },
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques"
+        },
+        {
+          "id": "cultura-cientifica",
+          "name": "Cultura Científica"
+        }
+      ]
+    },
+    {
+      "pathway": "batx",
+      "id": "batx1",
+      "name": "1r · Batxillerat",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/batxillerat/decret-batxillerat/",
+      "subjects": [
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura I"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura I"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera I"
+        },
+        {
+          "id": "educacio-fisica",
+          "name": "Educació Física"
+        },
+        {
+          "id": "filosofia",
+          "name": "Filosofia"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques I"
+        },
+        {
+          "id": "matematiques-generals",
+          "name": "Matemàtiques Generals"
+        },
+        {
+          "id": "matematiques-socials",
+          "name": "Matemàtiques Aplicades a les Ciències Socials I"
+        },
+        {
+          "id": "llati",
+          "name": "Llatí I"
+        },
+        {
+          "id": "biologia-geologia",
+          "name": "Biologia, Geologia i Ciències Ambientals"
+        },
+        {
+          "id": "fisica-quimica",
+          "name": "Física i Química"
+        },
+        {
+          "id": "dibuix-tecnic",
+          "name": "Dibuix Tècnic I"
+        },
+        {
+          "id": "tecnologia-enginyeria",
+          "name": "Tecnologia i Enginyeria I"
+        }
+      ]
+    },
+    {
+      "pathway": "batx",
+      "id": "batx2",
+      "name": "2n · Batxillerat",
+      "sourceUrl": "https://projectes.xtec.cat/nou-curriculum/batxillerat/decret-batxillerat/",
+      "subjects": [
+        {
+          "id": "llengua-catalana",
+          "name": "Llengua Catalana i Literatura II"
+        },
+        {
+          "id": "llengua-castellana",
+          "name": "Llengua Castellana i Literatura II"
+        },
+        {
+          "id": "llengua-estrangera",
+          "name": "Llengua Estrangera II"
+        },
+        {
+          "id": "historia",
+          "name": "Història"
+        },
+        {
+          "id": "historia-filosofia",
+          "name": "Història de la Filosofia"
+        },
+        {
+          "id": "matematiques",
+          "name": "Matemàtiques II"
+        },
+        {
+          "id": "matematiques-socials",
+          "name": "Matemàtiques Aplicades a les Ciències Socials II"
+        },
+        {
+          "id": "biologia",
+          "name": "Biologia"
+        },
+        {
+          "id": "fisica",
+          "name": "Física"
+        },
+        {
+          "id": "quimica",
+          "name": "Química"
+        },
+        {
+          "id": "geologia-ambientals",
+          "name": "Geologia i Ciències Ambientals"
+        },
+        {
+          "id": "dibuix-tecnic",
+          "name": "Dibuix Tècnic II"
+        },
+        {
+          "id": "tecnologia-enginyeria",
+          "name": "Tecnologia i Enginyeria II"
+        }
+      ]
+    }
+  ]
+}

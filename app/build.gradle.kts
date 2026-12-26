@@ -12,8 +12,8 @@ android {
         applicationId = "com.blasllavero.lectav"
         minSdk = 26
         targetSdk = 36
-        versionCode = 60
-        versionName = "0.9.42"
+        versionCode = 61
+        versionName = "0.9.43"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -51,4 +51,11 @@ dependencies {
     // JVM tests need a real JSON parser; the Android SDK's org.json stubs
     // throw "Method not mocked" outside a device runtime.
     testImplementation("org.json:json:20240303")
+}
+
+// Surface public catalogue coverage in CI, without printing application data.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    addTestOutputListener(org.gradle.api.tasks.testing.TestOutputListener { _, event ->
+        if (event.message.startsWith("LECTAV catalogue ")) logger.lifecycle(event.message.trim())
+    })
 }

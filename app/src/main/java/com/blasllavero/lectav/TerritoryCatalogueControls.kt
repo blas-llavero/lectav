@@ -119,7 +119,8 @@ internal fun TerritoryCatalogueControls(
     }
     LaunchedEffect(settings.countryCode,settings.regionCode,pathway,
         autoRefresh,authorised,policyRevision) {
-        if(pathway.isNotBlank() && autoRefresh && authorised &&
+        if(!(settings.countryCode=="ES" && settings.regionCode=="ES-CT") &&
+            pathway.isNotBlank() && autoRefresh && authorised &&
             !TerritoryCurriculumPolicy.shouldRefresh(context,
                 settings.countryCode,settings.regionCode) &&
             TerritoryCurriculumPolicy.allowedPathways(context,
