@@ -1,0 +1,648 @@
+{
+ "scope": "Friuli Venezia Giulia · scuole con lingua di insegnamento slovena · Allegato F",
+ "stages": {
+  "batx": "Secondaria di secondo grado"
+ },
+ "courses": [
+  [
+   "batx",
+   "fvg-sl-lsa-1",
+   "Liceo scientifico · Scienze applicate · lingua slovena · 1° anno",
+   "https://usrfvg.gov.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf#page=1",
+   [
+    [
+     "Lingua e letteratura italiana",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Lingua e letteratura slovena",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Lingua e cultura straniera",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Storia e geografia",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Matematica",
+     165,
+     {
+      "hours": 165,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Informatica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Fisica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Scienze naturali (biologia, chimica, scienze della Terra)",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Disegno e storia dell’arte",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Scienze motorie e sportive",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Religione cattolica o attività alternative",
+     33,
+     {
+      "hours": 33,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Educazione civica (trasversale)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "fvg-sl-lsa-2",
+   "Liceo scientifico · Scienze applicate · lingua slovena · 2° anno",
+   "https://usrfvg.gov.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf#page=1",
+   [
+    [
+     "Lingua e letteratura italiana",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Lingua e letteratura slovena",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Lingua e cultura straniera",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Storia e geografia",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Matematica",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Informatica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Fisica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Scienze naturali (biologia, chimica, scienze della Terra)",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Disegno e storia dell’arte",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Scienze motorie e sportive",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Religione cattolica o attività alternative",
+     33,
+     {
+      "hours": 33,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1023
+     }
+    ],
+    [
+     "Educazione civica (trasversale)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "fvg-sl-lsa-3",
+   "Liceo scientifico · Scienze applicate · lingua slovena · 3° anno",
+   "https://usrfvg.gov.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf#page=1",
+   [
+    [
+     "Lingua e letteratura italiana",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e letteratura slovena",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e cultura straniera",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Storia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Filosofia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Matematica",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Informatica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Fisica",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze naturali (biologia, chimica, scienze della Terra)",
+     165,
+     {
+      "hours": 165,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Disegno e storia dell’arte",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze motorie e sportive",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Religione cattolica o attività alternative",
+     33,
+     {
+      "hours": 33,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Educazione civica (trasversale)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "fvg-sl-lsa-4",
+   "Liceo scientifico · Scienze applicate · lingua slovena · 4° anno",
+   "https://usrfvg.gov.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf#page=1",
+   [
+    [
+     "Lingua e letteratura italiana",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e letteratura slovena",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e cultura straniera",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Storia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Filosofia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Matematica",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Informatica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Fisica",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze naturali (biologia, chimica, scienze della Terra)",
+     165,
+     {
+      "hours": 165,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Disegno e storia dell’arte",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze motorie e sportive",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Religione cattolica o attività alternative",
+     33,
+     {
+      "hours": 33,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Educazione civica (trasversale)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "fvg-sl-lsa-5",
+   "Liceo scientifico · Scienze applicate · lingua slovena · 5° anno",
+   "https://usrfvg.gov.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf#page=1",
+   [
+    [
+     "Lingua e letteratura italiana",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e letteratura slovena",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Lingua e cultura straniera",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Storia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Filosofia",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Matematica",
+     132,
+     {
+      "hours": 132,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Informatica",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Fisica",
+     99,
+     {
+      "hours": 99,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze naturali (biologia, chimica, scienze della Terra)",
+     165,
+     {
+      "hours": 165,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Disegno e storia dell’arte",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Scienze motorie e sportive",
+     66,
+     {
+      "hours": 66,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Religione cattolica o attività alternative",
+     33,
+     {
+      "hours": 33,
+      "kind": "bloc",
+      "count": 1,
+      "courseHours": 1122
+     }
+    ],
+    [
+     "Educazione civica (trasversale)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

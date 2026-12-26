@@ -1,0 +1,316 @@
+{
+ "scope": "Universitat de València · Enginyeria Informàtica · crèdits ECTS",
+ "stages": {
+  "grau": "Graus universitaris"
+ },
+ "courses": [
+  [
+   "grau",
+   "uv-gei-1",
+   "UV · Enginyeria Informàtica · 1r",
+   "https://www.uv.es/uvweb/grau-enginyeria-informatica/ca/estudia/pla-estudis/pla-estudis/grau-enginyeria-informatica-1285930652402/Titulacio.html?id=1285847366789&p2=2&plantilla=GRAU_Eng_Informatica%2FPage%2FTPGDetaill",
+   [
+    [
+     "Empresa · 6 ECTS",
+     0,
+     null,
+     "uv-34650"
+    ],
+    [
+     "Física · 6 ECTS",
+     0,
+     null,
+     "uv-34652"
+    ],
+    [
+     "Informàtica · 6 ECTS",
+     0,
+     null,
+     "uv-34653"
+    ],
+    [
+     "Tecnologia de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34654"
+    ],
+    [
+     "Fonaments de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34655"
+    ],
+    [
+     "Programació · 6 ECTS",
+     0,
+     null,
+     "uv-34656"
+    ],
+    [
+     "Enginyeria, societat i universitat · 6 ECTS",
+     0,
+     null,
+     "uv-34664"
+    ],
+    [
+     "Matemàtiques I · 6 ECTS",
+     0,
+     null,
+     "uv-34665"
+    ],
+    [
+     "Matemàtica discreta i lògica · 6 ECTS",
+     0,
+     null,
+     "uv-34666"
+    ],
+    [
+     "Matemàtiques II · 6 ECTS",
+     0,
+     null,
+     "uv-34667"
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "uv-gei-2",
+   "UV · Enginyeria Informàtica · 2n",
+   "https://www.uv.es/uvweb/grau-enginyeria-informatica/ca/estudia/pla-estudis/pla-estudis/grau-enginyeria-informatica-1285930652402/Titulacio.html?id=1285847366789&p2=2&plantilla=GRAU_Eng_Informatica%2FPage%2FTPGDetaill",
+   [
+    [
+     "Estructura de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34657"
+    ],
+    [
+     "Organització de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34658"
+    ],
+    [
+     "Entorns d'usuari · 6 ECTS",
+     0,
+     null,
+     "uv-34660"
+    ],
+    [
+     "Enginyeria del programari I · 6 ECTS",
+     0,
+     null,
+     "uv-34661"
+    ],
+    [
+     "Matemàtiques III · 6 ECTS",
+     0,
+     null,
+     "uv-34668"
+    ],
+    [
+     "Estructures de dades i algorismes · 6 ECTS",
+     0,
+     null,
+     "uv-34670"
+    ],
+    [
+     "Autòmats, llenguatges formals i aplicacions · 6 ECTS",
+     0,
+     null,
+     "uv-34671"
+    ],
+    [
+     "Bases de dades · 6 ECTS",
+     0,
+     null,
+     "uv-34674"
+    ],
+    [
+     "Fonaments de xarxes de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34678"
+    ],
+    [
+     "Sistemes operatius · 6 ECTS",
+     0,
+     null,
+     "uv-34679"
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "uv-gei-3",
+   "UV · Enginyeria Informàtica · 3r",
+   "https://www.uv.es/uvweb/grau-enginyeria-informatica/ca/estudia/pla-estudis/pla-estudis/grau-enginyeria-informatica-1285930652402/Titulacio.html?id=1285847366789&p2=2&plantilla=GRAU_Eng_Informatica%2FPage%2FTPGDetaill",
+   [
+    [
+     "Ètica. Legislació i professió · 6 ECTS",
+     0,
+     null,
+     "uv-34651"
+    ],
+    [
+     "Arquitectura de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34659"
+    ],
+    [
+     "Enginyeria del programari II · 6 ECTS",
+     0,
+     null,
+     "uv-34662"
+    ],
+    [
+     "Gestió de projectes · 6 ECTS",
+     0,
+     null,
+     "uv-34663"
+    ],
+    [
+     "Llenguatges de programació · 6 ECTS",
+     0,
+     null,
+     "uv-34672"
+    ],
+    [
+     "Sistemes de gestió de bases de dades · 6 ECTS",
+     0,
+     null,
+     "uv-34675"
+    ],
+    [
+     "Sistemes intel·ligents · 6 ECTS",
+     0,
+     null,
+     "uv-34676"
+    ],
+    [
+     "Desenvolupament d'aplicacions web · 6 ECTS",
+     0,
+     null,
+     "uv-34677"
+    ],
+    [
+     "Arquitectura de xarxes de computadors · 6 ECTS",
+     0,
+     null,
+     "uv-34680"
+    ],
+    [
+     "Seguretat informàtica · 6 ECTS",
+     0,
+     null,
+     "uv-34681"
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "uv-gei-4",
+   "UV · Enginyeria Informàtica · 4t (24 ECTS a triar entre les optatives)",
+   "https://www.uv.es/uvweb/grau-enginyeria-informatica/ca/estudia/pla-estudis/pla-estudis/grau-enginyeria-informatica-1285930652402/Titulacio.html?id=1285847366789&p2=2&plantilla=GRAU_Eng_Informatica%2FPage%2FTPGDetaill",
+   [
+    [
+     "Pràctiques externes · 12 ECTS",
+     0,
+     null,
+     "uv-34669"
+    ],
+    [
+     "Projecte Fi de Grau d'Enginyeria Informàtica · 12 ECTS",
+     0,
+     null,
+     "uv-34673"
+    ],
+    [
+     "Administració i manteniment de sistemes · 6 ECTS",
+     0,
+     null,
+     "uv-34682"
+    ],
+    [
+     "Tècniques empresarials · 6 ECTS",
+     0,
+     null,
+     "uv-34683"
+    ],
+    [
+     "Programació avançada · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34686"
+    ],
+    [
+     "Sistemes d'automatització i robòtica · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34688"
+    ],
+    [
+     "Sistemes d'informació de nova generació · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34695"
+    ],
+    [
+     "Programació multimèdia · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34843"
+    ],
+    [
+     "Aplicacions per a dispositius mòbils · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34865"
+    ],
+    [
+     "Xarxes avançades I · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-34902"
+    ],
+    [
+     "Mineria de dades i aprenentatge màquina · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36404"
+    ],
+    [
+     "Tecnologies web semàntiques · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36405"
+    ],
+    [
+     "Sèries temporals · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36418"
+    ],
+    [
+     "Agrupament i varietats · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36427"
+    ],
+    [
+     "Models conexionistes · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36428"
+    ],
+    [
+     "Processament del llenguatge natural · 6 ECTS (optativa)",
+     0,
+     null,
+     "uv-36429"
+    ]
+   ]
+  ]
+ ]
+}
