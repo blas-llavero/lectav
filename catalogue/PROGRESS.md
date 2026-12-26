@@ -43,3 +43,12 @@ Fer servir scope, stages i courses com als exemples. Cada curs conté [etapa, id
 Actions de la base ef6d62e correcte (execució 51947877126). El flux inclou la compilació d’APK. Lot de dades sense compilació ni nova execució de les proves Android. Revalidar amb CataloguePacksTest al següent canvi de l’app.
 
 Següent territori ES-GA (prioritzar FP o infantil), després Alemanya. Mantenir Ceuta i Melilla com a àmbits diferenciats a la cua.
+
+## 2026-12-26 · Control de cobertura mundial
+
+[Registre de cobertura](coverage.json). El punt de partida inclou 249 països i territoris i 4.219 subdivisions. Cada clau de regions i cada subdivisió té totes les etapes de stages pendents per defecte. packCourses identifica els 95 cursos dels 11 paquets per àmbit i etapa. Cal revisar també les fonts integrades de l’aplicació. Cap inventari oficial es considera tancat.
+
+1. Reprendre next alternant Espanya i la resta del món. Després d’ES-GA i DE, recórrer cada cua per codi en ordre circular, incloent-hi l’àmbit estatal, Ceuta i Melilla. Dins de cada àmbit seguir stages i després els codis oficials d’itinerari i l’ordre dels cursos. Desar el punt exacte de represa a cada lot.
+2. A inventories, per territori i etapa, registrar la font oficial de l’oferta, data de consulta, vigència, institucions, itineraris, modalitats, titulacions i tots els cursos esperats amb els identificadors publicats corresponents. Si cal, enllaçar fitxers per territori. Distingir obligatorietat, opcions, matèries, mòduls, hores, dates i períodes. Documentar també ensenyaments locals sense equivalència. Un total desconegut queda pendent.
+3. Estats possibles pending, partial, blocked, verified i not_applicable. Justificar els dos darrers amb fonts. Registrar cada bloqueig amb motiu i revisió prevista, avançar i reintentar-lo a cada volta. Actualitzar packCourses i comprovar diferències amb geo, índex, paquets i oferta oficial a cada lot. Verificar per identificador els absents, duplicats i cursos incomplets. Només tancar un territori quan totes les etapes i subdivisions estiguin justificades i sense pendents.
+4. blockedRegionCodes conserva 95 codis amb prefix de DK, FI, MA, PH i RO. WorldTerritoryCatalogue.loadFromJson descarta els codis amb guionet. Corregir i provar la normalització abans d’atribuir cobertura regional a aquestes entrades. No duplicar el prefix.
