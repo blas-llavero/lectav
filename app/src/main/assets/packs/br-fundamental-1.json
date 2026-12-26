@@ -1,0 +1,385 @@
+{
+ "scope": "BNCC · Ensino Fundamental",
+ "stages": {
+  "primaria": "Anos iniciais",
+  "eso": "Anos finais"
+ },
+ "courses": [
+  [
+   "primaria",
+   "br-ef-1",
+   "1º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "br-ef-2",
+   "2º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "br-ef-3",
+   "3º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "br-ef-4",
+   "4º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "br-ef-5",
+   "5º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "br-ef-6",
+   "6º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ],
+    [
+     "Língua Inglesa",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "br-ef-7",
+   "7º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ],
+    [
+     "Língua Inglesa",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "br-ef-8",
+   "8º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ],
+    [
+     "Língua Inglesa",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "br-ef-9",
+   "9º ano · Ensino Fundamental",
+   "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+   [
+    [
+     "Língua Portuguesa",
+     0
+    ],
+    [
+     "Arte",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Ciências",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Ensino Religioso (facultativo)",
+     0
+    ],
+    [
+     "Língua Inglesa",
+     0
+    ]
+   ]
+  ]
+ ]
+}

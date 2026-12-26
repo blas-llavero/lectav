@@ -1329,7 +1329,7 @@ private fun LectavApp() {
                         } else {
                             var regionalCourseMenu by remember(pathway,saved?.regionCode) { mutableStateOf(false) }
                             var search by remember(pathway,regionalCourseMenu) { mutableStateOf("") }
-                            if(catalonia && pathway.isNotEmpty()) {
+                            if(catalonia && pathway.isNotEmpty() && pathway !in setOf("grau","master")) {
                                 val feed=AnnualCatalogue.key(pathway)
                                 val source=when(feed) {
                                     AnnualCatalogue.SOC -> "SOC"
@@ -1346,8 +1346,8 @@ private fun LectavApp() {
                                     else -> LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
                                 }
                             }
-                            val vocational=pathway in setOf("cert","cfgs","cfgm")
-                            var wholeProgramme by remember(pathway,saved?.regionCode,homeMode) { mutableStateOf(true) }
+                            val vocational=pathway in setOf("cert","cfgs","cfgm","grau","master")
+                            var wholeProgramme by remember(pathway,saved?.regionCode,homeMode) { mutableStateOf(pathway !in setOf("grau","master")) }
                             if(vocational && homeMode=="automatic" && saved?.activeRole=="teacher") {
                                 Row(verticalAlignment=Alignment.CenterVertically) {
                                     Checkbox(checked=wholeProgramme,onCheckedChange={ wholeProgramme=it })

@@ -90,6 +90,7 @@ internal object TerritoryPacks {
                 }
             }
             editor.apply()
+            CataloguePacks.load(context,online,today,areas,packs,::cycle)
             packs
         }
         data=result

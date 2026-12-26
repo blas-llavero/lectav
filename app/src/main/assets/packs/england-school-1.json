@@ -1,0 +1,653 @@
+{
+ "scope": "England · national curriculum",
+ "stages": {
+  "primaria": "Primary",
+  "eso": "Secondary"
+ },
+ "courses": [
+  [
+   "primaria",
+   "eng-y1",
+   "Year 1 · Key Stage 1",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "eng-y2",
+   "Year 2 · Key Stage 1",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "eng-y3",
+   "Year 3 · Key Stage 2",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Foreign languages",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "eng-y4",
+   "Year 4 · Key Stage 2",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Foreign languages",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "eng-y5",
+   "Year 5 · Key Stage 2",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Foreign languages",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "eng-y6",
+   "Year 6 · Key Stage 2",
+   "https://www.gov.uk/national-curriculum/key-stage-1-and-2",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Foreign languages",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "eng-y7",
+   "Year 7 · Key Stage 3",
+   "https://www.gov.uk/national-curriculum/key-stage-3-and-4",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Modern foreign languages",
+     0
+    ],
+    [
+     "Citizenship",
+     0
+    ],
+    [
+     "Sex education",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "eng-y8",
+   "Year 8 · Key Stage 3",
+   "https://www.gov.uk/national-curriculum/key-stage-3-and-4",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Modern foreign languages",
+     0
+    ],
+    [
+     "Citizenship",
+     0
+    ],
+    [
+     "Sex education",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "eng-y9",
+   "Year 9 · Key Stage 3",
+   "https://www.gov.uk/national-curriculum/key-stage-3-and-4",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Design and technology",
+     0
+    ],
+    [
+     "History",
+     0
+    ],
+    [
+     "Geography",
+     0
+    ],
+    [
+     "Art and design",
+     0
+    ],
+    [
+     "Music",
+     0
+    ],
+    [
+     "Modern foreign languages",
+     0
+    ],
+    [
+     "Citizenship",
+     0
+    ],
+    [
+     "Sex education",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "eng-y10",
+   "Year 10 · Key Stage 4",
+   "https://www.gov.uk/national-curriculum/key-stage-3-and-4",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Citizenship",
+     0
+    ],
+    [
+     "Sex education",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "eng-y11",
+   "Year 11 · Key Stage 4",
+   "https://www.gov.uk/national-curriculum/key-stage-3-and-4",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Computing",
+     0
+    ],
+    [
+     "Physical education",
+     0
+    ],
+    [
+     "Religious education",
+     0
+    ],
+    [
+     "Relationships and health education",
+     0
+    ],
+    [
+     "Citizenship",
+     0
+    ],
+    [
+     "Sex education",
+     0
+    ]
+   ]
+  ]
+ ]
+}

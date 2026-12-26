@@ -257,7 +257,9 @@ internal object TerritoryCurriculumPolicy {
                 TerritoryStage("batx","Batxillerat"),
                 TerritoryStage("cfgm","Formació Professional de grau mitjà"),
                 TerritoryStage("cfgs","Formació Professional de grau superior"),
-                TerritoryStage("cert","Certificats professionals")),
+                TerritoryStage("cert","Certificats professionals")) +
+                if(isCatalan)listOf(TerritoryStage("grau","Graus universitaris"),
+                    TerritoryStage("master","Màsters universitaris")) else emptyList(),
             if(isCatalan)"curated-links" else "national-only")
     }
     fun effective(context:Context,country:String,region:String):TerritoryPolicy? {

@@ -1,0 +1,444 @@
+{
+ "scope": "BOE · Bachillerato · materias comunes y opciones de modalidad",
+ "stages": {
+  "batx": "Bachillerato"
+ },
+ "courses": [
+  [
+   "batx",
+   "es-bach-ct-1",
+   "1.º Bachillerato · Ciencias y Tecnología",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I",
+     0
+    ],
+    [
+     "Lengua Extranjera I",
+     0
+    ],
+    [
+     "Matemáticas I",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales",
+     0
+    ],
+    [
+     "Dibujo Técnico I",
+     0
+    ],
+    [
+     "Física y Química",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-ct-2",
+   "2.º Bachillerato · Ciencias y Tecnología",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Historia de España",
+     0
+    ],
+    [
+     "Historia de la Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II",
+     0
+    ],
+    [
+     "Lengua Extranjera II",
+     0
+    ],
+    [
+     "Matemáticas II",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales II",
+     0
+    ],
+    [
+     "Biología",
+     0
+    ],
+    [
+     "Dibujo Técnico II",
+     0
+    ],
+    [
+     "Física",
+     0
+    ],
+    [
+     "Geología y Ciencias Ambientales",
+     0
+    ],
+    [
+     "Química",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería II",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-hs-1",
+   "1.º Bachillerato · Humanidades y Ciencias Sociales",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I",
+     0
+    ],
+    [
+     "Lengua Extranjera I",
+     0
+    ],
+    [
+     "Latín I",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales I",
+     0
+    ],
+    [
+     "Economía",
+     0
+    ],
+    [
+     "Griego I",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo",
+     0
+    ],
+    [
+     "Literatura Universal",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-hs-2",
+   "2.º Bachillerato · Humanidades y Ciencias Sociales",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Historia de España",
+     0
+    ],
+    [
+     "Historia de la Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II",
+     0
+    ],
+    [
+     "Lengua Extranjera II",
+     0
+    ],
+    [
+     "Latín II",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales II",
+     0
+    ],
+    [
+     "Empresa y Diseño de Modelos de Negocio",
+     0
+    ],
+    [
+     "Geografía",
+     0
+    ],
+    [
+     "Griego II",
+     0
+    ],
+    [
+     "Historia del Arte",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-ap-1",
+   "1.º Bachillerato · Artes Plásticas, Imagen y Diseño",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I",
+     0
+    ],
+    [
+     "Lengua Extranjera I",
+     0
+    ],
+    [
+     "Dibujo Artístico I",
+     0
+    ],
+    [
+     "Cultura Audiovisual",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I",
+     0
+    ],
+    [
+     "Proyectos Artísticos",
+     0
+    ],
+    [
+     "Volumen",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-ap-2",
+   "2.º Bachillerato · Artes Plásticas, Imagen y Diseño",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Historia de España",
+     0
+    ],
+    [
+     "Historia de la Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II",
+     0
+    ],
+    [
+     "Lengua Extranjera II",
+     0
+    ],
+    [
+     "Dibujo Artístico II",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II",
+     0
+    ],
+    [
+     "Diseño",
+     0
+    ],
+    [
+     "Fundamentos Artísticos",
+     0
+    ],
+    [
+     "Técnicas de Expresión Gráfico-plástica",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-mu-1",
+   "1.º Bachillerato · Música y Artes Escénicas",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I",
+     0
+    ],
+    [
+     "Lengua Extranjera I",
+     0
+    ],
+    [
+     "Análisis Musical I",
+     0
+    ],
+    [
+     "Artes Escénicas I",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal I",
+     0
+    ],
+    [
+     "Cultura Audiovisual",
+     0
+    ],
+    [
+     "Lenguaje y Práctica Musical",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-mu-2",
+   "2.º Bachillerato · Música y Artes Escénicas",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Historia de España",
+     0
+    ],
+    [
+     "Historia de la Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II",
+     0
+    ],
+    [
+     "Lengua Extranjera II",
+     0
+    ],
+    [
+     "Análisis Musical II",
+     0
+    ],
+    [
+     "Artes Escénicas II",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal II",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza",
+     0
+    ],
+    [
+     "Literatura Dramática",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-gen-1",
+   "1.º Bachillerato · General · núcleo",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I",
+     0
+    ],
+    [
+     "Lengua Extranjera I",
+     0
+    ],
+    [
+     "Matemáticas Generales",
+     0
+    ],
+    [
+     "Economía, Emprendimiento y Actividad Empresarial",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "es-bach-gen-2",
+   "2.º Bachillerato · General · núcleo",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521",
+   [
+    [
+     "Historia de España",
+     0
+    ],
+    [
+     "Historia de la Filosofía",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II",
+     0
+    ],
+    [
+     "Lengua Extranjera II",
+     0
+    ],
+    [
+     "Ciencias Generales",
+     0
+    ],
+    [
+     "Movimientos Culturales y Artísticos",
+     0
+    ]
+   ]
+  ]
+ ]
+}

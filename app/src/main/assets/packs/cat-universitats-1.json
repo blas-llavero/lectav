@@ -1,0 +1,342 @@
+{
+ "scope": "URV i UOC · plans universitaris seleccionats",
+ "stages": {
+  "grau": "Graus universitaris",
+  "master": "Màsters universitaris"
+ },
+ "courses": [
+  [
+   "grau",
+   "urv-gei-1",
+   "URV · Enginyeria Informàtica · 1r",
+   "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+   [
+    [
+     "Àlgebra Lineal",
+     0
+    ],
+    [
+     "Anàlisi Matemàtica I",
+     0
+    ],
+    [
+     "Física",
+     0
+    ],
+    [
+     "Fonaments de Programació I",
+     0
+    ],
+    [
+     "Orientació Professional i Acadèmica",
+     0
+    ],
+    [
+     "Anàlisi Matemàtica II",
+     0
+    ],
+    [
+     "Bases de Dades",
+     0
+    ],
+    [
+     "Economia i Organització d’Empreses",
+     0
+    ],
+    [
+     "Fonaments de Computadors",
+     0
+    ],
+    [
+     "Fonaments de Programació II",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "urv-gei-2",
+   "URV · Enginyeria Informàtica · 2n",
+   "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+   [
+    [
+     "Computadors",
+     0
+    ],
+    [
+     "Estadística",
+     0
+    ],
+    [
+     "Matemàtica Discreta I",
+     0
+    ],
+    [
+     "Programació",
+     0
+    ],
+    [
+     "Xarxes de Dades",
+     0
+    ],
+    [
+     "Anàlisi i Disseny d’Aplicacions",
+     0
+    ],
+    [
+     "Estructura de Computadors",
+     0
+    ],
+    [
+     "Estructures de Dades",
+     0
+    ],
+    [
+     "Fonaments de Sistemes Operatius",
+     0
+    ],
+    [
+     "Matemàtica Discreta II",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "urv-gei-3",
+   "URV · Enginyeria Informàtica · 3r",
+   "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+   [
+    [
+     "Arquitectura de Computadors",
+     0
+    ],
+    [
+     "Bases de Dades Avançades",
+     0
+    ],
+    [
+     "Estructura de Sistemes Operatius",
+     0
+    ],
+    [
+     "Sistemes Oberts",
+     0
+    ],
+    [
+     "Tècniques Avançades de Programació",
+     0
+    ],
+    [
+     "Gestió de Sistemes i Xarxes",
+     0
+    ],
+    [
+     "Intel·ligència Artificial",
+     0
+    ],
+    [
+     "Llenguatges Formals",
+     0
+    ],
+    [
+     "Seguretat de Xarxes",
+     0
+    ],
+    [
+     "Sistemes Distribuïts",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "urv-gei-4-sw",
+   "URV · Enginyeria Informàtica · 4t · Software (tronc)",
+   "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+   [
+    [
+     "Desenvolupament Avançat d’Aplicacions Web",
+     0
+    ],
+    [
+     "Interacció Persona-Ordinador",
+     0
+    ],
+    [
+     "Projectes de Sistemes Informàtics",
+     0
+    ],
+    [
+     "Sistemes d’Informació en les Organitzacions",
+     0
+    ],
+    [
+     "Aplicacions i Serveis Mòbils",
+     0
+    ],
+    [
+     "Sistemes de Comerç Electrònic",
+     0
+    ],
+    [
+     "Treball de Fi de Grau",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "urv-gei-4-comp",
+   "URV · Enginyeria Informàtica · 4t · Computació (selecció)",
+   "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+   [
+    [
+     "Algorítmica",
+     0
+    ],
+    [
+     "Compiladors",
+     0
+    ],
+    [
+     "Modelització i Visualització",
+     0
+    ],
+    [
+     "Projectes de Sistemes Informàtics",
+     0
+    ],
+    [
+     "Aprenentatge Automàtic i Mineria de Dades",
+     0
+    ]
+   ]
+  ],
+  [
+   "master",
+   "uoc-data-science",
+   "UOC · Ciència de Dades · pla a temps complet",
+   "https://www.uoc.edu/ca/estudis/masters/master-universitari-data-science",
+   [
+    [
+     "Fonaments de la ciència de dades",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Tipologia i cicle de vida de les dades",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Anàlisi estadística",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Aprenentatge automàtic",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Visualització de dades",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Arquitectures de bases de dades no relacionals",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Treball final de màster",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Anàlisi de xarxes complexes (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Anàlisi de dades geoespacials (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Anàlisi de dades en entorns big data (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Deep learning (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Anàlisi de textos (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ],
+    [
+     "Aprenentatge per reforç (optativa)",
+     0,
+     {
+      "hours": 0,
+      "kind": "semestre",
+      "count": 1
+     }
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,449 @@
+{
+ "scope": "Australian Curriculum · learning areas, local provision varies",
+ "stages": {
+  "primaria": "Foundation to Year 6",
+  "eso": "Years 7–10"
+ },
+ "courses": [
+  [
+   "primaria",
+   "au-y0",
+   "Foundation",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y1",
+   "Year 1",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y2",
+   "Year 2",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y3",
+   "Year 3",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y4",
+   "Year 4",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y5",
+   "Year 5",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "au-y6",
+   "Year 6",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "au-y7",
+   "Year 7",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "au-y8",
+   "Year 8",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "au-y9",
+   "Year 9",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "au-y10",
+   "Year 10",
+   "https://www.education.gov.au/australian-curriculum",
+   [
+    [
+     "English",
+     0
+    ],
+    [
+     "Mathematics",
+     0
+    ],
+    [
+     "Science",
+     0
+    ],
+    [
+     "Humanities and Social Sciences",
+     0
+    ],
+    [
+     "Health and Physical Education",
+     0
+    ],
+    [
+     "Languages",
+     0
+    ],
+    [
+     "Technologies",
+     0
+    ],
+    [
+     "The Arts",
+     0
+    ]
+   ]
+  ]
+ ]
+}

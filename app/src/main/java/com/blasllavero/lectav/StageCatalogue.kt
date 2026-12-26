@@ -3,7 +3,7 @@ package com.blasllavero.lectav
 
 import android.content.Context
 
-internal val supportedStages=setOf("infantil","primaria","eso","batx","cfgm","cfgs","cert")
+internal val supportedStages=setOf("infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master")
 
 internal fun SavedCourse.programme(context:Context):RegionalProgramme? =
     RegionalCurriculumCatalogue.programmes(context,countryCode,regionCode,pathway)

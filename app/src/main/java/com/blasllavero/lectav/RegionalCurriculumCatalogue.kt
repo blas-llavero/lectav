@@ -189,13 +189,16 @@ internal object RegionalCurriculumCatalogue {
         pathway:String):List<RegionalProgramme> {
         val regional=load(context,country,region)?.programmes.orEmpty()
             .filter { it.pathway==pathway }
+        val national=TerritoryPacks.lookup(country,region)?.programmes.orEmpty().filter {
+            it.pathway==pathway && !(region=="ES-CT" && it.id.startsWith("boe-"))
+        }
         if(country=="ES" && region=="ES-CT") {
             val feed=AnnualCatalogue.get(pathway)
             if(feed.isNotEmpty()) {
                 val additions=regional.associateBy { it.id }
                 return (feed.map { p ->
                     if(p.subjects.isEmpty())additions[p.id] ?:p else p
-                }+regional).distinctBy { it.id }
+                }+regional+national).distinctBy { it.id }
             }
         }
         val local=if(country=="ES" && region=="ES-CT" &&
@@ -207,8 +210,6 @@ internal object RegionalCurriculumCatalogue {
                     },it.officialUrl,false)
             }
         } else emptyList()
-        val national=if(region=="ES-CT")emptyList() else
-            TerritoryPacks.lookup(country,region)?.programmes.orEmpty().filter { it.pathway==pathway }
         return StageCatalogue.combine(local+StageCatalogue.local(country,region,pathway)+national,regional)
     }
     fun getSubject(context:Context,country:String,region:String,
