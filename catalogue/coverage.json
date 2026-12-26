@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-PV","world":"DE-HE"},
+ "next": {"ES":"ES-RI","world":"DE-HH"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -679,6 +679,46 @@
     "hb-gs-2",
     "hb-gs-3",
     "hb-gs-4"
+   ]
+  },
+  "ES-PV": {
+   "infantil": [
+    "pv-ei-1",
+    "pv-ei-2",
+    "pv-ei-3",
+    "pv-ei-4",
+    "pv-ei-5",
+    "pv-ei-6"
+   ],
+   "primaria": [
+    "pv-ep-1",
+    "pv-ep-2",
+    "pv-ep-3",
+    "pv-ep-4",
+    "pv-ep-5",
+    "pv-ep-6"
+   ],
+   "eso": [
+    "pv-eso-1",
+    "pv-eso-2",
+    "pv-eso-3",
+    "pv-eso-a-4",
+    "pv-eso-b-4"
+   ]
+  },
+  "DE-HE": {
+   "infantil": [
+    "he-kita-1"
+   ],
+   "primaria": [
+    "he-gs-1",
+    "he-gs-2",
+    "he-gs-3",
+    "he-gs-4",
+    "he-limes-1",
+    "he-limes-2",
+    "he-limes-3",
+    "he-limes-4"
    ]
   }
  },
@@ -2457,6 +2497,373 @@
     },
     "calendarSource": "https://www.bildung.bremen.de/ferientermine-3404",
     "ferien": "02.07.–12.08.2026, 12.–24.10.2026, 23.12.2026–09.01.2027, 01.–02.02.2027, 22.03.–03.04.2027, 07.05.2027, 18.05.2027, 08.07.–18.08.2027"
+   }
+  },
+  "ES-PV": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+    "plans": [
+     {
+      "name": "Primer ciclo",
+      "expected": [
+       "pv-ei-1",
+       "pv-ei-2",
+       "pv-ei-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "pv-ei-4",
+       "pv-ei-5",
+       "pv-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern Basc · primer cicle, 0–1 anys · identificar oferta de centre i projectes lingüístics.",
+    "pendingInListedPlans": [],
+    "institution": "Gobierno Vasco",
+    "calendarSource": "https://www2.irekia.euskadi.eus/contenidos/informacion/cee_organizacioncentros_calend/es_def/adjuntos/2026_2027/Resolucion-calendario-Primaria-2026_27-cast-.pdf",
+    "calendar": "Centres públics 2026/27 · inici no abans del 07/09/2026, fi fins al 18/06/2027. Mínim 175 dies. Vacances mínimes 24/12–06/01 i 25–29/03.",
+    "timing": "Segon cicle mínim 875 h anuals i 25 h setmanals. Religió voluntària fins a 1 h setmanal."
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+    "plans": [
+     {
+      "name": "Por áreas",
+      "expected": [
+       "pv-ep-1",
+       "pv-ep-2",
+       "pv-ep-3",
+       "pv-ep-4",
+       "pv-ep-5",
+       "pv-ep-6"
+      ]
+     },
+     {
+      "name": "Por ámbitos 1",
+      "expected": [
+       "pv-ep-amb1-1",
+       "pv-ep-amb1-2",
+       "pv-ep-amb1-3",
+       "pv-ep-amb1-4",
+       "pv-ep-amb1-5",
+       "pv-ep-amb1-6"
+      ]
+     },
+     {
+      "name": "Por ámbitos 2",
+      "expected": [
+       "pv-ep-amb2-1",
+       "pv-ep-amb2-2",
+       "pv-ep-amb2-3",
+       "pv-ep-amb2-4",
+       "pv-ep-amb2-5",
+       "pv-ep-amb2-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern Basc · àmbits 1, 1r · confirmar agrupacions per centre i segona llengua.",
+    "pendingInListedPlans": [
+     "pv-ep-amb1-1",
+     "pv-ep-amb1-2",
+     "pv-ep-amb1-3",
+     "pv-ep-amb1-4",
+     "pv-ep-amb1-5",
+     "pv-ep-amb1-6",
+     "pv-ep-amb2-1",
+     "pv-ep-amb2-2",
+     "pv-ep-amb2-3",
+     "pv-ep-amb2-4",
+     "pv-ep-amb2-5",
+     "pv-ep-amb2-6"
+    ],
+    "institution": "Gobierno Vasco",
+    "calendarSource": "https://www2.irekia.euskadi.eus/contenidos/informacion/cee_organizacioncentros_calend/es_def/adjuntos/2026_2027/Resolucion-calendario-Primaria-2026_27-cast-.pdf",
+    "calendar": "Centres públics 2026/27 · inici no abans del 07/09/2026, fi fins al 18/06/2027. Mínim 175 dies. Vacances mínimes 24/12–06/01 i 25–29/03.",
+    "timing": "Mínim 875 h anuals i 25 setmanals. Referència per cicle, suma de dos cursos. Valors a sisè. Educació física 3 sessions per setmana a 1r i 2n.",
+    "weeklyAcrossCycles": {
+     "Medio": [
+      6,
+      7,
+      6
+     ],
+     "Matemáticas": [
+      6,
+      7,
+      6
+     ],
+     "EF": [
+      6,
+      4,
+      4
+     ],
+     "Castellano": [
+      7,
+      7,
+      6
+     ],
+     "Euskera": [
+      7,
+      7,
+      6
+     ],
+     "Extranjera": [
+      3.5,
+      6,
+      6
+     ],
+     "Artística": [
+      3,
+      3,
+      3
+     ],
+     "Tutoría": [
+      2,
+      2,
+      2
+     ],
+     "Religión / Proyecto comunidad": [
+      2,
+      2,
+      2
+     ],
+     "Valores": [
+      0,
+      0,
+      2
+     ],
+     "Recreo": [
+      7.5,
+      5,
+      5
+     ],
+     "Proyecto": [
+      0,
+      0,
+      2
+     ]
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+    "plans": [
+     {
+      "name": "Ordinaria",
+      "expected": [
+       "pv-eso-1",
+       "pv-eso-2",
+       "pv-eso-3"
+      ]
+     },
+     {
+      "name": "Matemáticas A",
+      "expected": [
+       "pv-eso-a-4"
+      ]
+     },
+     {
+      "name": "Matemáticas B",
+      "expected": [
+       "pv-eso-b-4"
+      ]
+     },
+     {
+      "name": "Diversificación por ámbitos",
+      "expected": [
+       "pv-eso-div-amb-3",
+       "pv-eso-div-amb-4"
+      ]
+     },
+     {
+      "name": "Diversificación por proyectos",
+      "expected": [
+       "pv-eso-div-pro-3",
+       "pv-eso-div-pro-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern Basc · diversificació per àmbits 3r · identificar almenys tres matèries fora dels àmbits i projectes locals. Revisar agrupacions de 1r.",
+    "pendingInListedPlans": [
+     "pv-eso-div-amb-3",
+     "pv-eso-div-amb-4",
+     "pv-eso-div-pro-3",
+     "pv-eso-div-pro-4"
+    ],
+    "institution": "Gobierno Vasco",
+    "calendarSource": "https://sede.euskadi.eus/contenidos/informacion/cee_organizacioncentros_calend/es_def/adjuntos/2026_2027/Egutegiaren-ebazpena-BH-2026-2027-CAST-_Lanbide-Heziketa-sartuta.pdf",
+    "calendar": "ESO pública 2026/27 · inici no abans del 07/09/2026 i fi fins al 18/06/2027.",
+    "timing": "1050 h anuals mínimes, 30 setmanals. Annex VI, 4t amb 21 h inclosa optativa i tres eleccions més. Optatives addicionals autoritzades segons centre.",
+    "weeklyReferenceByGrade": {
+     "Lengua Vasca y Literatura": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "Lengua Castellana y Literatura": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "Primera Lengua Extranjera": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "Matemáticas": [
+      4,
+      4,
+      3,
+      3
+     ],
+     "Geografía e Historia": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "Educación Física": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "Tutoría": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "Religión / Proyecto comunitario": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "Optativa": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "Ciencias de la Naturaleza": [
+      3,
+      3,
+      0,
+      0
+     ],
+     "Biología y Geología": [
+      0,
+      0,
+      2,
+      0
+     ],
+     "Física y Química": [
+      0,
+      0,
+      3,
+      0
+     ],
+     "Tecnología y Digitalización": [
+      0,
+      2,
+      3,
+      0
+     ],
+     "Valores": [
+      2,
+      0,
+      0,
+      0
+     ],
+     "Plástica": [
+      1,
+      2,
+      0,
+      0
+     ],
+     "Música": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "Tres materias de elección": [
+      0,
+      0,
+      0,
+      9
+     ]
+    }
+   }
+  },
+  "DE-HE": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://bep.hessen.de/sites/bep.hessen.de/files/2022-11/BEP_2019_Web.pdf",
+    "plans": [
+     {
+      "name": "Hessen · BEP 0–10 · Kita",
+      "expected": [
+       "he-kita-1"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land Hessen · Kita · identificar primer grup local des del naixement i transicions.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://kultus.hessen.de/schulsystem/schulformen-und-bildungsgaenge/grundschule/grundschule/unterricht-grundschule",
+    "plans": [
+     {
+      "name": "Land Hessen · Grundschule",
+      "expected": [
+       "he-gs-1",
+       "he-gs-2",
+       "he-gs-3",
+       "he-gs-4"
+      ]
+     },
+     {
+      "name": "Limesschule Wehrheim · Vormittag und Ganztag, gemeinsamer Unterricht",
+      "expected": [
+       "he-limes-1",
+       "he-limes-2",
+       "he-limes-3",
+       "he-limes-4"
+      ],
+      "source": "https://www.limesschule.de/wp-content/uploads/2026/01/Info-EA-Pakt-fuer-den-Ganztag-Januar-2026.pdf",
+      "weekly": [
+       22,
+       23,
+       27,
+       27
+      ],
+      "timing": "07:30 gleitender Anfang, Unterrichtsschluss je nach Stundenplan 11:25 (1/2), 12:25 oder 13:15."
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land Hessen · Grundschule 1 · confirmar horari normatiu vigent i inventari de centres, variants i llengües.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://kultus.hessen.de//schulsystem/ferien/ferientermine",
+    "ferien": "05.–17.10.2026, 23.12.2026–12.01.2027, 22.03.–02.04.2027, 28.06.–06.08.2027 · 4 bewegliche Ferientage"
    }
   }
  }

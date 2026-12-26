@@ -1,0 +1,842 @@
+{
+ "scope": "País Vasco · currículo autonómico · horarios de referencia y opciones según centro",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "ESO"
+ },
+ "courses": [
+  [
+   "infantil",
+   "pv-ei-1",
+   "Euskadi · Infantil · 0–1 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "pv-ei-2",
+   "Euskadi · Infantil · 1–2 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "pv-ei-3",
+   "Euskadi · Infantil · 2–3 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "pv-ei-4",
+   "Euskadi · Infantil · 3–4 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Religión (opcional, máx. 1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "pv-ei-5",
+   "Euskadi · Infantil · 4–5 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Religión (opcional, máx. 1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "pv-ei-6",
+   "Euskadi · Infantil · 5–6 años",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302727a.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Religión (opcional, máx. 1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-1",
+   "Euskadi · 1.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física (3 sesiones/sem.)",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-2",
+   "Euskadi · 2.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física (3 sesiones/sem.)",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-3",
+   "Euskadi · 3.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-4",
+   "Euskadi · 4.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-5",
+   "Euskadi · 5.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pv-ep-6",
+   "Euskadi · 6.º Primaria · áreas",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Valores Cívicos y Éticos",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según proyecto lingüístico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pv-eso-1",
+   "Euskadi · 1.º ESO",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Ciencias de la Naturaleza",
+     0
+    ],
+    [
+     "Valores Cívicos y Éticos",
+     0
+    ],
+    [
+     "Música y/o Educación Plástica y Audiovisual",
+     0
+    ],
+    [
+     "Bienestar físico y emocional (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Iniciación a la Tecnología y la Digitalización (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (optativa, elegir al menos una según oferta)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pv-eso-2",
+   "Euskadi · 2.º ESO",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Ciencias de la Naturaleza",
+     0
+    ],
+    [
+     "Tecnología y Digitalización",
+     0
+    ],
+    [
+     "Música y/o Educación Plástica y Audiovisual",
+     0
+    ],
+    [
+     "Bienestar físico y emocional (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Iniciación al Pensamiento Crítico y Autónomo (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (optativa, elegir al menos una según oferta)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pv-eso-3",
+   "Euskadi · 3.º ESO",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Biología y Geología",
+     0
+    ],
+    [
+     "Física y Química",
+     0
+    ],
+    [
+     "Tecnología y Digitalización",
+     0
+    ],
+    [
+     "Música y/o Educación Plástica y Audiovisual",
+     0
+    ],
+    [
+     "Bienestar físico y emocional (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Iniciación al Pensamiento Crítico y Autónomo (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Cultura Clásica (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Cultura Científica (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Expresión Artística (optativa, elegir al menos una según oferta)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pv-eso-a-4",
+   "Euskadi · 4.º ESO · Matemáticas A",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas A",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Biología y Geología (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Física y Química (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Latín (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Digitalización (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Expresión Artística (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Tecnología (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Música (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Economía y Emprendimiento (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Artes Escénicas (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Cultura Científica (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Ciencias Aplicadas a la Actividad Profesional (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Taller de Matemáticas (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Filosofía Aplicada al Desarrollo Personal y Social (optativa, elegir al menos una según oferta)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pv-eso-b-4",
+   "Euskadi · 4.º ESO · Matemáticas B",
+   "https://www.euskadi.eus/bopv2/datos/2023/06/2302729a.pdf",
+   [
+    [
+     "Lengua Vasca y Literatura",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas B",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Tutoría (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Proyecto comunitario",
+     0
+    ],
+    [
+     "Biología y Geología (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Física y Química (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Latín (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Digitalización (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Expresión Artística (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Tecnología (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Música (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Economía y Emprendimiento (elegir 3 de 10)",
+     0
+    ],
+    [
+     "Artes Escénicas (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Cultura Científica (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Ciencias Aplicadas a la Actividad Profesional (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Taller de Matemáticas (optativa, elegir al menos una según oferta)",
+     0
+    ],
+    [
+     "Filosofía Aplicada al Desarrollo Personal y Social (optativa, elegir al menos una según oferta)",
+     0
+    ]
+   ]
+  ]
+ ]
+}
