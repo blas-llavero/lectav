@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-GA","world":"DE"},
+ "next": {"ES":"ES-IB","world":"DE-BB"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -405,7 +405,154 @@
     "fvg-sl-lsa-4",
     "fvg-sl-lsa-5"
    ]
+  },
+  "ES-GA": {
+   "infantil": [
+    "ga-ei-0",
+    "ga-ei-1",
+    "ga-ei-2",
+    "ga-ei-3",
+    "ga-ei-4",
+    "ga-ei-5"
+   ]
+  },
+  "DE": {
+   "cfgm": [
+    "de-fi-ae-1",
+    "de-fi-ae-2",
+    "de-fi-ae-3",
+    "de-fi-si-1",
+    "de-fi-si-2",
+    "de-fi-si-3",
+    "de-fi-dp-1",
+    "de-fi-dp-2",
+    "de-fi-dp-3",
+    "de-fi-dv-1",
+    "de-fi-dv-2",
+    "de-fi-dv-3",
+    "de-it-se-1",
+    "de-it-se-2",
+    "de-it-se-3"
+   ]
   }
  },
- "inventories": {}
+ "inventories": {
+  "ES-GA": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://politicasocial.xunta.gal/sites/default/files/arquivos/normativa/decreto_150_2022_cas.pdf#page=10",
+    "plans": [
+     {
+      "name": "Primeiro ciclo",
+      "expected": [
+       "ga-ei-0",
+       "ga-ei-1",
+       "ga-ei-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "ga-ei-3",
+       "ga-ei-4",
+       "ga-ei-5"
+      ]
+     }
+    ],
+    "calendar": {
+     "year": "2026/27",
+     "publicFunding": {
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20260615/AnuncioG0761-050626-0001_es.html",
+      "start": "2026-09-09",
+      "end": "2027-06-21",
+      "holidays": [
+       [
+        "2026-12-22",
+        "2027-01-07"
+       ],
+       [
+        "2027-02-08",
+        "2027-02-10"
+       ],
+       [
+        "2027-03-22",
+        "2027-03-29"
+       ]
+      ],
+      "assessment": "dates parcials de centre"
+     },
+     "AGASS03": {
+      "source": "https://politicasocial.xunta.gal/sites/default/files/arquivos/xeral/2026-agass-dog_gal.pdf#page=5",
+      "start": "2026-09-04",
+      "closedDecember": [
+       24,
+       28,
+       29,
+       30,
+       31
+      ]
+     }
+    },
+    "minimumWeeklyHoursSecondCycle": 25,
+    "ageSource": "https://politicasocial.xunta.gal/sites/default/files/arquivos/asesor_virtual/criterios_tecnicos_creacion_centros_atencion_infancia.pdf#page=4",
+    "resume": "Xunta · infantil · revisar variants locals i agrupaments mixtos. Primària ordinària 1r pendent.",
+    "pendingInListedPlans": [],
+    "totalRegionalOrNationalOffer": null
+   }
+  },
+  "DE": {
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.kmk.org/fileadmin/Dateien/pdf/Bildung/BeruflicheBildung/rlp/Fachinformatiker_19-12-13_EL.pdf",
+    "plans": [
+     {
+      "name": "Fachinformatiker/in · Anwendungsentwicklung",
+      "expected": [
+       "de-fi-ae-1",
+       "de-fi-ae-2",
+       "de-fi-ae-3"
+      ]
+     },
+     {
+      "name": "Fachinformatiker/in · Systemintegration",
+      "expected": [
+       "de-fi-si-1",
+       "de-fi-si-2",
+       "de-fi-si-3"
+      ]
+     },
+     {
+      "name": "Fachinformatiker/in · Daten- und Prozessanalyse",
+      "expected": [
+       "de-fi-dp-1",
+       "de-fi-dp-2",
+       "de-fi-dp-3"
+      ]
+     },
+     {
+      "name": "Fachinformatiker/in · Digitale Vernetzung",
+      "expected": [
+       "de-fi-dv-1",
+       "de-fi-dv-2",
+       "de-fi-dv-3"
+      ]
+     },
+     {
+      "name": "IT-System-Elektroniker/in",
+      "expected": [
+       "de-it-se-1",
+       "de-it-se-2",
+       "de-it-se-3"
+      ]
+     }
+    ],
+    "resume": "KMK · FP dual · inventari general BIBB pendent. Revisar la primera professió pendent per codi i els plans dels Länder.",
+    "unit": "Unterrichtsstunden (Zeitrichtwerte), només àmbit professional escolar. cfgm és una categoria de navegació sense equivalència acadèmica.",
+    "pendingInListedPlans": [],
+    "totalRegionalOrNationalOffer": null
+   }
+  }
+ }
 }
