@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-MD","world":"DE-BW"},
+ "next": {"ES":"ES-ML","world":"DE-BY"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -263,6 +263,26 @@
     "md-prim-4",
     "md-prim-5",
     "md-prim-6"
+   ],
+   "infantil": [
+    "md-ei-1",
+    "md-ei-2",
+    "md-ei-3",
+    "md-ei-4",
+    "md-ei-5",
+    "md-ei-6"
+   ],
+   "eso": [
+    "md-eso-1",
+    "md-eso-2",
+    "md-eso-3",
+    "md-eso-4-a",
+    "md-eso-4-b",
+    "md-eso-4-c",
+    "md-eso-4-d",
+    "md-eso-4-e",
+    "md-pdc-1",
+    "md-pdc-2"
    ]
   },
   "ES": {
@@ -513,6 +533,20 @@
     "be-sesb-4",
     "be-sesb-5",
     "be-sesb-6"
+   ]
+  },
+  "DE-BW": {
+   "infantil": [
+    "bw-kita"
+   ],
+   "primaria": [
+    "bw-gs-1",
+    "bw-gs-2",
+    "bw-gs-en-3",
+    "bw-gs-en-4",
+    "bw-gs-fr-3",
+    "bw-gs-fr-4",
+    "bw-vkl-gs"
    ]
   }
  },
@@ -1427,6 +1461,324 @@
      "mobilityIncludedMinimumPerYear": 10
     },
     "startGuide": "https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/start_ins_schulleben.pdf",
+    "pendingInListedPlans": []
+   }
+  },
+  "ES-MD": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+    "plans": [
+     {
+      "name": "Madrid · Infantil",
+      "expected": [
+       "md-ei-1",
+       "md-ei-2",
+       "md-ei-3",
+       "md-ei-4",
+       "md-ei-5",
+       "md-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar variants bilingües i calendaris locals",
+    "calendar": {
+     "source": "https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF",
+     "year": "2026/27",
+     "scope": "Centros sostenidos con fondos públicos",
+     "start": "2026-09-07",
+     "end": "2027-06-18",
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-20",
+       "2027-03-28"
+      ]
+     ],
+     "otherNonTeaching": [
+      "2027-01-07",
+      "2027-01-08",
+      "2027-02-12",
+      "2027-02-15",
+      "2027-03-19",
+      "2027-03-29"
+     ],
+     "festivals2026": [
+      "2026-10-12",
+      "2026-11-02",
+      "2026-12-07",
+      "2026-12-08"
+     ],
+     "firstCycle": {
+      "end": "2027-07-30",
+      "otherNonTeaching": [
+       "2027-01-07",
+       "2027-01-08"
+      ],
+      "scope": "Excepcions dels apartats 2.2.1 i 5.2.2 de l’ordre"
+     }
+    },
+    "secondCycle": {
+     "minimumWeekly": 25,
+     "minimumRecess": 2.5,
+     "foreignLanguageMinimumWeekly": 1.5,
+     "minimumLanguageSessions": 2,
+     "lastYear": {
+      "religionWeekly": 1.5,
+      "writingDailyMinutes": 45,
+      "environmentDailyMinutes": 45,
+      "musicWeeklyMinutes": 45
+     }
+    },
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.comunidad.madrid/transparencia/colegios-publicos-educacion-infantil-y-primaria",
+    "plans": [
+     {
+      "name": "Madrid · Primaria pública",
+      "expected": [
+       "md-prim-1",
+       "md-prim-2",
+       "md-prim-3",
+       "md-prim-4",
+       "md-prim-5",
+       "md-prim-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar horaris, religió i alternatives per centre",
+    "calendar": {
+     "source": "https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF",
+     "year": "2026/27",
+     "scope": "Centros sostenidos con fondos públicos",
+     "start": "2026-09-07",
+     "end": "2027-06-18",
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-20",
+       "2027-03-28"
+      ]
+     ],
+     "otherNonTeaching": [
+      "2027-01-07",
+      "2027-01-08",
+      "2027-02-12",
+      "2027-02-15",
+      "2027-03-19",
+      "2027-03-29"
+     ],
+     "festivals2026": [
+      "2026-10-12",
+      "2026-11-02",
+      "2026-12-07",
+      "2026-12-08"
+     ]
+    },
+    "pendingInListedPlans": []
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+    "plans": [
+     {
+      "name": "ESO 1–3",
+      "expected": [
+       "md-eso-1",
+       "md-eso-2",
+       "md-eso-3"
+      ]
+     },
+     {
+      "name": "Científica",
+      "expected": [
+       "md-eso-4-a"
+      ]
+     },
+     {
+      "name": "Tecnológica",
+      "expected": [
+       "md-eso-4-b"
+      ]
+     },
+     {
+      "name": "Profesional",
+      "expected": [
+       "md-eso-4-c"
+      ]
+     },
+     {
+      "name": "Artística",
+      "expected": [
+       "md-eso-4-d"
+      ]
+     },
+     {
+      "name": "Humanidades",
+      "expected": [
+       "md-eso-4-e"
+      ],
+      "rule": "Latín + (Segunda Lengua Extranjera o Economía y Emprendimiento) + una tercera distinta"
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "md-pdc-1",
+       "md-pdc-2"
+      ],
+      "source": "https://www.comunidad.madrid/sites/default/files/aud/educacion/2023-02-07_orden_diversificacion.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar agrupació per àmbits a 1r i 2n i optatives de centre",
+    "calendar": {
+     "source": "https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF",
+     "year": "2026/27",
+     "scope": "Centros sostenidos con fondos públicos",
+     "start": "2026-09-08",
+     "end": "2027-06-18",
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-20",
+       "2027-03-28"
+      ]
+     ],
+     "otherNonTeaching": [
+      "2027-01-07",
+      "2027-01-08",
+      "2027-02-12",
+      "2027-02-15",
+      "2027-03-19",
+      "2027-03-29"
+     ],
+     "festivals2026": [
+      "2026-10-12",
+      "2026-11-02",
+      "2026-12-07",
+      "2026-12-08"
+     ]
+    },
+    "weeklyTotal": 30,
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-BW": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Dateien/Fr%C3%BChkindliche_Bildung/2025-07-14-Orientierungsplan_f%C3%BCr_Bildung_und_Erziehung_in_baden-w%C3%BCrttembergischen_Kin-dertageseinrichtungen_und_Kindertagespflege.pdf",
+    "plans": [
+     {
+      "name": "Orientierungsplan 2025",
+      "expected": [
+       "bw-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar Juniorklassen i Schulkindergärten",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://km.baden-wuerttemberg.de/fileadmin/redaktion/m-km/intern/PDF/Publikationen/Grundschule/2025_Elterninfo_zum_Schulanfang_2026_bf.pdf",
+    "plans": [
+     {
+      "name": "Grundschule · Anfangsunterricht",
+      "expected": [
+       "bw-gs-1",
+       "bw-gs-2"
+      ]
+     },
+     {
+      "name": "Englisch",
+      "expected": [
+       "bw-gs-en-3",
+       "bw-gs-en-4"
+      ]
+     },
+     {
+      "name": "Französisch",
+      "expected": [
+       "bw-gs-fr-3",
+       "bw-gs-fr-4"
+      ]
+     },
+     {
+      "name": "Vorbereitungsklasse · Primarstufe",
+      "expected": [
+       "bw-vkl-gs"
+      ],
+      "source": "https://www.baden-wuerttemberg.de/index.php?dl=1&eID=dumpFile&fn=GBl._2025_Nr._114_vom_01.12.2025-signed.pdf&r=456193&t=r&token=2c59d8eb13689eeefd74cf0a3969899abcd4a65d",
+      "teacherPeriodsWeekly": {
+       "languageCombined": 12,
+       "democracy": 2,
+       "subjectTeaching": [
+        3,
+        6
+       ],
+       "total": [
+        17,
+        20
+       ]
+      }
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar currículums bilingües i horaris per centre",
+    "calendar": {
+     "source": "https://km.baden-wuerttemberg.de/de/service/ferien?highlight=Feiertage",
+     "year": "2026/27",
+     "holidays": [
+      [
+       "2026-07-30",
+       "2026-09-12"
+      ],
+      [
+       "2026-10-26",
+       "2026-10-30"
+      ],
+      [
+       "2026-12-23",
+       "2027-01-09"
+      ],
+      [
+       "2027-03-30",
+       "2027-04-03"
+      ],
+      [
+       "2027-05-18",
+       "2027-05-29"
+      ],
+      [
+       "2027-07-29",
+       "2027-09-11"
+      ]
+     ],
+     "schoolFree": [
+      "2026-10-31",
+      "2027-03-25"
+     ],
+     "movableDays": 4
+    },
     "pendingInListedPlans": []
    }
   }

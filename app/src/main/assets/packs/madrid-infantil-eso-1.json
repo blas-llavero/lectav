@@ -1,0 +1,1021 @@
+{
+ "scope": "Comunidad de Madrid · currículo autonómico y opciones según centro",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "eso": "ESO"
+ },
+ "courses": [
+  [
+   "infantil",
+   "md-ei-1",
+   "Madrid · Infantil · 0–1 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "md-ei-2",
+   "Madrid · Infantil · 1–2 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "md-ei-3",
+   "Madrid · Infantil · 2–3 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "md-ei-4",
+   "Madrid · Infantil · 3–4 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (bloque J del área III, mínimo 1,5 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "md-ei-5",
+   "Madrid · Infantil · 4–5 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (bloque J del área III, mínimo 1,5 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "md-ei-6",
+   "Madrid · Infantil · 5–6 años",
+   "https://www.comunidad.madrid/transparencia/sites/default/files/5-decreto_educ_infantil-bocm.pdf",
+   [
+    [
+     "Crecimiento en armonía",
+     0
+    ],
+    [
+     "Descubrimiento y exploración del entorno",
+     0
+    ],
+    [
+     "Comunicación y representación de la realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (bloque J del área III, mínimo 1,5 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-1",
+   "Madrid · 1.º ESO",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 5 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 3 h/semana",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2 h/semana",
+     0
+    ],
+    [
+     "Música · 2 h/semana",
+     0
+    ],
+    [
+     "Religión/Atención Educativa · 2 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera: inglés, francés, alemán, italiano o portugués · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Ciencias de la Computación · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Lengua Castellana y Literatura · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Matemáticas · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Lengua Extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-2",
+   "Madrid · 2.º ESO",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 3 h/semana",
+     0
+    ],
+    [
+     "Física y Química · 3 h/semana",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2 h/semana",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h/semana",
+     0
+    ],
+    [
+     "Religión/Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera: inglés, francés, alemán, italiano o portugués · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Ciencias de la Computación · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Lengua Castellana y Literatura · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Matemáticas · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Refuerzo de Lengua Extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Bioprácticas · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Taller de Música · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-3",
+   "Madrid · 3.º ESO",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 3 h/semana",
+     0
+    ],
+    [
+     "Biología y Geología · 2 h/semana",
+     0
+    ],
+    [
+     "Física y Química · 3 h/semana",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2 h/semana",
+     0
+    ],
+    [
+     "Música · 2 h/semana",
+     0
+    ],
+    [
+     "Religión/Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera: inglés, francés, alemán, italiano o portugués · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-4-a",
+   "Madrid · 4.º ESO · Científica",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h",
+     0
+    ],
+    [
+     "Tutoría · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h · fija",
+     0
+    ],
+    [
+     "Física y Química · 3 h · fija",
+     0
+    ],
+    [
+     "Digitalización · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Tecnología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Música · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Latín · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-4-b",
+   "Madrid · 4.º ESO · Tecnológica",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h (A o B)",
+     0
+    ],
+    [
+     "Matemáticas A · 4 h (A o B)",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h",
+     0
+    ],
+    [
+     "Tutoría · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Física y Química · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Digitalización · 3 h · fija",
+     0
+    ],
+    [
+     "Tecnología · 3 h · fija",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Música · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Latín · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-4-c",
+   "Madrid · 4.º ESO · Profesional",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h (A o B)",
+     0
+    ],
+    [
+     "Matemáticas A · 4 h (A o B)",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h",
+     0
+    ],
+    [
+     "Tutoría · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Física y Química · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Digitalización · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Tecnología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h · fija",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h · fija",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Música · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Latín · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-4-d",
+   "Madrid · 4.º ESO · Artística",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h (A o B)",
+     0
+    ],
+    [
+     "Matemáticas A · 4 h (A o B)",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h",
+     0
+    ],
+    [
+     "Tutoría · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Física y Química · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Digitalización · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Tecnología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h · fija",
+     0
+    ],
+    [
+     "Música · 3 h · fija",
+     0
+    ],
+    [
+     "Latín · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-eso-4-e",
+   "Madrid · 4.º ESO · Humanidades",
+   "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
+   [
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h (A o B)",
+     0
+    ],
+    [
+     "Matemáticas A · 4 h (A o B)",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h",
+     0
+    ],
+    [
+     "Tutoría · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Física y Química · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Digitalización · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Tecnología · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h · 2.ª o 3.ª sin repetir",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Música · 3 h · elegible como 3.ª",
+     0
+    ],
+    [
+     "Latín · 3 h · fija",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h · 2.ª o 3.ª sin repetir",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Proyecto · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Deporte · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Comunicación oral en lengua extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Hitos y héroes de la cultura en inglés · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Unión Europea · optativa (elegir una, 2 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-pdc-1",
+   "Madrid · Diversificación 1.º (3.º ESO)",
+   "https://www.comunidad.madrid/sites/default/files/aud/educacion/2023-02-07_orden_diversificacion.pdf",
+   [
+    [
+     "Ámbito Científico-tecnológico · 10 h/semana",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 8 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 3 h/semana",
+     0
+    ],
+    [
+     "Música · 2 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Optativa · 2 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "md-pdc-2",
+   "Madrid · Diversificación 2.º (4.º ESO)",
+   "https://www.comunidad.madrid/sites/default/files/aud/educacion/2023-02-07_orden_diversificacion.pdf",
+   [
+    [
+     "Ámbito Científico-tecnológico · 9 h/semana",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 8 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención educativa · 2 h/semana",
+     0
+    ],
+    [
+     "Optativa · 2 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ]
+ ]
+}
