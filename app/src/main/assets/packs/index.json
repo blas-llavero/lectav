@@ -22,5 +22,17 @@
  "cat-universitats": [
   "ES-CT",
   1
+ ],
+ "es-cert-ifc": [
+  "ES",
+  1
+ ],
+ "andalucia-escuela": [
+  "ES-AN",
+  1
+ ],
+ "pt-escola": [
+  "PT",
+  1
  ]
 }

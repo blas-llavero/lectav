@@ -42,4 +42,23 @@ class CataloguePacksTest {
         assertEquals(2,CataloguePacks.version(-1,2026,0,2))
         assertEquals(3,CataloguePacks.version(2026,2027,3,2))
     }
+
+    @Test fun hourlyChecksDoNotReplaceAnActiveCurriculum() {
+        assertTrue(CataloguePacks.due(0,100))
+        assertFalse(CataloguePacks.due(100,3600099))
+        assertTrue(CataloguePacks.due(100,3600100))
+        assertTrue(CataloguePacks.due(100,99))
+        assertEquals(1,CataloguePacks.version(2026,2026,1,2))
+    }
+
+    @Test fun certifiedHoursMatchModuleTotals() {
+        val courses=load(entries.first { it.id=="es-cert-ifc" }).programmes
+        assertTrue(courses.size>=11)
+        for(course in courses) {
+            val total=course.subjects.sumOf { it.schedule!!.hours }
+            assertTrue(total>0 && course.subjects.all { it.schedule!!.courseHours==total })
+        }
+        assertEquals(560,courses.single { it.id=="ifcd0110" }.subjects.sumOf { it.schedule!!.hours })
+        assertEquals(590,courses.single { it.id=="ifcd0210" }.subjects.sumOf { it.schedule!!.hours })
+    }
 }

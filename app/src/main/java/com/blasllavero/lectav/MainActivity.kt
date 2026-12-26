@@ -69,14 +69,17 @@ private fun coursesFor(pathway: String): List<Choice> = when (pathway) {
 
 class MainActivity : AppCompatActivity() {
     private var wasBackgrounded=false
+    private var foreground by mutableStateOf(false)
 
     override fun onPause() {
+        foreground=false
         wasBackgrounded=true
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        foreground=true
         if(wasBackgrounded) {
             wasBackgrounded=false
             AutomaticRunControl.requestForegroundResume()
@@ -89,7 +92,7 @@ class MainActivity : AppCompatActivity() {
         // files remain in MaterialLibrary; no in-memory Job can be restored.
         AutomaticRunControl.initialize(applicationContext)
         enableEdgeToEdge()
-        setContent { LectavApp() }
+        setContent { LectavApp(foreground) }
     }
 }
 
@@ -106,7 +109,7 @@ private fun ButtonTextActive(label:String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun LectavApp() {
+private fun LectavApp(foreground:Boolean) {
     val context = LocalContext.current
     val connectivity = remember(context.applicationContext) {
         context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
@@ -342,12 +345,20 @@ private fun LectavApp() {
     var retry by remember { mutableIntStateOf(0) }
     val policyVersion=TerritoryCurriculumPolicy.revision
     val packRevision=TerritoryPacks.revision
-    LaunchedEffect(internetAvailable,policyVersion) {
-        try {
-            TerritoryPacks.start(context.applicationContext,false)
-            if(internetAvailable)TerritoryPacks.start(context.applicationContext,true)
-        } catch(e:kotlinx.coroutines.CancellationException) { throw e }
+    LaunchedEffect(policyVersion) {
+        try { TerritoryPacks.start(context.applicationContext,false) }
+        catch(e:kotlinx.coroutines.CancellationException) { throw e }
         catch(e:Exception) { statuses["directory"]="pending" }
+    }
+    LaunchedEffect(foreground,internetAvailable,policyVersion) {
+        if(!foreground || !internetAvailable)return@LaunchedEffect
+        while(true) {
+            try {
+                TerritoryPacks.start(context.applicationContext,true)
+            } catch(e:kotlinx.coroutines.CancellationException) { throw e }
+            catch(e:Exception) { statuses["directory"]="pending" }
+            kotlinx.coroutines.delay(CataloguePacks.INTERVAL)
+        }
     }
     LaunchedEffect(needCatalogue,internetAvailable,retry,policyVersion) {
         if(needCatalogue) {

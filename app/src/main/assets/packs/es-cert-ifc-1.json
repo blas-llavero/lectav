@@ -1,0 +1,591 @@
+{
+ "scope": "BOE · RD 1531/2011 · planes de referencia, no convocatorias",
+ "stages": {
+  "cert": "Certificados profesionales"
+ },
+ "courses": [
+  [
+   "cert",
+   "ifcd0110",
+   "IFCD0110 · Confección y Publicación de Páginas Web",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0950_2 · Construcción de páginas web",
+     210,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 210,
+      "courseHours": 560
+     },
+     "mf0950_2"
+    ],
+    [
+     "MF0951_2 · Integración de componentes software en páginas web",
+     180,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 180,
+      "courseHours": 560
+     },
+     "mf0951_2"
+    ],
+    [
+     "MF0952_2 · Publicación de páginas web",
+     90,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 90,
+      "courseHours": 560
+     },
+     "mf0952_2"
+    ],
+    [
+     "MP0278 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 560
+     },
+     "mp0278"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifct0210",
+   "IFCT0210 · OPERACIÓN DE SISTEMAS INFORMÁTICOS",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0219_2 · Instalación y configuración de sistemas operativos",
+     140,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 140,
+      "courseHours": 600
+     },
+     "mf0219_2"
+    ],
+    [
+     "MF0957_2 · Mantenimiento del subsistema físico de sistemas informáticos",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 600
+     },
+     "mf0957_2"
+    ],
+    [
+     "MF0958_2 · Mantenimiento del subsistema lógico de sistemas informáticos",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 600
+     },
+     "mf0958_2"
+    ],
+    [
+     "MF0959_2 · Mantenimiento de la seguridad en sistemas informáticos",
+     120,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 120,
+      "courseHours": 600
+     },
+     "mf0959_2"
+    ],
+    [
+     "MP0286 · Prácticas profesionales",
+     40,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 40,
+      "courseHours": 600
+     },
+     "mp0286"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifct0110",
+   "IFCT0110 · Operación de Redes Departamentales",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0220_2 · Implantación de los elementos de la red local",
+     160,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 160,
+      "courseHours": 530
+     },
+     "mf0220_2"
+    ],
+    [
+     "MF0955_2 · Monitorización de la red local",
+     180,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 180,
+      "courseHours": 530
+     },
+     "mf0955_2"
+    ],
+    [
+     "MF0956_2 · Interconexión de redes privadas y redes públicas",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 530
+     },
+     "mf0956_2"
+    ],
+    [
+     "MP0285 · Prácticas profesionales",
+     40,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 40,
+      "courseHours": 530
+     },
+     "mp0285"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifcm0110",
+   "IFCM0110 · Operación en sistemas de comunicaciones de voz y datos",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0960_2 · Implementación de equipos de acceso a redes de comunicaciones",
+     210,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 210,
+      "courseHours": 550
+     },
+     "mf0960_2"
+    ],
+    [
+     "MF0961_2 · Mantenimiento de servicios de telefonía",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 550
+     },
+     "mf0961_2"
+    ],
+    [
+     "MF0956_2 · Interconexión de redes privadas y redes públicas",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 550
+     },
+     "mf0956_2"
+    ],
+    [
+     "MP0394 · Prácticas profesionales",
+     40,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 40,
+      "courseHours": 550
+     },
+     "mp0394"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifcm0210",
+   "IFCM0210 · Mantenimiento de primer nivel en sistemas de radiocomunicaciones",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF1210_2 · Puesta en servicio y mantenimiento de redes inalámbricas de área local y metropolitanas",
+     180,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 180,
+      "courseHours": 580
+     },
+     "mf1210_2"
+    ],
+    [
+     "MF1211_2 · Configuración y puesta en servicio de equipos de radiocomunicaciones de redes fijas y móviles",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 580
+     },
+     "mf1211_2"
+    ],
+    [
+     "MF1212_2 · Mantenimiento de primer nivel de equipos de radiocomunicaciones de redes fijas y móviles",
+     210,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 210,
+      "courseHours": 580
+     },
+     "mf1212_2"
+    ],
+    [
+     "MP0392 · Prácticas profesionales",
+     40,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 40,
+      "courseHours": 580
+     },
+     "mp0392"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifct0310",
+   "IFCT0310 · Administración de bases de datos",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0223_3 · Sistemas operativos y aplicaciones informáticas",
+     170,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 170,
+      "courseHours": 650
+     },
+     "mf0223_3"
+    ],
+    [
+     "MF0224_3 · Administración de sistemas gestores de bases de datos",
+     200,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 200,
+      "courseHours": 650
+     },
+     "mf0224_3"
+    ],
+    [
+     "MF0225_3 · Gestión de bases de datos",
+     200,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 200,
+      "courseHours": 650
+     },
+     "mf0225_3"
+    ],
+    [
+     "MP0313 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 650
+     },
+     "mp0313"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifcm0310",
+   "IFCM0310 · Gestión de redes de voz y datos",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0228_3 · Diseño de redes telemáticas",
+     200,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 200,
+      "courseHours": 610
+     },
+     "mf0228_3"
+    ],
+    [
+     "MF0962_3 · Integración de servicios de comunicaciones de voz, datos y multimedia",
+     180,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 180,
+      "courseHours": 610
+     },
+     "mf0962_3"
+    ],
+    [
+     "MF0963_3 · Administración de servicios de comunicaciones para usuarios",
+     150,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 150,
+      "courseHours": 610
+     },
+     "mf0963_3"
+    ],
+    [
+     "MP0395 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 610
+     },
+     "mp0395"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifcd0210",
+   "IFCD0210 · Desarrollo de aplicaciones con tecnologías web",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0491_3 · Programación web en el entorno cliente",
+     180,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 180,
+      "courseHours": 590
+     },
+     "mf0491_3"
+    ],
+    [
+     "MF0492_3 · Programación web en el entorno servidor",
+     240,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 240,
+      "courseHours": 590
+     },
+     "mf0492_3"
+    ],
+    [
+     "MF0493_3 · Implantación de aplicaciones web en entornos internet, intranet y extranet",
+     90,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 90,
+      "courseHours": 590
+     },
+     "mf0493_3"
+    ],
+    [
+     "MP0391 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 590
+     },
+     "mp0391"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifcm0410",
+   "IFCM0410 · Gestión y supervisión de alarmas en redes de comunicaciones",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF1216_3 · Monitorización de la red de comunicaciones y resolución de incidencias",
+     240,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 240,
+      "courseHours": 680
+     },
+     "mf1216_3"
+    ],
+    [
+     "MF1217_3 · Reconfiguración y coordinación de trabajos sobre la red de comunicaciones",
+     240,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 240,
+      "courseHours": 680
+     },
+     "mf1217_3"
+    ],
+    [
+     "MF1218_3 · Gestión de la calidad de los servicios soportados por la red de comunicaciones",
+     120,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 120,
+      "courseHours": 680
+     },
+     "mf1218_3"
+    ],
+    [
+     "MP0393 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 680
+     },
+     "mp0393"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifct0410",
+   "IFCT0410 · Administración y diseño de redes departamentales",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0228_3 · Diseño de redes telemáticas",
+     200,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 200,
+      "courseHours": 610
+     },
+     "mf0228_3"
+    ],
+    [
+     "MF0229_3 · Gestión de la implantación de redes telemáticas",
+     120,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 120,
+      "courseHours": 610
+     },
+     "mf0229_3"
+    ],
+    [
+     "MF0230_3 · Administración de redes telemáticas",
+     210,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 210,
+      "courseHours": 610
+     },
+     "mf0230_3"
+    ],
+    [
+     "MP0396 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 610
+     },
+     "mp0396"
+    ]
+   ]
+  ],
+  [
+   "cert",
+   "ifct0510",
+   "IFCT0510 · Gestión de Sistemas Informáticos",
+   "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503",
+   [
+    [
+     "MF0484_3 · Administración hardware de un sistema informático",
+     120,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 120,
+      "courseHours": 500
+     },
+     "mf0484_3"
+    ],
+    [
+     "MF0485_3 · Administración software de un sistema informático",
+     210,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 210,
+      "courseHours": 500
+     },
+     "mf0485_3"
+    ],
+    [
+     "MF0486_3 · Seguridad en equipos informáticos",
+     90,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 90,
+      "courseHours": 500
+     },
+     "mf0486_3"
+    ],
+    [
+     "MP0398 · Prácticas profesionales",
+     80,
+     {
+      "kind": "bloc",
+      "count": 1,
+      "hours": 80,
+      "courseHours": 500
+     },
+     "mp0398"
+    ]
+   ]
+  ]
+ ]
+}

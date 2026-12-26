@@ -1,0 +1,858 @@
+{
+ "scope": "DGE · Aprendizagens Essenciais · oferta por ano, inclui opções",
+ "stages": {
+  "primaria": "Ensino básico · 1.º e 2.º ciclos",
+  "eso": "Ensino básico · 3.º ciclo",
+  "batx": "Ensino secundário"
+ },
+ "courses": [
+  [
+   "primaria",
+   "pt-eb-1",
+   "1.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Estudo do Meio",
+     0
+    ],
+    [
+     "Artes Visuais",
+     0
+    ],
+    [
+     "Expressão Dramática e Teatro",
+     0
+    ],
+    [
+     "Dança",
+     0
+    ],
+    [
+     "Música",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pt-eb-2",
+   "2.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Estudo do Meio",
+     0
+    ],
+    [
+     "Artes Visuais",
+     0
+    ],
+    [
+     "Expressão Dramática e Teatro",
+     0
+    ],
+    [
+     "Dança",
+     0
+    ],
+    [
+     "Música",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pt-eb-3",
+   "3.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Estudo do Meio",
+     0
+    ],
+    [
+     "Artes Visuais",
+     0
+    ],
+    [
+     "Expressão Dramática e Teatro",
+     0
+    ],
+    [
+     "Dança",
+     0
+    ],
+    [
+     "Música",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pt-eb-4",
+   "4.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Estudo do Meio",
+     0
+    ],
+    [
+     "Artes Visuais",
+     0
+    ],
+    [
+     "Expressão Dramática e Teatro",
+     0
+    ],
+    [
+     "Dança",
+     0
+    ],
+    [
+     "Música",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pt-eb-5",
+   "5.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ],
+    [
+     "Ciências Naturais",
+     0
+    ],
+    [
+     "Educação Visual",
+     0
+    ],
+    [
+     "História e Geografia de Portugal",
+     0
+    ],
+    [
+     "Educação Tecnológica",
+     0
+    ],
+    [
+     "Educação Musical",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "pt-eb-6",
+   "6.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ],
+    [
+     "Ciências Naturais",
+     0
+    ],
+    [
+     "Educação Visual",
+     0
+    ],
+    [
+     "História e Geografia de Portugal",
+     0
+    ],
+    [
+     "Educação Tecnológica",
+     0
+    ],
+    [
+     "Educação Musical",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pt-eb-7",
+   "7.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ],
+    [
+     "Ciências Naturais",
+     0
+    ],
+    [
+     "Educação Visual",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "Físico-Química",
+     0
+    ],
+    [
+     "Alemão (opção)",
+     0
+    ],
+    [
+     "Espanhol (opção)",
+     0
+    ],
+    [
+     "Francês (opção)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pt-eb-8",
+   "8.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ],
+    [
+     "Ciências Naturais",
+     0
+    ],
+    [
+     "Educação Visual",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "Físico-Química",
+     0
+    ],
+    [
+     "Alemão (opção)",
+     0
+    ],
+    [
+     "Espanhol (opção)",
+     0
+    ],
+    [
+     "Francês (opção)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "pt-eb-9",
+   "9.º ano · Ensino básico",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-basico",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Matemática",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "TIC",
+     0
+    ],
+    [
+     "Cidadania e Desenvolvimento",
+     0
+    ],
+    [
+     "Inglês",
+     0
+    ],
+    [
+     "Ciências Naturais",
+     0
+    ],
+    [
+     "Educação Visual",
+     0
+    ],
+    [
+     "História",
+     0
+    ],
+    [
+     "Geografia",
+     0
+    ],
+    [
+     "Físico-Química",
+     0
+    ],
+    [
+     "Alemão (opção)",
+     0
+    ],
+    [
+     "Espanhol (opção)",
+     0
+    ],
+    [
+     "Francês (opção)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "pt-es-10",
+   "10.º ano · Disciplinas por oferta",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-secundario",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Filosofia",
+     0
+    ],
+    [
+     "Inglês Continuação",
+     0
+    ],
+    [
+     "Alemão Iniciação",
+     0
+    ],
+    [
+     "Alemão Continuação",
+     0
+    ],
+    [
+     "Espanhol Iniciação",
+     0
+    ],
+    [
+     "Espanhol Continuação",
+     0
+    ],
+    [
+     "Francês Iniciação",
+     0
+    ],
+    [
+     "Francês Continuação",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Desenho A",
+     0
+    ],
+    [
+     "História A",
+     0
+    ],
+    [
+     "Matemática A",
+     0
+    ],
+    [
+     "Biologia e Geologia",
+     0
+    ],
+    [
+     "Economia A",
+     0
+    ],
+    [
+     "Física e Química A",
+     0
+    ],
+    [
+     "Geografia A",
+     0
+    ],
+    [
+     "Geometria Descritiva A",
+     0
+    ],
+    [
+     "História B",
+     0
+    ],
+    [
+     "História da Cultura e das Artes",
+     0
+    ],
+    [
+     "Latim A",
+     0
+    ],
+    [
+     "Literatura Portuguesa",
+     0
+    ],
+    [
+     "Matemática Aplicada às Ciências Sociais",
+     0
+    ],
+    [
+     "Matemática B",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "pt-es-11",
+   "11.º ano · Disciplinas por oferta",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-secundario",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Filosofia",
+     0
+    ],
+    [
+     "Inglês Continuação",
+     0
+    ],
+    [
+     "Alemão Iniciação",
+     0
+    ],
+    [
+     "Alemão Continuação",
+     0
+    ],
+    [
+     "Espanhol Iniciação",
+     0
+    ],
+    [
+     "Espanhol Continuação",
+     0
+    ],
+    [
+     "Francês Iniciação",
+     0
+    ],
+    [
+     "Francês Continuação",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Desenho A",
+     0
+    ],
+    [
+     "História A",
+     0
+    ],
+    [
+     "Matemática A",
+     0
+    ],
+    [
+     "Biologia e Geologia",
+     0
+    ],
+    [
+     "Economia A",
+     0
+    ],
+    [
+     "Física e Química A",
+     0
+    ],
+    [
+     "Geografia A",
+     0
+    ],
+    [
+     "Geometria Descritiva A",
+     0
+    ],
+    [
+     "História B",
+     0
+    ],
+    [
+     "História da Cultura e das Artes",
+     0
+    ],
+    [
+     "Latim A",
+     0
+    ],
+    [
+     "Literatura Portuguesa",
+     0
+    ],
+    [
+     "Matemática Aplicada às Ciências Sociais",
+     0
+    ],
+    [
+     "Matemática B",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "pt-es-12",
+   "12.º ano · Disciplinas por oferta",
+   "https://www.dge.mec.pt/aprendizagens-essenciais-ensino-secundario",
+   [
+    [
+     "Português",
+     0
+    ],
+    [
+     "Educação Física",
+     0
+    ],
+    [
+     "Desenho A",
+     0
+    ],
+    [
+     "História A",
+     0
+    ],
+    [
+     "Matemática A",
+     0
+    ],
+    [
+     "Antropologia",
+     0
+    ],
+    [
+     "Biologia",
+     0
+    ],
+    [
+     "Ciência Política",
+     0
+    ],
+    [
+     "Clássicos da Literatura",
+     0
+    ],
+    [
+     "Direito",
+     0
+    ],
+    [
+     "Economia C",
+     0
+    ],
+    [
+     "Filosofia A",
+     0
+    ],
+    [
+     "Física",
+     0
+    ],
+    [
+     "Geografia C",
+     0
+    ],
+    [
+     "Geologia",
+     0
+    ],
+    [
+     "Grego",
+     0
+    ],
+    [
+     "Inglês Continuação",
+     0
+    ],
+    [
+     "Alemão Iniciação",
+     0
+    ],
+    [
+     "Alemão Continuação",
+     0
+    ],
+    [
+     "Espanhol Iniciação",
+     0
+    ],
+    [
+     "Espanhol Continuação",
+     0
+    ],
+    [
+     "Francês Iniciação",
+     0
+    ],
+    [
+     "Francês Continuação",
+     0
+    ],
+    [
+     "Latim B",
+     0
+    ],
+    [
+     "Literaturas de Língua Portuguesa",
+     0
+    ],
+    [
+     "Materiais e Tecnologias",
+     0
+    ],
+    [
+     "Oficina de Artes",
+     0
+    ],
+    [
+     "Oficina de Multimédia B",
+     0
+    ],
+    [
+     "Psicologia B",
+     0
+    ],
+    [
+     "Química",
+     0
+    ],
+    [
+     "Sociologia",
+     0
+    ],
+    [
+     "Aplicações Informáticas B",
+     0
+    ],
+    [
+     "Oficina de Design",
+     0
+    ],
+    [
+     "Teatro",
+     0
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,553 @@
+{
+ "scope": "Junta de Andalucía · áreas y materias, incluidas opciones según centro",
+ "stages": {
+  "primaria": "Primaria",
+  "eso": "ESO"
+ },
+ "courses": [
+  [
+   "primaria",
+   "an-prim-1",
+   "Andalucía · 1.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "an-prim-2",
+   "Andalucía · 2.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "an-prim-3",
+   "Andalucía · 3.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "an-prim-4",
+   "Andalucía · 4.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "an-prim-5",
+   "Andalucía · 5.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "an-prim-6",
+   "Andalucía · 6.º Primaria",
+   "https://www.juntadeandalucia.es/boja/2023/104/39",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-1",
+   "Andalucía · 1.º ESO",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Biología y Geología",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual",
+     0
+    ],
+    [
+     "Música",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera",
+     0
+    ],
+    [
+     "Cultura Clásica (optativa)",
+     0
+    ],
+    [
+     "Computación y Robótica (optativa)",
+     0
+    ],
+    [
+     "Oratoria y Debate (optativa)",
+     0
+    ],
+    [
+     "Proyecto interdisciplinar (optativa)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-2",
+   "Andalucía · 2.º ESO",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Física y Química",
+     0
+    ],
+    [
+     "Tecnología y Digitalización",
+     0
+    ],
+    [
+     "Música",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (optativa)",
+     0
+    ],
+    [
+     "Cultura Clásica (optativa)",
+     0
+    ],
+    [
+     "Computación y Robótica (optativa)",
+     0
+    ],
+    [
+     "Oratoria y Debate (optativa)",
+     0
+    ],
+    [
+     "Proyecto interdisciplinar (optativa)",
+     0
+    ],
+    [
+     "Proyecto de Educación Plástica y Audiovisual (optativa)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-3",
+   "Andalucía · 3.º ESO",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Biología y Geología",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual",
+     0
+    ],
+    [
+     "Física y Química",
+     0
+    ],
+    [
+     "Tecnología y Digitalización",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (optativa)",
+     0
+    ],
+    [
+     "Cultura Clásica (optativa)",
+     0
+    ],
+    [
+     "Computación y Robótica (optativa)",
+     0
+    ],
+    [
+     "Oratoria y Debate (optativa)",
+     0
+    ],
+    [
+     "Proyecto interdisciplinar (optativa)",
+     0
+    ],
+    [
+     "Filosofía y Argumentación (optativa)",
+     0
+    ],
+    [
+     "Cultura del Flamenco (optativa)",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial (optativa)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-4",
+   "Andalucía · 4.º ESO",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Geografía e Historia",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera",
+     0
+    ],
+    [
+     "Religión (opcional)",
+     0
+    ],
+    [
+     "Matemáticas A",
+     0
+    ],
+    [
+     "Matemáticas B",
+     0
+    ],
+    [
+     "Biología y Geología (opción)",
+     0
+    ],
+    [
+     "Digitalización (opción)",
+     0
+    ],
+    [
+     "Economía y Emprendimiento (opción)",
+     0
+    ],
+    [
+     "Expresión Artística (opción)",
+     0
+    ],
+    [
+     "Física y Química (opción)",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional (opción)",
+     0
+    ],
+    [
+     "Latín (opción)",
+     0
+    ],
+    [
+     "Música (opción)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (opción)",
+     0
+    ],
+    [
+     "Tecnología (opción)",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza (opción)",
+     0
+    ],
+    [
+     "Cultura Científica (opción)",
+     0
+    ],
+    [
+     "Ampliación de Cultura Clásica (opción)",
+     0
+    ],
+    [
+     "Dibujo Técnico (opción)",
+     0
+    ],
+    [
+     "Filosofía (opción)",
+     0
+    ],
+    [
+     "Aprendizaje Social y Emocional (opción)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

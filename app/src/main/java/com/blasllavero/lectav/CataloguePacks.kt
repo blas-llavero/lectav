@@ -3,11 +3,13 @@ package com.blasllavero.lectav
 
 import android.content.Context
 import org.json.JSONObject
-import java.time.LocalDate
+
 
 /** Immutable files shared by regional calendars. A new pack is immediately
  * available, but a revision of an existing pack waits for each local rollover. */
 internal object CataloguePacks {
+    const val INTERVAL=60L*60*1000
+    fun due(last:Long,now:Long)=last<=0 || now<last || now-last>=INTERVAL
     private const val base="https://raw.githubusercontent.com/blas-llavero/lectav/main/app/src/main/assets/packs/"
     data class Entry(val id:String,val territory:String,val version:Int) {
         val file get()="$id-$version.json"
@@ -31,7 +33,7 @@ internal object CataloguePacks {
     fun version(pinYear:Int,year:Int,pinned:Int,available:Int)=
         if(pinYear==year && pinned>0)pinned else maxOf(pinned,available)
 
-    fun load(context:Context,online:Boolean,today:LocalDate,areas:Map<String,List<String>>,
+    fun load(context:Context,online:Boolean,areas:Map<String,List<String>>,
              packs:MutableMap<String,TerritoryPack>,cycle:(String,String)->Int) {
         val prefs=context.getSharedPreferences("lectav_pack_files",Context.MODE_PRIVATE)
         fun asset(file:String)=context.assets.open("packs/"+file).bufferedReader().use { it.readText() }
@@ -45,10 +47,11 @@ internal object CataloguePacks {
         }
         runCatching { merge(JSONObject(prefs.getString("index","{}")!!)) }
         val editor=prefs.edit()
-        if(online && prefs.getLong("checked",-1)!=today.toEpochDay()) {
+        val now=System.currentTimeMillis()
+        if(online && due(prefs.getLong("checkedMillis",0),now)) {
             runCatching {
                 merge(JSONObject(AnnualCatalogue.read(base+"index.json")))
-                editor.putString("index",index.toString()).putLong("checked",today.toEpochDay())
+                editor.putString("index",index.toString()).putLong("checkedMillis",now)
             }
         }
         val files=mutableMapOf<String,TerritoryPack?>()
