@@ -121,8 +121,7 @@ internal object CurriculumConfigurationArchive {
                 .startsWith(region+"|"))
         }
         val language=root.optString("language","interface")
-        require(language=="interface" || language in setOf(
-            "ca","es","en","fr","de","pt","zh","ja","ar","hi"))
+        require(language=="interface" || language in AppLanguageSupport.contentNames)
         val months=root.optJSONObject("academicCalendar")?.let {
             AcademicCalendarMonths(it.getInt("start"),it.getInt("end"))
         }
@@ -190,8 +189,7 @@ internal object CurriculumConfigurationArchive {
         }
         settingsRepository.mergeBackupCourses(snapshot.courses)
         planningRepository.mergeBackup(snapshot.plans)
-        AppLanguageSupport.setContentLanguage(context,snapshot.selectedLanguage)
-        settingsRepository.chooseTerritory(snapshot.country,snapshot.region)
+        settingsRepository.chooseTerritory(snapshot.country,snapshot.region,snapshot.selectedLanguage)
         if(snapshot.pathway.isNotBlank()) {
             settingsRepository.choosePathway(snapshot.pathway)
             if(snapshot.course.isNotBlank()) {

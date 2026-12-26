@@ -1974,7 +1974,15 @@ private fun SettingsScreen(
     Text(stringResource(R.string.language_help), style = MaterialTheme.typography.bodySmall)
     // The application locale controls buttons, menus and status text ONLY.
     // Course language is separately persisted and reused by every generator.
-    var contentLanguage by remember {
+    val contentOptions=remember(config.locales) {
+        val existing=appLanguages.map { it.copy(code=it.code.substringBefore("-")) }
+        existing + AppLanguageSupport.contentNames.filterKeys { code -> existing.none { it.code==code } }
+            .map { (code,name) ->
+                val label=java.util.Locale.forLanguageTag(code).getDisplayName(config.locales[0])
+                AppLanguage(code,label.takeIf { it.isNotBlank() && !it.equals(code,true) } ?: name)
+            }.sortedBy { it.name.lowercase() }
+    }
+    var contentLanguage by remember(settings.countryCode) {
         mutableStateOf(AppLanguageSupport.selectedContentLanguage(context))
     }
     var contentLanguageExpanded by remember { mutableStateOf(false) }
@@ -1994,8 +2002,8 @@ private fun SettingsScreen(
                     "Igual que l'idioma de l'aplicació",
                     "Same as application language",
                     "Igual que el idioma de la aplicación")
-            else appLanguages.firstOrNull {
-                it.code.substringBefore("-")==contentLanguage
+            else contentOptions.firstOrNull {
+                it.code==contentLanguage
             }?.name ?: contentLanguage)
         }
         DropdownMenu(expanded=contentLanguageExpanded,
@@ -2008,8 +2016,8 @@ private fun SettingsScreen(
                     contentLanguage="interface"
                     contentLanguageExpanded=false
                 })
-            appLanguages.forEach { lang ->
-                val code=lang.code.substringBefore("-")
+            contentOptions.forEach { lang ->
+                val code=lang.code
                 DropdownMenuItem(text={Text(lang.name)},onClick={
                     AppLanguageSupport.setContentLanguage(context,code)
                     contentLanguage=code
@@ -2019,9 +2027,9 @@ private fun SettingsScreen(
         }
     }
     Text(AppLanguageSupport.status(context,
-        "La interfície pot ser en anglès i el temari, les preguntes, els PDF i les veus en català. La selecció s'aplica al material nou; no tradueix documents que ja existeixen.",
-        "The app can be in English while lessons, questions, PDFs and voice use Catalan. The new choice applies to newly generated material, not existing documents.",
-        "La aplicación puede estar en inglés y el temario, preguntas, PDF y voces en catalán. La elección se aplica al nuevo material."),
+        "Quan canvies de país, se selecciona l’idioma amb més parlants estimats. Pots canviar-lo aquí. Només afecta el material nou.",
+        "Changing country selects the language with the most estimated speakers. You can override it here. Only new materials are affected.",
+        "Al cambiar de país se selecciona el idioma con más hablantes estimados. Puedes cambiarlo aquí. Solo afecta al material nuevo."),
         style=MaterialTheme.typography.bodySmall)
     var reviewAfterIndex by remember {
         mutableStateOf(GenerationSelectionStore.reviewSelectionAfterIndex(context))

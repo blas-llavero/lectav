@@ -172,9 +172,11 @@ internal class SettingsRepository(context: Context) {
             it[Keys.subject] = ""
         }
     }
-    suspend fun chooseTerritory(country:String,region:String) {
+    suspend fun chooseTerritory(country:String,region:String,restoredLanguage:String?=null) {
         require(RegionalCurriculumCatalogue.validTerritory(country,region))
         store.edit {
+            val language=restoredLanguage ?: CountryLanguage.change(it[Keys.country] ?: "ES",country)
+            if(language!=null)AppLanguageSupport.setContentLanguage(appContext,language)
             it[Keys.country]=country
             it[Keys.region]=region
             it[Keys.pathway]=""
@@ -299,6 +301,9 @@ internal class SettingsRepository(context: Context) {
         store.edit { prefs ->
             val saved = readSavedCourses(prefs[Keys.bookmarks] ?: "[]")
             val selected = saved.firstOrNull { it.id == id } ?: return@edit
+            CountryLanguage.change(prefs[Keys.country] ?: "ES",selected.countryCode)?.let {
+                AppLanguageSupport.setContentLanguage(appContext,it)
+            }
             prefs[Keys.country] = selected.countryCode
             prefs[Keys.region] = selected.regionCode
             prefs[Keys.pathway] = selected.pathway

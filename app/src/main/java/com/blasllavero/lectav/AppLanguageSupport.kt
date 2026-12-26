@@ -23,6 +23,8 @@ internal object AppLanguageSupport {
         "ja" to "日本語"
     )
 
+    val contentNames = CountryLanguage.names + supported
+
     fun languageCode(context: Context): String {
         val chosen = AppCompatDelegate.getApplicationLocales()
             .toLanguageTags().takeIf { it.isNotBlank() }
@@ -36,7 +38,7 @@ internal object AppLanguageSupport {
     /** A separate course-material language, independent from the display locale.
      * "interface" preserves the behavior of older LECTAV installations. */
     fun resolveContentLanguageCode(preference:String?,interfaceCode:String):String =
-        preference?.takeIf { it in supported } ?:
+        preference?.takeIf { it in contentNames } ?:
             interfaceCode.takeIf { it in supported } ?: "en"
 
     fun contentLanguageCode(context: Context): String {
@@ -50,10 +52,10 @@ internal object AppLanguageSupport {
         context.applicationContext.getSharedPreferences(
             "lectav_generator",Context.MODE_PRIVATE
         ).getString("contentLanguageCode","interface").orEmpty()
-            .takeIf { it in supported } ?: "interface"
+            .takeIf { it in contentNames } ?: "interface"
 
     fun setContentLanguage(context:Context,code:String) {
-        require(code=="interface" || code in supported)
+        require(code=="interface" || code in contentNames)
         check(context.applicationContext.getSharedPreferences(
             "lectav_generator",Context.MODE_PRIVATE
         ).edit().putString("contentLanguageCode",code).commit()) {
@@ -62,7 +64,7 @@ internal object AppLanguageSupport {
     }
 
     fun contentLanguage(context: Context): String =
-        supported.getValue(contentLanguageCode(context))
+        contentNames.getValue(contentLanguageCode(context))
 
     /** Fast-path for runtime status messages that include dynamic task names. */
     fun status(context: Context, catalan: String, english: String,
