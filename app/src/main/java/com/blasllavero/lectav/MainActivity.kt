@@ -282,15 +282,13 @@ private fun LectavApp() {
     var viewerBackScreen by rememberSaveable { mutableStateOf("materials") }
     var searchPage by rememberSaveable { mutableIntStateOf(0) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(screen) {
-        if(screen!="viewer") { searchPage=0;searchQuery="" }
-    }
     var selectedCourseId by rememberSaveable { mutableStateOf("") }
     var selectedFileId by rememberSaveable { mutableStateOf("") }
     var studyFileId by rememberSaveable { mutableStateOf("") }
     var screen by rememberSaveable { mutableStateOf("home") }
     val screenHistory=remember { mutableStateListOf("home") }
     LaunchedEffect(screen) {
+        if(screen!="viewer") { searchPage=0;searchQuery="" }
         if(screen=="home") {
             screenHistory.clear()
             screenHistory.add("home")
