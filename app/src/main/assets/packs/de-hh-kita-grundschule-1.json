@@ -1,0 +1,565 @@
+{
+ "scope": "Hamburg · Fächer nach schulischer Verteilung, Wochenstunden nur für die genannten Schulen",
+ "stages": {
+  "infantil": "Kita und Vorschulklasse",
+  "primaria": "Grundschule"
+ },
+ "courses": [
+  [
+   "infantil",
+   "hh-kita-1",
+   "Hamburg · Kita",
+   "https://dokumente.hamburg.de/resource/blob/1000044/3879c90cfad81ebb9e262586ab6c92bf/bildungsleitlinien-barrierefrei-data.pdf",
+   [
+    [
+     "Körper, Bewegung und Gesundheit",
+     0
+    ],
+    [
+     "Soziokulturelles Leben",
+     0
+    ],
+    [
+     "Kommunikation, Sprachen, Schriftkultur",
+     0
+    ],
+    [
+     "Ästhetische Bildung (Gestaltung, Musik, Theater)",
+     0
+    ],
+    [
+     "Digitale Medienbildung",
+     0
+    ],
+    [
+     "Mathematische Bildung",
+     0
+    ],
+    [
+     "Natur, Umwelt und Technik",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "hh-vsk-1",
+   "Hamburg · Vorschulklasse",
+   "https://dokumente.hamburg.de/resource/blob/253666/62a48a7a93d95a207883b196e3244951/bildungsprogramm-vorschule-data.pdf",
+   [
+    [
+     "Überfachliche Kompetenzen",
+     0
+    ],
+    [
+     "Sprache, Kommunikation und Literacy",
+     0
+    ],
+    [
+     "Frühe mathematische Bildung",
+     0
+    ],
+    [
+     "Naturwissenschaftlich-technische Grunderfahrungen",
+     0
+    ],
+    [
+     "Kreativ-ästhetische Bildung und Erziehung",
+     0
+    ],
+    [
+     "Religion und Werteorientierung",
+     0
+    ],
+    [
+     "Bewegung, Gesundheit und Mobilität",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-gs-1",
+   "Hamburg · Grundschule · Fächerrahmen · Klasse 1",
+   "https://www.hamburg.de/resource/blob/136184/69ad10852d90527097c7cc28fafd894b/apo-grundstgy-data.pdf",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Religion",
+     0
+    ],
+    [
+     "Bildende Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Theater",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-gs-2",
+   "Hamburg · Grundschule · Fächerrahmen · Klasse 2",
+   "https://www.hamburg.de/resource/blob/136184/69ad10852d90527097c7cc28fafd894b/apo-grundstgy-data.pdf",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Religion",
+     0
+    ],
+    [
+     "Bildende Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Theater",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-gs-3",
+   "Hamburg · Grundschule · Fächerrahmen · Klasse 3",
+   "https://www.hamburg.de/resource/blob/136184/69ad10852d90527097c7cc28fafd894b/apo-grundstgy-data.pdf",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Religion",
+     0
+    ],
+    [
+     "Bildende Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Theater",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-gs-4",
+   "Hamburg · Grundschule · Fächerrahmen · Klasse 4",
+   "https://www.hamburg.de/resource/blob/136184/69ad10852d90527097c7cc28fafd894b/apo-grundstgy-data.pdf",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Religion",
+     0
+    ],
+    [
+     "Bildende Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Theater",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-elbe-1",
+   "Ganztagsschule an der Elbe · Klasse 1",
+   "https://gtselbe.hamburg.de/?page_id=90",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (6 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht inkl. Klassenrat (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (1 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (1 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-elbe-2",
+   "Ganztagsschule an der Elbe · Klasse 2",
+   "https://gtselbe.hamburg.de/?page_id=90",
+   [
+    [
+     "Deutsch inkl. Klassenrat (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht inkl. Sozialtraining (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (1 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (2 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-elbe-3",
+   "Ganztagsschule an der Elbe · Klasse 3",
+   "https://gtselbe.hamburg.de/?page_id=90",
+   [
+    [
+     "Deutsch inkl. Klassenrat (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (1 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (1 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport inkl. Schwimmen im 2. Halbjahr (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-elbe-4",
+   "Ganztagsschule an der Elbe · Klasse 4",
+   "https://gtselbe.hamburg.de/?page_id=90",
+   [
+    [
+     "Deutsch (5 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (3 Std./Woche)",
+     0
+    ],
+    [
+     "Religion inkl. Klassenrat (2 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (2 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport inkl. Schwimmen im 1. Halbjahr (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-ml-1",
+   "Schule Mittlerer Landweg · Klasse 1",
+   "https://schule-mittlerer-landweg.hamburg.de/aus-unserem-schulleben/die-stundentafel/",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (1 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (2 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-ml-3",
+   "Schule Mittlerer Landweg · Klasse 3",
+   "https://schule-mittlerer-landweg.hamburg.de/aus-unserem-schulleben/die-stundentafel/",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (1 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (1 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hh-ml-4",
+   "Schule Mittlerer Landweg · Klasse 4",
+   "https://schule-mittlerer-landweg.hamburg.de/aus-unserem-schulleben/die-stundentafel/",
+   [
+    [
+     "Deutsch (5 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Englisch (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (4 Std./Woche)",
+     0
+    ],
+    [
+     "Religion (2 Std./Woche)",
+     0
+    ],
+    [
+     "Bildende Kunst (1 Std./Woche)",
+     0
+    ],
+    [
+     "Musik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Theater (1 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

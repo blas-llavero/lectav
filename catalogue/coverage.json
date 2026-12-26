@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-RI","world":"DE-HH"},
+ "next": {"ES":"ES-VC","world":"DE-MV"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -719,6 +719,43 @@
     "he-limes-2",
     "he-limes-3",
     "he-limes-4"
+   ]
+  },
+  "ES-RI": {
+   "infantil": [
+    "ri-ei-1",
+    "ri-ei-2",
+    "ri-ei-3",
+    "ri-ei-4",
+    "ri-ei-5",
+    "ri-ei-6"
+   ],
+   "primaria": [
+    "ri-ep-1",
+    "ri-ep-2",
+    "ri-ep-3",
+    "ri-ep-4",
+    "ri-ep-5",
+    "ri-ep-6"
+   ]
+  },
+  "DE-HH": {
+   "infantil": [
+    "hh-kita-1",
+    "hh-vsk-1"
+   ],
+   "primaria": [
+    "hh-gs-1",
+    "hh-gs-2",
+    "hh-gs-3",
+    "hh-gs-4",
+    "hh-elbe-1",
+    "hh-elbe-2",
+    "hh-elbe-3",
+    "hh-elbe-4",
+    "hh-ml-1",
+    "hh-ml-3",
+    "hh-ml-4"
    ]
   }
  },
@@ -2864,6 +2901,166 @@
     "pendingInListedPlans": [],
     "calendarSource": "https://kultus.hessen.de//schulsystem/ferien/ferientermine",
     "ferien": "05.–17.10.2026, 23.12.2026–12.01.2027, 22.03.–02.04.2027, 28.06.–06.08.2027 · 4 bewegliche Ferientage"
+   }
+  },
+  "ES-RI": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+    "plans": [
+     {
+      "name": "Primer ciclo",
+      "expected": [
+       "ri-ei-1",
+       "ri-ei-2",
+       "ri-ei-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "ri-ei-4",
+       "ri-ei-5",
+       "ri-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern de La Rioja · primer cicle 0–1 · comprovar centres i calendari propi.",
+    "pendingInListedPlans": [],
+    "institution": "Gobierno de La Rioja",
+    "instructions": "https://web.larioja.org/bor-portada/boranuncio?n=40196640-8-HTML-577030-X",
+    "calendarSource": "https://www.larioja.org/larioja-client/cm/edu-orden-academica/tkContent?idContent=1763689&locale=es",
+    "calendarDetails": "https://actualidad.larioja.org/noticia?n=not-el-proximo-curso-escolar-2026-2027-comenzara-en-la-rioja-el-9-de-septiembre-y-finalizara-el-22",
+    "calendar": "Infantil 2 i Primària, centres sostinguts amb fons públics · 09/09/2026–22/06/2027. Nadal 23/12–06/01, Setmana Santa 25/03–04/04. Festius locals per centre.",
+    "timing": "Annex V · segon cicle, 25 h amb 2,5 h de pati. Repartiment orientatiu excepte 1 h de Religió o Educació Emocional i per a la Creativitat."
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+    "plans": [
+     {
+      "name": "Ordinaria",
+      "expected": [
+       "ri-ep-1",
+       "ri-ep-2",
+       "ri-ep-3",
+       "ri-ep-4",
+       "ri-ep-5",
+       "ri-ep-6"
+      ]
+     },
+     {
+      "name": "Proyecto de libre disposición en segunda lengua extranjera · según centro",
+      "expected": [
+       "ri-ep-l2-3",
+       "ri-ep-l2-4",
+       "ri-ep-l2-5",
+       "ri-ep-l2-6"
+      ],
+      "source": "https://web.larioja.org/bor-portada/boranuncio?n=40196640-8-HTML-577030-X"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern de La Rioja · projecte en segona llengua, 3r · verificar implantació, centres i idiomes. Revisar també programes plurilingües des de primer.",
+    "pendingInListedPlans": [
+     "ri-ep-l2-3",
+     "ri-ep-l2-4",
+     "ri-ep-l2-5",
+     "ri-ep-l2-6"
+    ],
+    "institution": "Gobierno de La Rioja",
+    "instructions": "https://web.larioja.org/bor-portada/boranuncio?n=40196640-8-HTML-577030-X",
+    "calendarSource": "https://www.larioja.org/larioja-client/cm/edu-orden-academica/tkContent?idContent=1763689&locale=es",
+    "calendarDetails": "https://actualidad.larioja.org/noticia?n=not-el-proximo-curso-escolar-2026-2027-comenzara-en-la-rioja-el-9-de-septiembre-y-finalizara-el-22",
+    "calendar": "Infantil 2 i Primària, centres sostinguts amb fons públics · 09/09/2026–22/06/2027. Nadal 23/12–06/01, Setmana Santa 25/03–04/04. Festius locals per centre.",
+    "timing": "Annex IV · 22,5 h lectives i 2,5 h de pati, mínim 175 dies. Projectes a partir de tercer."
+   }
+  },
+  "DE-HH": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://dokumente.hamburg.de/resource/blob/1000044/3879c90cfad81ebb9e262586ab6c92bf/bildungsleitlinien-barrierefrei-data.pdf",
+    "plans": [
+     {
+      "name": "Hamburg · Kita",
+      "expected": [
+       "hh-kita-1"
+      ]
+     },
+     {
+      "name": "Hamburg · Vorschulklasse",
+      "expected": [
+       "hh-vsk-1"
+      ],
+      "source": "https://dokumente.hamburg.de/resource/blob/253666/62a48a7a93d95a207883b196e3244951/bildungsprogramm-vorschule-data.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Hamburg · Kita · comprovar primer grup des del naixement i modalitats locals de Vorschulklasse.",
+    "pendingInListedPlans": [],
+    "framework": "https://www.hamburg.de/politik-und-verwaltung/behoerden/bsfb/themen/familie/kinderbetreuung/fachinformationen/bildungsleitlinien-35200"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.hamburg.de/resource/blob/136184/69ad10852d90527097c7cc28fafd894b/apo-grundstgy-data.pdf",
+    "plans": [
+     {
+      "name": "Hamburg · Grundschule · Fächerrahmen",
+      "expected": [
+       "hh-gs-1",
+       "hh-gs-2",
+       "hh-gs-3",
+       "hh-gs-4"
+      ]
+     },
+     {
+      "name": "Ganztagsschule an der Elbe",
+      "expected": [
+       "hh-elbe-1",
+       "hh-elbe-2",
+       "hh-elbe-3",
+       "hh-elbe-4"
+      ],
+      "source": "https://gtselbe.hamburg.de/?page_id=90",
+      "timing": "25 + 2 Gestaltungsraum. Sozialtraining addicional 2 períodes durant un semestre a tercer. Natació segon semestre de tercer i primer de quart."
+     },
+     {
+      "name": "Schule Mittlerer Landweg",
+      "expected": [
+       "hh-ml-1",
+       "hh-ml-2",
+       "hh-ml-3",
+       "hh-ml-4"
+      ],
+      "source": "https://schule-mittlerer-landweg.hamburg.de/aus-unserem-schulleben/die-stundentafel/",
+      "decision": "2026-06-22",
+      "block": "hh-ml-2 · Mathe figura com 56. Revisar taula del centre a la propera volta abans de publicar segon."
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Schule Mittlerer Landweg · Grundschule 2 · verificar Matemàtiques. Continuar el cens de centres i perfils des de primer.",
+    "pendingInListedPlans": [
+     "hh-ml-2"
+    ],
+    "calendarSource": "https://www.hamburg.de/contentblob/16842556/5bc131bdd36a604f67b361d21f7df37e/data/ferienordnung-hamburg-2024-2030.pdf",
+    "ferien": "19.–30.10.2026, 21.12.2026–01.01.2027, 29.01.2027, 01.–12.03.2027, 07.–14.05.2027, 01.07.–11.08.2027",
+    "timing": "APO-GrundStGy, annexos 2–3. Suma setmanal dels quatre cursos, 100 + 8 de marge a 45 min o 75 + 6 a 60 min. Distribució per centre.",
+    "weeklyAcrossGrades45": {
+     "Deutsch": 23,
+     "Mathematik": 21,
+     "Englisch": 8,
+     "Sachunterricht": 15,
+     "Religion": 5,
+     "Bildende Kunst": 6,
+     "Musik": 6,
+     "Theater": 4,
+     "Sport": 12
+    }
    }
   }
  }

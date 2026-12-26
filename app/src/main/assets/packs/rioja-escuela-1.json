@@ -1,0 +1,433 @@
+{
+ "scope": "La Rioja · horario semanal de los anexos V de Infantil (orientativo salvo la alternativa) y IV de Primaria",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria"
+ },
+ "courses": [
+  [
+   "infantil",
+   "ri-ei-1",
+   "La Rioja · Infantil · 0–1 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ri-ei-2",
+   "La Rioja · Infantil · 1–2 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ri-ei-3",
+   "La Rioja · Infantil · 2–3 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ri-ei-4",
+   "La Rioja · Infantil · 3–4 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía (5,5 h/sem.)",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno (4 h/sem.)",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad (11 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ri-ei-5",
+   "La Rioja · Infantil · 4–5 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía (5 h/sem.)",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno (4 h/sem.)",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad (11,5 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ri-ei-6",
+   "La Rioja · Infantil · 5–6 años",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1413513",
+   [
+    [
+     "Crecimiento en Armonía (4 h/sem.)",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno (4 h/sem.)",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad (12,5 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (1 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-1",
+   "La Rioja · 1.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (3 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Dramatización y Teatro (1,5 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-2",
+   "La Rioja · 2.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (3 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Dramatización y Teatro (1,5 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-3",
+   "La Rioja · 3.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (3 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Proyectos de libre disposición (1,5 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-4",
+   "La Rioja · 4.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (3 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Proyectos de libre disposición (1,5 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-5",
+   "La Rioja · 5.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (2,5 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Proyectos de libre disposición (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos (1 h/sem.)",
+     0
+    ],
+    [
+     "Tutoría (0,5 h/sem.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ri-ep-6",
+   "La Rioja · 6.º Primaria",
+   "https://www.larioja.org/larioja-client/cm/edu-orden-academica/images?idMmedia=1417812",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural (3 h/sem.)",
+     0
+    ],
+    [
+     "Educación Plástica y Visual (1 h/sem.)",
+     0
+    ],
+    [
+     "Música y Danza (1 h/sem.)",
+     0
+    ],
+    [
+     "Educación Física (2,5 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura (4 h/sem.)",
+     0
+    ],
+    [
+     "Lengua Extranjera (inglés) (3 h/sem.)",
+     0
+    ],
+    [
+     "Matemáticas (4 h/sem.)",
+     0
+    ],
+    [
+     "Religión / Educación Emocional y para la Creatividad (1 h/sem.)",
+     0
+    ],
+    [
+     "Proyectos de libre disposición (1,5 h/sem.)",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos (1 h/sem.)",
+     0
+    ],
+    [
+     "Tutoría (0,5 h/sem.)",
+     0
+    ]
+   ]
+  ]
+ ]
+}
