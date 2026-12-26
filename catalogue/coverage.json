@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES","world":"DE-NI"},
+ "next": {"ES":"ES-AN","world":"DE-NW"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -254,6 +254,97 @@
   "ZW": ["ZW-BU","ZW-HA","ZW-MA","ZW-MC","ZW-ME","ZW-MI","ZW-MN","ZW-MS","ZW-MV","ZW-MW"]
  },
  "blockedRegionCodes": ["DK-81","DK-82","DK-83","DK-84","DK-85","FI-01","FI-02","FI-03","FI-04","FI-05","FI-06","FI-07","FI-08","FI-09","FI-10","FI-11","FI-12","FI-13","FI-14","FI-15","FI-16","FI-17","FI-18","FI-19","MA-01","MA-02","MA-03","MA-04","MA-05","MA-06","MA-07","MA-08","MA-09","MA-10","MA-11","MA-12","PH-00","PH-01","PH-02","PH-03","PH-05","PH-06","PH-07","PH-08","PH-09","PH-10","PH-11","PH-12","PH-13","PH-14","PH-15","PH-40","PH-41","RO-AB","RO-AG","RO-AR","RO-B","RO-BC","RO-BH","RO-BN","RO-BR","RO-BT","RO-BV","RO-BZ","RO-CJ","RO-CL","RO-CS","RO-CT","RO-CV","RO-DB","RO-DJ","RO-GJ","RO-GL","RO-GR","RO-HD","RO-HR","RO-IF","RO-IL","RO-IS","RO-MH","RO-MM","RO-MS","RO-NT","RO-OT","RO-PH","RO-SB","RO-SJ","RO-SM","RO-SV","RO-TL","RO-TM","RO-TR","RO-VL","RO-VN","RO-VS"],
+ "subdivisionPolicy": {
+  "checked": "2026-12-27",
+  "target": "app/src/main/assets/packs/index.json",
+  "requireAny": [
+   "ownEducationRegulation",
+   "differentPathway",
+   "differentSubject",
+   "differentModule"
+  ],
+  "unknown": "pending",
+  "shared": "Referenciar el pla estatal verificat, sense duplicar paquets. Revisar centres i titulacions específics.",
+  "groups": [
+   {
+    "codes": [
+     "ES-AN",
+     "ES-AR",
+     "ES-AS",
+     "ES-CB",
+     "ES-CL",
+     "ES-CM",
+     "ES-CN",
+     "ES-CT",
+     "ES-EX",
+     "ES-GA",
+     "ES-IB",
+     "ES-MC",
+     "ES-MD",
+     "ES-NC",
+     "ES-PV",
+     "ES-RI",
+     "ES-VC"
+    ],
+    "source": "https://educagob.educacionfpydeportes.gob.es/comunidad-educativa/administraciones-educativas.html",
+    "scope": "Administracions educatives autonòmiques. Verificar la norma de cada etapa abans de publicar."
+   },
+   {
+    "codes": [
+     "ES-CE",
+     "ES-ML"
+    ],
+    "source": "https://educagob.educacionfpydeportes.gob.es/comunidad-educativa/administraciones-educativas.html",
+    "scope": "Gestió directa del MEFD. Comparar conjuntament amb el pla estatal i conservar els identificadors previs."
+   },
+   {
+    "codes": [
+     "DE-BB",
+     "DE-BE",
+     "DE-BW",
+     "DE-BY",
+     "DE-HB",
+     "DE-HE",
+     "DE-HH",
+     "DE-MV",
+     "DE-NI",
+     "DE-NW",
+     "DE-RP",
+     "DE-SH",
+     "DE-SL",
+     "DE-SN",
+     "DE-ST",
+     "DE-TH"
+    ],
+    "source": "https://www.kmk.org/bildungsministerkonferenz/bildungsthemen/allgemeinbildende-schulen.html",
+    "scope": "Els 16 Länder regulen l’ensenyament escolar. Compartir la comprovació de competències i verificar cada pla del Land."
+   },
+   {
+    "codes": [
+     "GB-ENG"
+    ],
+    "source": "https://www.gov.uk/government/collections/national-curriculum",
+    "scope": "Currículum escolar propi d’Anglaterra."
+   },
+   {
+    "codes": [
+     "IT-36"
+    ],
+    "source": "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html",
+    "scope": "Itinerari eslovè amb llengua i literatura eslovenes."
+   }
+  ],
+  "evidence": {
+   "DE-NI": {
+    "reason": "ownEducationRegulation",
+    "sources": [
+     "https://www.mk.niedersachsen.de/download/208883/Grundsatzerlass_Die_Arbeit_in_der_Grundschule.pdf",
+     "https://www.mk.niedersachsen.de/download/98074/Erlass_Die_Arbeit_in_den_Schuljahrgaengen_5_bis_10_des_Gymnasiums_v._01.082025.pdf",
+     "https://www.mk.niedersachsen.de/download/4491/Orientierungsplan_fuer_Bildung_und_Erziehung_im_Elementarbereich_niedersaechsischer_Tageseinrichtungen_fuer_Kinder_mit_den_Handlungsempfehlungen_fuer_Kinder_unter_3_Jahren_und_den_Handlungsempfehlungen_Sprachbildung_und_Sprachfoerderung.pdf"
+    ]
+   }
+  }
+ },
  "packCourses": {
   "ES-MD": {
    "primaria": [
@@ -309,7 +400,41 @@
     "ifcd0210",
     "ifcm0410",
     "ifct0410",
-    "ifct0510"
+    "ifct0510",
+    "ifc_c_001_3b",
+    "ifc_c_002_3b",
+    "ifc_c_003_3b",
+    "ifc_c_001_4b",
+    "ifc_c_002_4b",
+    "ifc_c_003_4b",
+    "ifc_c_001_5b",
+    "ifc_c_002_5b",
+    "ifc_c_003_5b",
+    "ifc_c_004_5b",
+    "ifc_c_005_5b",
+    "ifc_c_006_5b",
+    "ifc_c_007_5b",
+    "ifc_c_008_5b"
+   ],
+   "infantil": [
+    "es-ei-1",
+    "es-ei-2",
+    "es-ei-3",
+    "es-ei-4",
+    "es-ei-5",
+    "es-ei-6"
+   ],
+   "cfgm": [
+    "mefd-smr-1",
+    "mefd-smr-2"
+   ],
+   "cfgs": [
+    "mefd-asir-1",
+    "mefd-asir-2",
+    "mefd-dam-1",
+    "mefd-dam-2",
+    "mefd-daw-1",
+    "mefd-daw-2"
    ]
   },
   "GB-ENG": {
@@ -821,6 +946,46 @@
     "mv-ge-7",
     "mv-ge-8",
     "mv-ge-9"
+   ]
+  },
+  "DE-NI": {
+   "infantil": [
+    "ni-u3-1",
+    "ni-kita-1"
+   ],
+   "primaria": [
+    "ni-gs-1",
+    "ni-gs-2",
+    "ni-gs-3",
+    "ni-gs-4"
+   ],
+   "eso": [
+    "ni-gym-5",
+    "ni-gym-6",
+    "ni-gym-7",
+    "ni-gym-8",
+    "ni-gym-9",
+    "ni-gym-10",
+    "ni-gp-5",
+    "ni-gp-6",
+    "ni-gp-7",
+    "ni-alt-8",
+    "ni-alt-9",
+    "ni-alt-10",
+    "ni-neu-8",
+    "ni-neu-9",
+    "ni-neu-10",
+    "ni-mus-6",
+    "ni-mus-7",
+    "ni-mus-8",
+    "ni-mus-9",
+    "ni-mus-10",
+    "ni-mint-8",
+    "ni-mint-9",
+    "ni-mint-10",
+    "ni-wahl-8",
+    "ni-wahl-9",
+    "ni-wahl-10"
    ]
   }
  },
@@ -3411,6 +3576,612 @@
     },
     "timing": "§ 8 blocs o matèries. §§ 10–13 horari de referència amb marge de centre. § 15 versió 2026/27. Revisar canvi 01/08/2027.",
     "futureSource": "https://mecklenburg-vorpommern.de/sites/default/files/2026-10/2.AK_Mitteilungsblatt_8_2026.pdf"
+   }
+  },
+  "ES": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654",
+    "plans": [
+     {
+      "name": "Primer ciclo · orientativo",
+      "expected": [
+       "es-ei-1",
+       "es-ei-2",
+       "es-ei-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · enseñanzas mínimas",
+      "expected": [
+       "es-ei-4",
+       "es-ei-5",
+       "es-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · contrastar primer cicle de gestió directa des de 0 anys amb Ceuta i Melilla i centres exteriors.",
+    "pendingInListedPlans": [],
+    "scope": "RD 95/2022 · trams d’edat sobre àrees comunes. Calendari, horari i desenvolupament curricular corresponen a l’administració educativa."
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/eli/es/rd/2022/04/05/243/con",
+    "plans": [
+     {
+      "name": "Ciencias y Tecnología",
+      "expected": [
+       "es-bach-ct-1",
+       "es-bach-ct-2"
+      ]
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales",
+      "expected": [
+       "es-bach-hs-1",
+       "es-bach-hs-2"
+      ]
+     },
+     {
+      "name": "Artes Plásticas, Imagen y Diseño",
+      "expected": [
+       "es-bach-ap-1",
+       "es-bach-ap-2"
+      ]
+     },
+     {
+      "name": "Música y Artes Escénicas",
+      "expected": [
+       "es-bach-mu-1",
+       "es-bach-mu-2"
+      ]
+     },
+     {
+      "name": "General",
+      "expected": [
+       "es-bach-gen-1",
+       "es-bach-gen-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · 1r General · revisar opcions i organització excepcional en tres anys.",
+    "pendingInListedPlans": []
+   },
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-13179",
+    "plans": [
+     {
+      "name": "Sistemas Microinformáticos y Redes",
+      "expected": [
+       "mefd-smr-1",
+       "mefd-smr-2"
+      ],
+      "weekly": [
+       30,
+       31
+      ],
+      "bilingualEligible": [
+       "0222",
+       "0225",
+       "0221",
+       "0226",
+       "0227",
+       "0224"
+      ],
+      "hours": [
+       975,
+       1025
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · 1r SMR · verificar optatives i centres. Següent família pendent des del primer codi oficial.",
+    "pendingInListedPlans": [],
+    "institution": "MEFD · ámbito de gestión directa",
+    "scope": "IFC · ordres EFD/657/2024 i EFD/659/2024. No extrapolar a comunitats autònomes. Hores per mòdul i seqüenciació setmanal. Optatives i oferta bilingüe segons centre."
+   },
+   "cfgs": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-13181",
+    "plans": [
+     {
+      "name": "Administración de Sistemas Informáticos en Red",
+      "expected": [
+       "mefd-asir-1",
+       "mefd-asir-2"
+      ],
+      "weekly": [
+       30,
+       30
+      ],
+      "bilingualEligible": [
+       "0372",
+       "0370",
+       "0369",
+       "0378",
+       "0376",
+       "0374",
+       "0375"
+      ],
+      "hours": [
+       995,
+       1005
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Multiplataforma",
+      "expected": [
+       "mefd-dam-1",
+       "mefd-dam-2"
+      ],
+      "weekly": [
+       30,
+       30
+      ],
+      "bilingualEligible": [
+       "0483",
+       "0484",
+       "0485",
+       "0491",
+       "0488",
+       "0486"
+      ],
+      "hours": [
+       975,
+       1025
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Web",
+      "expected": [
+       "mefd-daw-1",
+       "mefd-daw-2"
+      ],
+      "weekly": [
+       30,
+       30
+      ],
+      "bilingualEligible": [
+       "0483",
+       "0484",
+       "0485",
+       "0614",
+       "0612",
+       "0615",
+       "0613"
+      ],
+      "hours": [
+       975,
+       1025
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · 1r ASIR · verificar centres i opcions bilingües. Altres famílies pendents.",
+    "pendingInListedPlans": [],
+    "institution": "MEFD · ámbito de gestión directa",
+    "scope": "IFC · ordres EFD/657/2024 i EFD/659/2024. No extrapolar a comunitats autònomes. Hores per mòdul i seqüenciació setmanal. Optatives i oferta bilingüe segons centre."
+   },
+   "cert": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6797",
+    "plans": [
+     {
+      "name": "Operaciones auxiliares de montaje y mantenimiento de componentes informáticos, eléctricos y electrónicos",
+      "expected": [
+       "ifc_c_001_3b"
+      ],
+      "indicativeHours": 740
+     },
+     {
+      "name": "Operaciones auxiliares de configuración y explotación de sistemas microinformáticos y redes",
+      "expected": [
+       "ifc_c_002_3b"
+      ],
+      "indicativeHours": 560
+     },
+     {
+      "name": "Operaciones auxiliares de montaje y mantenimiento de equipos informáticos y redes",
+      "expected": [
+       "ifc_c_003_3b"
+      ],
+      "indicativeHours": 630
+     },
+     {
+      "name": "Montaje y mantenimiento de equipos informáticos",
+      "expected": [
+       "ifc_c_001_4b"
+      ],
+      "indicativeHours": 390
+     },
+     {
+      "name": "Montaje y mantenimiento de redes informáticas",
+      "expected": [
+       "ifc_c_002_4b"
+      ],
+      "indicativeHours": 820
+     },
+     {
+      "name": "Instalación y uso de aplicaciones ofimáticas",
+      "expected": [
+       "ifc_c_003_4b"
+      ],
+      "indicativeHours": 410
+     },
+     {
+      "name": "Gestión de bases de datos",
+      "expected": [
+       "ifc_c_001_5b"
+      ],
+      "indicativeHours": 300
+     },
+     {
+      "name": "Administración de servicios de internet",
+      "expected": [
+       "ifc_c_002_5b"
+      ],
+      "indicativeHours": 490
+     },
+     {
+      "name": "Gestión de sistemas de información",
+      "expected": [
+       "ifc_c_003_5b"
+      ],
+      "indicativeHours": 700
+     },
+     {
+      "name": "Programación de sistemas de gestión",
+      "expected": [
+       "ifc_c_004_5b"
+      ],
+      "indicativeHours": 730
+     },
+     {
+      "name": "Programación de aplicaciones multiplataforma",
+      "expected": [
+       "ifc_c_005_5b"
+      ],
+      "indicativeHours": 570
+     },
+     {
+      "name": "Programación de software de sistemas",
+      "expected": [
+       "ifc_c_006_5b"
+      ],
+      "indicativeHours": 550
+     },
+     {
+      "name": "Desarrollo de aplicaciones web front-end",
+      "expected": [
+       "ifc_c_007_5b"
+      ],
+      "indicativeHours": 920
+     },
+     {
+      "name": "Desarrollo de aplicaciones web back-end",
+      "expected": [
+       "ifc_c_008_5b"
+      ],
+      "indicativeHours": 790
+     },
+     {
+      "name": "Repertori anterior IFC · referència històrica, comprovar transició abans d’ampliar",
+      "source": "https://todofp.es/dam/jcr%3A8f2a81fd-baa8-4e46-b4c5-e92c08103c4f/repertoriocertificadoprofesionales.pdf",
+      "expected": [
+       "ifcm0110",
+       "ifcm0111",
+       "ifcm0210",
+       "ifcm0310",
+       "ifcm0410",
+       "ifcd0110",
+       "ifcd0111",
+       "ifcd0112",
+       "ifcd0210",
+       "ifcd0211",
+       "ifct0108",
+       "ifct0109",
+       "ifct0110",
+       "ifct0209",
+       "ifct0210",
+       "ifct0309",
+       "ifct0310",
+       "ifct0409",
+       "ifct0410",
+       "ifct0509",
+       "ifct0510",
+       "ifct0609",
+       "ifct0610"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · grau B IFC, primer certificat de competència de l’annex II. Revalidar transició de plans antics a partir d’IFCD0111 i altres famílies.",
+    "pendingInListedPlans": [
+     "ifcm0111",
+     "ifcd0111",
+     "ifcd0112",
+     "ifcd0211",
+     "ifct0108",
+     "ifct0109",
+     "ifct0209",
+     "ifct0309",
+     "ifct0409",
+     "ifct0509",
+     "ifct0609",
+     "ifct0610"
+    ],
+    "scope": "RD 207/2025 annex I.3, 14 graus C. Hores totals orientatives. Distribució de mòduls de gestió MEFD segons annex II i ordres dels cicles. PRL 1782 de 30 h. Sense convocatòries implícites.",
+    "legacyBlock": "IFCT0610 encara suma 650 h enfront de 680 al RD 1531/2011. Reintentar propera volta.",
+    "legacySource": "https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv",
+    "plans": [],
+    "basePlans": [
+     {
+      "name": "Primaria · 1.er ciclo",
+      "id": "boe-1",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv"
+     },
+     {
+      "name": "Primaria · 2.º ciclo",
+      "id": "boe-2",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv"
+     },
+     {
+      "name": "Primaria · 3.er ciclo",
+      "id": "boe-3",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · primer curs · contrastar cicles de la base amb desplegament per centre. No prorratejar hores del bloc.",
+    "pendingInListedPlans": []
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv",
+    "plans": [],
+    "basePlans": [
+     {
+      "name": "ESO · 1.º a 3.º (conjunto)",
+      "id": "boe-4",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv"
+     },
+     {
+      "name": "ESO · 4.º (incluye optativas)",
+      "id": "boe-5",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · primer curs · contrastar cicles de la base amb desplegament per centre. No prorratejar hores del bloc.",
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-NI": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.mk.niedersachsen.de/download/4491/Orientierungsplan_fuer_Bildung_und_Erziehung_im_Elementarbereich_niedersaechsischer_Tageseinrichtungen_fuer_Kinder_mit_den_Handlungsempfehlungen_fuer_Kinder_unter_3_Jahren_und_den_Handlungsempfehlungen_Sprachbildung_und_Sprachfoerderung.pdf",
+    "plans": [
+     {
+      "name": "Unter drei Jahren",
+      "expected": [
+       "ni-u3-1"
+      ]
+     },
+     {
+      "name": "Elementarbereich",
+      "expected": [
+       "ni-kita-1"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Niedersachsen · U3 · primer grup per centre i oferta lingüística.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.mk.niedersachsen.de/download/208883/Grundsatzerlass_Die_Arbeit_in_der_Grundschule.pdf",
+    "plans": [
+     {
+      "name": "Stundentafel 1",
+      "expected": [
+       "ni-gs-1",
+       "ni-gs-2",
+       "ni-gs-3",
+       "ni-gs-4"
+      ]
+     },
+     {
+      "name": "Kontingentstundentafel",
+      "expected": [
+       "ni-gsk-1",
+       "ni-gsk-2",
+       "ni-gsk-3",
+       "ni-gsk-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land Niedersachsen · annex 2, classe 1 · concretar per centre les hores de concepte.",
+    "pendingInListedPlans": [
+     "ni-gsk-1",
+     "ni-gsk-2",
+     "ni-gsk-3",
+     "ni-gsk-4"
+    ],
+    "institution": "Niedersächsisches Kultusministerium",
+    "calendarSource": "https://www.mk.niedersachsen.de/download/190058/Ferienuebersicht_2024_bis_2030.pdf",
+    "ferien": "02.07.–12.08.2026, 12.–24.10.2026, 23.12.2026–09.01.2027, 01.–02.02.2027, 22.03.–03.04.2027, 07.05.2027, 18.05.2027, 08.07.–18.08.2027",
+    "weekly": [
+     22,
+     23,
+     26,
+     26
+    ],
+    "periodMinutes": 45,
+    "optionalOutsideClasses": [
+     3,
+     2,
+     0,
+     0
+    ],
+    "alternativeAcrossGrades": {
+     "Deutsch": 22,
+     "Mathematik": 18,
+     "Sichere Basis": 3,
+     "Sachunterricht": 12,
+     "Englisch": 4,
+     "Religion": 8,
+     "Sport": 8,
+     "Musik": 4,
+     "Kunst, Werken, Textil": 8,
+     "Arbeitsgemeinschaften": 2,
+     "Konzeptstunden": 8
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.mk.niedersachsen.de/download/98074/Erlass_Die_Arbeit_in_den_Schuljahrgaengen_5_bis_10_des_Gymnasiums_v._01.082025.pdf",
+    "plans": [
+     {
+      "name": "Gymnasium · Stundentafel 1",
+      "expected": [
+       "ni-gym-5",
+       "ni-gym-6",
+       "ni-gym-7",
+       "ni-gym-8",
+       "ni-gym-9",
+       "ni-gym-10"
+      ]
+     },
+     {
+      "name": "Gymnasium · Stundentafel 2 · gemeinsam",
+      "expected": [
+       "ni-gp-5",
+       "ni-gp-6",
+       "ni-gp-7"
+      ]
+     },
+     {
+      "name": "Gymnasium · Alte Sprachen",
+      "expected": [
+       "ni-alt-8",
+       "ni-alt-9",
+       "ni-alt-10"
+      ]
+     },
+     {
+      "name": "Gymnasium · Neue Sprachen",
+      "expected": [
+       "ni-neu-8",
+       "ni-neu-9",
+       "ni-neu-10"
+      ]
+     },
+     {
+      "name": "Gymnasium · Musik",
+      "expected": [
+       "ni-mus-6",
+       "ni-mus-7",
+       "ni-mus-8",
+       "ni-mus-9",
+       "ni-mus-10"
+      ]
+     },
+     {
+      "name": "Gymnasium · Mathematik und Naturwissenschaften",
+      "expected": [
+       "ni-mint-8",
+       "ni-mint-9",
+       "ni-mint-10"
+      ]
+     },
+     {
+      "name": "Gymnasium · Wahlpflichtunterricht",
+      "expected": [
+       "ni-wahl-8",
+       "ni-wahl-9",
+       "ni-wahl-10"
+      ]
+     },
+     {
+      "name": "Hauptschule · I",
+      "expected": [
+       "ni-hs1-5",
+       "ni-hs1-6",
+       "ni-hs1-7",
+       "ni-hs1-8",
+       "ni-hs1-9",
+       "ni-hs1-10"
+      ],
+      "source": "https://www.mk.niedersachsen.de/download/231455/Die_Arbeit_in_der_Hauptschule_RdErl._d.MK_vom_18.08.2026.pdf"
+     },
+     {
+      "name": "Hauptschule · II",
+      "expected": [
+       "ni-hs2-5",
+       "ni-hs2-6",
+       "ni-hs2-7",
+       "ni-hs2-8",
+       "ni-hs2-9",
+       "ni-hs2-10"
+      ],
+      "source": "https://www.mk.niedersachsen.de/download/231455/Die_Arbeit_in_der_Hauptschule_RdErl._d.MK_vom_18.08.2026.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Hauptschule · taula I · classe 5. Confirmar taula anterior, canvis efectius 01/08/2027. Després Realschule, Oberschule i Gesamtschulen.",
+    "pendingInListedPlans": [
+     "ni-hs1-5",
+     "ni-hs1-6",
+     "ni-hs1-7",
+     "ni-hs1-8",
+     "ni-hs1-9",
+     "ni-hs1-10",
+     "ni-hs2-5",
+     "ni-hs2-6",
+     "ni-hs2-7",
+     "ni-hs2-8",
+     "ni-hs2-9",
+     "ni-hs2-10"
+    ],
+    "institution": "Niedersächsisches Kultusministerium",
+    "calendarSource": "https://www.mk.niedersachsen.de/download/190058/Ferienuebersicht_2024_bis_2030.pdf",
+    "ferien": "02.07.–12.08.2026, 12.–24.10.2026, 23.12.2026–09.01.2027, 01.–02.02.2027, 22.03.–03.04.2027, 07.05.2027, 18.05.2027, 08.07.–18.08.2027",
+    "weeklyGym1": [
+     29,
+     30,
+     30,
+     30,
+     31,
+     31
+    ],
+    "weeklyGym2": [
+     29,
+     30,
+     30,
+     32,
+     33,
+     33
+    ],
+    "timing": "5è comú a la taula 2, 6è–7è comuns excepte música. Música 4 hores de 6è a 10è. Horaris de referència amb redistribució autoritzada."
    }
   }
  }
