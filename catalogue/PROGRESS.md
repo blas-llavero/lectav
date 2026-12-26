@@ -96,3 +96,14 @@ Següents àmbits ES-MD i DE-BW. Començar per infantil ordinària i revisar mad
 Validats geo, índex, base ES/FR, identificadors, noms, matèries, enllaços HTTPS i totals setmanals de l’ESO. Revisar els 95 codis bloquejats a la següent volta. Actions 51947877126 correcte a ef6d62e, sense execució a 8947a63. Flux amb APK omès per dades, proves Android pendents.
 
 Següents àmbits ES-ML (Melilla, normativa específica del Ministeri) i DE-BY (Baviera). Iniciar l’inventari d’infantil ordinària des del primer nivell.
+
+## 2026-12-26 · Lot 8 · ES-ML i DE-BY
+
+35 entrades i 311 relacions amb àrees, matèries i alternatives. Total de 21 paquets, 231 entrades i 2.052 relacions. Cap ID absent dels plans delimitats en aquest lot. Inventaris territorials parcials.
+
+- ES-ML · Àmbit de gestió del Ministeri. [Infantil](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958) amb sis franges anuals de dos cicles. [Primària](https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066) amb sis cursos i 50 hores setmanals agregades per parella, inclosos esbarjo i lliure disposició. Valors només a sisè. [ESO](https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172) amb quatre cursos i dos de diversificació. Annexos IV i V, 30 hores setmanals inclosa la lliure disposició. A quart triar tres matèries de deu i una optativa sense duplicar llengua. Pendent confirmar el calendari provincial 2026/27 a la propera volta, les ofertes de centre i la resta d’etapes. No s’han reutilitzat dates de 2025/26.
+- DE-BY · [AVBayKiBiG](https://www.gesetze-bayern.de/Content/Document/BayAVKiBiG/true) §§ 4–13 en una entrada transversal. [GrSO](https://www.gesetze-bayern.de/Content/Document/BayVSO-ANL_1) amb quatre cursos ordinaris i quatre per cadascun dels [perfils bilingües](https://www.km.bayern.de/lernen/schularten/grundschule/schulprofile-und-programme). L’ensenyament bilingüe s’integra en matèries del pla comú. Francès addicional a tercer i quart. [Deutschklassen](https://www.gesetze-bayern.de/Content/Document/BayVSO/true) amb un mateix horari de referència per als nivells 1–4, 31 unitats més 5–8 de pràctica, sense pressuposar quatre anys de permanència. [Vacances](https://www.km.bayern.de/termine/ferien-und-feiertage) a coverage.json. Pendents Flexible Grundschule, música ampliada, concrecions locals i altres etapes.
+
+Verificats geo, índex, base ES/FR, identificadors, noms, matèries, URL HTTPS i totals de primària i ESO de Melilla. Revisar els 95 codis bloquejats a la següent volta. Actions 51947877126 correcte a ef6d62e, sense execució a fe6bb5d. Flux amb APK omès per dades, proves Android pendents.
+
+Següents àmbits ES-NC (Navarra) i DE-HB (Bremen). Iniciar l’inventari d’infantil ordinària des del primer nivell i distingir els models lingüístics.

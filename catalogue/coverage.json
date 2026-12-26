@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-ML","world":"DE-BY"},
+ "next": {"ES":"ES-NC","world":"DE-HB"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -547,6 +547,55 @@
     "bw-gs-fr-3",
     "bw-gs-fr-4",
     "bw-vkl-gs"
+   ]
+  },
+  "ES-ML": {
+   "infantil": [
+    "ml-ei-1",
+    "ml-ei-2",
+    "ml-ei-3",
+    "ml-ei-4",
+    "ml-ei-5",
+    "ml-ei-6"
+   ],
+   "primaria": [
+    "ml-ep-1",
+    "ml-ep-2",
+    "ml-ep-3",
+    "ml-ep-4",
+    "ml-ep-5",
+    "ml-ep-6"
+   ],
+   "eso": [
+    "ml-eso-1",
+    "ml-eso-2",
+    "ml-eso-3",
+    "ml-eso-4",
+    "ml-pdc-1",
+    "ml-pdc-2"
+   ]
+  },
+  "DE-BY": {
+   "infantil": [
+    "by-kita"
+   ],
+   "primaria": [
+    "by-gs-1",
+    "by-gs-2",
+    "by-gs-3",
+    "by-gs-4",
+    "by-en-1",
+    "by-en-2",
+    "by-en-3",
+    "by-en-4",
+    "by-fr-1",
+    "by-fr-2",
+    "by-fr-3",
+    "by-fr-4",
+    "by-dk-1",
+    "by-dk-2",
+    "by-dk-3",
+    "by-dk-4"
    ]
   }
  },
@@ -1778,6 +1827,307 @@
       "2027-03-25"
      ],
      "movableDays": 4
+    },
+    "pendingInListedPlans": []
+   }
+  },
+  "ES-ML": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+    "plans": [
+     {
+      "name": "MEFP · Infantil",
+      "expected": [
+       "ml-ei-1",
+       "ml-ei-2",
+       "ml-ei-3",
+       "ml-ei-4",
+       "ml-ei-5",
+       "ml-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar centres de primer cicle i calendari provincial 2026/27",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+    "plans": [
+     {
+      "name": "MEFP · Primaria",
+      "expected": [
+       "ml-ep-1",
+       "ml-ep-2",
+       "ml-ep-3",
+       "ml-ep-4",
+       "ml-ep-5",
+       "ml-ep-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar oferta lingüística i lliure disposició per centre",
+    "weeklyByCycle": {
+     "medio": [
+      7,
+      7,
+      6.5
+     ],
+     "artistica": [
+      5,
+      5,
+      4.5
+     ],
+     "fisica": [
+      5,
+      5,
+      4.5
+     ],
+     "valoresOnlySixth": [
+      0,
+      0,
+      2
+     ],
+     "castellano": [
+      8,
+      8,
+      8
+     ],
+     "extranjera": [
+      5,
+      5,
+      4.5
+     ],
+     "matematicas": [
+      8,
+      8,
+      8
+     ],
+     "religionOrAlternative": [
+      2,
+      2,
+      2
+     ],
+     "libre": [
+      5,
+      5,
+      5
+     ],
+     "recreo": [
+      5,
+      5,
+      5
+     ]
+    },
+    "pendingInListedPlans": []
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "ml-eso-1",
+       "ml-eso-2",
+       "ml-eso-3",
+       "ml-eso-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "ml-pdc-1",
+       "ml-pdc-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar dissenys propis i agrupacions de quart per centre",
+    "weeklyTotal": 30,
+    "freeWeekly": {
+     "ordinary": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "diversification": [
+      2,
+      2
+     ]
+    },
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-BY": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.gesetze-bayern.de/Content/Document/BayAVKiBiG/true",
+    "plans": [
+     {
+      "name": "AVBayKiBiG §§ 4–13",
+      "expected": [
+       "by-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar concrecions de Krippe i Kindergarten",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.gesetze-bayern.de/Content/Document/BayVSO-ANL_1",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "by-gs-1",
+       "by-gs-2",
+       "by-gs-3",
+       "by-gs-4"
+      ]
+     },
+     {
+      "name": "Bilinguale Grundschule Englisch",
+      "expected": [
+       "by-en-1",
+       "by-en-2",
+       "by-en-3",
+       "by-en-4"
+      ]
+     },
+     {
+      "name": "Bilinguale Grundschule Französisch",
+      "expected": [
+       "by-fr-1",
+       "by-fr-2",
+       "by-fr-3",
+       "by-fr-4"
+      ]
+     },
+     {
+      "name": "Deutschklasse",
+      "expected": [
+       "by-dk-1",
+       "by-dk-2",
+       "by-dk-3",
+       "by-dk-4"
+      ],
+      "source": "https://www.gesetze-bayern.de/Content/Document/BayVSO/true"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar Flexible Grundschule i oferta musical ampliada",
+    "profiles": "https://www.km.bayern.de/lernen/schularten/grundschule/schulprofile-und-programme",
+    "calendar": {
+     "source": "https://www.km.bayern.de/termine/ferien-und-feiertage",
+     "year": "2026/27",
+     "holidays": [
+      [
+       "2026-08-03",
+       "2026-09-14"
+      ],
+      [
+       "2026-11-02",
+       "2026-11-06"
+      ],
+      [
+       "2026-12-24",
+       "2027-01-08"
+      ],
+      [
+       "2027-02-08",
+       "2027-02-12"
+      ],
+      [
+       "2027-03-22",
+       "2027-04-02"
+      ],
+      [
+       "2027-05-18",
+       "2027-05-28"
+      ],
+      [
+       "2027-08-02",
+       "2027-09-13"
+      ]
+     ]
+    },
+    "weekly": {
+     "standard": [
+      24,
+      24,
+      28,
+      28
+     ],
+     "basicBlockFirstTwo": [
+      19,
+      18
+     ],
+     "Deutsch": [
+      6,
+      6,
+      7,
+      7
+     ],
+     "Mathematik": [
+      5,
+      4,
+      6,
+      5
+     ],
+     "HSUlastTwo": [
+      3,
+      4
+     ],
+     "artsCombinedLastTwo": "4–5",
+     "EnglishLastTwo": "1–2",
+     "Sport": [
+      "2–3",
+      3,
+      3,
+      3
+     ],
+     "religionOrAlternative": [
+      2,
+      2,
+      3,
+      3
+     ],
+     "flexibleIncluded": 1,
+     "additionalFrench": [
+      0,
+      0,
+      2,
+      1
+     ],
+     "optionalExtraMusicMax": [
+      2,
+      3,
+      3,
+      3
+     ],
+     "Deutschklasse": {
+      "subjects": 31,
+      "practice": [
+       5,
+       8
+      ],
+      "total": [
+       36,
+       39
+      ]
+     }
     },
     "pendingInListedPlans": []
    }

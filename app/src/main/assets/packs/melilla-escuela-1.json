@@ -1,0 +1,782 @@
+{
+ "scope": "Melilla · currículo del ámbito de gestión del Ministerio · opciones según centro",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "ESO"
+ },
+ "courses": [
+  [
+   "infantil",
+   "ml-ei-1",
+   "Melilla · Infantil · 0–1 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ml-ei-2",
+   "Melilla · Infantil · 1–2 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ml-ei-3",
+   "Melilla · Infantil · 2–3 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ml-ei-4",
+   "Melilla · Infantil · 3–4 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (aproximación oral)",
+     0
+    ],
+    [
+     "Religión (voluntaria)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ml-ei-5",
+   "Melilla · Infantil · 4–5 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (aproximación oral)",
+     0
+    ],
+    [
+     "Religión (voluntaria)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ml-ei-6",
+   "Melilla · Infantil · 5–6 años",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (aproximación oral)",
+     0
+    ],
+    [
+     "Religión (voluntaria)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-1",
+   "Melilla · 1.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-2",
+   "Melilla · 2.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-3",
+   "Melilla · 3.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-4",
+   "Melilla · 4.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-5",
+   "Melilla · 5.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ml-ep-6",
+   "Melilla · 6.º de Primaria",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural",
+     0
+    ],
+    [
+     "Educación Artística",
+     0
+    ],
+    [
+     "Educación Física",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura",
+     0
+    ],
+    [
+     "Lengua Extranjera",
+     0
+    ],
+    [
+     "Matemáticas",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos",
+     0
+    ],
+    [
+     "Religión o Atención Educativa",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (según centro)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (según centro)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-eso-1",
+   "Melilla · 1.º ESO",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Biología y Geología · 3 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Música · 2 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Medios y Recursos Digitales · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Diseño propio del centro (si se ofrece) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-eso-2",
+   "Melilla · 2.º ESO",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 2 h/semana",
+     0
+    ],
+    [
+     "Física y Química · 3 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 3 h/semana",
+     0
+    ],
+    [
+     "Música · 2 h/semana",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Diseño propio del centro (si se ofrece) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-eso-3",
+   "Melilla · 3.º ESO",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Biología y Geología · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2 h/semana",
+     0
+    ],
+    [
+     "Física y Química · 2 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Cultura Clásica · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Diseño propio del centro (si se ofrece) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-eso-4",
+   "Melilla · 4.º ESO",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas A o B · 3 h/semana",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Digitalización · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Expresión Artística · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Física y Química · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Latín · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Música · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Tecnología · 3 h/semana (elegir tres)",
+     0
+    ],
+    [
+     "Cultura Clásica (si no cursada en 3.º) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Introducción a la Filosofía · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera (sin duplicar) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Diseño propio del centro (si se ofrece) · optativa (elegir una, 2 h/semana)",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-pdc-1",
+   "Melilla · 1.º de Diversificación",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Ámbito Científico-tecnológico · 9 h/semana",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 9 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Optativa · 2 h/semana",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría con el grupo específico · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría con el grupo de referencia · 1 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "ml-pdc-2",
+   "Melilla · 2.º de Diversificación",
+   "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
+   [
+    [
+     "Ámbito Científico-tecnológico · 7 h/semana",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 8 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Materia de opción · 3 h/semana",
+     0
+    ],
+    [
+     "Optativa · 2 h/semana",
+     0
+    ],
+    [
+     "Religión o Atención Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría con el grupo específico · 1 h/semana",
+     0
+    ],
+    [
+     "Tutoría con el grupo de referencia · 1 h/semana",
+     0
+    ]
+   ]
+  ]
+ ]
+}
