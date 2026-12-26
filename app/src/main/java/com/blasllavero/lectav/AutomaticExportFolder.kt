@@ -85,7 +85,7 @@ internal object AutomaticExportFolder {
     // Course identifiers and trimester numbers in the database do not change.
     // A pure language-code variant is testable without an Android Context.
     fun termFolder(languageCode:String,term:Int):String {
-        require(term in 1..3)
+        require(term in 1..12)
         val label=when(languageCode) {
             "ca", "es", "fr", "pt" -> "Trimestre"
             "de", "en" -> "Trimester"
@@ -109,7 +109,15 @@ internal object AutomaticExportFolder {
     }
 
     fun relativePath(ctx:Context,course:SavedCourse,unit:TopicPlan,index:Int,n:Int):List<String> =
-        relativePath(course,unit,index,n,AppLanguageSupport.languageCode(ctx))
+        relativePath(course,unit,index,n,AppLanguageSupport.languageCode(ctx)).toMutableList().apply {
+            this[size-3]=periodFolder(ctx,course,unit.trimester)
+        }
+
+    private fun periodFolder(ctx:Context,course:SavedCourse,term:Int):String {
+        val timing=Timing.resolve(ctx,course)
+        return if(timing.kind=="trimestre")termFolder(ctx,term)
+            else timing.kind.replaceFirstChar { it.uppercase() }+"_"+term
+    }
 
     /** A human-readable folder path; private app storage is not visible to file explorers. */
     fun displayFolder(ctx:Context,relative:List<String>):String {
@@ -312,9 +320,13 @@ internal object AutomaticExportFolder {
     suspend fun exportTrimesterIndex(
         ctx: Context, course: SavedCourse, term: Int, units: List<TopicPlan>
     ): Uri {
-        require(term in 1..3 && units.isNotEmpty())
+        require(term in 1..12 && units.isNotEmpty())
+        val timing=Timing.resolve(ctx,course)
+        val period=periodFolder(ctx,course,term)
         val markdown=buildString {
-            appendLine("# Índex didàctic — Trimestre $term")
+            appendLine("# Índex didàctic — ${timing.label(term)}")
+            appendLine(timing.summary())
+            appendLine("Sessions del període: ${units.sumOf { it.sessions }}")
             appendLine()
             appendLine("Curs: ${gradeFolder(course)} ${if(course.pathway=="eso") "ESO" else if(course.pathway=="batx") "Batxillerat" else course.pathway}")
             appendLine()
@@ -333,7 +345,7 @@ internal object AutomaticExportFolder {
         }
         val source=TypesetPdfExporter.save(ctx,
             "Index_${gradeFolder(course)}_T$term",markdown)
-        val path=courseFolder(course)+listOf(termFolder(ctx,term))
+        val path=courseFolder(course)+listOf(periodFolder(ctx,course,term))
         AutomaticRunControl.destinationPath=displayFolder(ctx,path)
         return withContext(Dispatchers.IO) {
             val checksum=hash(ctx,source)
@@ -341,12 +353,12 @@ internal object AutomaticExportFolder {
             if(tree==null) {
                 // Place index PDFs in the same visible Downloads tree as sessions.
                 PublicDownloadsStore.export(ctx,source,
-                    "Index_Trimestre_$term.pdf","application/pdf",path)
+                    "Index_$period.pdf","application/pdf",path)
             } else {
                 var folder=DocumentFile.fromTreeUri(ctx,tree)
                     ?: error("La carpeta de destinació no està disponible.")
                 for(segment in path) folder=ensureFolder(folder,segment)
-                var name="Index_Trimestre_$term.pdf"
+                var name="Index_$period.pdf"
                 var revision=2
                 while(true) {
                     val existing=folder.findFile(name) ?: break
@@ -356,7 +368,7 @@ internal object AutomaticExportFolder {
                         return@withContext existing.uri
                     }
                     require(revision<=99)
-                    name="Index_Trimestre_${term}_revision_${revision++}.pdf"
+                    name="Index_${period}_revision_${revision++}.pdf"
                 }
                 val target=folder.createFile("application/pdf",name)
                     ?: error("No es pot crear el PDF a la carpeta seleccionada.")

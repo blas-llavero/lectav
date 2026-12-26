@@ -15,7 +15,7 @@ import java.security.MessageDigest
 
 internal data class RegionalSubject(
     val id:String,val name:String,val raSummary:String,
-    val criteriaSummary:String,val reference:String
+    val criteriaSummary:String,val reference:String,val schedule:TeachingSchedule?=null
 )
 internal data class RegionalProgramme(
     val id:String,val name:String,val pathway:String,
@@ -93,7 +93,7 @@ internal object RegionalCurriculumCatalogue {
                 RegionalSubject(code,title,
                     mod.optString("raSummary").take(1500),
                     mod.optString("criteriaSummary").take(1500),
-                    reference.take(700))
+                    reference.take(700),TeachingSchedule.parse(mod.optJSONObject("schedule"),"Proposta territorial"))
             }
             require(subjects.map { it.id }.distinct().size==subjects.size)
             RegionalProgramme(id,name,pathway,family,subjects,source,fromModel)
@@ -175,7 +175,7 @@ internal object RegionalCurriculumCatalogue {
                                     .put("name",m.name)
                                     .put("raSummary",m.raSummary)
                                     .put("criteriaSummary",m.criteriaSummary)
-                                    .put("sourceUrl",m.reference))
+                                    .put("sourceUrl",m.reference).put("schedule",m.schedule?.json()))
                             }
                         })
                     })

@@ -56,7 +56,7 @@ private fun decodePlans(raw: String): List<CoursePlan> = runCatching {
             if (key.isBlank()) continue
             val topicsArray = entry.optJSONArray("topics") ?: JSONArray()
             val topics = buildList {
-                for (j in 0 until minOf(100, topicsArray.length())) {
+                for (j in 0 until topicsArray.length()) {
                     val t = topicsArray.optJSONObject(j) ?: continue
                     val id = t.optString("id")
                     val title = t.optString("title").take(150)
@@ -71,7 +71,7 @@ private fun decodePlans(raw: String): List<CoursePlan> = runCatching {
                         .map { n -> lessonArray.optString(n).take(150) }
                     add(TopicPlan(
                         id, title, sessions, t.optString("source","teacher"),
-                        done, t.optInt("trimester",1).coerceIn(1,3), lessons
+                        done, t.optInt("trimester",1).coerceIn(1,12), lessons
                     ))
                 }
             }
@@ -130,7 +130,7 @@ internal class CoursePlanningRepository(context: Context) {
     suspend fun mergeRecoveredUnits(units:List<RecoveredUnit>) {
         if(units.isEmpty())return
         require(units.size<=100 && units.all {
-            it.courseKey.length in 1..200 && it.trimester in 1..3 &&
+            it.courseKey.length in 1..200 && it.trimester in 1..12 &&
                 it.unitNumber in 1..100 && it.id.isNotBlank() &&
                 it.title.isNotBlank() && it.sessionTitles.keys.all { n -> n in 1..60 }
         })
@@ -238,16 +238,16 @@ internal class CoursePlanningRepository(context: Context) {
         reviewed: Boolean = true
     ) {
         require(course.role == "teacher")
-        require(trimester in 1..3)
-        require(proposed.size in 2..8 && proposed.all { topic ->
+        require(trimester in 1..12)
+        require(proposed.size in 1..2000 && proposed.all { topic ->
             topic.trimester == trimester &&
                 topic.title.length in 3..150 &&
-                topic.sessions in 1..30 &&
+                topic.sessions in 1..60 &&
                 topic.sessionTitles.size == topic.sessions &&
                 topic.sessionTitles.all { it.length in 3..150 }
         })
-        require(proposed.sumOf { it.sessions } in 6..48) {
-            "El trimestre ha de tenir entre 6 i 48 sessions."
+        require(proposed.sumOf { it.sessions } in 1..20000) {
+            "Nombre de sessions del període invàlid."
         }
         store.edit { prefs ->
             val existing = decodePlans(prefs[key] ?: "[]")
@@ -266,9 +266,9 @@ internal class CoursePlanningRepository(context: Context) {
                     )
                 }
             val ordered = combined.sortedWith(
-                compareBy<TopicPlan> { it.trimester }.thenBy { it.id }
+                compareBy<TopicPlan> { it.trimester }
             )
-            require(ordered.size <= 30)
+            require(ordered.size <= 20000)
             val updated = CoursePlan(courseKey(course), ordered)
             prefs[key] = encodePlans(existing.filterNot {
                 it.courseKey == updated.courseKey

@@ -63,7 +63,7 @@ internal object AutoGenerationConfig {
     }
     /** Automatic trimester progression; disable to hold its materials for review. */
     fun skipTrimesterReview(context: Context, courseKey: String, term: Int): Boolean {
-        require(term in 1..3)
+        require(term in 1..12)
         val digest=MessageDigest.getInstance("SHA-256")
             .digest(courseKey.toByteArray(Charsets.UTF_8))
             .take(12).joinToString("") { "%02x".format(it) }
@@ -72,7 +72,7 @@ internal object AutoGenerationConfig {
 
     fun setSkipTrimesterReview(context: Context, courseKey: String,
         term: Int, skip: Boolean) {
-        require(term in 1..3)
+        require(term in 1..12)
         val digest=MessageDigest.getInstance("SHA-256")
             .digest(courseKey.toByteArray(Charsets.UTF_8))
             .take(12).joinToString("") { "%02x".format(it) }

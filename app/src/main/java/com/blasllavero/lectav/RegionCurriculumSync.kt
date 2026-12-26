@@ -96,7 +96,7 @@ internal object RegionCurriculumSync {
             un catàleg educatiu per al país ISO 3166-1 $country, regió
             $region i etapa $pathway. Escriu els títols i les denominacions
             en $language quan hi hagi una denominació oficial local,
-            conserva el nom oficial original. Curs acadèmic 2026-2027.
+            conserva el nom oficial original. Curs acadèmic ${TerritoryCurriculumPolicy.academicYear(context,country,region) ?: java.time.LocalDate.now().year}.
             Marc normatiu nacional/regional a comprovar:
             $officialRules
             No barregis mòduls, criteris ni durades de jurisdiccions
@@ -127,10 +127,16 @@ internal object RegionCurriculumSync {
                    "name":"nom del mòdul o matèria",
                    "raSummary":"RESUM, mai fals text legal literal",
                    "criteriaSummary":"RESUM, mai fals text legal literal",
-                   "sourceUrl":"https://font-oficial_del_modul"}
+                   "sourceUrl":"https://font-oficial_del_modul",
+                   "schedule":null}
                 ]}
              ]}
             IMPORTANT:
+            * Substitueix schedule només si la font del mòdul documenta la temporització:
+              {"kind":"bloc|trimestre|semestre|quadrimestre|període","count":nombre de períodes,
+               "hours":hores totals del mòdul,"minutes":minuts per sessió,"until":"AAAA-MM-DD"}.
+              Tria un únic kind. Omet la data si es desconeix. No confonguis hores del títol i del mòdul.
+              Si la font no ho especifica, mantén null. Detalla unitats i temes a raSummary.
             * Cerca en portals de govern o agències educatives del territori.
             * Inclou fins a 12 programes per consulta i 1-30 matèries/mòduls
               per programa quan n'hi hagi constància fiable.

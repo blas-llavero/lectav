@@ -43,7 +43,7 @@ class AnnualCatalogueTest {
                 val data=AnnualCatalogue.download(feed,AnnualCatalogue.cycle(LocalDate.now(),6))
                 val list=AnnualCatalogue.parse(feed,data)
                 "programmes=${list.size} families=${list.map { it.family }.distinct().size} "+
-                    "empty=${list.filter { it.subjects.isEmpty() }.map { it.name }.take(5)} web=${list.find { it.id=="ifcd0110" }?.subjects?.map { it.id }}"
+                    "noHours=${list.sumOf { p -> p.subjects.count { it.schedule==null } }} empty=${list.filter { it.subjects.isEmpty() }.map { it.name }.take(5)} web=${list.find { it.id=="ifcd0110" }?.subjects?.map { it.id+"="+it.schedule?.hours }}"
             }.getOrElse { it.toString().take(180) }
             println("LECTAV catalogue $feed $result")
         }

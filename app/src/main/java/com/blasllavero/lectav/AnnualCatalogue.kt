@@ -48,8 +48,8 @@ internal object AnnualCatalogue {
     fun download(feed:String,year:Int):String {
         if(feed==SCHOOL)return read("https://raw.githubusercontent.com/blas-llavero/lectav/main/catalogue/ES-CT.json")
         val columns=if(feed==SOC)
-            "codiespecialitat,desccat,desccas,famprofdesccat,certprof,modulformcodi,modulformdesccat,modulformdesccas"
-        else "codi_cicle_formatiu,nom_cicle_formatiu,nom_familia_professional,codi_modul,nom_modul"
+            "codiespecialitat,desccat,desccas,famprofdesccat,certprof,modulformcodi,modulformdesccat,modulformdesccas,hores,modulformdurada,unitformcodi,unitformdesccat,unitformdurada"
+        else "codi_cicle_formatiu,nom_cicle_formatiu,nom_familia_professional,codi_modul,nom_modul,hores_modul,codi_ra_em,nom_ra_em"
         val where=if(feed==SOC)"certprof is not null AND certprof != 'undefined'"
             else "curs='$year/${year+1}'"
         fun query(q:String):JSONArray {
@@ -104,7 +104,18 @@ internal object AnnualCatalogue {
             programmes.getOrPut(k) { RegionalProgramme(code.id(),"$code · $title",stage,family,emptyList(),url,false) }
             if(name.isBlank())continue
             val moduleId=module.id().ifEmpty { "name-"+name.hashCode().toUInt().toString(16) }
-            modules.getOrPut(k) { linkedMapOf() }[moduleId]=RegionalSubject(moduleId,if(module.isBlank())name else "$module · $name","","",url)
+            val group=modules.getOrPut(k) { linkedMapOf() }
+            val old=group[moduleId]
+            fun hours(key:String)=field(key).toIntOrNull()?.takeIf { it in 1..5000 } ?:0
+            val h=hours(if(cert)"modulformdurada" else "hores_modul")
+            val titleUnit=field(if(cert)"unitformdesccat" else "nom_ra_em")
+            val unit=field(if(cert)"unitformcodi" else "codi_ra_em")
+            val duration=hours("unitformdurada")
+            val detail=if(titleUnit.isBlank())"" else "$unit $titleUnit"+if(duration>0)" ($duration h)" else ""
+            val facts=(old?.raSummary.orEmpty().lines()+detail).filter { it.isNotBlank() }.distinct().joinToString("\n")
+            val timing=if(h>0)TeachingSchedule(h,evidence=if(cert)"SOC · bloc orientatiu" else "FP · bloc orientatiu",
+                courseHours=hours("hores")) else old?.schedule
+            group[moduleId]=RegionalSubject(moduleId,if(module.isBlank())name else "$module · $name",facts,"",url,timing)
         }
         return programmes.map { (k,p) -> p.copy(subjects=modules[k]?.values.orEmpty().toList()) }
             .sortedBy { it.name }
@@ -116,7 +127,7 @@ internal object AnnualCatalogue {
             val old=withContext(Dispatchers.IO) {
                 runCatching {
                     val json=JSONObject(file.readFully().toString(Charsets.UTF_8))
-                    Snapshot(json.getInt("cycle"),parse(feed,json.getString("data")))
+                    Snapshot(if(json.optInt("schema")==2)json.getInt("cycle") else -1,parse(feed,json.getString("data")))
                 }.getOrNull()
             }
             if(old!=null)cache[feed]=old
@@ -129,7 +140,7 @@ internal object AnnualCatalogue {
             check(courses.isNotEmpty())
             if(feed==SOC)check(courses.map { it.family }.distinct().size>1)
             if(feed==FP)check(courses.map { it.pathway }.toSet()==setOf("cfgm","cfgs"))
-            val bytes=JSONObject().put("cycle",year).put("data",raw).toString().toByteArray()
+            val bytes=JSONObject().put("schema",2).put("cycle",year).put("data",raw).toString().toByteArray()
             val stream=file.startWrite()
             try { stream.write(bytes);file.finishWrite(stream) }
             catch(t:Throwable) { file.failWrite(stream);throw t }

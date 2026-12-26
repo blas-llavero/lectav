@@ -164,7 +164,7 @@ internal fun CoursePlanScreen(
     if (plan == null || plan.topics.isEmpty()) {
         Text(
             if (course.role == "teacher")
-                "Encara no hi ha cap programació. Selecciona un trimestre i " +
+                "Encara no hi ha cap programació. Selecciona un període i " +
                 "demana a ChatGPT que proposi les unitats i les sessions, " +
                 "sense continguts precarregats."
             else "Aquest curs encara no té cap programació desada en " +
@@ -228,17 +228,15 @@ internal fun CoursePlanScreen(
         modifier = Modifier.fillMaxWidth()
     )
 
-    for (term in 1..3) {
+    val timing=Timing.resolve(context,course)
+    Text(timing.summary())
+    for (term in 1..maxOf(timing.count,plan.topics.maxOfOrNull { it.trimester } ?:1)) {
         val units = plan.topics.filter { it.trimester == term }
-        val title = when (term) {
-            1 -> "Primer trimestre"
-            2 -> "Segon trimestre"
-            else -> "Tercer trimestre"
-        }
+        val title = if(term<=timing.count)timing.label(term) else "Període desat $term"
         HorizontalDivider()
         Text(title, style = MaterialTheme.typography.titleMedium)
         if (units.isEmpty()) {
-            Text("Encara no s'han generat unitats per a aquest trimestre.",
+            Text("Encara no s'han generat unitats per a aquest període.",
                 style = MaterialTheme.typography.bodySmall)
         }
         units.forEachIndexed { unitIndex, unit ->

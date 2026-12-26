@@ -312,7 +312,7 @@ internal fun AutomaticCourseScreen(
             it.role=="teacher" && (!manualMode || courseKey(it)==manualCourse)
         }) {
             val plan=plans.firstOrNull { it.courseKey==courseKey(c) }
-            for(term in 1..3) {
+            for(term in 1..maxOf(Timing.resolve(context,c).count,plan?.topics?.maxOfOrNull { it.trimester } ?:1)) {
                 if(!AutoGenerationConfig.skipTrimesterReview(
                     context,courseKey(c),term)) continue
                 val units=plan?.topics.orEmpty().filter {
@@ -333,7 +333,7 @@ internal fun AutomaticCourseScreen(
                 if(enabledUnits.isEmpty()) {
                     // Manual mode NEVER creates missing trimester indices.
                     // In automatic mode an absent trimester is still planned.
-                    if(!manualMode && units.isEmpty()) {
+                    if(!manualMode && units.isEmpty() && term<=Timing.resolve(context,c).count) {
                         next=c to term
                         break@courseLoop
                     }
@@ -396,19 +396,20 @@ internal fun AutomaticCourseScreen(
             progress=AppLanguageSupport.status(context,"Generant índex: ",
                 "Generating index: ","Generando índice: ")+
                 "${course.course} · ${course.subject} · "+
-                AppLanguageSupport.status(context,"trimestre ","term ","trimestre ")+term
+                Timing.resolve(context,course).label(term)
             AutomaticRunControl.report(progress)
             AutoGenerationConfig.recordProgress(context,progress)
             val proposed=AutomaticIndexGenerator.generate(
-                context,course,term,models,usageGuard)
+                context,course,term,models,usageGuard,
+                existing=plans.firstOrNull { it.courseKey==courseKey(course) }?.topics.orEmpty().joinToString { it.title })
             AutomaticRunControl.report(AppLanguageSupport.status(context,
                 "Desant índex PDF: ","Saving index PDF: ","Guardando índice PDF: ")+
                 course.course+" · "+course.subject+" · T$term")
             AutomaticExportFolder.exportTrimesterIndex(
                 context,course,term,proposed)
             AutomaticRunControl.report(AppLanguageSupport.status(context,
-                "Desant sessions del trimestre: ","Saving term sessions: ",
-                "Guardando sesiones del trimestre: ")+
+                "Desant sessions del període: ","Saving term sessions: ",
+                "Guardando sesiones del período: ")+
                 course.course+" · "+course.subject+" · T$term")
             // Install the review gate BEFORE publishing the new plan into
             // DataStore. Otherwise Compose could start the material queue
@@ -450,7 +451,9 @@ internal fun AutomaticCourseScreen(
     Text(stringResource(R.string.auto_trimester_review_help),
         style=MaterialTheme.typography.bodySmall)
     courses.filter { it.role=="teacher" }.forEach { currentCourse ->
-        for (term in 1..3) {
+        val timing=Timing.resolve(context,currentCourse)
+        Text(currentCourse.course+" · "+currentCourse.subject+" · "+timing.summary())
+        for (term in 1..timing.count) {
             key(courseKey(currentCourse),term) {
                 Row(verticalAlignment=Alignment.CenterVertically) {
                     Checkbox(
@@ -463,8 +466,8 @@ internal fun AutomaticCourseScreen(
                             trimesterRevision++
                         }
                     )
-                    Text(stringResource(R.string.auto_no_review_term,
-                        currentCourse.course, currentCourse.subject, term))
+                    Text(timing.label(term)+" · "+AppLanguageSupport.status(context,"Sense revisió","Skip review","Sin revisión")+
+                        if(timing.hours>0)" · ${timing.target(term)} sessions" else "")
                 }
             }
         }
@@ -606,9 +609,9 @@ internal fun AutomaticCourseScreen(
     if(refresh == -1) Text("Model actualitzat")
     if(stage!=null && !stageHasIndex) {
         Text(AppLanguageSupport.status(context,
-            "Materials pendents de calcular: abans cal generar l'índex del trimestre.",
+            "Materials pendents de calcular: abans cal generar l'índex del període.",
             "Pending material count unknown: the term index must be generated first.",
-            "Materiales pendientes de calcular: primero debe generarse el índice del trimestre."),
+            "Materiales pendientes de calcular: primero debe generarse el índice del período."),
             style=MaterialTheme.typography.titleMedium)
     } else {
         Text(stringResource(R.string.auto_pending_materials,tasks.size),
@@ -1378,9 +1381,9 @@ internal fun AutomaticCourseScreen(
                         }
                         val moreBatches=tasks.size>queued.size
                         AutomaticRunControl.report(AppLanguageSupport.status(context,
-                            "Bloc acabat. Comprovant següent sessió o trimestre.",
+                            "Bloc acabat. Comprovant següent sessió o període.",
                             "Batch finished. Checking next session or term.",
-                            "Lote terminado. Comprobando siguiente sesión o trimestre."))
+                            "Lote terminado. Comprobando siguiente sesión o período."))
                         progress=when {
                             moreBatches -> AppLanguageSupport.status(context,
                                 "Bloc completat. Continuen automàticament els materials pendents.",
@@ -1485,9 +1488,9 @@ internal fun AutomaticCourseScreen(
             .sumOf { GenerationSelectionStore.selectedCount(
                 context,courseKey(heldCourse),it) }
         Text(count.toString()+AppLanguageSupport.status(context,
-            " sessions marcades. Amb zero se saltarà aquest trimestre.",
+            " sessions marcades. Amb zero se saltarà aquest període.",
             " sessions selected. Zero skips the term.",
-            " sesiones seleccionadas. Cero omite el trimestre."),
+            " sesiones seleccionadas. Cero omite el período."),
             style=MaterialTheme.typography.bodySmall)
         Button(
             enabled=!AutomaticRunControl.running &&

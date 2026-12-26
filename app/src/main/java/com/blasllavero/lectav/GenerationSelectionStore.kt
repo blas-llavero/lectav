@@ -82,7 +82,7 @@ internal object GenerationSelectionStore {
         revision++
     }
     private fun pendingKey(course:String,term:Int):String {
-        require(term in 1..3)
+        require(term in 1..12)
         return "review_"+key(course,"term-review",term)
     }
     fun reviewPending(context:Context,course:String,term:Int):Boolean =

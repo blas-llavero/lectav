@@ -334,11 +334,12 @@ private fun LectavApp() {
     // The local ESO/Batx selection is reviewed. FP and other territories
     // are retrieved from a separate provenance-labelled curriculum catalogue.
     val catalonia=saved?.countryCode=="ES" && saved?.regionCode=="ES-CT"
+    val needCatalogue=catalonia || saved?.savedCourses?.any { it.countryCode=="ES" && it.regionCode=="ES-CT" }==true
     val statuses=remember { mutableStateMapOf<String,String>() }
     var retry by remember { mutableIntStateOf(0) }
     val policyVersion=TerritoryCurriculumPolicy.revision
-    LaunchedEffect(catalonia,internetAvailable,retry,policyVersion) {
-        if(catalonia) {
+    LaunchedEffect(needCatalogue,internetAvailable,retry,policyVersion) {
+        if(needCatalogue) {
             val end=TerritoryCurriculumPolicy.academicCalendar(context,"ES","ES-CT").end
             val cycle=AnnualCatalogue.cycle(java.time.LocalDate.now(),end)
             coroutineScope {
@@ -998,7 +999,7 @@ private fun LectavApp() {
                                     }
                                 },
                                 onAutoSaveAndContinue = { trimester, units ->
-                                    if(trimester in 1..3) {
+                                    if(trimester in 1..12) {
                                         AutomaticExportFolder.exportTrimesterIndex(
                                             context,selected,trimester,units)
                                         if(GenerationSelectionStore.reviewSelectionAfterIndex(context)) {
@@ -1163,7 +1164,7 @@ private fun LectavApp() {
                         SettingsScreen(
                             settings = it,
                             chatGPTStatus=chatGPTStatus,
-                            startupModelReady=startupModelReady,
+                            startupModelReady=startupModelReady && (!needCatalogue || (statuses.size==3 && statuses.values.none { it=="loading" })),
                             onClear = { scope.launch { repository.clearSelection() } },
                             onCalibration = { screen = "calibration" },
                             onChatGPT = {
@@ -1382,6 +1383,12 @@ private fun LectavApp() {
                             enabled = subjects.isNotEmpty(),
                             onChoose = { value -> scope.launch { repository.chooseSubject(value) } }
                         )
+                        if(subject.isNotBlank() && subjects.any { it.id==subject }) {
+                            val state=saved!!
+                            val selected=SavedCourse("${state.regionCode}|$pathway|$course|$subject",
+                                state.activeRole,pathway,course,subject,0L,state.countryCode,state.regionCode)
+                            ScheduleEditor(context,selected)
+                        }
                         // Same persisted SAF directory as the picker in Settings.
                         val selectedHomeFolder=AutomaticExportFolder.selectedTree(context)
                         if(homeFolderRevision == -1) Text("")
@@ -1551,7 +1558,7 @@ private fun LectavApp() {
                                 connected=chatGPTStatus.connected,
                                 accountEmail=chatGPTStatus.email,
                                 inferenceAllowed=chatGPTStatus.inferenceAllowed,
-                                startupModelReady=startupModelReady,
+                                startupModelReady=startupModelReady && (!needCatalogue || (statuses.size==3 && statuses.values.none { it=="loading" })),
                                 onSettings={
                                     settingsReturnScreen="automatic"
                                     authReturnScreen="automatic"

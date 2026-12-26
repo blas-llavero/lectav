@@ -18,9 +18,14 @@ internal object AutomaticIndexGenerator {
         course: SavedCourse,
         trimester: Int,
         models: List<ChatGPTModel>,
-        usageGuard: ChatGPTUsageGuard
+        usageGuard: ChatGPTUsageGuard,
+        targetOverride:Int?=null,
+        existing:String=""
     ): List<TopicPlan> {
-        require(trimester in 1..3)
+        val timing=Timing.resolve(context,course)
+        require(trimester in 1..timing.count)
+        val wanted=targetOverride ?: timing.target(trimester)
+        val result=mutableListOf<TopicPlan>()
         val model = models.firstOrNull {
             it.slug == AutoGenerationConfig.globalModel(context)
         } ?: AutoGenerationConfig.strongestAvailableModel(models)
@@ -35,24 +40,29 @@ internal object AutomaticIndexGenerator {
         val curricularFacts=officialSource?.extractedText?.take(6000).orEmpty()
         val provisional=if(curricularFacts.isBlank()) {
             "Catàleg provisional (RA NO verificats): "+
-                subjectOption?.raSummary.orEmpty().take(500)+
+                subjectOption?.raSummary.orEmpty().take(12000)+
                 " Criteris orientatius: "+
                 subjectOption?.criteriaSummary.orEmpty().take(500)
         } else "Font curricular oficial importada; URL: "+
             officialSource?.sourceUrl+"\n"+curricularFacts
         val regionLabel=course.countryCode+"/"+course.regionCode
         val language = AutoGenerationConfig.generationLanguage(context)
-        val sessionRule=if(course.pathway in setOf("cfgm","cfgs","cert")) {
-            "Create 6 to 24 different draft sessions over 3 to 6 learning "+
-                "units. FP module hours, teaching calendars and RA distribution "+
-                "must follow the verified official curriculum; NEVER assume "+
-                "exactly 30 sessions or invent mandatory hours."
-        } else "Create exactly 30 different lesson titles over 3 to 6 units."
+        for(batch in batches(wanted)) {
+        val sessionRule=if(batch>0)
+            "Exactly $batch distinct session titles in this response, from session ${result.sumOf { it.sessions }+1} of $wanted in this period. " +
+            "This is one part of a longer index when the requested number is smaller than the period total."
+            else "Duration unknown. Propose a realistic number of sessions (1 to 36) for this period. Do not claim official hours."
         val prompt = """
             Create an original educational course index in $language.
             Educational level: ${course.teachingLevel(context)}. Subject: $subject.
             Country/region: $regionLabel.
-            Trimester: $trimester of 3.
+            Period: ${timing.label(trimester)}. ${timing.summary()}
+            Plan only this period's portion. Allocate time according to documented unit hours, difficulty and practice.
+            Units can have different lengths. Do not impose equal session counts. Avoid repeating these prior topics:
+            ${existing.takeLast(2500)}
+            ${result.joinToString { it.title }.takeLast(3000)}
+            Module units and outcomes (reference data only):
+            ${subjectOption?.raSummary.orEmpty().take(8000)}
             In FP, align each proposed unit and session with the actual RA
             and evaluation criteria only when the supplied official
             source contains them. Otherwise explicitly label the entire
@@ -69,13 +79,13 @@ internal object AutomaticIndexGenerator {
             {"units":[{"title":"Unit title",
             "sessions":["First session","Second session"]}]}
             Each title must have 3 to 150 characters. The units list must
-            contain 3 to 6 items. Validate the session count against
+            contain 1 to 12 items, each with 1 to 36 sessions. Validate the session count against
             the rule above; it is a proposal, not prescribed official hours.
         """.trimIndent()
         val response = ChatGPTInference.generate(
             model,
             DraftRequest(course.teachingLevel(context),subject,
-                "Index trimester $trimester",language,"course planning"),
+                "Índex ${timing.label(trimester)}",language,"course planning"),
             usageGuard,
             customPrompt=prompt,
             territorialContext=TerritoryCurriculumPolicy.guidance(context,course)
@@ -84,20 +94,20 @@ internal object AutomaticIndexGenerator {
             .removePrefix("```JSON").removePrefix("```")
             .removeSuffix("```").trim()
         val arr=JSONObject(cleaned).getJSONArray("units")
-        require(arr.length() in 3..6) { "Nombre d'unitats invàlid." }
+        require(arr.length() in 1..12) { "Nombre d'unitats invàlid." }
         val topics=(0 until arr.length()).map { i ->
             val item=arr.getJSONObject(i)
             val title=item.getString("title").trim()
             require(title.length in 3..150)
             val sessions=item.getJSONArray("sessions")
-            require(sessions.length() in 1..24)
+            require(sessions.length() in 1..36)
             val names=(0 until sessions.length()).map { j ->
                 sessions.getString(j).trim().also {
                     require(it.length in 3..150)
                 }
             }
             TopicPlan(
-                id="automatic-t$trimester-u${i+1}",
+                id="automatic-t$trimester-u${result.size+i+1}",
                 title=title,
                 sessions=names.size,
                 source="ai-generated-unreviewed",
@@ -105,9 +115,20 @@ internal object AutomaticIndexGenerator {
                 sessionTitles=names
             )
         }
-        require(validSessionCount(course.pathway,topics.sumOf { it.sessions })) {
-            "La programació no compleix el límit de sessions previst per a aquesta etapa."
+        val actual=topics.sumOf { it.sessions }
+        require(if(batch==0)actual in 1..36 else actual==batch) {
+            "S’han rebut $actual sessions en aquest bloc. Previsió: $batch. No s’ha desat un índex parcial."
         }
-        return topics
+        result.addAll(topics)
+        }
+        check(wanted==0 || result.sumOf { it.sessions }==wanted)
+        return result
+    }
+
+    fun batches(total:Int):List<Int> {
+        require(total in 0..20000)
+        if(total==0)return listOf(0)
+        val n=(total+35)/36
+        return List(n) { total/n+if(it<total%n)1 else 0 }
     }
 }
