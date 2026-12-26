@@ -1,0 +1,477 @@
+{
+ "scope": "Región de Murcia · Infantil y Primaria · horario semanal de referencia",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria"
+ },
+ "courses": [
+  [
+   "infantil",
+   "mc-ei-1",
+   "Murcia · Infantil · 1.º ciclo · 0–1 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera (opcional, 1 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "mc-ei-2",
+   "Murcia · Infantil · 1.º ciclo · 1–2 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera (opcional, 1 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "mc-ei-3",
+   "Murcia · Infantil · 1.º ciclo · 2–3 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera (opcional, 1 h/semana)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "mc-ei-4",
+   "Murcia · Infantil · 2.º ciclo · 3–4 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "mc-ei-5",
+   "Murcia · Infantil · 2.º ciclo · 4–5 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera · 1,5 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "mc-ei-6",
+   "Murcia · Infantil · 2.º ciclo · 5–6 años",
+   "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua Extranjera · 1,5 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-1",
+   "Murcia · 1.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5,5 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 2 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 5 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Profundización Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-2",
+   "Murcia · 2.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5,5 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 2 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 5 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Profundización Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-3",
+   "Murcia · 3.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4,5 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Profundización Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-4",
+   "Murcia · 4.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4,5 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Profundización Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-5",
+   "Murcia · 5.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 1,5 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4,5 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Profundización Educativa · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 1,5 h/semana",
+     0
+    ],
+    [
+     "Refuerzo de la Competencia en Comunicación Lingüística (sustitución excepcional de 2.ª lengua)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (sustitución de 2.ª lengua en programa específico)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mc-ep-6",
+   "Murcia · 6.º de Primaria",
+   "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+   [
+    [
+     "Ciencias de la Naturaleza · 1,5 h/semana",
+     0
+    ],
+    [
+     "Ciencias Sociales · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1,5 h/semana",
+     0
+    ],
+    [
+     "Educación Física · 2 h/semana",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h/semana",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h/semana",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h/semana",
+     0
+    ],
+    [
+     "Matemáticas · 4 h/semana",
+     0
+    ],
+    [
+     "Música y Danza · 1 h/semana",
+     0
+    ],
+    [
+     "Religión / Atención Educativa · 1,5 h/semana",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 1,5 h/semana",
+     0
+    ],
+    [
+     "Refuerzo de la Competencia en Comunicación Lingüística (sustitución excepcional de 2.ª lengua)",
+     0
+    ],
+    [
+     "Lengua de Signos Española (sustitución de 2.ª lengua en programa específico)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

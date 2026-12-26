@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-MC","world":"DE-BE"},
+ "next": {"ES":"ES-MD","world":"DE-BW"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -465,6 +465,55 @@
     "bb-gs-5",
     "bb-gs-6"
    ]
+  },
+  "ES-MC": {
+   "infantil": [
+    "mc-ei-1",
+    "mc-ei-2",
+    "mc-ei-3",
+    "mc-ei-4",
+    "mc-ei-5",
+    "mc-ei-6"
+   ],
+   "primaria": [
+    "mc-ep-1",
+    "mc-ep-2",
+    "mc-ep-3",
+    "mc-ep-4",
+    "mc-ep-5",
+    "mc-ep-6"
+   ]
+  },
+  "DE-BE": {
+   "infantil": [
+    "be-bbp"
+   ],
+   "primaria": [
+    "be-gs-1",
+    "be-gs-2",
+    "be-gs-3",
+    "be-gs-4",
+    "be-gs-5",
+    "be-gs-6",
+    "be-dt-tr-1",
+    "be-dt-tr-2",
+    "be-dt-tr-3",
+    "be-dt-tr-4",
+    "be-dt-tr-5",
+    "be-dt-tr-6",
+    "be-dt-de-1",
+    "be-dt-de-2",
+    "be-dt-de-3",
+    "be-dt-de-4",
+    "be-dt-de-5",
+    "be-dt-de-6",
+    "be-sesb-1",
+    "be-sesb-2",
+    "be-sesb-3",
+    "be-sesb-4",
+    "be-sesb-5",
+    "be-sesb-6"
+   ]
   }
  },
  "inventories": {
@@ -871,6 +920,513 @@
       6
      ]
     },
+    "pendingInListedPlans": []
+   }
+  },
+  "ES-MC": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
+    "plans": [
+     {
+      "name": "CARM · Infantil · dos ciclos",
+      "expected": [
+       "mc-ei-1",
+       "mc-ei-2",
+       "mc-ei-3",
+       "mc-ei-4",
+       "mc-ei-5",
+       "mc-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar agrupaments mixtos",
+    "calendar": {
+     "source": "https://borm.es/services/anuncio/ano/2026/numero/2748/pdf?id=843430",
+     "year": "2026/27",
+     "start": "2026-09-08",
+     "end": "2027-06-22",
+     "holidays": [
+      [
+       "2026-12-24",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-22",
+       "2027-03-29"
+      ]
+     ],
+     "nonTeaching": "2026-12-23",
+     "localExceptions": "Annex municipal pendent",
+     "firstCycleCARM": {
+      "start": "2026-09-08",
+      "end": "2027-07-15"
+     }
+    },
+    "weekly": {
+     "minimum": 25,
+     "foreignLanguage": [
+      1,
+      1,
+      1,
+      1,
+      1.5,
+      1.5
+     ],
+     "optionalFirstCycle": true,
+     "religionOrAlternative": [
+      0,
+      0,
+      0,
+      1.5,
+      1.5,
+      1.5
+     ]
+    },
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
+    "plans": [
+     {
+      "name": "CARM · Educación Primaria ordinaria",
+      "expected": [
+       "mc-ep-1",
+       "mc-ep-2",
+       "mc-ep-3",
+       "mc-ep-4",
+       "mc-ep-5",
+       "mc-ep-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar programes lingüístics i adaptacions",
+    "calendar": {
+     "source": "https://borm.es/services/anuncio/ano/2026/numero/2748/pdf?id=843430",
+     "year": "2026/27",
+     "start": "2026-09-08",
+     "end": "2027-06-22",
+     "holidays": [
+      [
+       "2026-12-24",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-22",
+       "2027-03-29"
+      ]
+     ],
+     "nonTeaching": "2026-12-23",
+     "localExceptions": "Annex municipal pendent"
+    },
+    "weekly": {
+     "Ciencias de la Naturaleza": [
+      2,
+      2,
+      2,
+      2,
+      1.5,
+      1.5
+     ],
+     "Ciencias Sociales": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "Educación en Valores Cívicos y Éticos": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1.5
+     ],
+     "Educación Física": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "Educación Plástica y Visual": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "Lengua Castellana y Literatura": [
+      5.5,
+      5.5,
+      5,
+      5,
+      4.5,
+      4
+     ],
+     "Lengua Extranjera": [
+      2,
+      2,
+      3,
+      3,
+      3,
+      3
+     ],
+     "Matemáticas": [
+      5,
+      5,
+      4.5,
+      4.5,
+      4,
+      4
+     ],
+     "Música y Danza": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "Profundización Educativa": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0
+     ],
+     "Religión / Atención Educativa": [
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5,
+      1.5
+     ],
+     "Segunda Lengua Extranjera": [
+      0,
+      0,
+      0,
+      0,
+      1.5,
+      1.5
+     ]
+    },
+    "recessWeekly": 2.5,
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-BE": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.berlin.de/sen/jugend/familie-und-kinder/kindertagesbetreuung/bbp.pdf?ts=1780394197",
+    "plans": [
+     {
+      "name": "Berliner Bildungsprogramm 2026",
+      "expected": [
+       "be-bbp"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar variants locals",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/wochenstundentafel-2019.pdf?ts=1702425645",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "be-gs-1",
+       "be-gs-2",
+       "be-gs-3",
+       "be-gs-4",
+       "be-gs-5",
+       "be-gs-6"
+      ]
+     },
+     {
+      "name": "Deutsch-türkisch · Erstsprache Türkisch",
+      "expected": [
+       "be-dt-tr-1",
+       "be-dt-tr-2",
+       "be-dt-tr-3",
+       "be-dt-tr-4",
+       "be-dt-tr-5",
+       "be-dt-tr-6"
+      ]
+     },
+     {
+      "name": "Deutsch-türkisch · Erstsprache Deutsch",
+      "expected": [
+       "be-dt-de-1",
+       "be-dt-de-2",
+       "be-dt-de-3",
+       "be-dt-de-4",
+       "be-dt-de-5",
+       "be-dt-de-6"
+      ]
+     },
+     {
+      "name": "Staatliche Europa-Schule Berlin · Grundmodell",
+      "source": "https://www.berlin.de/sen/bildung/schule/besondere-schulangebote/staatliche-europaschule/anlage-6-sesb-stundentafel-primarstufe.pdf?ts=1732201711",
+      "expected": [
+       "be-sesb-1",
+       "be-sesb-2",
+       "be-sesb-3",
+       "be-sesb-4",
+       "be-sesb-5",
+       "be-sesb-6"
+      ],
+      "weekly": {
+       "Muttersprache": [
+        7,
+        7,
+        6,
+        6,
+        5,
+        5
+       ],
+       "Partnersprache": [
+        5,
+        5,
+        6,
+        6,
+        5,
+        5
+       ],
+       "Deutsch": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+       ],
+       "Mathematik": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+       ],
+       "Sachunterricht": [
+        2,
+        2,
+        3,
+        5,
+        0,
+        0
+       ],
+       "Kunst / Musik": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+       ],
+       "Sport": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+       ],
+       "2. Fremdsprache": [
+        0,
+        0,
+        0,
+        0,
+        5,
+        5
+       ],
+       "Gesellschaftswissenschaften": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        4
+       ],
+       "Naturwissenschaften": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        4
+       ]
+      },
+      "note": "1–2: repartiment orientatiu dins dels blocs de 12 i 10 unitats. No aplicar els suplements alemany-turc."
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "SESB · inventari de parelles lingüístiques, des de 1r. Revisar altres modalitats.",
+    "calendar": {
+     "source": "https://www.berlin.de/sen/bjf/service/kalender/ferien/ferienordnung-des-landes-berlin-2024_2025-bis-2029_2030.pdf",
+     "year": "2026/27",
+     "generalTerms": [
+      [
+       "2026-08-24",
+       "2027-01-29"
+      ],
+      [
+       "2027-02-08",
+       "2027-06-30"
+      ]
+     ],
+     "holidays": [
+      [
+       "2026-10-19",
+       "2026-10-31"
+      ],
+      [
+       "2026-12-23",
+       "2027-01-02"
+      ],
+      [
+       "2027-02-01",
+       "2027-02-06"
+      ],
+      [
+       "2027-03-22",
+       "2027-04-02"
+      ],
+      [
+       "2027-05-18",
+       "2027-05-19"
+      ]
+     ],
+     "nonTeaching": "2027-05-07"
+    },
+    "weekly": {
+     "Deutsch": [
+      7,
+      8,
+      8,
+      8,
+      5,
+      5
+     ],
+     "Mathematik": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "Sachunterricht": [
+      2,
+      2,
+      3,
+      5,
+      0,
+      0
+     ],
+     "Kunst": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "Musik": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "Sport": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "Fremdsprache": [
+      0,
+      0,
+      2,
+      3,
+      4,
+      5
+     ],
+     "Naturwissenschaften": [
+      0,
+      0,
+      0,
+      0,
+      4,
+      4
+     ],
+     "Gesellschaftswissenschaften": [
+      0,
+      0,
+      0,
+      0,
+      3,
+      3
+     ],
+     "Schwerpunktbildung": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "additional": {
+     "TurkishFirst": [
+      5,
+      5,
+      5,
+      5,
+      3,
+      3
+     ],
+     "GermanFirstAG": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "coTeachingIncluded": [
+      7,
+      7,
+      5,
+      5,
+      5,
+      5
+     ],
+     "religionOrWorldviewReserved": 2,
+     "mobilityIncludedMinimumPerYear": 10
+    },
+    "startGuide": "https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/start_ins_schulleben.pdf",
     "pendingInListedPlans": []
    }
   }

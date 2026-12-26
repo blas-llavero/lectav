@@ -74,3 +74,14 @@ Següents àmbits ES-IB i DE-BB, començant per l’inventari d’infantil de ca
 Calendaris i horaris agrupats a coverage.json sense modificar el curs actiu. Comprovats geo, índex, base ES/FR, identificadors, totals, etapes i matèries. Persistència dels 95 codis bloquejats a revisar a la propera volta. Actions 51947877126 correcte a ef6d62e, sense execució a 11dfc9c. Flux amb APK omès per dades, proves Android pendents.
 
 Següents àmbits ES-MC (Regió de Múrcia) i DE-BE (Berlín). Començar per infantil ordinària, primer nivell pendent de cada administració.
+
+## 2026-12-26 · Lot 6 · ES-MC i DE-BE
+
+37 entrades i 288 relacions incloses les alternatives. 17 paquets, 172 entrades i 1.462 relacions. Cap ID pendent dins dels plans delimitats en aquest lot. Inventaris territorials parcials.
+
+- ES-MC · [Infantil](https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853) amb sis franges anuals de dos cicles i [primària](https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259) amb sis cursos ordinaris. 22,5 h setmanals més 2,5 d’esbarjo. Les substitucions excepcionals de segona llengua a 5è i 6è no sumen hores. [Calendari](https://borm.es/services/anuncio/ano/2026/numero/2748/pdf?id=843430) amb final diferenciat de primer cicle de titularitat autonòmica. Pendents excepcions municipals, variants lingüístiques i altres etapes.
+- DE-BE · [BBP 2026](https://www.berlin.de/sen/jugend/familie-und-kinder/kindertagesbetreuung/bbp.pdf?ts=1780394197) transversal amb set àmbits. [Primària](https://www.berlin.de/sen/bildung/schule/bildungswege/grundschule/wochenstundentafel-2019.pdf?ts=1702425645) ordinària i dues variants alemany-turc segons primera llengua. [SESB](https://www.berlin.de/sen/bildung/schule/besondere-schulangebote/staatliche-europaschule/anlage-6-sesb-stundentafel-primarstufe.pdf?ts=1732201711) amb repartiment orientatiu dels blocs de primer i segon. 4 × 6 entrades de primària. [Calendari](https://www.berlin.de/sen/bjf/service/kalender/ferien/ferienordnung-des-landes-berlin-2024_2025-bis-2029_2030.pdf) general escolar, sense extrapolació a Kita. Pendents les parelles lingüístiques, les concrecions de centre i la resta d’etapes.
+
+Hores setmanals a les etiquetes i a coverage.json sense convertir a hores anuals. Validats totals, geo, base ES/FR, índex, etapes, IDs, URL HTTPS i matèries. Persistència dels 95 codis bloquejats, revisar a la següent volta. Actions 51947877126 correcte a ef6d62e, sense execució a ac52d99. Flux amb APK omès per dades, proves Android pendents.
+
+Següents àmbits ES-MD i DE-BW. Començar per infantil ordinària i revisar madrid-primaria abans d’ampliar l’etapa següent.
