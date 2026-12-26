@@ -1,0 +1,313 @@
+{
+ "scope": "Brandenburg · Bildungsplan und Grundschule · Fächer nach Doppeljahrgang, Verteilung je Schule",
+ "stages": {
+  "infantil": "Kindertagesbetreuung",
+  "primaria": "Grundschule"
+ },
+ "courses": [
+  [
+   "infantil",
+   "bb-kita",
+   "Brandenburg · Kita · altersübergreifend",
+   "https://mbjs.brandenburg.de/sixcms/media.php/102/bildungsplan.pdf",
+   [
+    [
+     "Sprache und Kommunikation",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Körper und Gesundheit",
+     0
+    ],
+    [
+     "Bewegung und Sport",
+     0
+    ],
+    [
+     "Natur und Technik",
+     0
+    ],
+    [
+     "Ästhetik und Musik",
+     0
+    ],
+    [
+     "Kinderrechte, Menschenrechte und Demokratie",
+     0
+    ],
+    [
+     "Philosophie, Ethik und Religion",
+     0
+    ],
+    [
+     "Nachhaltige Entwicklung",
+     0
+    ],
+    [
+     "Digitale Medien",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-1",
+   "Brandenburg · Klasse 1 · Fächer der Klassen 1–2",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-2",
+   "Brandenburg · Klasse 2 · Fächer der Klassen 1–2",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-3",
+   "Brandenburg · Klasse 3 · Fächer der Klassen 3–4",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-4",
+   "Brandenburg · Klasse 4 · Fächer der Klassen 3–4",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-5",
+   "Brandenburg · Klasse 5 · Fächer der Klassen 5–6",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Naturwissenschaften",
+     0
+    ],
+    [
+     "Wirtschaft-Arbeit-Technik",
+     0
+    ],
+    [
+     "Gesellschaftswissenschaften",
+     0
+    ],
+    [
+     "Lebensgestaltung-Ethik-Religionskunde",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "bb-gs-6",
+   "Brandenburg · Klasse 6 · Fächer der Klassen 5–6",
+   "https://bravors.brandenburg.de/verordnungen/gv",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Naturwissenschaften",
+     0
+    ],
+    [
+     "Wirtschaft-Arbeit-Technik",
+     0
+    ],
+    [
+     "Gesellschaftswissenschaften",
+     0
+    ],
+    [
+     "Lebensgestaltung-Ethik-Religionskunde",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Sorbisch/Wendisch (je nach Angebot)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

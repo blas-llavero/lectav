@@ -63,3 +63,14 @@ Següent territori ES-GA (prioritzar FP o infantil), després Alemanya. Mantenir
 Validació de geo, índex, etapes, IDs, fonts HTTPS, matèries i inventaris. Sense coincidències locals a territories.json. Continuen bloquejats els 95 codis amb prefix. Revisar a la següent volta. Actions 51947877126 correcte a ef6d62e, sense execució a fe772cb. Canvi de dades amb compilació APK omesa. Proves Android pendents.
 
 Següents àmbits ES-IB i DE-BB, començant per l’inventari d’infantil de cada administració.
+
+## 2026-12-26 · Lot 5 · ES-IB i DE-BB
+
+19 entrades i 136 relacions noves. 15 paquets, 135 entrades i 1.174 relacions. Els quatre plans de referència tenen tots els identificadors previstos. Inventaris territorials parcials.
+
+- ES-IB · [Infantil](https://www.caib.es/webgoib/documents/81190/1409116/Decret%2Bordenaci%C3%B3%2Bi%2Bcurr%C3%ADculum%2BEI.pdf/42fb8f57-0b64-ba84-7bf2-6157157b8d5c?t=1755587022612) i [primària](https://www.caib.es/webgoib/documents/81190/1409116/Decret%2Bordenaci%C3%B3%2Bi%2Bcurr%C3%ADculum%2BEP.pdf/e4029fa8-1518-433f-649b-6a3ccfb06f92). Sis franges d’edat amb àrees comunes per cicle i sis cursos ordinaris. Valors a cinquè o sisè segons el centre. [Horari](https://www.caib.es/sites/lomloe/f/522754) de 50 hores setmanals sumant els dos cursos de cada cicle, inclosos esplai i lliure disposició. [Calendari](https://www.caib.es/sites/planificacioicentres/f/549994) de 176 dies lectius amb adaptació local a infantil. Pendents centres integrats de música, variants locals i altres etapes.
+- DE-BB · [Bildungsplan](https://mbjs.brandenburg.de/sixcms/media.php/102/bildungsplan.pdf) transversal amb deu àmbits en una entrada. [Grundschule, § 7](https://bravors.brandenburg.de/verordnungen/gv) amb sis cursos i oferta per parelles, inclòs el sorab segons centre. [Annex 1](https://bravors.brandenburg.de/fm/68/GVBl_II_01_2017_Anlage_1.pdf) amb 42, 51 i 62 unitats agregades, sense repartir entre cursos. [Calendari escolar](https://bravors.brandenburg.de/sixcms/media.php/66/VV-Schulbetrieb-Anlage-1-2025.pdf) només de primària en aquest lot. Pendents FLEX, programes bilingües i altres etapes.
+
+Calendaris i horaris agrupats a coverage.json sense modificar el curs actiu. Comprovats geo, índex, base ES/FR, identificadors, totals, etapes i matèries. Persistència dels 95 codis bloquejats a revisar a la propera volta. Actions 51947877126 correcte a ef6d62e, sense execució a 11dfc9c. Flux amb APK omès per dades, proves Android pendents.
+
+Següents àmbits ES-MC (Regió de Múrcia) i DE-BE (Berlín). Començar per infantil ordinària, primer nivell pendent de cada administració.

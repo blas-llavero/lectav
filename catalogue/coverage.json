@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-IB","world":"DE-BB"},
+ "next": {"ES":"ES-MC","world":"DE-BE"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -434,6 +434,37 @@
     "de-it-se-2",
     "de-it-se-3"
    ]
+  },
+  "ES-IB": {
+   "infantil": [
+    "ib-ei-1",
+    "ib-ei-2",
+    "ib-ei-3",
+    "ib-ei-4",
+    "ib-ei-5",
+    "ib-ei-6"
+   ],
+   "primaria": [
+    "ib-ep-1",
+    "ib-ep-2",
+    "ib-ep-3",
+    "ib-ep-4",
+    "ib-ep-5",
+    "ib-ep-6"
+   ]
+  },
+  "DE-BB": {
+   "infantil": [
+    "bb-kita"
+   ],
+   "primaria": [
+    "bb-gs-1",
+    "bb-gs-2",
+    "bb-gs-3",
+    "bb-gs-4",
+    "bb-gs-5",
+    "bb-gs-6"
+   ]
   }
  },
  "inventories": {
@@ -552,6 +583,295 @@
     "unit": "Unterrichtsstunden (Zeitrichtwerte), només àmbit professional escolar. cfgm és una categoria de navegació sense equivalència acadèmica.",
     "pendingInListedPlans": [],
     "totalRegionalOrNationalOffer": null
+   }
+  },
+  "ES-IB": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.caib.es/webgoib/documents/81190/1409116/Decret%2Bordenaci%C3%B3%2Bi%2Bcurr%C3%ADculum%2BEI.pdf/42fb8f57-0b64-ba84-7bf2-6157157b8d5c?t=1755587022612",
+    "plans": [
+     {
+      "name": "CAIB · Educació infantil · dos cicles",
+      "expected": [
+       "ib-ei-1",
+       "ib-ei-2",
+       "ib-ei-3",
+       "ib-ei-4",
+       "ib-ei-5",
+       "ib-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar agrupaments mixtos i adaptació de centre",
+    "calendar": {
+     "source": "https://www.caib.es/sites/planificacioicentres/f/549994",
+     "year": "2026/27",
+     "start": "2026-09-10",
+     "end": "2027-06-18",
+     "teachingDays": 176,
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-25",
+       "2027-04-04"
+      ]
+     ],
+     "adaptation": "segons el pla de centre"
+    },
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.caib.es/webgoib/documents/81190/1409116/Decret%2Bordenaci%C3%B3%2Bi%2Bcurr%C3%ADculum%2BEP.pdf/e4029fa8-1518-433f-649b-6a3ccfb06f92",
+    "plans": [
+     {
+      "name": "CAIB · Primària ordinària",
+      "expected": [
+       "ib-ep-1",
+       "ib-ep-2",
+       "ib-ep-3",
+       "ib-ep-4",
+       "ib-ep-5",
+       "ib-ep-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar centres integrats de música i desdoblaments de medi",
+    "calendar": {
+     "source": "https://www.caib.es/sites/planificacioicentres/f/549994",
+     "year": "2026/27",
+     "start": "2026-09-10",
+     "end": "2027-06-18",
+     "teachingDays": 176,
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-06"
+      ],
+      [
+       "2027-03-25",
+       "2027-04-04"
+      ]
+     ]
+    },
+    "weeklyByPair": {
+     "source": "https://www.caib.es/sites/lomloe/f/522754",
+     "hours": {
+      "Educació artística": [
+       4,
+       4,
+       4
+      ],
+      "Educació física": [
+       4,
+       4,
+       4
+      ],
+      "Coneixement del medi": [
+       4,
+       5,
+       5
+      ],
+      "Ll. Castellana i Literatura": [
+       7,
+       7,
+       7
+      ],
+      "Ll. Catalana i Literatura": [
+       7,
+       7,
+       7
+      ],
+      "Llengua estrangera": [
+       5,
+       5,
+       5
+      ],
+      "Matemàtiques": [
+       8,
+       8,
+       8
+      ],
+      "Educació en Valors Cívics i Ètics": [
+       0,
+       0,
+       1.5
+      ],
+      "Religió / Atenció educativa": [
+       2,
+       2,
+       2
+      ],
+      "Lliure disposició": [
+       4,
+       3,
+       1.5
+      ],
+      "Esplai": [
+       5,
+       5,
+       5
+      ],
+      "Total": [
+       50,
+       50,
+       50
+      ]
+     },
+     "arts": "50% per branca al cicle",
+     "values": "5è o 6è segons centre"
+    },
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-BB": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://mbjs.brandenburg.de/sixcms/media.php/102/bildungsplan.pdf",
+    "plans": [
+     {
+      "name": "MBJS · Bildungsplan · altersübergreifend",
+      "expected": [
+       "bb-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar concrecions de centre i Kindertagespflege",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://bravors.brandenburg.de/verordnungen/gv",
+    "plans": [
+     {
+      "name": "MBJS · Grundschule",
+      "expected": [
+       "bb-gs-1",
+       "bb-gs-2",
+       "bb-gs-3",
+       "bb-gs-4",
+       "bb-gs-5",
+       "bb-gs-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Revisar FLEX i programes bilingües sorabs",
+    "calendar": {
+     "source": "https://bravors.brandenburg.de/sixcms/media.php/66/VV-Schulbetrieb-Anlage-1-2025.pdf",
+     "year": "2026/27",
+     "start": "2026-08-24",
+     "end": "2027-06-30",
+     "holidays": [
+      [
+       "2026-10-19",
+       "2026-10-30"
+      ],
+      [
+       "2026-12-23",
+       "2027-01-02"
+      ],
+      [
+       "2027-02-01",
+       "2027-02-06"
+      ],
+      [
+       "2027-03-22",
+       "2027-04-03"
+      ],
+      [
+       "2027-05-18",
+       "2027-05-18"
+      ]
+     ],
+     "variable": "2027-05-07"
+    },
+    "weeklyByPair": {
+     "source": "https://bravors.brandenburg.de/fm/68/GVBl_II_01_2017_Anlage_1.pdf",
+     "hours": {
+      "Deutsch, Sachunterricht, Mathematik, Kunst, Musik": [
+       34,
+       0,
+       0
+      ],
+      "Deutsch": [
+       0,
+       13,
+       10
+      ],
+      "Sachunterricht": [
+       0,
+       6,
+       0
+      ],
+      "Mathematik": [
+       0,
+       10,
+       8
+      ],
+      "Musik, Kunst": [
+       0,
+       8,
+       8
+      ],
+      "Erste Fremdsprache": [
+       0,
+       6,
+       8
+      ],
+      "Naturwissenschaften": [
+       0,
+       0,
+       6
+      ],
+      "WAT": [
+       0,
+       0,
+       2
+      ],
+      "Gesellschaftswissenschaften": [
+       0,
+       0,
+       6
+      ],
+      "LER": [
+       0,
+       0,
+       2
+      ],
+      "Sport": [
+       6,
+       6,
+       6
+      ],
+      "Schwerpunktgestaltung": [
+       2,
+       2,
+       6
+      ],
+      "Total": [
+       42,
+       51,
+       62
+      ]
+     },
+     "additionalSorbischWendisch": [
+      4,
+      6,
+      6
+     ]
+    },
+    "pendingInListedPlans": []
    }
   }
  }
