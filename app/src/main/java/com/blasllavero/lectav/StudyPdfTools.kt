@@ -90,23 +90,24 @@ internal object StudyPdfTools {
             } finally { temp.delete() }
         }
 
-    fun search(index:StudyPdfIndex,needle:String,maxResults:Int=20):List<StudyPdfMatch> {
-        val phrase=needle.trim().take(100).lowercase()
-        if(phrase.isEmpty())return emptyList()
+    fun search(index:StudyPdfIndex,needle:String,maxResults:Int=20,byPage:Boolean=false):List<StudyPdfMatch> {
+        val phrase=needle.trim().take(100)
+        // Page searches keep only one excerpt per page, even for one-letter words.
+        if(phrase.isEmpty() || (!byPage && phrase.length<2))return emptyList()
         val texts=if(index.pages.isNotEmpty())
             index.pages.mapIndexed { i,text -> (i+1) to text }
         else listOf(null to index.originalSource)
         val results=mutableListOf<StudyPdfMatch>()
         for((page,text) in texts) {
-            val lower=text.lowercase()
             var from=0
             while(results.size<maxResults) {
-                val at=lower.indexOf(phrase,from)
+                val at=text.indexOf(phrase,from,ignoreCase=true)
                 if(at<0)break
                 val left=(at-60).coerceAtLeast(0)
                 val right=(at+phrase.length+90).coerceAtMost(text.length)
                 results.add(StudyPdfMatch(page,
                     text.substring(left,right).replace(Regex("""\s+""")," ").trim()))
+                if(byPage)break
                 from=at+phrase.length
             }
             if(results.size>=maxResults)break
@@ -145,7 +146,7 @@ internal fun SearchableStudyPdf(file:LocalMaterial,index:StudyPdfIndex?,
     var pageError by remember(file.id) { mutableStateOf("") }
     var searchText by remember(file.id,initialQuery) { mutableStateOf(initialQuery) }
     val matches=remember(searchText,index) {
-        index?.let { StudyPdfTools.search(it,searchText,Int.MAX_VALUE).distinctBy { hit -> hit.page } }.orEmpty()
+        index?.let { StudyPdfTools.search(it,searchText,Int.MAX_VALUE,byPage=true) }.orEmpty()
     }
     LaunchedEffect(file.uri,page) {
         image=null

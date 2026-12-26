@@ -120,7 +120,7 @@ internal fun LibrarySearch(documents:List<LocalMaterial>,open:(String,Int,String
             try {
                 val hits=withContext(Dispatchers.IO) {
                     val idx=StudyPdfTools.loadIndex(ctx,doc)
-                    StudyPdfTools.search(idx,request,Int.MAX_VALUE).distinctBy { it.page }
+                    StudyPdfTools.search(idx,request,Int.MAX_VALUE,byPage=true)
                 }
                 results.addAll(hits.map { doc to it })
             } catch(e:CancellationException) { throw e }

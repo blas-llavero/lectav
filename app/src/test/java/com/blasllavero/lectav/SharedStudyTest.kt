@@ -23,6 +23,7 @@ class SharedStudyTest {
     }
     @Test fun pageLookupPrefersPrintedLayout() {
         val pages=StudyPdfIndex(listOf("Document","Càlcul diferencial","Càlcul integral"),"Càlcul")
+        assertEquals(listOf(1,2,3),StudyPdfTools.search(pages,"e",byPage=true).map { it.page })
         assertEquals(listOf(2,3),StudyPdfTools.search(pages,"CÀLCUL").map { it.page })
         assertEquals(3,StudyPdfTools.search(pages,"integral").single().page)
     }
