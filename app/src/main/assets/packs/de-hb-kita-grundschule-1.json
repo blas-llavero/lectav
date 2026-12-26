@@ -1,0 +1,189 @@
+{
+ "scope": "Land Bremen · Bildungsplan 0–10 und Grundschulverordnung · Verteilung nach Schule",
+ "stages": {
+  "infantil": "Kindertagesbetreuung",
+  "primaria": "Grundschule"
+ },
+ "courses": [
+  [
+   "infantil",
+   "hb-kita-1",
+   "Bremen · Kita · Bildungsplan 0–10",
+   "https://www.bildung.bremen.de/sixcms/media.php/13/11118-Erlass%20003-2025%20BP%200-10%20Jahre.pdf",
+   [
+    [
+     "Sprachliche Bildung",
+     0
+    ],
+    [
+     "Mathematische Bildung",
+     0
+    ],
+    [
+     "Ästhetische Bildung (Kunst, Musik, Darstellendes Spiel)",
+     0
+    ],
+    [
+     "Sachbildung",
+     0
+    ],
+    [
+     "Bewegung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hb-gs-1",
+   "Bremen · Grundschule · Klasse 1",
+   "https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Sachunterricht (einschl. Textilarbeit und Technischem Werken)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Religion (nach Verteilung der Schule)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hb-gs-2",
+   "Bremen · Grundschule · Klasse 2",
+   "https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Sachunterricht (einschl. Textilarbeit und Technischem Werken)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Religion (nach Verteilung der Schule)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hb-gs-3",
+   "Bremen · Grundschule · Klasse 3",
+   "https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Sachunterricht (einschl. Textilarbeit und Technischem Werken)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Religion (nach Verteilung der Schule)",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "hb-gs-4",
+   "Bremen · Grundschule · Klasse 4",
+   "https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Sachunterricht (einschl. Textilarbeit und Technischem Werken)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Religion (nach Verteilung der Schule)",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ]
+   ]
+  ]
+ ]
+}

@@ -107,3 +107,14 @@ Següents àmbits ES-ML (Melilla, normativa específica del Ministeri) i DE-BY (
 Verificats geo, índex, base ES/FR, identificadors, noms, matèries, URL HTTPS i totals de primària i ESO de Melilla. Revisar els 95 codis bloquejats a la següent volta. Actions 51947877126 correcte a ef6d62e, sense execució a fe6bb5d. Flux amb APK omès per dades, proves Android pendents.
 
 Següents àmbits ES-NC (Navarra) i DE-HB (Bremen). Iniciar l’inventari d’infantil ordinària des del primer nivell i distingir els models lingüístics.
+
+## 2026-12-26 · Lot 9 · Navarra i Bremen
+
+71 entrades noves i 692 relacions amb matèries. En total, 302 entrades i 2.744 relacions als paquets. Els recomptes inclouen variants de curs i plans transversals. L’oferta total de tots dos territoris continua oberta.
+
+- ES-NC · [Infantil](https://www.lexnavarra.navarra.es/detalle.asp?d=1&r=55042) amb 3 trams comuns i 9 entrades de segon cicle G, A i D. [Primària](https://www.lexnavarra.navarra.es/detalle.asp?r=54955) amb 54 entrades, sis cursos per cadascuna de les nou combinacions de l’annex I. Les opcions A i B de segona llengua requereixen autorització i són diferents dels [models lingüístics](https://www.educacion.navarra.es/en/web/dpto/modelos-linguisticos). El model B té 3 i 6 identificadors provisionals pendents de confirmar per centre. Falten també l’annex II, les jornades específiques i altres etapes. [Calendari](https://www.educacion.navarra.es/web/dpto/calendario-escolar) per intervals a coverage.json.
+- DE-HB · [Kita](https://www.bildung.bremen.de/sixcms/media.php/13/11118-Erlass%20003-2025%20BP%200-10%20Jahre.pdf) amb un pla transversal d’implantació progressiva i [Grundschule](https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d) amb quatre cursos. Cap identificador pendent en aquests dos plans. Anglès des de tercer. Les 96 unitats setmanals sumen els quatre cursos. Distribució per centre, perfils locals i altres etapes pendents. [Vacances](https://www.bildung.bremen.de/ferientermine-3404) al registre.
+
+Contrastats els identificadors previstos i integrats, l’índex, la base ES/FR, les matèries, els 28 períodes de cada variant de primària navarresa i els codis geogràfics. Persisteixen 95 codis bloquejats. Actions 51947877126 correcte a ef6d62e, sense execució a 42f8a0f. Flux amb APK omès per dades, proves Android pendents.
+
+Següents àmbits ES-PV (País Basc) i DE-HE (Hessen). Iniciar l’inventari d’infantil ordinària des del primer nivell a les autoritats educatives respectives.

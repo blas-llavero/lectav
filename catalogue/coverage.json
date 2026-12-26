@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-NC","world":"DE-HB"},
+ "next": {"ES":"ES-PV","world":"DE-HE"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -596,6 +596,89 @@
     "by-dk-2",
     "by-dk-3",
     "by-dk-4"
+   ]
+  },
+  "ES-NC": {
+   "infantil": [
+    "nc-ei1-1",
+    "nc-ei1-2",
+    "nc-ei1-3",
+    "nc-ei2-g-1",
+    "nc-ei2-g-2",
+    "nc-ei2-g-3",
+    "nc-ei2-a-1",
+    "nc-ei2-a-2",
+    "nc-ei2-a-3",
+    "nc-ei2-d-1",
+    "nc-ei2-d-2",
+    "nc-ei2-d-3"
+   ],
+   "primaria": [
+    "nc-ep-g-1",
+    "nc-ep-g-2",
+    "nc-ep-g-3",
+    "nc-ep-g-4",
+    "nc-ep-g-5",
+    "nc-ep-g-6",
+    "nc-ep-g-2a-1",
+    "nc-ep-g-2a-2",
+    "nc-ep-g-2a-3",
+    "nc-ep-g-2a-4",
+    "nc-ep-g-2a-5",
+    "nc-ep-g-2a-6",
+    "nc-ep-g-2b-1",
+    "nc-ep-g-2b-2",
+    "nc-ep-g-2b-3",
+    "nc-ep-g-2b-4",
+    "nc-ep-g-2b-5",
+    "nc-ep-g-2b-6",
+    "nc-ep-gg-1",
+    "nc-ep-gg-2",
+    "nc-ep-gg-3",
+    "nc-ep-gg-4",
+    "nc-ep-gg-5",
+    "nc-ep-gg-6",
+    "nc-ep-gg-2a-1",
+    "nc-ep-gg-2a-2",
+    "nc-ep-gg-2a-3",
+    "nc-ep-gg-2a-4",
+    "nc-ep-gg-2a-5",
+    "nc-ep-gg-2a-6",
+    "nc-ep-a-1",
+    "nc-ep-a-2",
+    "nc-ep-a-3",
+    "nc-ep-a-4",
+    "nc-ep-a-5",
+    "nc-ep-a-6",
+    "nc-ep-a-2a-1",
+    "nc-ep-a-2a-2",
+    "nc-ep-a-2a-3",
+    "nc-ep-a-2a-4",
+    "nc-ep-a-2a-5",
+    "nc-ep-a-2a-6",
+    "nc-ep-d-1",
+    "nc-ep-d-2",
+    "nc-ep-d-3",
+    "nc-ep-d-4",
+    "nc-ep-d-5",
+    "nc-ep-d-6",
+    "nc-ep-d-2a-1",
+    "nc-ep-d-2a-2",
+    "nc-ep-d-2a-3",
+    "nc-ep-d-2a-4",
+    "nc-ep-d-2a-5",
+    "nc-ep-d-2a-6"
+   ]
+  },
+  "DE-HB": {
+   "infantil": [
+    "hb-kita-1"
+   ],
+   "primaria": [
+    "hb-gs-1",
+    "hb-gs-2",
+    "hb-gs-3",
+    "hb-gs-4"
    ]
   }
  },
@@ -2130,6 +2213,250 @@
      }
     },
     "pendingInListedPlans": []
+   }
+  },
+  "ES-NC": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.lexnavarra.navarra.es/detalle.asp?d=1&r=55042",
+    "plans": [
+     {
+      "name": "Primer ciclo · común",
+      "expected": [
+       "nc-ei1-1",
+       "nc-ei1-2",
+       "nc-ei1-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · modelo G",
+      "expected": [
+       "nc-ei2-g-1",
+       "nc-ei2-g-2",
+       "nc-ei2-g-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · modelo A",
+      "expected": [
+       "nc-ei2-a-1",
+       "nc-ei2-a-2",
+       "nc-ei2-a-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · modelo D",
+      "expected": [
+       "nc-ei2-d-1",
+       "nc-ei2-d-2",
+       "nc-ei2-d-3"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · modelo B",
+      "expected": [
+       "nc-ei2-b-1",
+       "nc-ei2-b-2",
+       "nc-ei2-b-3"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern de Navarra · segon cicle B · 3 anys, verificar centres i vigència abans de publicar. Desglossar primer cicle per centre des de 0 anys.",
+    "pendingInListedPlans": [
+     "nc-ei2-b-1",
+     "nc-ei2-b-2",
+     "nc-ei2-b-3"
+    ],
+    "calendarSource": "https://www.educacion.navarra.es/web/dpto/calendario-escolar",
+    "calendar": "2026/27 · Infantil 2 i Primària · inici 04–08/09/2026, fi 18–22/06/2027 segons centre. Mínim 175 dies. Vacances 23/12–10/01 i 25/03–04/04.",
+    "models": "https://www.educacion.navarra.es/en/web/dpto/modelos-linguisticos",
+    "timing": "2n cicle · 27 sessions de les tres àrees, 29 en contínua. D inclou 4 en castellà, A 4 en èuscar. 4 en llengua estrangera, inici ajornable a 2n en D."
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.lexnavarra.navarra.es/detalle.asp?r=54955",
+    "plans": [
+     {
+      "name": "G (centro G) · sin 2.ª lengua extranjera",
+      "expected": [
+       "nc-ep-g-1",
+       "nc-ep-g-2",
+       "nc-ep-g-3",
+       "nc-ep-g-4",
+       "nc-ep-g-5",
+       "nc-ep-g-6"
+      ]
+     },
+     {
+      "name": "G (centro G) · 2.ª lengua extranjera, opción A",
+      "expected": [
+       "nc-ep-g-2a-1",
+       "nc-ep-g-2a-2",
+       "nc-ep-g-2a-3",
+       "nc-ep-g-2a-4",
+       "nc-ep-g-2a-5",
+       "nc-ep-g-2a-6"
+      ]
+     },
+     {
+      "name": "G (centro G) · 2.ª lengua extranjera, opción B",
+      "expected": [
+       "nc-ep-g-2b-1",
+       "nc-ep-g-2b-2",
+       "nc-ep-g-2b-3",
+       "nc-ep-g-2b-4",
+       "nc-ep-g-2b-5",
+       "nc-ep-g-2b-6"
+      ]
+     },
+     {
+      "name": "G (centro G/A) · sin 2.ª lengua extranjera",
+      "expected": [
+       "nc-ep-gg-1",
+       "nc-ep-gg-2",
+       "nc-ep-gg-3",
+       "nc-ep-gg-4",
+       "nc-ep-gg-5",
+       "nc-ep-gg-6"
+      ]
+     },
+     {
+      "name": "G (centro G/A) · 2.ª lengua extranjera, opción A",
+      "expected": [
+       "nc-ep-gg-2a-1",
+       "nc-ep-gg-2a-2",
+       "nc-ep-gg-2a-3",
+       "nc-ep-gg-2a-4",
+       "nc-ep-gg-2a-5",
+       "nc-ep-gg-2a-6"
+      ]
+     },
+     {
+      "name": "A (centro G/A) · sin 2.ª lengua extranjera",
+      "expected": [
+       "nc-ep-a-1",
+       "nc-ep-a-2",
+       "nc-ep-a-3",
+       "nc-ep-a-4",
+       "nc-ep-a-5",
+       "nc-ep-a-6"
+      ]
+     },
+     {
+      "name": "A (centro G/A) · 2.ª lengua extranjera, opción A",
+      "expected": [
+       "nc-ep-a-2a-1",
+       "nc-ep-a-2a-2",
+       "nc-ep-a-2a-3",
+       "nc-ep-a-2a-4",
+       "nc-ep-a-2a-5",
+       "nc-ep-a-2a-6"
+      ]
+     },
+     {
+      "name": "D (centro D o D/A) · sin 2.ª lengua extranjera",
+      "expected": [
+       "nc-ep-d-1",
+       "nc-ep-d-2",
+       "nc-ep-d-3",
+       "nc-ep-d-4",
+       "nc-ep-d-5",
+       "nc-ep-d-6"
+      ]
+     },
+     {
+      "name": "D (centro D o D/A) · 2.ª lengua extranjera, opción A",
+      "expected": [
+       "nc-ep-d-2a-1",
+       "nc-ep-d-2a-2",
+       "nc-ep-d-2a-3",
+       "nc-ep-d-2a-4",
+       "nc-ep-d-2a-5",
+       "nc-ep-d-2a-6"
+      ]
+     },
+     {
+      "name": "B · verificar implantación y horario",
+      "expected": [
+       "nc-ep-b-1",
+       "nc-ep-b-2",
+       "nc-ep-b-3",
+       "nc-ep-b-4",
+       "nc-ep-b-5",
+       "nc-ep-b-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Govern de Navarra · B 1r, verificar oferta. Annex II per àmbits des de G 1r. Contrastar centres, jornada i autoritzacions de segona llengua.",
+    "pendingInListedPlans": [
+     "nc-ep-b-1",
+     "nc-ep-b-2",
+     "nc-ep-b-3",
+     "nc-ep-b-4",
+     "nc-ep-b-5",
+     "nc-ep-b-6"
+    ],
+    "calendarSource": "https://www.educacion.navarra.es/web/dpto/calendario-escolar",
+    "calendar": "2026/27 · Infantil 2 i Primària · inici 04–08/09/2026, fi 18–22/06/2027 segons centre. Mínim 175 dies. Vacances 23/12–10/01 i 25/03–04/04.",
+    "models": "https://www.educacion.navarra.es/en/web/dpto/modelos-linguisticos",
+    "timing": "Annex I · 28 períodes setmanals. Contínua 30, afegir matemàtiques i castellà (G, A) o èuscar (D). Opcions condicionades a autorització."
+   }
+  },
+  "DE-HB": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.bildung.bremen.de/sixcms/media.php/13/11118-Erlass%20003-2025%20BP%200-10%20Jahre.pdf",
+    "plans": [
+     {
+      "name": "Kita · Bildungsplan 0–10",
+      "expected": [
+       "hb-kita-1"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Senatorin für Kinder und Bildung · Kita · concretar aplicació per centre des del primer grup d’edat.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.transparenz.bremen.de/sixcms/detail.php?gsid=bremen2014_tp.c.175316.de&template=00_html_to_pdf_d",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "hb-gs-1",
+       "hb-gs-2",
+       "hb-gs-3",
+       "hb-gs-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land Bremen · Grundschule · 1. Klasse · distribució i especialitats per centre a Bremen i Bremerhaven.",
+    "pendingInListedPlans": [],
+    "weeklyByGrade": [
+     22,
+     22,
+     26,
+     26
+    ],
+    "weeklyAcrossGrades": {
+     "Deutsch": 23,
+     "Mathematik": 22,
+     "Sachunterricht": 18,
+     "Religion": 5,
+     "Englisch": 4,
+     "Sport, Musik, Kunst": 24
+    },
+    "calendarSource": "https://www.bildung.bremen.de/ferientermine-3404",
+    "ferien": "02.07.–12.08.2026, 12.–24.10.2026, 23.12.2026–09.01.2027, 01.–02.02.2027, 22.03.–03.04.2027, 07.05.2027, 18.05.2027, 08.07.–18.08.2027"
    }
   }
  }
