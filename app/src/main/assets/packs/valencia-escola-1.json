@@ -1,0 +1,453 @@
+{
+ "scope": "Comunitat Valenciana · Decrets 100/2022 i 96/2026 · minuts setmanals en Primària",
+ "stages": {
+  "infantil": "Educació Infantil",
+  "primaria": "Educació Primària"
+ },
+ "courses": [
+  [
+   "infantil",
+   "vc-ei-1",
+   "Comunitat Valenciana · Infantil · 0–1 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "vc-ei-2",
+   "Comunitat Valenciana · Infantil · 1–2 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "vc-ei-3",
+   "Comunitat Valenciana · Infantil · 2–3 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "vc-ei-4",
+   "Comunitat Valenciana · Infantil · 3–4 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ],
+    [
+     "Religió (voluntària)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "vc-ei-5",
+   "Comunitat Valenciana · Infantil · 4–5 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ],
+    [
+     "Religió (voluntària)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "vc-ei-6",
+   "Comunitat Valenciana · Infantil · 5–6 anys",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
+   [
+    [
+     "Creixement en harmonia",
+     0
+    ],
+    [
+     "Descobriment i exploració de l’entorn",
+     0
+    ],
+    [
+     "Comunicació i representació de la realitat",
+     0
+    ],
+    [
+     "Religió (voluntària)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-1",
+   "Comunitat Valenciana · 1r de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (135 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (225 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (225 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (90 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-2",
+   "Comunitat Valenciana · 2n de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (135 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (225 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (225 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (90 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-3",
+   "Comunitat Valenciana · 3r de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (135 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (90 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ],
+    [
+     "Lectura (90 min/setm.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-4",
+   "Comunitat Valenciana · 4t de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (180 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (45 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ],
+    [
+     "Lectura (90 min/setm.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-5",
+   "Comunitat Valenciana · 5é de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (135 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Educació en Valors Cívics i Ètics (45 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (90 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ],
+    [
+     "Lliure disposició (45 min/setm.)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "vc-ep-6",
+   "Comunitat Valenciana · 6é de Primària",
+   "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+   [
+    [
+     "Coneixement del Medi Natural, Social i Cultural (180 min/setm.)",
+     0
+    ],
+    [
+     "Música i Dansa (90 min/setm.)",
+     0
+    ],
+    [
+     "Educació Plàstica i Visual (45 min/setm.)",
+     0
+    ],
+    [
+     "Educació Física (135 min/setm.)",
+     0
+    ],
+    [
+     "Valencià: Llengua i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Castellana i Literatura (180 min/setm.)",
+     0
+    ],
+    [
+     "Llengua Estrangera (135 min/setm.)",
+     0
+    ],
+    [
+     "Matemàtiques (225 min/setm.)",
+     0
+    ],
+    [
+     "Educació en Valors Cívics i Ètics (45 min/setm.)",
+     0
+    ],
+    [
+     "Religió / Atenció Educativa (45 min/setm.)",
+     0
+    ],
+    [
+     "Tutoria (45 min/setm.)",
+     0
+    ],
+    [
+     "Lliure disposició (45 min/setm.)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

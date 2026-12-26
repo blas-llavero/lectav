@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-VC","world":"DE-MV"},
+ "next": {"ES":"ES","world":"DE-NI"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -415,6 +415,22 @@
     "uv-gei-2",
     "uv-gei-3",
     "uv-gei-4"
+   ],
+   "infantil": [
+    "vc-ei-1",
+    "vc-ei-2",
+    "vc-ei-3",
+    "vc-ei-4",
+    "vc-ei-5",
+    "vc-ei-6"
+   ],
+   "primaria": [
+    "vc-ep-1",
+    "vc-ep-2",
+    "vc-ep-3",
+    "vc-ep-4",
+    "vc-ep-5",
+    "vc-ep-6"
    ]
   },
   "IT-36": {
@@ -755,7 +771,56 @@
     "hh-elbe-4",
     "hh-ml-1",
     "hh-ml-3",
-    "hh-ml-4"
+    "hh-ml-4",
+    "hh-ml-2"
+   ]
+  },
+  "DE-MV": {
+   "infantil": [
+    "mv-kita-1"
+   ],
+   "primaria": [
+    "mv-gs-1",
+    "mv-gs-2",
+    "mv-gs-3",
+    "mv-gs-4",
+    "mv-l-3",
+    "mv-l-4",
+    "mv-ge-1",
+    "mv-ge-2",
+    "mv-ge-3",
+    "mv-ge-4"
+   ],
+   "eso": [
+    "mv-os-5",
+    "mv-os-6",
+    "mv-gym-7",
+    "mv-gym-8",
+    "mv-gym-9",
+    "mv-gym-10",
+    "mv-mus-7",
+    "mv-mus-8",
+    "mv-mus-9",
+    "mv-mus-10",
+    "mv-spo-7",
+    "mv-spo-8",
+    "mv-spo-9",
+    "mv-spo-10",
+    "mv-igs-7",
+    "mv-igs-8",
+    "mv-igs-9",
+    "mv-igs-10",
+    "mv-l-5",
+    "mv-l-6",
+    "mv-l-7",
+    "mv-l-8",
+    "mv-l-9",
+    "mv-l-10",
+    "mv-ge-5",
+    "mv-ge-6",
+    "mv-ge-7",
+    "mv-ge-8",
+    "mv-ge-9"
    ]
   }
  },
@@ -3039,14 +3104,12 @@
       ],
       "source": "https://schule-mittlerer-landweg.hamburg.de/aus-unserem-schulleben/die-stundentafel/",
       "decision": "2026-06-22",
-      "block": "hh-ml-2 · Mathe figura com 56. Revisar taula del centre a la propera volta abans de publicar segon."
+      "review": "2026-12-26 · nova consulta de la taula de 22/06/2026, Matemàtiques 6 a segon, total 25."
      }
     ],
     "totalRegionalOrNationalOffer": null,
-    "resume": "Schule Mittlerer Landweg · Grundschule 2 · verificar Matemàtiques. Continuar el cens de centres i perfils des de primer.",
-    "pendingInListedPlans": [
-     "hh-ml-2"
-    ],
+    "resume": "Land Hamburg · Grundschule 1 · continuar el cens de centres, perfils i modalitats.",
+    "pendingInListedPlans": [],
     "calendarSource": "https://www.hamburg.de/contentblob/16842556/5bc131bdd36a604f67b361d21f7df37e/data/ferienordnung-hamburg-2024-2030.pdf",
     "ferien": "19.–30.10.2026, 21.12.2026–01.01.2027, 29.01.2027, 01.–12.03.2027, 07.–14.05.2027, 01.07.–11.08.2027",
     "timing": "APO-GrundStGy, annexos 2–3. Suma setmanal dels quatre cursos, 100 + 8 de marge a 45 min o 75 + 6 a 60 min. Distribució per centre.",
@@ -3061,6 +3124,293 @@
      "Theater": 4,
      "Sport": 12
     }
+   }
+  },
+  "ES-VC": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://dogv.gva.es/datos/2022/08/10/pdf/2022_7571.pdf",
+    "plans": [
+     {
+      "name": "Primer cicle",
+      "expected": [
+       "vc-ei-1",
+       "vc-ei-2",
+       "vc-ei-3"
+      ]
+     },
+     {
+      "name": "Segon cicle",
+      "expected": [
+       "vc-ei-4",
+       "vc-ei-5",
+       "vc-ei-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Generalitat · primer cicle 0–1 · cens de centres, horaris i llengües base.",
+    "pendingInListedPlans": [],
+    "institution": "Generalitat Valenciana",
+    "calendarSource": "https://dogv.gva.es/datos/2026/06/18/pdf/2026_20810_es.pdf",
+    "calendarCopy": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_20810_calendarioescolar_26-27_t1781767874_4_2.pdf",
+    "calendar": "09/09/2026–18/06/2027. Nadal 22/12–06/01, Pasqua 25/03–05/04. Festius 09/10, 12/10, 08/12 i 19/03 més locals. Incorporació infantil segons instruccions.",
+    "copy": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://dogv.gva.es/datos/2026/06/25/pdf/2026_21223_va.pdf",
+    "plans": [
+     {
+      "name": "Ordinària",
+      "expected": [
+       "vc-ep-1",
+       "vc-ep-2",
+       "vc-ep-3",
+       "vc-ep-4",
+       "vc-ep-5",
+       "vc-ep-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Generalitat · 1r · concretar per centre les llengües base, exempcions i programes autoritzats.",
+    "pendingInListedPlans": [],
+    "institution": "Generalitat Valenciana",
+    "calendarSource": "https://dogv.gva.es/datos/2026/06/18/pdf/2026_20810_es.pdf",
+    "calendarCopy": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_20810_calendarioescolar_26-27_t1781767874_4_2.pdf",
+    "calendar": "09/09/2026–18/06/2027. Nadal 22/12–06/01, Pasqua 25/03–05/04. Festius 09/10, 12/10, 08/12 i 19/03 més locals. Incorporació infantil segons instruccions.",
+    "copy": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_21223_decret_96-2026_primaria_t1782373151_4_1.pdf",
+    "timing": "Decret 96/2026 · 1350 minuts setmanals sense pati per curs. Lectura a 3r i 4t, Valors i lliure disposició a 5é i 6é."
+   },
+   "grau": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.uv.es/uvweb/grau-enginyeria-informatica/ca/estudia/pla-estudis/pla-estudis/grau-enginyeria-informatica-1285930652402/Titulacio.html?id=1285847366789&p2=2&plantilla=GRAU_Eng_Informatica%2FPage%2FTPGDetaill",
+    "plans": [
+     {
+      "name": "Universitat de València · Enginyeria Informàtica",
+      "expected": [
+       "uv-gei-1",
+       "uv-gei-2",
+       "uv-gei-3",
+       "uv-gei-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Universitat de València · cens de graus i plans des del primer codi, contrastar horaris i grups de primer.",
+    "pendingInListedPlans": [],
+    "review": "46 codis contrastats. 60 ECTS per curs, a quart triar 24 ECTS optatius."
+   }
+  },
+  "DE-MV": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/kita/Bildungskonzeption_2025.pdf",
+    "plans": [
+     {
+      "name": "Bildungskonzeption · Kita / Kindertagespflege",
+      "expected": [
+       "mv-kita-1"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land MV · Kita · concretar des del primer grup per centre i modalitat.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "mv-gs-1",
+       "mv-gs-2",
+       "mv-gs-3",
+       "mv-gs-4"
+      ]
+     },
+     {
+      "name": "Förderschwerpunkt Lernen",
+      "expected": [
+       "mv-l-3",
+       "mv-l-4"
+      ]
+     },
+     {
+      "name": "Förderschwerpunkt geistige Entwicklung",
+      "expected": [
+       "mv-ge-1",
+       "mv-ge-2",
+       "mv-ge-3",
+       "mv-ge-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land MV § 6 · 1. Klasse · distribució per centre, suport i àrees artístiques.",
+    "pendingInListedPlans": [],
+    "institution": "Land Mecklenburg-Vorpommern",
+    "calendarSource": "https://www.regierung-mv.de/serviceassistent/download?id=1681582",
+    "ferien": "15.–24.10.2026, 21.12.2026–02.01.2027, 08.–19.02.2027, 24.03.–02.04.2027, 14.–18.05.2027, 05.07.–14.08.2027. Pendent dia addicional.",
+    "weeklyByBlock": {
+     "1–2": [
+      18,
+      12,
+      2,
+      6,
+      5,
+      0,
+      0.5
+     ],
+     "3–4": [
+      21,
+      11,
+      2,
+      8,
+      6,
+      6,
+      0
+     ]
+    },
+    "order": [
+     "Deutsch und Sachunterricht",
+     "Mathematik",
+     "Religion / Philosophieren",
+     "Ästhetische Bildung",
+     "Sport",
+     "Fremdsprache",
+     "Förderung"
+    ],
+    "timing": "Suport de 0,5 a primer o segon. 3r–4t, mínim 5 de 6 en llengua estrangera, una transferible a alemany o matemàtiques. Teatre opcional fins a 2."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-26",
+    "source": "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+    "plans": [
+     {
+      "name": "Orientierungsstufe",
+      "expected": [
+       "mv-os-5",
+       "mv-os-6"
+      ]
+     },
+     {
+      "name": "Regionale Schule",
+      "expected": [
+       "mv-rs-7",
+       "mv-rs-8",
+       "mv-rs-9",
+       "mv-rs-10"
+      ]
+     },
+     {
+      "name": "Gymnasium",
+      "expected": [
+       "mv-gym-7",
+       "mv-gym-8",
+       "mv-gym-9",
+       "mv-gym-10"
+      ]
+     },
+     {
+      "name": "Musikgymnasium",
+      "expected": [
+       "mv-mus-7",
+       "mv-mus-8",
+       "mv-mus-9",
+       "mv-mus-10"
+      ]
+     },
+     {
+      "name": "Sportgymnasium",
+      "expected": [
+       "mv-spo-7",
+       "mv-spo-8",
+       "mv-spo-9",
+       "mv-spo-10"
+      ]
+     },
+     {
+      "name": "Integrierte Gesamtschule",
+      "expected": [
+       "mv-igs-7",
+       "mv-igs-8",
+       "mv-igs-9",
+       "mv-igs-10"
+      ]
+     },
+     {
+      "name": "Kooperative Gesamtschule",
+      "expected": [
+       "mv-kgs-7",
+       "mv-kgs-8",
+       "mv-kgs-9",
+       "mv-kgs-10"
+      ]
+     },
+     {
+      "name": "Förderschwerpunkt Lernen",
+      "expected": [
+       "mv-l-5",
+       "mv-l-6",
+       "mv-l-7",
+       "mv-l-8",
+       "mv-l-9"
+      ]
+     },
+     {
+      "name": "Freiwilliges 10. Schuljahr · ausgewählte Standorte",
+      "expected": [
+       "mv-l-10"
+      ]
+     },
+     {
+      "name": "Förderschwerpunkt geistige Entwicklung",
+      "expected": [
+       "mv-ge-5",
+       "mv-ge-6",
+       "mv-ge-7",
+       "mv-ge-8",
+       "mv-ge-9"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land MV § 9 · Regionale Schule 7 · verificar discrepància de la fila AWT a 9é. § 14 KGS 7 segons itinerari. Revisar centres amb 10é voluntari.",
+    "pendingInListedPlans": [
+     "mv-rs-7",
+     "mv-rs-8",
+     "mv-rs-9",
+     "mv-rs-10",
+     "mv-kgs-7",
+     "mv-kgs-8",
+     "mv-kgs-9",
+     "mv-kgs-10"
+    ],
+    "institution": "Land Mecklenburg-Vorpommern",
+    "calendarSource": "https://www.regierung-mv.de/serviceassistent/download?id=1681582",
+    "ferien": "15.–24.10.2026, 21.12.2026–02.01.2027, 08.–19.02.2027, 24.03.–02.04.2027, 14.–18.05.2027, 05.07.–14.08.2027. Pendent dia addicional.",
+    "localStage": {
+     "name": "Berufsbildungsstufe § 16 · sense equivalència assignada",
+     "expected": [
+      "mv-ge-10",
+      "mv-ge-11",
+      "mv-ge-12"
+     ],
+     "status": "pending",
+     "weekly": "30 + fins a 2 de suport"
+    },
+    "timing": "§ 8 blocs o matèries. §§ 10–13 horari de referència amb marge de centre. § 15 versió 2026/27. Revisar canvi 01/08/2027.",
+    "futureSource": "https://mecklenburg-vorpommern.de/sites/default/files/2026-10/2.AK_Mitteilungsblatt_8_2026.pdf"
    }
   }
  }

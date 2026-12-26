@@ -1,0 +1,2406 @@
+{
+ "scope": "Mecklenburg-Vorpommern · Bildungskonzeption und Stundentafeln 2026/27 · Ausgestaltung nach Schule",
+ "stages": {
+  "infantil": "Kindertagesförderung",
+  "primaria": "Primarbereich",
+  "eso": "Sekundarbereich I"
+ },
+ "courses": [
+  [
+   "infantil",
+   "mv-kita-1",
+   "Mecklenburg-Vorpommern · Kita und Kindertagespflege",
+   "https://www.bildung-mv.de/export/sites/bildungsserver/.galleries/dokumente/kita/Bildungskonzeption_2025.pdf",
+   [
+    [
+     "Sprachbildung und Kommunikation",
+     0
+    ],
+    [
+     "Persönliche und sozial-emotionale Entwicklung, Werte, Religion und kulturelle Sensibilität",
+     0
+    ],
+    [
+     "Mathematik, Welterkundung, Technik und Naturwissenschaften",
+     0
+    ],
+    [
+     "Medien und digitale Bildung",
+     0
+    ],
+    [
+     "Musik, Ästhetik und bildnerisches Gestalten",
+     0
+    ],
+    [
+     "Körper, Bewegung, Gesundheit und Prävention",
+     0
+    ],
+    [
+     "Umwelt und nachhaltige Entwicklung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-gs-1",
+   "Grundschule · Klasse 1",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Sport (einschließlich Schwimmen)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-gs-2",
+   "Grundschule · Klasse 2",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Sport (einschließlich Schwimmen)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-gs-3",
+   "Grundschule · Klasse 3",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Sport (einschließlich Schwimmen)",
+     0
+    ],
+    [
+     "Fremdsprache",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-gs-4",
+   "Grundschule · Klasse 4",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Sport (einschließlich Schwimmen)",
+     0
+    ],
+    [
+     "Fremdsprache",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-l-3",
+   "Förderschwerpunkt Lernen · Klasse 3",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (8 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (3 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Ästhetische Bildung (Kunst, Musik, Werken, Theater) (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-l-4",
+   "Förderschwerpunkt Lernen · Klasse 4",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (8 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Sachunterricht (3 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Ästhetische Bildung (Kunst, Musik, Werken, Theater) (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-ge-1",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 1 · 20 + bis zu 6 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-ge-2",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 2 · 20 + bis zu 6 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-ge-3",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 3 · 20 + bis zu 6 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "mv-ge-4",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 4 · 20 + bis zu 6 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-os-5",
+   "Orientierungsstufe · Klasse 5",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (5 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie oder Naturwissenschaften (2 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie und Geschichte oder Weltkunde (2 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-os-6",
+   "Orientierungsstufe · Klasse 6",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (5 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (5 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (2) und Physik (1) oder Naturwissenschaften (3 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (2) und Geschichte (1) oder Weltkunde (3 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-gym-7",
+   "Gymnasium · Klasse 7",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-gym-8",
+   "Gymnasium · Klasse 8",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-gym-9",
+   "Gymnasium · Klasse 9",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Astronomie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (2 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-gym-10",
+   "Gymnasium · Klasse 10",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (3 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden inkl. Berufsorientierung und ggf. 3. Fremdsprache (5 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-mus-7",
+   "Musikgymnasium · Klasse 7",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (3 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-mus-8",
+   "Musikgymnasium · Klasse 8",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (4 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-mus-9",
+   "Musikgymnasium · Klasse 9",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Astronomie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (4 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-mus-10",
+   "Musikgymnasium · Klasse 10",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (3 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (4 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden inkl. Berufsorientierung (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-spo-7",
+   "Sportgymnasium · Klasse 7",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (4 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-spo-8",
+   "Sportgymnasium · Klasse 8",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (4 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-spo-9",
+   "Sportgymnasium · Klasse 9",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Astronomie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-spo-10",
+   "Sportgymnasium · Klasse 10",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (3 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "2. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden inkl. Berufsorientierung (5 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-igs-7",
+   "Integrierte Gesamtschule · Klasse 7",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Naturwissenschaften oder Physik (2), Chemie (1) und Biologie (1) (4 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (ggf. 2. Fremdsprache) (4 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-igs-8",
+   "Integrierte Gesamtschule · Klasse 8",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (3 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (ggf. 2. Fremdsprache) (5 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-igs-9",
+   "Integrierte Gesamtschule · Klasse 9",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Astronomie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (ggf. 2. Fremdsprache) (4 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-igs-10",
+   "Integrierte Gesamtschule · Klasse 10",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (3 Std./Woche)",
+     0
+    ],
+    [
+     "1. Fremdsprache (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (2 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (2 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (2 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Klassenstunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (ggf. 2. Fremdsprache) inkl. Berufsorientierung und ggf. 3. Fremdsprache (8 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-5",
+   "Förderschwerpunkt Lernen · Klasse 5",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Hauswirtschaft (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-6",
+   "Förderschwerpunkt Lernen · Klasse 6",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (6 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Hauswirtschaft (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-7",
+   "Förderschwerpunkt Lernen · Klasse 7",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (5 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Hauswirtschaft (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-8",
+   "Förderschwerpunkt Lernen · Klasse 8",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Hauswirtschaft (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-9",
+   "Förderschwerpunkt Lernen · Klasse 9",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Hauswirtschaft (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (3 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-l-10",
+   "Freiwilliges 10. Schuljahr · ausgewählte Standorte · Klasse 10",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch (4 Std./Woche)",
+     0
+    ],
+    [
+     "Mathematik (4 Std./Woche)",
+     0
+    ],
+    [
+     "Biologie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Chemie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Physik (1 Std./Woche)",
+     0
+    ],
+    [
+     "Arbeit-Wirtschaft-Technik / Berufliche Orientierung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Informatik und Medienbildung (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geschichte (1 Std./Woche)",
+     0
+    ],
+    [
+     "Geografie (1 Std./Woche)",
+     0
+    ],
+    [
+     "Politische Bildung / Sozialkunde (1 Std./Woche)",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern (1 Std./Woche)",
+     0
+    ],
+    [
+     "Kunst und Gestaltung / Musik / Theater (2 Std./Woche)",
+     0
+    ],
+    [
+     "Sport (2 Std./Woche)",
+     0
+    ],
+    [
+     "Flexible Stunden (12 Std./Woche)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-ge-5",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 5 · 26 + bis zu 4 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-ge-6",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 6 · 26 + bis zu 4 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-ge-7",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 7 · 26 + bis zu 4 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-ge-8",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 8 · 26 + bis zu 4 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "mv-ge-9",
+   "Förderschwerpunkt geistige Entwicklung · Klasse 9 · 26 + bis zu 4 Förderstunden",
+   "https://www.regierung-mv.de/serviceassistent/download?id=1671683",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion / Philosophieren mit Kindern",
+     0
+    ],
+    [
+     "Kunst und Gestaltung",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Werken",
+     0
+    ],
+    [
+     "Theater (optional)",
+     0
+    ],
+    [
+     "Hauswirtschaft",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Lebenspraktische Fertigkeiten",
+     0
+    ],
+    [
+     "Ganzheitliche sonderpädagogische Förderung",
+     0
+    ]
+   ]
+  ]
+ ]
+}
