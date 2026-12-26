@@ -68,7 +68,7 @@ internal object RegionalCurriculumCatalogue {
         val programmes=(0 until list.length()).map { i ->
             val item=list.getJSONObject(i)
             val pathway=item.optString("pathway")
-            require(pathway in setOf("eso","batx","cfgm","cfgs","cert"))
+            require(pathway in supportedStages)
             val id=item.optString("id").trim().lowercase()
             val name=item.optString("name").trim()
             val family=item.optString("family").trim()
@@ -79,11 +79,12 @@ internal object RegionalCurriculumCatalogue {
                 source.length<=700 && !source.contains('@'))) {
                 "Les fonts han de ser enllaços HTTPS sense credencials."
             }
-            val modules=item.optJSONArray("subjects") ?: JSONArray()
+            val modules=item.optJSONArray("subjects")?.takeIf { it.length()>0 }
+                ?: item.optJSONArray("modules") ?: JSONArray()
             require(modules.length() in 1..40)
             val subjects=(0 until modules.length()).map { j ->
                 val mod=modules.getJSONObject(j)
-                val code=mod.optString("id").trim().lowercase()
+                val code=mod.optString("id").ifBlank { mod.optString("code") }.trim().lowercase()
                 val title=mod.optString("name").trim()
                 val reference=mod.optString("sourceUrl").trim()
                 require(code.matches(Regex("""[a-z0-9][a-z0-9_-]{1,49}""")) &&
@@ -103,7 +104,7 @@ internal object RegionalCurriculumCatalogue {
             else root.optLong("fetchedAt")
         val times=root.optJSONObject("fetchedByPathway")
         val byStage=if(times!=null) {
-            setOf("eso","batx","cfgm","cfgs","cert").mapNotNull { stage ->
+            supportedStages.mapNotNull { stage ->
                 if(times.has(stage)) stage to times.optLong(stage).coerceAtLeast(0L)
                 else null
             }.toMap()
@@ -197,7 +198,7 @@ internal object RegionalCurriculumCatalogue {
                     },it.officialUrl,false)
             }
         } else emptyList()
-        return (local+regional).associateBy { it.id }.values.toList()
+        return StageCatalogue.combine(local+StageCatalogue.local(country,region,pathway),regional)
     }
     fun getSubject(context:Context,country:String,region:String,
         pathway:String,course:String,subject:String):RegionalSubject? =

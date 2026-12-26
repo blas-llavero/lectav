@@ -63,7 +63,25 @@ internal object FpCatalunyaCatalogue {
         FpProgramme("icc1","Desenvolupament d'aplicacions web, perfil bioinformàtica",
             "cfgs","Informàtica i comunicacions",INFO_SOURCE)
     )
-    fun cycles(grade:String)=verifiedProgrammes.filter { it.grade==grade }
+    // Shared technical subjects only. Specialisation modules come from regional plans.
+    private val asix=listOf("Implantació de sistemes operatius","Planificació i administració de xarxes",
+        "Fonaments de maquinari","Gestió de bases de dades","Llenguatges de marques i sistemes de gestió d'informació",
+        "Administració de sistemes operatius","Serveis de xarxa i Internet","Implantació d'aplicacions web",
+        "Administració de sistemes gestors de bases de dades","Seguretat i alta disponibilitat")
+    private val development=listOf("Sistemes informàtics","Bases de dades","Programació",
+        "Llenguatges de marques i sistemes de gestió d'informació","Entorns de desenvolupament")
+    private val dam=development+listOf("Accés a dades","Desenvolupament d'interfícies",
+        "Programació multimèdia i dispositius mòbils","Programació de serveis i processos","Sistemes de gestió empresarial")
+    private val daw=development+listOf("Desenvolupament web en entorn client","Desenvolupament web en entorn servidor",
+        "Desplegament d'aplicacions web","Disseny d'interfícies web")
+    fun cycles(grade:String)=verifiedProgrammes.filter { it.grade==grade }.map { p ->
+        p.copy(moduleHints=when(p.id.take(3)) {
+            "ica" -> asix
+            "icb" -> dam
+            "icc" -> daw
+            else -> p.moduleHints
+        })
+    }
     fun officialLink(grade:String,programme:String)=
         verifiedProgrammes.firstOrNull { it.grade==grade && it.id==programme }?.officialUrl
             ?: FP_SOURCE

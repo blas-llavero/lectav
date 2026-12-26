@@ -27,7 +27,7 @@ internal data class TerritoryPolicy(
 internal object TerritoryCurriculumPolicy {
     private const val PREFS="lectav_territorial_rules"
     private const val MAX_CHARS=100_000
-    private val stageIds=setOf("eso","batx","cfgm","cfgs","cert")
+    private val stageIds=supportedStages
     var revision by mutableIntStateOf(0)
         private set
     private fun prefs(context:Context)=context.applicationContext
@@ -237,7 +237,9 @@ internal object TerritoryCurriculumPolicy {
                 "Consulta el currículum aplicable i les modificacions.")
         ) else national
         return TerritoryPolicy(country,region,0,rules,
-            listOf(TerritoryStage("eso","ESO"),
+            listOf(TerritoryStage("infantil","Educació infantil (preescolar)"),
+                TerritoryStage("primaria","Educació primària"),
+                TerritoryStage("eso","ESO"),
                 TerritoryStage("batx","Batxillerat"),
                 TerritoryStage("cfgm","Formació Professional de grau mitjà"),
                 TerritoryStage("cfgs","Formació Professional de grau superior"),
@@ -251,7 +253,7 @@ internal object TerritoryCurriculumPolicy {
         val laws=(curated?.laws.orEmpty()+ai.laws).distinctBy {
             it.scope+"|"+it.url
         }
-        return ai.copy(laws=laws)
+        return ai.copy(laws=laws,pathways=(ai.pathways+curated?.pathways.orEmpty()).distinctBy { it.id })
     }
     fun allowedPathways(context:Context,country:String,region:String):List<TerritoryStage> =
         effective(context,country,region)?.pathways.orEmpty()

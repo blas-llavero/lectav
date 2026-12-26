@@ -100,7 +100,7 @@ internal fun GenerateScreen(
             editorExpanded = false
             savedFileUri = ""
             val request = DraftRequest(
-                level = courseTitle, subject = subjectTitle, topic = topic.trim(),
+                level = if(course.pathway in setOf("infantil","primaria"))course.teachingLevel(context) else courseTitle, subject = subjectTitle, topic = topic.trim(),
                 language = language, kind = when(kind) {
                     "exercise" -> "Exercicis"
                     "solutions" -> "Solucionari"

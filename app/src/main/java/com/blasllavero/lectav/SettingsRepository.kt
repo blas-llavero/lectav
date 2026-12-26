@@ -55,7 +55,7 @@ private fun readSavedCourses(serialized: String): List<SavedCourse> = runCatchin
             val course = item.optString("course")
             val subject = item.optString("subject")
             if (role !in listOf("teacher", "student") ||
-                pathway !in listOf("eso","batx","cfgm","cfgs","cert") ||
+                pathway !in supportedStages ||
                 subject.isBlank() || course.isBlank()
             ) continue
             add(
@@ -182,6 +182,30 @@ internal class SettingsRepository(context: Context) {
             it[Keys.subject]=""
         }
     }
+    // Publish the bookmarks and selection together, so the queue never sees a partial programme.
+    suspend fun chooseProgramme(stage:String,course:String):Boolean {
+        var success=false
+        store.edit { p ->
+            val country=p[Keys.country] ?: "ES"
+            val region=p[Keys.region] ?: "ES-CT"
+            if(p[Keys.pathway]!=stage || (p[Keys.activeRole] ?: "teacher")!="teacher")return@edit
+            val programme=RegionalCurriculumCatalogue.programmes(appContext,country,region,stage)
+                .firstOrNull { it.id==course } ?:return@edit
+            val first=programme.subjects.firstOrNull() ?:return@edit
+            val courses=readSavedCourses(p[Keys.bookmarks] ?: "[]").associateBy { it.id }.toMutableMap()
+            for(module in programme.subjects) {
+                val id=bookmarkId("teacher",region,stage,course,module.id)
+                courses.getOrPut(id) { SavedCourse(id,"teacher",stage,course,module.id,
+                    System.currentTimeMillis(),country,region) }
+            }
+            if(courses.size>500)return@edit
+            p[Keys.bookmarks]=writeSavedCourses(courses.values.toList())
+            p[Keys.course]=course
+            p[Keys.subject]=first.id
+            success=true
+        }
+        return success
+    }
     suspend fun chooseCourse(course: String) {
         store.edit {
             it[Keys.course] = course
@@ -253,7 +277,7 @@ internal class SettingsRepository(context: Context) {
                 catalogueSubjectsFor(course).any { it.id==subject }
             else RegionalCurriculumCatalogue.getSubject(appContext,country,region,
                 pathway,course,subject)!=null
-            if (pathway !in listOf("eso","batx","cfgm","cfgs","cert") ||
+            if (pathway !in supportedStages ||
                 course.isBlank() || subject.isBlank() || !allowed
             ) return@edit
 
@@ -265,7 +289,7 @@ internal class SettingsRepository(context: Context) {
                 countryCode=country,regionCode=region
             )
             prefs[Keys.bookmarks] = writeSavedCourses(
-                saved.filterNot { it.id == id } + updated
+                if(saved.any { it.id==id }) saved.map { if(it.id==id)updated else it } else saved + updated
             )
         }
     }

@@ -107,7 +107,7 @@ internal object CurriculumConfigurationArchive {
             val course=o.getString("course")
             val subject=o.getString("subject")
             require(role in setOf("teacher","student") &&
-                pathway in setOf("eso","batx","cfgm","cfgs","cert") &&
+                pathway in supportedStages &&
                 course.matches(Regex("""[A-Za-z0-9._-]{1,60}""")) &&
                 subject.matches(Regex("""[A-Za-z0-9._-]{1,100}""")))
             SavedCourse(role+"|"+region+"|"+pathway+"|"+course+"|"+subject,
@@ -127,7 +127,7 @@ internal object CurriculumConfigurationArchive {
             AcademicCalendarMonths(it.getInt("start"),it.getInt("end"))
         }
         val stage=root.optString("pathway","")
-        require(stage.isEmpty() || stage in setOf("eso","batx","cfgm","cfgs","cert"))
+        require(stage.isEmpty() || stage in supportedStages)
         return CurriculumArchiveContent(country,region,stage,
             root.optString("course").take(60),
             root.optString("subject").take(100),language,policy,

@@ -55,14 +55,6 @@ import androidx.compose.ui.unit.dp
 
 private data class Choice(val id: String, @StringRes val label: Int)
 
-private val pathways = listOf(
-    Choice("eso", R.string.level_eso),
-    Choice("batx", R.string.level_batx),
-    Choice("cfgm", R.string.level_cfgm),
-    Choice("cfgs", R.string.level_cfgs),
-    Choice("cert", R.string.level_cert)
-)
-
 private fun coursesFor(pathway: String): List<Choice> = when (pathway) {
     "eso" -> listOf(
         Choice("eso1", R.string.eso_1), Choice("eso2", R.string.eso_2),
@@ -955,10 +947,10 @@ private fun LectavApp() {
                         else {
                             val subjectName = catalogueSubjectsFor(selected.course)
                                 .firstOrNull { it.id == selected.subject }?.displayName(context)
-                                ?: selected.subject
+                                ?: selected.programme(context)?.subjects?.firstOrNull { it.id==selected.subject }?.name ?: selected.subject
                             val levelName = coursesFor(selected.pathway)
                                 .firstOrNull { it.id == selected.course }
-                                ?.let { stringResource(it.label) } ?: selected.course
+                                ?.let { stringResource(it.label) } ?: selected.programme(context)?.name ?: selected.course
                             TrimesterPlanGeneratorScreen(
                                 course = selected,
                                 courseTitle = levelName,
@@ -1011,10 +1003,10 @@ private fun LectavApp() {
                         } else {
                             val title = catalogueSubjectsFor(selected.course)
                                 .firstOrNull { it.id == selected.subject }?.displayName(context)
-                                ?: selected.subject
+                                ?: selected.programme(context)?.subjects?.firstOrNull { it.id==selected.subject }?.name ?: selected.subject
                             val level = coursesFor(selected.pathway)
                                 .firstOrNull { it.id == selected.course }
-                                ?.let { stringResource(it.label) } ?: selected.course
+                                ?.let { stringResource(it.label) } ?: selected.programme(context)?.name ?: selected.course
                             CurriculumSourceScreen(
                                 course=selected,
                                 courseTitle=level,
@@ -1042,10 +1034,10 @@ private fun LectavApp() {
                         if (chosen != null) {
                             val title = catalogueSubjectsFor(chosen.course)
                                 .firstOrNull { it.id == chosen.subject }?.displayName(context)
-                                ?: chosen.subject
+                                ?: chosen.programme(context)?.subjects?.firstOrNull { it.id==chosen.subject }?.name ?: chosen.subject
                             val level = coursesFor(chosen.pathway)
                                 .firstOrNull { it.id == chosen.course }
-                                ?.let { stringResource(it.label) } ?: chosen.course
+                                ?.let { stringResource(it.label) } ?: chosen.programme(context)?.name ?: chosen.course
                             GenerateScreen(
                                 course = chosen,
                                 subjectTitle = title,
@@ -1225,17 +1217,7 @@ private fun LectavApp() {
                                 saved?.countryCode ?: "ES",
                                 saved?.regionCode ?: "ES-CT")
                         }
-                        val knownStages=territorialStages.map { it.id }.toSet()
-                        if(isCatalanGeneral) {
-                            ChoiceDropdown(
-                                label=stringResource(R.string.select_pathway),
-                                choices=pathways.filter { it.id in knownStages },
-                                selectedId=pathway,
-                                onChoose={ value ->
-                                    scope.launch { repository.choosePathway(value) }
-                                }
-                            )
-                        } else {
+                        run {
                             var stagesExpanded by remember { mutableStateOf(false) }
                             Box(modifier=Modifier.fillMaxWidth()) {
                                 OutlinedButton(
@@ -1284,6 +1266,15 @@ private fun LectavApp() {
                             )
                         } else {
                             var regionalCourseMenu by remember { mutableStateOf(false) }
+                            val vocational=pathway in setOf("cert","cfgs","cfgm")
+                            var wholeProgramme by remember(pathway,saved?.regionCode,homeMode) { mutableStateOf(true) }
+                            if(vocational && homeMode=="automatic" && saved?.activeRole=="teacher") {
+                                Row(verticalAlignment=Alignment.CenterVertically) {
+                                    Checkbox(checked=wholeProgramme,onCheckedChange={ wholeProgramme=it })
+                                    Text(AppLanguageSupport.status(context,"Genera tots els mòduls del programa seleccionat",
+                                        "Generate all modules in the selected programme","Generar todos los módulos del programa seleccionado"))
+                                }
+                            }
                             Box(modifier=Modifier.fillMaxWidth()) {
                                 OutlinedButton(
                                     enabled=regionalProgrammes.isNotEmpty(),
@@ -1304,7 +1295,17 @@ private fun LectavApp() {
                                             text={Text(p.name+" · "+p.family)},
                                             onClick={
                                                 regionalCourseMenu=false
-                                                scope.launch { repository.chooseCourse(p.id) }
+                                                val batch=vocational && wholeProgramme && homeMode=="automatic" && saved?.activeRole=="teacher"
+                                                scope.launch {
+                                                    if(batch) {
+                                                        if(!repository.chooseProgramme(pathway,p.id)) {
+                                                            playError=AppLanguageSupport.status(context,
+                                                                "Revisa el catàleg o el límit de 500 cursos.",
+                                                                "Check the catalogue or the 500-course limit.",
+                                                                "Revisa el catálogo o el límite de 500 cursos.")
+                                                        }
+                                                    } else repository.chooseCourse(p.id)
+                                                }
                                             }
                                         )
                                     }
@@ -1312,7 +1313,11 @@ private fun LectavApp() {
                             }
                         }
                         SubjectDropdown(
-                            label = stringResource(R.string.select_subject),
+                            label = when(pathway) {
+                                "cert","cfgm","cfgs" -> AppLanguageSupport.status(context,"Mòdul professional","Professional module","Módulo profesional")
+                                "infantil" -> AppLanguageSupport.status(context,"Eix o àrea","Learning area","Eje o área")
+                                else -> stringResource(R.string.select_subject)
+                            },
                             choices = subjects,
                             selectedId = subject,
                             enabled = subjects.isNotEmpty(),
@@ -1362,7 +1367,7 @@ private fun LectavApp() {
                             }
 
                         }
-                        if (!isCatalanGeneral && subjects.isEmpty()) {
+                        if (!isCatalanGeneral && pathway.isNotBlank() && (course.isNotBlank() || regionalProgrammes.isEmpty()) && subjects.isEmpty()) {
                             Text(AppLanguageSupport.status(context,
                                 "No hi ha mòduls carregats per aquest curs. Actualitza el catàleg amb ChatGPT i verifica les fonts oficials abans de generar contingut.",
                                 "No modules loaded for this programme. Refresh the catalogue with ChatGPT and verify official sources before generating.",

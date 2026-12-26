@@ -360,7 +360,7 @@ internal fun TrimesterPlanGeneratorScreen(
                     val result = runCatching {
                         require(model != null) { "Selecciona un model." }
                         val prompt = trimesterPrompt(
-                            courseTitle, subjectTitle, academicYear, term,
+                            if(course.pathway in setOf("infantil","primaria"))course.teachingLevel(context) else courseTitle, subjectTitle, academicYear, term,
                             target, official?.extractedText,
                             currentPlan?.topics.orEmpty()
                                 .filter { it.trimester != term }

@@ -19,7 +19,7 @@ class TerritoryCurriculumPolicyTest {
             it.url.contains("boe.es") })
         assertTrue(p.laws.any { it.scope=="regional" &&
             it.url.contains("xtec.gencat.cat") })
-        assertEquals(5,p.pathways.size)
+        assertEquals(supportedStages,p.pathways.map { it.id }.toSet())
         assertTrue(p.status=="curated-links")
     }
 

@@ -27,7 +27,7 @@ internal object RegionCurriculumSync {
             No extrapolis lleis d'un país o regió a un altre.
             Tria només les etapes realment existents i justificades per
             fonts oficials. LECTAV usa els identificadors interns:
-            eso, batx, cfgm, cfgs, cert. Són etiquetes de compatibilitat,
+            infantil (preescolar), primaria, eso, batx, cfgm, cfgs, cert. Són etiquetes de compatibilitat,
             no denominacions legals locals. NO atribueixis obligatòriament
             cap correspondència a un país amb una estructura diferent.
             Referències oficials prèvies, que cal revisar en versió vigent:
@@ -70,7 +70,7 @@ internal object RegionCurriculumSync {
         pathway:String,guard:ChatGPTUsageGuard,
         familyFocus:String=""):RegionalCatalogue {
         require(RegionalCurriculumCatalogue.validTerritory(country,region))
-        require(pathway in setOf("eso","batx","cfgm","cfgs","cert"))
+        require(pathway in supportedStages)
         require(ChatGPTAuth.state.value.inferenceAllowed) {
             "Cal autoritzar ChatGPT des de Configuració."
         }
@@ -103,6 +103,10 @@ internal object RegionCurriculumSync {
             diferents. Contrasta cada itinerari i mòdul amb el portal
             de l'autoritat competent abans de proposar-los.
             Família / àmbit: $familyContext
+            Per a cert, usa el codi oficial en minúscules com a id i inclou a subjects
+            tots els mòduls del certificat, incloses les pràctiques quan pertoqui.
+            Conserva els codis de mòdul amb el nivell. No substitueixis un mòdul per unitats formatives.
+            Per a infantil i primaria, usa un programa per curs amb els seus eixos o àrees.
             Codis ja desats: $already
             Prioritza programes nous no presents a la llista; si un cicle
             existent no té mòduls, RA o criteris documentats, cerca'n la

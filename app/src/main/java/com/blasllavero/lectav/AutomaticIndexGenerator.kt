@@ -50,7 +50,7 @@ internal object AutomaticIndexGenerator {
         } else "Create exactly 30 different lesson titles over 3 to 6 units."
         val prompt = """
             Create an original educational course index in $language.
-            Educational level: ${course.course}. Subject: $subject.
+            Educational level: ${course.teachingLevel(context)}. Subject: $subject.
             Country/region: $regionLabel.
             Trimester: $trimester of 3.
             In FP, align each proposed unit and session with the actual RA
@@ -74,7 +74,7 @@ internal object AutomaticIndexGenerator {
         """.trimIndent()
         val response = ChatGPTInference.generate(
             model,
-            DraftRequest(course.course,subject,
+            DraftRequest(course.teachingLevel(context),subject,
                 "Index trimester $trimester",language,"course planning"),
             usageGuard,
             customPrompt=prompt,
