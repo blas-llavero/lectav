@@ -213,3 +213,20 @@ Source-specific evidence and exceptions are in the DE register. Restricted mater
 All 57 held blob hashes matched. Active check exits 0 on empty index. Held check exits 1 with 187 issues. Unindexed scan exits 1 with 515 distinct tracked URLs (188 scoped verified, 203 link_only, 67 blocked, 57 pending). Import input check exits 1 across 398 already held rows. Context scan exits 1 with 1,527 exact plan matches and 48 unmatched. Detailed output assertions passed. The 352 primary-verified rows with additional unverified references remain review candidates. Counts overlap.
 
 [Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) reported success and artifact 17912360650 unexpired. No push runs returned for 949a4ff. No binary inspected or removed. Continue with blocked host evidence, remaining Spanish and German originals, separate institutional rights and distribution safeguards. Keep catalogues and APKs suspended.
+
+## 2026-12-27 · Retroactive audit 10 · HOLD
+
+Seven DE decisions from individual official indexed excerpts and statutory text. See [register](countries/DE/sources.json) for evidence URLs and limits. 523 distinct references across 249 registers. 193 scoped verified, 209 link_only, 70 blocked, 51 pending.
+
+- Block Brandenburg Bildungsplan (held bb-kita, PDF imprint p. 2, written permission for electronic reuse), Rheinland-Pfalz BEE (same publication imprint p. 6, digital copying restricted, target p. 67 inaccessible) and ministry holiday webpage text (prior arrangements required). No determination about independent facts from other sources.
+- Link only to Kiel RHS timetable (school publication), ThürKigaG reading edition and Thüringen school FAQ. The website credit, underlying law and commentary are distinct.
+- Thüringen Amtsblatt 12/2022, PDF pp. 5–6. Official holiday determination under §45(3) ThürSchulG. Matched all five 2026/27 ranges, the single non-teaching day and two flexible days in DE-TH primary inventory. Scope under [UrhG §5(1)](https://www.gesetze-im-internet.de/urhg/__5.html) restricted to these facts. No clearance for gazette compilation or systematic extraction.
+- Searches for exact URV and UEx catalogue terms and Kita Saar 22.03.2024 still inconclusive. Do not substitute a different school handbook. Prioritize these, SOC/FP dataset terms and unresolved regional documents next.
+
+### Distribution exposure
+
+[Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) still lists artifact 17912360650 as unexpired. Compared the [build revision index](https://github.com/blas-llavero/lectav/blob/ef6d62e10f623f724a48b2f2e8af5d089f288d2e/app/src/main/assets/packs/index.json) and each of its nine Git blobs with the hold baseline. All nine match ID, scope, revision and blob (ES, PT, BR, GB, AU). This establishes source exposure only. Binary contents, other assets, tags, mirrors and installed copies remain open. No artifact downloaded or deleted. CataloguePacks.load merges saved indexes and can read saved bodies before assets. An empty upstream index cannot revoke those copies. Keep release suspended pending coordinated cache handling and artifact review. No push runs returned for baa80d3.
+
+### Checks
+
+Run `node catalogue/audit-hold-integrity.mjs` separately on the full checkout. On the staged audit inputs all 57 registered blobs and 1,575 rows matched. A temporary byte change was rejected and the restored input passed. This checks identity only. Active rights gate passed on empty index. Held gate still failed with 187 issues. Unindexed scan failed (515 distinct, 189 scoped verified, 206 link_only, 70 blocked, 50 pending). Import review remains held for 398 overlapping UPC and Galicia rows. Context review remains held with 48 unmatched and 352 primary-verified rows with unresolved additional references. No release or coverage changes.

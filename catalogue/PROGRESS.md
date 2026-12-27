@@ -357,3 +357,7 @@ Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 
 ## 2026-12-27 · Auditoria de permisos 9
 
 17 decisions a Alemanya i el Brasil. De 523 fonts, 192 verificades amb abast limitat, 206 només com a enllaç, 67 bloquejades i 58 pendents. Els 48 identificadors antics consten una vegada a packCourses, però falten les cinc claus territorials a inventories. Verificats els totals anuals del Friül sense atribuir permisos a la còpia antiga. 57 paquets retinguts amb 187 incidències. Continuar amb les fonts pendents i la distribució. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-27 · Auditoria 10 · Distribució suspesa
+
+Set decisions a Alemanya (1 verificació limitada, 3 només amb enllaç i 3 bloquejos). De 523 fonts, 193 verificades amb límits, 209 només amb enllaç, 70 bloquejades i 51 pendents. Els nou fitxers indexats a la revisió ef6d62e coincideixen amb versions retingudes. Resta revisar el binari i les còpies locals. Control d’integritat nou per als 57 paquets, amb 187 incidències de drets encara obertes. Continuar amb URV, UEx, SOC/FP, Kita Saar i fonts regionals. [Proves i abast](legal-audit.md). Cues congelades, sense altes ni APK.
