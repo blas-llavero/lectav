@@ -31,3 +31,13 @@ Fonte: Xunta de Galicia, Consellería de Educación, Ciencia, Universidades e Fo
   - [BOE-A-2022-10958](https://boe.es/buscar/act.php?id=BOE-A-2022-10958) · 2022-07-02 · texto consolidado de carácter meramente informativo
   - [BOE-A-2022-12066](https://www.boe.es/buscar/pdf/2022/BOE-A-2022-12066-consolidado.pdf) · 2022-08-05 · texto consolidado de carácter meramente informativo
   - [BOE-A-2022-13172](https://www.boe.es/eli/es/o/2022/07/28/efp754) · 2022-08-05 · publicación original
+
+
+## Audit 3 · regulatory text references only
+
+Información obtenida del Portal de la Junta de Andalucía. BOJA, text references below. LECTAV adaptations are not official and have no implied endorsement. Retain the acknowledgment in derivative notices. The [portal notice](https://www.juntadeandalucia.es/informacion/legal.html) distinguishes its own protected texts from regulatory material. The HTML omits content. This review does not cover missing tables or third-party material.
+
+- [CVE 00284752](https://www.juntadeandalucia.es/boja/2023/104/36)
+- [CVE 00284744](https://www.juntadeandalucia.es/boja/2023/104/37)
+- [CVE 00284747](https://www.juntadeandalucia.es/boja/2023/104/39)
+- [CVE 00283496](https://www.juntadeandalucia.es/boja/2023/90/1)

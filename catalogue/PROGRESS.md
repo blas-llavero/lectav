@@ -329,3 +329,7 @@ Cap alta ni APK. Índex remot en quarantena reversible, 57 paquets i 1.575 entra
 ## 2026-12-27 · Auditoria de permisos 2
 
 Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 paquets segueixen retinguts amb 198 incidències. Revisar els materials integrats també en versions anteriors a l’índex. Vegeu [l’auditoria](legal-audit.md). Les cues curriculars no avancen.
+
+## 2026-12-27 · Auditoria de permisos 3
+
+516 URL registrades, 176 pendents. Els 57 paquets continuen retinguts, amb 193 incidències. El control complementari de fonts no indexades també bloqueja la distribució. Les descàrregues anuals de Catalunya són independents de l’índex remot. Vegeu [l’auditoria](legal-audit.md). Sense canvis curriculars ni APK.
