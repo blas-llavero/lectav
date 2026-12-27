@@ -1,0 +1,36 @@
+{
+  "country": "BR",
+  "coverage": "pending",
+  "initialAuditDate": "2026-12-27",
+  "initialIndexedPacks": [
+    {
+      "id": "br-fundamental",
+      "scope": "BR",
+      "version": 1,
+      "blobSha": "b3c2aa8772d19d3d2ee011898b53484e6c510ebe",
+      "courses": 9,
+      "university": 0,
+      "status": "pending"
+    }
+  ],
+  "sources": [
+    {
+      "source_url": "https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29",
+      "status": "pending",
+      "license": null,
+      "license_url": null,
+      "rights_holder": null,
+      "jurisdiction": null,
+      "scope": null,
+      "legal_basis": null,
+      "access_terms": null,
+      "database_rights": null,
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null,
+      "attribution": null,
+      "evidence_url": null,
+      "last_verified": null
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Initial legal inventory · 2026-12-27
+
+57 active indexed packs, 1,575 course entries, 41 degree/master entries, 351 distinct curriculum source URLs. All were inventoried from their current indexed versions, with source URLs and blob SHA references per country. No source-specific permission was verified in this inventory. Historical packages, raw importer inputs, base assets, coverage inventories, releases and caches still require review; this is not a full legal clearance. Prioritize university and bulk sources, and pause new distributions pending clearance. No existing package or history was deleted by creating this register.

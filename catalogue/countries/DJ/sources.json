@@ -1,0 +1,72 @@
+{
+  "country": "DJ",
+  "coverage": "pending",
+  "initialAuditDate": "2026-12-27",
+  "initialIndexedPacks": [
+    {
+      "id": "dj-fondamental",
+      "scope": "DJ",
+      "version": 1,
+      "blobSha": "9a4a7a7432228bae30fb65193096bf14f5c07119",
+      "courses": 11,
+      "university": 0,
+      "status": "pending"
+    }
+  ],
+  "sources": [
+    {
+      "source_url": "https://cripen.dj/index.php/curricula-de-base/",
+      "status": "pending",
+      "license": null,
+      "license_url": null,
+      "rights_holder": null,
+      "jurisdiction": null,
+      "scope": null,
+      "legal_basis": null,
+      "access_terms": null,
+      "database_rights": null,
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null,
+      "attribution": null,
+      "evidence_url": null,
+      "last_verified": null
+    },
+    {
+      "source_url": "https://cripen.dj/wp-content/uploads/2024/07/Guide-prescolaire-niveau-1.pdf",
+      "status": "pending",
+      "license": null,
+      "license_url": null,
+      "rights_holder": null,
+      "jurisdiction": null,
+      "scope": null,
+      "legal_basis": null,
+      "access_terms": null,
+      "database_rights": null,
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null,
+      "attribution": null,
+      "evidence_url": null,
+      "last_verified": null
+    },
+    {
+      "source_url": "https://cripen.dj/wp-content/uploads/2024/07/Guide-prescolaire-niveau-2.pdf",
+      "status": "pending",
+      "license": null,
+      "license_url": null,
+      "rights_holder": null,
+      "jurisdiction": null,
+      "scope": null,
+      "legal_basis": null,
+      "access_terms": null,
+      "database_rights": null,
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null,
+      "attribution": null,
+      "evidence_url": null,
+      "last_verified": null
+    }
+  ]
+}

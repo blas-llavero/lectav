@@ -1,0 +1,36 @@
+#!/usr/bin/env node
+// Metadata-only fail-closed gate; human review of actual legal evidence remains mandatory.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const geo=read('app/src/main/assets/geo/country-regions.json');
+const index=read('app/src/main/assets/packs/index.json');
+const errors=[];
+const records=new Map();
+const required=['license','license_url','rights_holder','jurisdiction','scope','legal_basis','access_terms','database_rights','attribution','evidence_url','last_verified'];
+const url = s => {try{return new URL(s).protocol==='https:'}catch{return false}};
+for(const {c} of geo.countries){
+  try{
+    const register=read('catalogue/countries/'+c+'/sources.json');
+    if(register.country!==c || !Array.isArray(register.sources)) throw Error('invalid country register');
+    const map=new Map();
+    for(const s of register.sources){
+      if(!url(s.source_url)||map.has(s.source_url)) throw Error('invalid or duplicate source URL');
+      if(!['pending','link_only','blocked','verified'].includes(s.status)) throw Error('invalid status');
+      map.set(s.source_url,s);
+    }
+    records.set(c,map);
+  }catch(e){errors.push(c+': '+e.message)}
+}
+const valid=s=>s?.status==='verified' && required.every(k=>typeof s[k]==='string'&&s[k].trim()&&!/^(unknown|pending|n\/a|tbd)$/i.test(s[k].trim())) && url(s.license_url)&&url(s.evidence_url)&&/^\d{4}-\d{2}-\d{2}$/.test(s.last_verified)&&s.redistribution_allowed===true&&s.adaptation_allowed===true&&s.commercial_use_allowed===true&&!/\b(?:NC|ND)\b/i.test(s.license);
+for(const [id,[scope,version]] of Object.entries(index)){
+  try{
+    const pack=read('app/src/main/assets/packs/'+id+'-'+version+'.json');
+    const sources=new Set(pack.courses.map(c=>c[3]));
+    for(const source of sources) if(!valid(records.get(scope.split('-')[0])?.get(source))) errors.push(id+' '+scope+': unverified rights for '+source);
+  }catch(e){errors.push(id+': '+e.message)}
+}
+if(errors.length){console.error(errors.join('\n'));console.error('BLOCKED: '+errors.length+' rights or register errors.');process.exitCode=1}
+else console.log('Indexed pack rights metadata verified structurally; independently review evidence and non-indexed data.');
