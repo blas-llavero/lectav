@@ -6,3 +6,28 @@ Source-specific attributions and license evidence belong in each [country regist
 ## Audit evidence only · no release clearance
 
 Fonte: Xunta de Galicia, Consellería de Educación, Ciencia, Universidades e Formación Profesional. DOG 241, 17/12/2026, ordes do 6/11/2026 de FP de [grao medio](https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf) e [grao superior](https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf). Selección e normalización por LECTAV de datos de módulos e duracións. [Condicións de reutilización](https://www.xunta.gal/aviso-legal-do-portal-da-xunta). Citar a fonte e non desnaturalizar o contido. Comprobar a atribución en cada soporte antes da distribución.
+
+
+## Audit 2 · credits to check in each output before any release
+
+- England. [Key stages 1–2](https://www.gov.uk/national-curriculum/key-stage-1-and-2), [3–4](https://www.gov.uk/national-curriculum/key-stage-3-and-4) and [collection](https://www.gov.uk/government/collections/national-curriculum). Crown copyright. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Stage groupings adapted by LECTAV.
+- [Australian Curriculum](https://www.education.gov.au/australian-curriculum), © Commonwealth of Australia, 5 August 2025. Learning areas grouped by LECTAV. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [scope and exclusions](https://www.education.gov.au/using-site/copyright).
+- [Éduscol · L’école élémentaire](https://eduscol.education.gouv.fr/5229/l-ecole-elementaire), DGESCO, février 2026, [Licence Ouverte 2.0](https://github.com/etalab/licence-ouverte/blob/master/LO.md). Adaptation par LECTAV. Les conversions annuelles restent à vérifier.
+- Basado en datos de la [Agencia Estatal Boletín Oficial del Estado](https://www.boe.es). Adaptación de LECTAV sin carácter oficial ni respaldo institucional. Los textos consolidados tienen carácter meramente informativo. [Condiciones](https://www.boe.es/informacion/aviso_legal/). Fechas de las ediciones consultadas, sujetas a contraste con la versión efectivamente usada.
+
+  - [BOE-A-2022-12066](https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066) · 2022-08-05 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-13172](https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172) · 2022-08-05 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-13173](https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173) · 2023-07-21 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-1654](https://www.boe.es/buscar/act.php?id=BOE-A-2022-1654) · 2022-02-02 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-5521](https://www.boe.es/buscar/act.php?id=BOE-A-2022-5521) · 2026-07-02 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2011-19503](https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19503) · 2011-12-14 · publicación original
+  - [BOE-A-2024-13179](https://www.boe.es/buscar/doc.php?id=BOE-A-2024-13179) · 2024-07-01 · publicación original
+  - [BOE-A-2024-13181](https://www.boe.es/buscar/doc.php?id=BOE-A-2024-13181) · 2024-07-01 · publicación original
+  - [BOE-A-2025-6797](https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6797) · 2025-04-04 · publicación original
+  - [BOE-A-2022-10958](https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958) · 2022-07-02 · publicación original
+  - [BOE-A-2022-5521](https://www.boe.es/eli/es/rd/2022/04/05/243/con) · 2026-07-02 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-3296](https://www.boe.es/buscar/act.php?id=BOE-A-2022-3296#aiv) · 2022-03-02 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-4975](https://www.boe.es/buscar/act.php?id=BOE-A-2022-4975#aiv) · 2022-03-30 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-10958](https://boe.es/buscar/act.php?id=BOE-A-2022-10958) · 2022-07-02 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-12066](https://www.boe.es/buscar/pdf/2022/BOE-A-2022-12066-consolidado.pdf) · 2022-08-05 · texto consolidado de carácter meramente informativo
+  - [BOE-A-2022-13172](https://www.boe.es/eli/es/o/2022/07/28/efp754) · 2022-08-05 · publicación original

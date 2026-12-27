@@ -325,3 +325,7 @@ Control de dades de 57 paquets, 1.575 cursos i 15.820 relacions. Revisats refer�
 ## 2026-12-27 · Pausa per auditoria de permisos
 
 Cap alta ni APK. Índex remot en quarantena reversible, 57 paquets i 1.575 entrades històriques. Les cues ES-IB i DK queden congelades. Vegeu [auditoria](legal-audit.md) i [registre de retenció](distribution-hold.json). Cal comprovar també els actius integrats, les memòries cau i les distribucions prèvies.
+
+## 2026-12-27 · Auditoria de permisos 2
+
+Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 paquets segueixen retinguts amb 198 incidències. Revisar els materials integrats també en versions anteriors a l’índex. Vegeu [l’auditoria](legal-audit.md). Les cues curriculars no avancen.

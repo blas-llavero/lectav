@@ -6,22 +6,24 @@
   "sources": [
     {
       "source_url": "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
-      "status": "pending",
-      "license": null,
-      "license_url": null,
-      "rights_holder": null,
-      "jurisdiction": null,
-      "scope": null,
-      "legal_basis": null,
-      "access_terms": null,
-      "database_rights": null,
-      "redistribution_allowed": null,
-      "adaptation_allowed": null,
-      "commercial_use_allowed": null,
-      "attribution": null,
-      "evidence_url": null,
-      "last_verified": null,
-      "origin": "app/src/main/assets/territories.json"
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR / EU",
+      "scope": "Éduscol February 2026 page. Ministry cycle and weekly timetable facts only. No third-party works or assurance of annual conversions.",
+      "legal_basis": "Reproduction notice expressly covers page information. Etalab permits adaptation, extraction, commercial reuse and redistribution.",
+      "access_terms": "Credit source and last update, preserve meaning and avoid implied endorsement. No automated harvesting clearance.",
+      "database_rights": "Etalab covers producer rights held by the licensor.",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true,
+      "attribution": "Éduscol · DGESCO · L’école élémentaire · février 2026 · adaptation LECTAV · Licence Ouverte 2.0",
+      "evidence_url": "https://eduscol.education.gouv.fr/4656/mentions-legales",
+      "last_verified": "2026-12-27",
+      "origin": "app/src/main/assets/territories.json",
+      "reviewed_on": "2026-12-27",
+      "release_hold": "No distribution. Confirm exact imported material, version, changes and downstream attribution separately."
     }
   ]
 }
