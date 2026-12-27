@@ -49,6 +49,25 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null
+    },
+    {
+      "source_url": "https://www.gov.uk/government/collections/national-curriculum",
+      "status": "pending",
+      "license": null,
+      "license_url": null,
+      "rights_holder": null,
+      "jurisdiction": null,
+      "scope": null,
+      "legal_basis": null,
+      "access_terms": null,
+      "database_rights": null,
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null,
+      "attribution": null,
+      "evidence_url": null,
+      "last_verified": null,
+      "origin": "coverage.json.subdivisionPolicy.groups.3.source"
     }
   ]
 }
