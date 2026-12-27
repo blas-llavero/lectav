@@ -361,3 +361,7 @@ Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 
 ### 2026-12-27 · Auditoria 10 · Distribució suspesa
 
 Set decisions a Alemanya (1 verificació limitada, 3 només amb enllaç i 3 bloquejos). De 523 fonts, 193 verificades amb límits, 209 només amb enllaç, 70 bloquejades i 51 pendents. Els nou fitxers indexats a la revisió ef6d62e coincideixen amb versions retingudes. Resta revisar el binari i les còpies locals. Control d’integritat nou per als 57 paquets, amb 187 incidències de drets encara obertes. Continuar amb URV, UEx, SOC/FP, Kita Saar i fonts regionals. [Proves i abast](legal-audit.md). Cues congelades, sense altes ni APK.
+
+### 2026-12-27 · Auditoria 11 · Distribució suspesa
+
+Aragó, Castella-la Manxa, Madrid i Navarra. De 523 fonts, 203 verificades amb abast limitat, 213 només amb enllaç, 70 bloquejades i 37 pendents. Les incidències dels 57 paquets passen de 187 a 179. Cal contrastar la correcció d’FP, la còpia d’infantil, les fonts URV i UEx i la memòria cau independent del SOC, FP i ES-CT. [Proves i pendents](legal-audit.md). Sense canvis de cobertura, altes ni APK.
