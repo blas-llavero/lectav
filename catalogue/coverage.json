@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CB","world":"DE-SL"},
+ "next": {"ES":"ES-CE","world":"DE-SN"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -395,6 +395,27 @@
     "sources": [
      "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/IV/Service/GVOBl/GVOBl/2019/gvobl_18_2019.pdf?__blob=publicationFile&v=3",
      "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3"
+    ]
+   },
+   "ES-CB": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+     "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886"
+    ]
+   },
+   "DE-SL": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.kita-saar.de/fileadmin/user_upload/Benutzer/kita-saar-oberhauser/Paed._Konzeption_22.03.2024.pdf",
+     "https://www.grundschule-nohfelden.de/mobile/smartphone/downloads/infoflyer-schulneulinge_stand-06-2024.pdf",
+     "https://www.gsglebach.de/wp-content/uploads/2024/05/ads_30-2023_teil_I_468-519-Artikel-VO-G9.pdf",
+     "https://tgbbz1.de/ausbildung/informationstechnik/fachinformatiker-anwendungsentwicklung",
+     "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/unterricht.und-bildungsthemen/Stundentafeln/Ausbildungsberufe/F/Fachinformatiker_FR_Systemintegration_2020.pdf?__blob=publicationFile&v=2",
+     "https://tgbbz1.de/index.php/ausbildung/informationstechnik/fachinformatiker-daten-prozessanalyse",
+     "https://tgbbz1.de/ausbildung/informationstechnik/fachinformatiker-digitale-vernetzung"
     ]
    }
   }
@@ -1332,6 +1353,103 @@
     "sh-g8-fs-9",
     "sh-g8-wp-8",
     "sh-g8-wp-9"
+   ]
+  },
+  "ES-CB": {
+   "infantil": [
+    "cb-inf-0",
+    "cb-inf-1",
+    "cb-inf-2",
+    "cb-inf-3",
+    "cb-inf-4",
+    "cb-inf-5"
+   ],
+   "primaria": [
+    "cb-prim-1",
+    "cb-prim-2",
+    "cb-prim-3",
+    "cb-prim-4",
+    "cb-prim-5",
+    "cb-prim-6"
+   ],
+   "eso": [
+    "cb-eso-1",
+    "cb-eso-2",
+    "cb-eso-3",
+    "cb-eso-a-4",
+    "cb-eso-b-4",
+    "cb-pdc-0-3",
+    "cb-pdc-0-4",
+    "cb-pdc-1-3",
+    "cb-pdc-1-4",
+    "cb-pdc-2-3",
+    "cb-pdc-2-4",
+    "cb-pdc-3-3",
+    "cb-pdc-3-4"
+   ]
+  },
+  "DE-SL": {
+   "infantil": [
+    "sl-willibrord-krippe",
+    "sl-willibrord-kiga"
+   ],
+   "primaria": [
+    "sl-noh-gs-1",
+    "sl-noh-gs-2",
+    "sl-noh-gs-3",
+    "sl-noh-gs-4"
+   ],
+   "eso": [
+    "sl-g9-spr-5",
+    "sl-g9-spr-6",
+    "sl-g9-spr-7",
+    "sl-g9-spr-8",
+    "sl-g9-spr-9",
+    "sl-g9-spr-10",
+    "sl-g9-lat-5",
+    "sl-g9-lat-6",
+    "sl-g9-lat-7",
+    "sl-g9-lat-8",
+    "sl-g9-lat-9",
+    "sl-g9-lat-10",
+    "sl-g9-mint-5",
+    "sl-g9-mint-6",
+    "sl-g9-mint-7",
+    "sl-g9-mint-8",
+    "sl-g9-mint-9",
+    "sl-g9-mint-10",
+    "sl-g9-bio-5",
+    "sl-g9-bio-6",
+    "sl-g9-bio-7",
+    "sl-g9-bio-8",
+    "sl-g9-bio-9",
+    "sl-g9-bio-10",
+    "sl-g9-inf-5",
+    "sl-g9-inf-6",
+    "sl-g9-inf-7",
+    "sl-g9-inf-8",
+    "sl-g9-inf-9",
+    "sl-g9-inf-10",
+    "sl-g9-mus-5",
+    "sl-g9-mus-6",
+    "sl-g9-mus-7",
+    "sl-g9-mus-8",
+    "sl-g9-mus-9",
+    "sl-g9-mus-10"
+   ],
+   "cfgm": [
+    "sl-fi-ae-1",
+    "sl-fi-ae-2",
+    "sl-fi-ae-3",
+    "sl-fi-si-1",
+    "sl-fi-si-2",
+    "sl-fi-si-3",
+    "sl-fi-dp-1",
+    "sl-fi-dp-2",
+    "sl-fi-dp-3",
+    "sl-fi-dv-1",
+    "sl-fi-dv-2",
+    "sl-fi-dv-3"
    ]
   }
  },
@@ -6438,6 +6556,440 @@
     "additionalG8": "5 Wahlunterricht",
     "wp": "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Wahl_Pflicht_Unterricht.pdf?__blob=publicationFile&v=1",
     "gymWahlpflicht": "https://www.landtag.ltsh.de/infothek/wahl20/drucks/02600/drucksache-20-02676.pdf"
+   }
+  },
+  "ES-CB": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+    "plans": [
+     {
+      "name": "Primer ciclo · edad inicial",
+      "expected": [
+       "cb-inf-0",
+       "cb-inf-1",
+       "cb-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · edad inicial",
+      "expected": [
+       "cb-inf-3",
+       "cb-inf-4",
+       "cb-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "0 años · concretar horarios de escuelas infantiles y programas por centro.",
+    "pendingInListedPlans": [],
+    "order": "https://aplicacionesweb.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374422",
+    "calendar": {
+     "source": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=434226",
+     "infantilPrimaria": [
+      "2026-09-08",
+      "2027-06-23"
+     ],
+     "esoBachFP": [
+      "2026-09-09",
+      "2027-06-24"
+     ],
+     "reducedDay": "Infantil y primaria · 4 h diarias en septiembre y junio",
+     "nonTeaching": [
+      "2026-11-02/2026-11-06",
+      "2026-12-23/2027-01-08",
+      "2027-02-10/2027-02-12",
+      "2027-03-22/2027-03-26",
+      "2027-05-03/2027-05-04"
+     ]
+    }
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+    "plans": [
+     {
+      "name": "Horario de referencia",
+      "expected": [
+       "cb-prim-1",
+       "cb-prim-2",
+       "cb-prim-3",
+       "cb-prim-4",
+       "cb-prim-5",
+       "cb-prim-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º · adaptaciones de centro y programas bilingües.",
+    "pendingInListedPlans": [],
+    "annex": "https://cantabriastec.org/wp-content/uploads/2022/07/orden-implantacion-primaria.pdf",
+    "unit": "Horas semanales de referencia. Se incluyen 2,5 de recreo en 25."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "cb-eso-1",
+       "cb-eso-2",
+       "cb-eso-3"
+      ]
+     },
+     {
+      "name": "Matemáticas A",
+      "expected": [
+       "cb-eso-a-4"
+      ]
+     },
+     {
+      "name": "Matemáticas B",
+      "expected": [
+       "cb-eso-b-4"
+      ]
+     },
+     {
+      "name": "Sin integración",
+      "expected": [
+       "cb-pdc-0-3",
+       "cb-pdc-0-4"
+      ]
+     },
+     {
+      "name": "Lengua extranjera integrada",
+      "expected": [
+       "cb-pdc-1-3",
+       "cb-pdc-1-4"
+      ]
+     },
+     {
+      "name": "Tecnología integrada",
+      "expected": [
+       "cb-pdc-2-3",
+       "cb-pdc-2-4"
+      ]
+     },
+     {
+      "name": "Ambas integradas",
+      "expected": [
+       "cb-pdc-3-3",
+       "cb-pdc-3-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º · confirmar oferta de centro y programas específicos. PDC de 3º con tutoría específica según centro.",
+    "pendingInListedPlans": [],
+    "annex": "https://cantabriastec.org/wp-content/uploads/2022/08/BOC-12.00.22-ESO.pdf",
+    "correction": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=375325",
+    "pdc": "https://cantabriastec.org/wp-content/uploads/2022/08/BOC-12.08.22-DIVER.pdf",
+    "weekly": 30,
+    "pdcTutorial": "Una tutoría específica opcional sustituye una hora de uno de los dos ámbitos."
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+    "plans": [
+     {
+      "name": "Artes Plásticas, Imagen y Diseño",
+      "expected": [
+       "cb-bach-ap-1",
+       "cb-bach-ap-2"
+      ]
+     },
+     {
+      "name": "Música y Artes Escénicas",
+      "expected": [
+       "cb-bach-mu-1",
+       "cb-bach-mu-2"
+      ]
+     },
+     {
+      "name": "Ciencias y Tecnología",
+      "expected": [
+       "cb-bach-ct-1",
+       "cb-bach-ct-2"
+      ]
+     },
+     {
+      "name": "General",
+      "expected": [
+       "cb-bach-gen-1",
+       "cb-bach-gen-2"
+      ]
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales",
+      "expected": [
+       "cb-bach-hs-1",
+       "cb-bach-hs-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º Artes Plásticas, Imagen y Diseño · contrastar horario vigente tras EDU/30/2024 y oferta efectiva de centros.",
+    "pendingInListedPlans": [
+     "cb-bach-ap-1",
+     "cb-bach-ap-2",
+     "cb-bach-mu-1",
+     "cb-bach-mu-2",
+     "cb-bach-ct-1",
+     "cb-bach-ct-2",
+     "cb-bach-gen-1",
+     "cb-bach-gen-2",
+     "cb-bach-hs-1",
+     "cb-bach-hs-2"
+    ]
+   }
+  },
+  "DE-SL": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.kita-saar.de/fileadmin/user_upload/Benutzer/kita-saar-oberhauser/Paed._Konzeption_22.03.2024.pdf",
+    "plans": [
+     {
+      "name": "Krippe und Kindergarten · Bildungsprogramm",
+      "institution": "St. Willibrord, Rehlingen-Siersburg",
+      "expected": [
+       "sl-willibrord-krippe",
+       "sl-willibrord-kiga"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Krippe · verificar adaptaciones por entidad y otros centros.",
+    "pendingInListedPlans": [],
+    "edition": "2024-03-22",
+    "regionalReference": "https://www.saarland.de/SharedDocs/Downloads/DE/masfg/familiegleichstellung/dld_integrationsstrategie.pdf%3F__blob%3DpublicationFile%26v%3D3"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.grundschule-nohfelden.de/mobile/smartphone/downloads/infoflyer-schulneulinge_stand-06-2024.pdf",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "sl-noh-gs-1",
+       "sl-noh-gs-2",
+       "sl-noh-gs-3",
+       "sl-noh-gs-4"
+      ],
+      "institution": "Grundschule der Gemeinde Nohfelden"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Klasse 1 · revisar Francés temprano en otros centros y tabla regional.",
+    "pendingInListedPlans": [],
+    "edition": "2024-06",
+    "regionalTable": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/unterricht.und-bildungsthemen/Stundentafeln/Stundentafel_GS.pdf?__blob=publicationFile&v=1",
+    "schoolHolidays": {
+     "source": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/allgemeine-informationen/ferienordnung_ab_2024_amtsblatt.pdf?__blob=publicationFile&v=1",
+     "periods": [
+      "2026-06-29/2026-08-07",
+      "2026-10-05/2026-10-16",
+      "2026-12-21/2026-12-31",
+      "2027-02-08/2027-02-12",
+      "2027-03-30/2027-04-09",
+      "2027-06-28/2027-08-06"
+     ]
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gsglebach.de/wp-content/uploads/2024/05/ads_30-2023_teil_I_468-519-Artikel-VO-G9.pdf",
+    "plans": [
+     {
+      "name": "Sprachenzweig",
+      "expected": [
+       "sl-g9-spr-5",
+       "sl-g9-spr-6",
+       "sl-g9-spr-7",
+       "sl-g9-spr-8",
+       "sl-g9-spr-9",
+       "sl-g9-spr-10"
+      ],
+      "annex": 1
+     },
+     {
+      "name": "Latein-Plus-Zweig",
+      "expected": [
+       "sl-g9-lat-5",
+       "sl-g9-lat-6",
+       "sl-g9-lat-7",
+       "sl-g9-lat-8",
+       "sl-g9-lat-9",
+       "sl-g9-lat-10"
+      ],
+      "annex": 2
+     },
+     {
+      "name": "Naturwissenschaftlicher Zweig (MINT)",
+      "expected": [
+       "sl-g9-mint-5",
+       "sl-g9-mint-6",
+       "sl-g9-mint-7",
+       "sl-g9-mint-8",
+       "sl-g9-mint-9",
+       "sl-g9-mint-10"
+      ],
+      "annex": 3
+     },
+     {
+      "name": "Biowissenschaftlicher Zweig",
+      "expected": [
+       "sl-g9-bio-5",
+       "sl-g9-bio-6",
+       "sl-g9-bio-7",
+       "sl-g9-bio-8",
+       "sl-g9-bio-9",
+       "sl-g9-bio-10"
+      ],
+      "annex": 4
+     },
+     {
+      "name": "Informatikzweig",
+      "expected": [
+       "sl-g9-inf-5",
+       "sl-g9-inf-6",
+       "sl-g9-inf-7",
+       "sl-g9-inf-8",
+       "sl-g9-inf-9",
+       "sl-g9-inf-10"
+      ],
+      "annex": 5
+     },
+     {
+      "name": "Musikzweig",
+      "expected": [
+       "sl-g9-mus-5",
+       "sl-g9-mus-6",
+       "sl-g9-mus-7",
+       "sl-g9-mus-8",
+       "sl-g9-mus-9",
+       "sl-g9-mus-10"
+      ],
+      "annex": 6
+     },
+     {
+      "name": "Gemeinschaftsschule · gemeinsam",
+      "source": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Schwerpunktthemen/Gemeinschaftsschulverordnung/dld_Gemeinschaftsschulverordnung.pdf?__blob=publicationFile&v=1",
+      "expected": [
+       "sl-gem-basis-5",
+       "sl-gem-basis-6"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule · 2. Fremdsprache",
+      "source": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Schwerpunktthemen/Gemeinschaftsschulverordnung/dld_Gemeinschaftsschulverordnung.pdf?__blob=publicationFile&v=1",
+      "expected": [
+       "sl-gem-fs-7",
+       "sl-gem-fs-8",
+       "sl-gem-fs-9",
+       "sl-gem-fs-10"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule · standortspezifisches Profil",
+      "source": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Schwerpunktthemen/Gemeinschaftsschulverordnung/dld_Gemeinschaftsschulverordnung.pdf?__blob=publicationFile&v=1",
+      "expected": [
+       "sl-gem-profil-7",
+       "sl-gem-profil-8",
+       "sl-gem-profil-9",
+       "sl-gem-profil-10"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Gemeinschaftsschule Klasse 5 · confirmar distribución por centro y perfiles desde 7. Revisar combinaciones lingüísticas G9.",
+    "pendingInListedPlans": [
+     "sl-gem-basis-5",
+     "sl-gem-basis-6",
+     "sl-gem-fs-7",
+     "sl-gem-fs-8",
+     "sl-gem-fs-9",
+     "sl-gem-fs-10",
+     "sl-gem-profil-7",
+     "sl-gem-profil-8",
+     "sl-gem-profil-9",
+     "sl-gem-profil-10"
+    ],
+    "unit": "Wochenstunden · Gymnasium G9, Anlagen 1–6, ab 2023/24 aufsteigend ab Klassen 5–7. Musik-AG zusätzlich.",
+    "gemeinschaftsschule": {
+     "effective": "2025-08-01",
+     "weeklyAcrossGrades5to10": 180,
+     "profile7to10": 14,
+     "choice": "§ 9 · ab Klasse 7 zweite Fremdsprache oder genehmigtes Schulprofil. Verteilung nach Schule prüfen."
+    }
+   },
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://tgbbz1.de/informations-und-planungstechnik/",
+    "plans": [
+     {
+      "name": "Anwendungsentwicklung",
+      "expected": [
+       "sl-fi-ae-1",
+       "sl-fi-ae-2",
+       "sl-fi-ae-3"
+      ],
+      "institution": "TGBBZ I Saarbrücken",
+      "source": "https://tgbbz1.de/ausbildung/informationstechnik/fachinformatiker-anwendungsentwicklung"
+     },
+     {
+      "name": "Systemintegration",
+      "expected": [
+       "sl-fi-si-1",
+       "sl-fi-si-2",
+       "sl-fi-si-3"
+      ],
+      "institution": "TGBBZ I Saarbrücken",
+      "source": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/unterricht.und-bildungsthemen/Stundentafeln/Ausbildungsberufe/F/Fachinformatiker_FR_Systemintegration_2020.pdf?__blob=publicationFile&v=2"
+     },
+     {
+      "name": "Daten- und Prozessanalyse",
+      "expected": [
+       "sl-fi-dp-1",
+       "sl-fi-dp-2",
+       "sl-fi-dp-3"
+      ],
+      "institution": "TGBBZ I Saarbrücken",
+      "source": "https://tgbbz1.de/index.php/ausbildung/informationstechnik/fachinformatiker-daten-prozessanalyse"
+     },
+     {
+      "name": "Digitale Vernetzung",
+      "expected": [
+       "sl-fi-dv-1",
+       "sl-fi-dv-2",
+       "sl-fi-dv-3"
+      ],
+      "institution": "TGBBZ I Saarbrücken",
+      "source": "https://tgbbz1.de/ausbildung/informationstechnik/fachinformatiker-digitale-vernetzung"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "TGBBZ I · Anwendungsentwicklung Jahr 1, validar horas regionales y reparto de materias generales. Inventariar otros títulos y escuelas.",
+    "pendingInListedPlans": [],
+    "framework": "https://www.kmk.org/fileadmin/Dateien/pdf/Bildung/BeruflicheBildung/rlp/Fachinformatiker_19-12-13_EL.pdf",
+    "regionalSystemintegration": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/unterricht.und-bildungsthemen/Stundentafeln/Ausbildungsberufe/F/Fachinformatiker_FR_Systemintegration_2020.pdf?__blob=publicationFile&v=2",
+    "note": "FP dual sin equivalencia española. Tiempos KMK orientativos, confirmación regional solo para Systemintegration. En esta última se añaden 120 Religion, 120 Deutsch, 160 Wirtschafts- und Sozialkunde, 80 Sport y 80 de oferta complementaria obligatoria durante el ciclo. Hasta 80 de Wirtschafts- und Sozialkunde transferibles a oferta complementaria si los contenidos se integran en Lernfelder."
    }
   }
  }

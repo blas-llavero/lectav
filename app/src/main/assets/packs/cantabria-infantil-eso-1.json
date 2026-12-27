@@ -1,0 +1,1518 @@
+{
+ "scope": "Cantabria · 2026/27 · horas semanales, optativas según oferta del centro",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "Educación Secundaria Obligatoria"
+ },
+ "courses": [
+  [
+   "infantil",
+   "cb-inf-0",
+   "Infantil · 1º ciclo · 0–1 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cb-inf-1",
+   "Infantil · 1º ciclo · 1–2 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cb-inf-2",
+   "Infantil · 1º ciclo · 2–3 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cb-inf-3",
+   "Infantil · 2º ciclo · 3–4 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cb-inf-4",
+   "Infantil · 2º ciclo · 4–5 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cb-inf-5",
+   "Infantil · 2º ciclo · 5–6 años · 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-1",
+   "1º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1,5 h",
+     0
+    ],
+    [
+     "Música y Danza · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 6 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 2,5 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-2",
+   "2º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1,5 h",
+     0
+    ],
+    [
+     "Música y Danza · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 6 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 2,5 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-3",
+   "3º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h",
+     0
+    ],
+    [
+     "Música y Danza · 1,5 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3,5 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-4",
+   "4º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h",
+     0
+    ],
+    [
+     "Música y Danza · 1,5 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3,5 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-5",
+   "5º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h",
+     0
+    ],
+    [
+     "Música y Danza · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3,5 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1,5 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cb-prim-6",
+   "6º Primaria · referencia de 25 h con recreos",
+   "https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 2 h",
+     0
+    ],
+    [
+     "Ciencias Sociales · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 1 h",
+     0
+    ],
+    [
+     "Música y Danza · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2,5 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-eso-1",
+   "1º ESO · ESO ordinaria",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 3 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Música · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Conflictos Morales de Nuestro Tiempo I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Iniciación a las Tecnologías de la Información y la Digitalización (solo una vez) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Lengua · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Matemáticas · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-eso-2",
+   "2º ESO · ESO ordinaria",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Física y Química · 3 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Matemáticas · 4 h",
+     0
+    ],
+    [
+     "Música · 3 h",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Conflictos Morales de Nuestro Tiempo II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Iniciación a las Tecnologías de la Información y la Digitalización (solo una vez) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Lengua · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Matemáticas · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Natural de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-eso-3",
+   "3º ESO · ESO ordinaria",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Biología y Geología · 2 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Física y Química · 2 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Matemáticas · 3 h",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Alimentación y Nutrición · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Histórico Artístico de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Creatividad Musical · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-eso-a-4",
+   "4º ESO · Matemáticas A",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Matemáticas A · 4 h",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Digitalización · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Física y Química · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Latín · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Música · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Tecnología · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-eso-b-4",
+   "4º ESO · Matemáticas B",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Geografía e Historia · 3 h",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Matemáticas B · 4 h",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Digitalización · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Física y Química · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Latín · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Música · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Tecnología · elegir 3 · 3 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-0-3",
+   "3º ESO · Diversificación · Sin integración",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico · 7 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Alimentación y Nutrición · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Histórico Artístico de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Creatividad Musical · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-0-4",
+   "4º ESO · Diversificación · Sin integración",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico · 10 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Digitalización · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Física y Química · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Latín · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Música · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Tecnología · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-1-3",
+   "3º ESO · Diversificación · Lengua extranjera integrada",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico · 7 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social con Lengua Extranjera · 10 h",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Alimentación y Nutrición · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Histórico Artístico de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Creatividad Musical · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-1-4",
+   "4º ESO · Diversificación · Lengua extranjera integrada",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico · 10 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social con Lengua Extranjera · 11 h",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Digitalización · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Física y Química · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Latín · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Música · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Tecnología · elegir 1 · 3 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-2-3",
+   "3º ESO · Diversificación · Tecnología integrada",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico con Tecnología y Digitalización · 10 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Alimentación y Nutrición · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Histórico Artístico de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Creatividad Musical · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-2-4",
+   "4º ESO · Diversificación · Tecnología integrada",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico con Tecnología · 13 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-3-3",
+   "3º ESO · Diversificación · Lengua extranjera y tecnología integradas",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 h",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social con Lengua Extranjera · 10 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico con Tecnología y Digitalización · 10 h",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Programa específico de la Consejería · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Alimentación y Nutrición · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Patrimonio Histórico Artístico de Cantabria · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica I · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Taller de Creatividad Musical · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cb-pdc-3-4",
+   "4º ESO · Diversificación · Lengua extranjera y tecnología integradas",
+   "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886",
+   [
+    [
+     "Tutoría general · 1 h",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h",
+     0
+    ],
+    [
+     "Educación Física · 2 h",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social con Lengua Extranjera · 11 h",
+     0
+    ],
+    [
+     "Ámbito científico-tecnológico con Tecnología · 13 h",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Cultura Clásica II · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Economía y Cultura Financiera · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Iniciación a las Ciencias Experimentales – Biología y Geología · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Introducción al Debate Filosófico · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Sistemas de Control y Robótica II (continuidad) · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Unión Europea · elegir una optativa · 2 h",
+     0
+    ],
+    [
+     "Materia ofertada por el centro · elegir una optativa · 2 h",
+     0
+    ]
+   ]
+  ]
+ ]
+}
