@@ -1,0 +1,1214 @@
+{
+ "scope": "Sachsen-Anhalt · 2026/27 · Wochenstunden, Gruppenwerte und Wahlangebote nach Schulform",
+ "stages": {
+  "infantil": "Kindertagesbetreuung",
+  "primaria": "Grundschule",
+  "eso": "Sekundarstufe I"
+ },
+ "courses": [
+  [
+   "infantil",
+   "st-krippe",
+   "Kinderkrippe",
+   "https://ms.sachsen-anhalt.de/api/media/Familie_Kinderbetreuung_Bildungsprogamm_Sachsen_Anhalt_fortschreibung_2025.pdf?collection=document",
+   [
+    [
+     "Körper, Bewegung, Gesundheit und Prävention",
+     0
+    ],
+    [
+     "Grundthemen des Lebens",
+     0
+    ],
+    [
+     "Sprache und Kommunikation",
+     0
+    ],
+    [
+     "Ästhetische Bildung",
+     0
+    ],
+    [
+     "Mathematik, Informatik, Naturwissenschaft und Technik",
+     0
+    ],
+    [
+     "Bildung für nachhaltige Entwicklung",
+     0
+    ],
+    [
+     "Medien und digitale Bildung",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "st-kiga",
+   "Kindergarten",
+   "https://ms.sachsen-anhalt.de/api/media/Familie_Kinderbetreuung_Bildungsprogamm_Sachsen_Anhalt_fortschreibung_2025.pdf?collection=document",
+   [
+    [
+     "Körper, Bewegung, Gesundheit und Prävention",
+     0
+    ],
+    [
+     "Grundthemen des Lebens",
+     0
+    ],
+    [
+     "Sprache und Kommunikation",
+     0
+    ],
+    [
+     "Ästhetische Bildung",
+     0
+    ],
+    [
+     "Mathematik, Informatik, Naturwissenschaft und Technik",
+     0
+    ],
+    [
+     "Bildung für nachhaltige Entwicklung",
+     0
+    ],
+    [
+     "Medien und digitale Bildung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "st-sep",
+   "Schuleingangsphase · 1–3 Schulbesuchsjahre · 22–24 Std.",
+   "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
+   [
+    [
+     "Deutsch · gemeinsam 15–16",
+     0
+    ],
+    [
+     "Sachunterricht · gemeinsam 15–16",
+     0
+    ],
+    [
+     "Mathematik · gemeinsam 15–16",
+     0
+    ],
+    [
+     "Musik · 1–2",
+     0
+    ],
+    [
+     "Gestalten · 2–3",
+     0
+    ],
+    [
+     "Sport · 2–3",
+     0
+    ],
+    [
+     "Ethik oder Religion · 1–2",
+     0
+    ],
+    [
+     "Schulangebot / DaZ · 1–2",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "st-gs-3",
+   "Klasse 3 · 25–27 Std.",
+   "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
+   [
+    [
+     "Deutsch · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Sachunterricht · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Mathematik · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Musik · 1–2",
+     0
+    ],
+    [
+     "Gestalten · 2–3",
+     0
+    ],
+    [
+     "Sport · 2–3",
+     0
+    ],
+    [
+     "Ethik oder Religion · 1–2",
+     0
+    ],
+    [
+     "Englisch · 2",
+     0
+    ],
+    [
+     "Schulangebot / DaZ · 1–2",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "st-gs-4",
+   "Klasse 4 · 25–27 Std.",
+   "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
+   [
+    [
+     "Deutsch · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Sachunterricht · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Mathematik · gemeinsam 16–17",
+     0
+    ],
+    [
+     "Musik · 1–2",
+     0
+    ],
+    [
+     "Gestalten · 2–3",
+     0
+    ],
+    [
+     "Sport · 2–3",
+     0
+    ],
+    [
+     "Ethik oder Religion · 1–2",
+     0
+    ],
+    [
+     "Englisch · 2",
+     0
+    ],
+    [
+     "Schulangebot / DaZ · 1–2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-5",
+   "Sekundarschule · Klasse 5 · 29 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 5",
+     0
+    ],
+    [
+     "Mathematik · 5",
+     0
+    ],
+    [
+     "Englisch · 5",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik · 1",
+     0
+    ],
+    [
+     "Musik · 1",
+     0
+    ],
+    [
+     "Kunsterziehung · 1",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-6",
+   "Sekundarschule · Klasse 6 · Σ 6–8: 89–95 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik · 1",
+     0
+    ],
+    [
+     "Kunsterziehung · 1",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-7",
+   "Sekundarschule · Klasse 7 · Σ 6–8: 89–95 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-8",
+   "Sekundarschule · Klasse 8 · Σ 6–8: 89–95 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-9",
+   "Sekundarschule · Klasse 9 · 30–33 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 3",
+     0
+    ],
+    [
+     "Mathematik · 3",
+     0
+    ],
+    [
+     "Englisch · 3",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 3",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 3",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 5",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-sek-10",
+   "Sekundarschule · Klasse 10 · 31–34 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 3",
+     0
+    ],
+    [
+     "Mathematik · 3",
+     0
+    ],
+    [
+     "Englisch · 4",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie, Astronomie · 4",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 3",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 4",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-5",
+   "Gemeinschaftsschule · Klasse 5 · 29 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 5",
+     0
+    ],
+    [
+     "Mathematik · 5",
+     0
+    ],
+    [
+     "Englisch · 5",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik · 1",
+     0
+    ],
+    [
+     "Musik · 1",
+     0
+    ],
+    [
+     "Kunsterziehung · 1",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-6",
+   "Gemeinschaftsschule · Klasse 6 · Σ 6–8: 89–95 Std. (Regelfall)",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik · 1",
+     0
+    ],
+    [
+     "Kunsterziehung · 1",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-7",
+   "Gemeinschaftsschule · Klasse 7 · Σ 6–8: 89–95 Std. (Regelfall)",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3 (4 nach Nr. 2.5.2)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-8",
+   "Gemeinschaftsschule · Klasse 8 · Σ 6–8: 89–95 Std. (Regelfall)",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Mathematik · 11 (Σ 6–8)",
+     0
+    ],
+    [
+     "Englisch · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 10 (Σ 6–8)",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 8 (Σ 6–8)",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 5 (Σ 6–8)",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 6 (Σ 6–8)",
+     0
+    ],
+    [
+     "Sport · 7 (Σ 6–8)",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 12 (Σ 6–8)",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3 (4 nach Nr. 2.5.2)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-9",
+   "Gemeinschaftsschule · Klasse 9 · 30–33 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 3",
+     0
+    ],
+    [
+     "Mathematik · 3",
+     0
+    ],
+    [
+     "Englisch · 3",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie · 3",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 3",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 5",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gem-10",
+   "Gemeinschaftsschule · Klasse 10 · 31–34 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+   [
+    [
+     "Deutsch · 3",
+     0
+    ],
+    [
+     "Mathematik · 3",
+     0
+    ],
+    [
+     "Englisch · 4",
+     0
+    ],
+    [
+     "Biologie, Physik, Chemie, Astronomie · 4",
+     0
+    ],
+    [
+     "Geographie, Geschichte, Sozialkunde · 3",
+     0
+    ],
+    [
+     "Hauswirtschaft, Technik, Wirtschaft · 3",
+     0
+    ],
+    [
+     "Informatik · 1",
+     0
+    ],
+    [
+     "Musik oder Kunsterziehung · 2 (ggf. 1 + 1)",
+     0
+    ],
+    [
+     "Ethik oder evangelische/katholische Religion · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Pflichtstundenpool / DaZ · 4",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · Wahl · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gym-5",
+   "Gymnasium · Klasse 5 · 30 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+   [
+    [
+     "Deutsch · 5",
+     0
+    ],
+    [
+     "Englisch · 5",
+     0
+    ],
+    [
+     "Musik · zusammen 3",
+     0
+    ],
+    [
+     "Kunst · zusammen 3",
+     0
+    ],
+    [
+     "Geografie · 2",
+     0
+    ],
+    [
+     "Geschichte · 2",
+     0
+    ],
+    [
+     "Religion oder Ethik · 2",
+     0
+    ],
+    [
+     "Mathematik · 5",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Lernen in der digitalen Welt · Pool 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gym-6",
+   "Gymnasium · Klasse 6 · 30 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+   [
+    [
+     "Deutsch · 5",
+     0
+    ],
+    [
+     "Englisch · 5",
+     0
+    ],
+    [
+     "Musik · zusammen 3",
+     0
+    ],
+    [
+     "Kunst · zusammen 3",
+     0
+    ],
+    [
+     "Geografie · 1",
+     0
+    ],
+    [
+     "Geschichte · 2",
+     0
+    ],
+    [
+     "Religion oder Ethik · 2",
+     0
+    ],
+    [
+     "Mathematik · 5",
+     0
+    ],
+    [
+     "Biologie · 1",
+     0
+    ],
+    [
+     "Physik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Lernen in der digitalen Welt · Pool 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gym-7",
+   "Gymnasium · Klasse 7 · 34 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+   [
+    [
+     "Deutsch · 4",
+     0
+    ],
+    [
+     "Englisch · 4",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · 4",
+     0
+    ],
+    [
+     "Musik · zusammen 3",
+     0
+    ],
+    [
+     "Kunst · zusammen 3",
+     0
+    ],
+    [
+     "Geografie · 2",
+     0
+    ],
+    [
+     "Geschichte · 2",
+     0
+    ],
+    [
+     "Religion oder Ethik · 2",
+     0
+    ],
+    [
+     "Mathematik · 4",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Chemie · 2",
+     0
+    ],
+    [
+     "Physik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Lernen in der digitalen Welt · Pool 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gym-8",
+   "Gymnasium · Klasse 8 · 34 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+   [
+    [
+     "Deutsch · 4",
+     0
+    ],
+    [
+     "Englisch · 3",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · 4",
+     0
+    ],
+    [
+     "Musik · zusammen 3",
+     0
+    ],
+    [
+     "Kunst · zusammen 3",
+     0
+    ],
+    [
+     "Geografie · 2",
+     0
+    ],
+    [
+     "Sozialkunde · 1",
+     0
+    ],
+    [
+     "Geschichte · 2",
+     0
+    ],
+    [
+     "Religion oder Ethik · 2",
+     0
+    ],
+    [
+     "Mathematik · 4",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Chemie · 2",
+     0
+    ],
+    [
+     "Physik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "PC und Internet bzw. Lernen in der digitalen Welt · Pool 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "st-gym-9",
+   "Gymnasium · Klasse 9 · 34 Std.",
+   "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+   [
+    [
+     "Deutsch · 3",
+     0
+    ],
+    [
+     "Englisch · 3",
+     0
+    ],
+    [
+     "Zweite Fremdsprache · 4",
+     0
+    ],
+    [
+     "Musik · zusammen 2",
+     0
+    ],
+    [
+     "Kunst · zusammen 2",
+     0
+    ],
+    [
+     "Geografie · 2",
+     0
+    ],
+    [
+     "Sozialkunde · 2",
+     0
+    ],
+    [
+     "Geschichte · 2",
+     0
+    ],
+    [
+     "Religion oder Ethik · 2",
+     0
+    ],
+    [
+     "Mathematik · 3",
+     0
+    ],
+    [
+     "Biologie · 2",
+     0
+    ],
+    [
+     "Chemie · 2",
+     0
+    ],
+    [
+     "Physik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Astronomie · 1",
+     0
+    ],
+    [
+     "Dritte Fremdsprache (3) · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Philosophie · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Psychologie · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Rechtskunde · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Wirtschaftslehre · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Informatik · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Technik · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ],
+    [
+     "Schulspezifisches Angebot · Wahlpflichtpool (2, bei 3. Sprache 3)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

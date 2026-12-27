@@ -1,0 +1,1495 @@
+{
+ "scope": "Castilla y León · 2026–27 · horas o períodos semanales según etapa, opciones según centro",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "Educación Secundaria Obligatoria",
+  "batx": "Bachillerato"
+ },
+ "courses": [
+  [
+   "infantil",
+   "cl-inf-0",
+   "0–1 años · Primer ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-1",
+   "1º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 2 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 2 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5,5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 2,5 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cl-inf-1",
+   "1–2 años · Primer ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-2",
+   "2º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 2 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 2 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2,5 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5,5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 2,5 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cl-inf-2",
+   "2–3 años · Primer ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-3",
+   "3º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 2 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 2 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5,5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 2,5 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cl-inf-3",
+   "3–4 años · Segundo ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada en Comunicación · 1,5 h/sem en ≥2 sesiones",
+     0
+    ],
+    [
+     "Religión (opcional) · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-4",
+   "4º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 2 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 2 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1,5 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2,5 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5,5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 2,5 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 4,5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cl-inf-4",
+   "4–5 años · Segundo ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada en Comunicación · 1,5 h/sem en ≥2 sesiones",
+     0
+    ],
+    [
+     "Religión (opcional) · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-5",
+   "5º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 2 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 2 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1,5 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 3 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 4,5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cl-inf-5",
+   "5–6 años · Segundo ciclo · 5 h diarias de oferta",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera integrada en Comunicación · 1,5 h/sem en ≥2 sesiones",
+     0
+    ],
+    [
+     "Religión (opcional) · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cl-pri-6",
+   "6º Primaria · 25 h/sem con 2,5 h de recreo",
+   "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+   [
+    [
+     "Ciencias de la naturaleza · 1,5 h/sem",
+     0
+    ],
+    [
+     "Ciencias sociales · 1,5 h/sem",
+     0
+    ],
+    [
+     "Educación plástica y visual · 1 h/sem",
+     0
+    ],
+    [
+     "Música y danza · 1 h/sem",
+     0
+    ],
+    [
+     "Educación física · 2,5 h/sem",
+     0
+    ],
+    [
+     "Lengua castellana y literatura · 5 h/sem",
+     0
+    ],
+    [
+     "Lengua extranjera · 3 h/sem",
+     0
+    ],
+    [
+     "Matemáticas · 4,5 h/sem",
+     0
+    ],
+    [
+     "Educación en valores cívicos y éticos · 1,5 h/sem",
+     0
+    ],
+    [
+     "Religión / atención educativa · 1 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-eso-1",
+   "1º ESO · 30 períodos/sem",
+   "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+   [
+    [
+     "Biología y Geología · 3",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3",
+     0
+    ],
+    [
+     "Conocimiento de las Matemáticas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Lengua y Cultura China · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Religión / Alternativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-eso-2",
+   "2º ESO · 30 períodos/sem",
+   "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Física y Química · 3",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Música · 3",
+     0
+    ],
+    [
+     "Conocimiento de las Matemáticas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Cultura Clásica · 3",
+     0
+    ],
+    [
+     "Lengua y Cultura China · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Religión / Alternativa · 2",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-eso-3",
+   "3º ESO · 30 períodos/sem",
+   "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+   [
+    [
+     "Biología y Geología · 2",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 3 · Arte (1)",
+     0
+    ],
+    [
+     "Física y Química · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Música · 3 · Arte (1)",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Conocimiento de las Matemáticas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Control y Robótica · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Lengua y Cultura China · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Resolución de Problemas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Taller de Artes Plásticas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Taller de Expresión Musical · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Religión / Alternativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-eso-4",
+   "4º ESO · 30 períodos/sem",
+   "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas A o Matemáticas B · 4",
+     0
+    ],
+    [
+     "Biología y Geología · 4 · Grupo B (2)",
+     0
+    ],
+    [
+     "Latín · 4 · Grupo B (2)",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 4 · Grupo B (2)",
+     0
+    ],
+    [
+     "Física y Química · 4 · Grupo B (2)",
+     0
+    ],
+    [
+     "Digitalización · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Expresión Artística · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Música · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Tecnología · 2 · Grupo C (1)",
+     0
+    ],
+    [
+     "Conocimiento de las Matemáticas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Cultura Científica · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Cultura Clásica · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Educación Financiera · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Formación para la Empresa y el Empleo · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Geografía Económica · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Laboratorio de Ciencias · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Lengua y Cultura China · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Lengua y Cultura Gallega · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Literatura Universal · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Programación Informática · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Taller de Artes Escénicas · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Taller de Filosofía · 2 · Optativa (1)",
+     0
+    ],
+    [
+     "Religión / Alternativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-div-1",
+   "1º Diversificación curricular · 30 períodos/sem",
+   "https://iescomunerosdecastilla.centros.educa.jcyl.es/sitio/upload/BOCYL-D-29112023-2_LEGISLACION_CYL_DIVER.pdf",
+   [
+    [
+     "Ámbito científico-tecnológico · 8",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7",
+     0
+    ],
+    [
+     "Ámbito práctico · 2",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual o Música · 3",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje o de las Matemáticas · 2",
+     0
+    ],
+    [
+     "Religión o alternativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cl-div-2",
+   "2º Diversificación curricular · 30 períodos/sem",
+   "https://iescomunerosdecastilla.centros.educa.jcyl.es/sitio/upload/BOCYL-D-29112023-2_LEGISLACION_CYL_DIVER.pdf",
+   [
+    [
+     "Ámbito científico-tecnológico · 8",
+     0
+    ],
+    [
+     "Ámbito lingüístico y social · 7",
+     0
+    ],
+    [
+     "Ámbito práctico · 2",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Expresión Artística o Música · 2",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 2",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Conocimiento del Lenguaje o de las Matemáticas · 2",
+     0
+    ],
+    [
+     "Religión o alternativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-art-1",
+   "1º · Artes plásticas, imagen y diseño · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Dibujo Artístico I · 4 · base (1)",
+     0
+    ],
+    [
+     "Cultura Audiovisual · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Proyectos Artísticos · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Volumen · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Anatomía Aplicada · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Religión · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · 2 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-art-2",
+   "2º · Artes plásticas, imagen y diseño · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Dibujo Artístico II · 4 · base (1)",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Diseño · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Fundamentos Artísticos · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Técnicas de Expresión Gráfico-plástica · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Psicología · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · 4 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-mus-1",
+   "1º · Música y artes escénicas · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Análisis Musical I · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Artes Escénicas I · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal I · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Cultura Audiovisual · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Lenguaje y Práctica Musical · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Anatomía Aplicada · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Religión · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · 2 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-mus-2",
+   "2º · Música y artes escénicas · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Análisis Musical II · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Artes Escénicas II · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal II · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Literatura Dramática · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Psicología · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · 4 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-ct-1",
+   "1º · Ciencias y Tecnología · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Matemáticas I · 4 · base (1)",
+     0
+    ],
+    [
+     "Dibujo Técnico I · 4 · modalidad (2)",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I · 4 · modalidad (2)",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales · 4 · modalidad (2)",
+     0
+    ],
+    [
+     "Física y Química · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Anatomía Aplicada · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Economía · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Religión · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Cultura Científica · 2 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-ct-2",
+   "2º · Ciencias y Tecnología · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Matemáticas II · 4 · base (1)",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales II · 4 · base (1)",
+     0
+    ],
+    [
+     "Dibujo Técnico II · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería II · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Biología · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Física · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Química · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Geología y Ciencias Ambientales · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Psicología · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · 4 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-gen-1",
+   "1º · General · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Matemáticas Generales · 4 · base (1)",
+     0
+    ],
+    [
+     "Economía, Emprendimiento y Actividad Empresarial · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Otras específicas según oferta y horario del centro · 4 · modalidad (2)",
+     0
+    ],
+    [
+     "Otras optativas según oferta y horario del centro · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Religión · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Cultura Científica · 2 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-gen-2",
+   "2º · General · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Ciencias Generales · 4 · base (1)",
+     0
+    ],
+    [
+     "Movimientos Culturales y Artísticos · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Otras específicas según oferta y horario del centro · 4 · modalidad (2)",
+     0
+    ],
+    [
+     "Psicología · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Otras optativas según oferta y horario del centro · 4 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-hcs-1",
+   "1º · Humanidades y Ciencias Sociales · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Latín I · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales I · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Griego I · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Economía · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Literatura Universal · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Religión · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · 2 · optativa (1)",
+     0
+    ],
+    [
+     "Cultura Científica · 2 · optativa (1)",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cl-b-hcs-2",
+   "2º · Humanidades y Ciencias Sociales · 30 períodos/sem sin repetir materia",
+   "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Latín II · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Matemáticas Aplicadas a las Ciencias Sociales II · 4 · base (1) o modalidad (2)",
+     0
+    ],
+    [
+     "Griego II · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Empresa y Diseño de Modelos de Negocio · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Geografía · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Historia del Arte · 4 · modalidad (2) o optativa (1)",
+     0
+    ],
+    [
+     "Psicología · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · 4 · optativa (1)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · 4 · optativa (1)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

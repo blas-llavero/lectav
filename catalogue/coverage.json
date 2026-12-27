@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CL","world":"DE-ST"},
+ "next": {"ES":"ES-CM","world":"DE-TH"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -424,6 +424,27 @@
     "sources": [
      "https://www.revosax.sachsen.de/vorschrift/17744-VwV-Stundentafeln",
      "https://www.kita.sachsen.de/bildungsinhalte-1897.html"
+    ]
+   },
+   "ES-CL": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+     "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+     "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+     "https://iescomunerosdecastilla.centros.educa.jcyl.es/sitio/upload/BOCYL-D-29112023-2_LEGISLACION_CYL_DIVER.pdf",
+     "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf"
+    ]
+   },
+   "DE-ST": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://ms.sachsen-anhalt.de/api/media/Familie_Kinderbetreuung_Bildungsprogamm_Sachsen_Anhalt_fortschreibung_2025.pdf?collection=document",
+     "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
+     "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+     "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf"
     ]
    }
   }
@@ -1602,6 +1623,74 @@
     "sn-zweiter50-ein",
     "sn-zweiter51-vor",
     "sn-zweiter51-ein"
+   ]
+  },
+  "ES-CL": {
+   "infantil": [
+    "cl-inf-0",
+    "cl-inf-1",
+    "cl-inf-2",
+    "cl-inf-3",
+    "cl-inf-4",
+    "cl-inf-5"
+   ],
+   "primaria": [
+    "cl-pri-1",
+    "cl-pri-2",
+    "cl-pri-3",
+    "cl-pri-4",
+    "cl-pri-5",
+    "cl-pri-6"
+   ],
+   "eso": [
+    "cl-eso-1",
+    "cl-eso-2",
+    "cl-eso-3",
+    "cl-eso-4",
+    "cl-div-1",
+    "cl-div-2"
+   ],
+   "batx": [
+    "cl-b-art-1",
+    "cl-b-art-2",
+    "cl-b-mus-1",
+    "cl-b-mus-2",
+    "cl-b-ct-1",
+    "cl-b-ct-2",
+    "cl-b-gen-1",
+    "cl-b-gen-2",
+    "cl-b-hcs-1",
+    "cl-b-hcs-2"
+   ]
+  },
+  "DE-ST": {
+   "infantil": [
+    "st-krippe",
+    "st-kiga"
+   ],
+   "primaria": [
+    "st-sep",
+    "st-gs-3",
+    "st-gs-4"
+   ],
+   "eso": [
+    "st-sek-5",
+    "st-sek-6",
+    "st-sek-7",
+    "st-sek-8",
+    "st-sek-9",
+    "st-sek-10",
+    "st-gem-5",
+    "st-gem-6",
+    "st-gem-7",
+    "st-gem-8",
+    "st-gem-9",
+    "st-gem-10",
+    "st-gym-5",
+    "st-gym-6",
+    "st-gym-7",
+    "st-gym-8",
+    "st-gym-9"
    ]
   }
  },
@@ -8302,6 +8391,353 @@
     "totalRegionalOrNationalOffer": null,
     "resume": "Abendgymnasium · Qualifikationsphase 1 und gymnasiale Oberstufe prüfen.",
     "pendingInListedPlans": []
+   }
+  },
+  "ES-CL": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion.ficheros/1644883-Articulado%20Decreto%20de%20Ordenaci%C3%B3n%20y%20Curr%C3%ADculo_Educaci%C3%B3n%20Infantil.pdf",
+    "plans": [
+     {
+      "name": "Primer ciclo",
+      "expected": [
+       "cl-inf-0",
+       "cl-inf-1",
+       "cl-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "cl-inf-3",
+       "cl-inf-4",
+       "cl-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · primer ciclo 0–1 · contrastar calendario EDU/1063/2022 y centros.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://www.educa.jcyl.es/en/calendario-escolar-e1c54",
+    "dailyOfferHours": 5
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educa.jcyl.es/es/educacion-primaria-curriculo-ordenacion/anexo-v-horario-lectivo-educacion-primaria.ficheros/1644902-AnexoVHorariolectivodeeducaci%C3%B3nprimaria.pdf",
+    "plans": [
+     {
+      "name": "Primaria ordinaria",
+      "expected": [
+       "cl-pri-1",
+       "cl-pri-2",
+       "cl-pri-3",
+       "cl-pri-4",
+       "cl-pri-5",
+       "cl-pri-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · programas bilingües, 1º · identificar centros y variantes.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://www.educa.jcyl.es/en/calendario-escolar-e1c54",
+    "weeklyHours": 25,
+    "recess": 2.5,
+    "localCalendar": {
+     "name": "CRA San Rafael",
+     "source": "https://crasanrafael.centros.educa.jcyl.es/sitio/index.cgi?wid_item=54&wid_seccion=4",
+     "start": "2026-09-09",
+     "end": "2027-06-24"
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educa.jcyl.es/educacyl/cm/educacyl/images?idMmedia=1644985",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "cl-eso-1",
+       "cl-eso-2",
+       "cl-eso-3",
+       "cl-eso-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "cl-div-1",
+       "cl-div-2"
+      ],
+      "source": "https://iescomunerosdecastilla.centros.educa.jcyl.es/sitio/upload/BOCYL-D-29112023-2_LEGISLACION_CYL_DIVER.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · ESO 1º · comprobar oferta de optativas y programas por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://www.educa.jcyl.es/en/calendario-escolar-e1c54",
+    "weeklyPeriods": 30,
+    "localCalendar": {
+     "name": "IES Claudio Sánchez Albornoz",
+     "source": "https://iesclaudiosanchezalbornoz.centros.educa.jcyl.es/sitio/",
+     "start": "2026-09-15"
+    }
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educa.jcyl.es/es/informacion/sistema-educativo/bachillerato/bachillerato-decreto-ordenacion-curriculo/anexo-v-horario-semanal-organizacion-materias-modalidad.ficheros/1645051-AnexoVHorarioSemanalyOrganizaci%C3%83%C2%B3ndemateriaspormodalidadycurso.pdf",
+    "plans": [
+     {
+      "name": "Artes plásticas, imagen y diseño",
+      "expected": [
+       "cl-b-art-1",
+       "cl-b-art-2"
+      ]
+     },
+     {
+      "name": "Música y artes escénicas",
+      "expected": [
+       "cl-b-mus-1",
+       "cl-b-mus-2"
+      ]
+     },
+     {
+      "name": "Ciencias y Tecnología",
+      "expected": [
+       "cl-b-ct-1",
+       "cl-b-ct-2"
+      ]
+     },
+     {
+      "name": "General",
+      "expected": [
+       "cl-b-gen-1",
+       "cl-b-gen-2"
+      ]
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales",
+      "expected": [
+       "cl-b-hcs-1",
+       "cl-b-hcs-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · General 1º · contrastar específicas y optativas por centro, régimen nocturno y a distancia.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://www.educa.jcyl.es/en/calendario-escolar-e1c54",
+    "weeklyPeriods": 30,
+    "localCalendar": {
+     "name": "IES Claudio Sánchez Albornoz",
+     "source": "https://iesclaudiosanchezalbornoz.centros.educa.jcyl.es/sitio/",
+     "start": "2026-09-15"
+    }
+   }
+  },
+  "DE-ST": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://ms.sachsen-anhalt.de/api/media/Familie_Kinderbetreuung_Bildungsprogamm_Sachsen_Anhalt_fortschreibung_2025.pdf?collection=document",
+    "plans": [
+     {
+      "name": "Bildung: elementar",
+      "expected": [
+       "st-krippe",
+       "st-kiga"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Krippe · revisar adaptaciones locales desde el ingreso.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "st-sep",
+       "st-gs-3",
+       "st-gs-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Schuleingangsphase (1–3 Schulbesuchsjahre) · Förderschulen und Profile.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Ferienregelung_2024_bis_2030.pdf",
+    "start": "2026-08-17",
+    "halfYearEnd": "2027-01-29",
+    "yearEndReports": "2027-07-09",
+    "holidays": [
+     [
+      "2026-10-19",
+      "2026-10-30"
+     ],
+     [
+      "2026-12-21",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-27"
+     ],
+     [
+      "2027-05-15",
+      "2027-05-22"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "flexibleDays": 2,
+    "enrolment": "2026-08-15"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
+    "plans": [
+     {
+      "name": "Sekundarschule",
+      "expected": [
+       "st-sek-5",
+       "st-sek-6",
+       "st-sek-7",
+       "st-sek-8",
+       "st-sek-9",
+       "st-sek-10"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule",
+      "expected": [
+       "st-gem-5",
+       "st-gem-6",
+       "st-gem-7",
+       "st-gem-8",
+       "st-gem-9",
+       "st-gem-10"
+      ]
+     },
+     {
+      "name": "Gymnasium",
+      "expected": [
+       "st-gym-5",
+       "st-gym-6",
+       "st-gym-7",
+       "st-gym-8",
+       "st-gym-9"
+      ],
+      "source": "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Gesamtschulen Klasse 5 · prüfen, danach Sonderprofile und Schulangebote.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Ferienregelung_2024_bis_2030.pdf",
+    "start": "2026-08-17",
+    "halfYearEnd": "2027-01-29",
+    "yearEndReports": "2027-07-09",
+    "holidays": [
+     [
+      "2026-10-19",
+      "2026-10-30"
+     ],
+     [
+      "2026-12-21",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-27"
+     ],
+     [
+      "2027-05-15",
+      "2027-05-22"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "flexibleDays": 2,
+    "nextSource": "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gesamtschulen.pdf"
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf",
+    "plans": [
+     {
+      "name": "Gymnasium · Einführungsphase",
+      "expected": [
+       "st-gym-10"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Gymnasium 10 · Wahlpflicht und Übergang ohne fortgeführte Fremdsprache prüfen, dann Qualifikationsphase und zweiter Bildungsweg.",
+    "pendingInListedPlans": [
+     "st-gym-10"
+    ],
+    "calendarSource": "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Ferienregelung_2024_bis_2030.pdf",
+    "start": "2026-08-17",
+    "halfYearEnd": "2027-01-29",
+    "yearEndReports": "2027-07-09",
+    "holidays": [
+     [
+      "2026-10-19",
+      "2026-10-30"
+     ],
+     [
+      "2026-12-21",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-27"
+     ],
+     [
+      "2027-05-15",
+      "2027-05-22"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "flexibleDays": 2
    }
   }
  }
