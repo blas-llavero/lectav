@@ -8265,8 +8265,12 @@
       "last_verified": null,
       "origin": "coverage.json.inventories.ES-EX.grau.source",
       "review_attempt": "2026-12-27",
-      "gap": "Portal notice found for www.unex.es only. No confirmed application to the admissions PDF or its 80-code compilation.",
-      "notice_candidate": "https://des-www.unex.es/aviso-legal/"
+      "gap": "UEx open-data terms default to CC BY 3.0 for datasets on that site. No proof that the distinct admissions PDF or its 80-code compilation falls within that grant.",
+      "notice_candidate": "https://des-www.unex.es/aviso-legal/",
+      "support": [
+        "https://opendata.unex.es/terminos",
+        "https://opendata.unex.es/apps/aplicacion-academica/oferta-academica"
+      ]
     },
     {
       "source_url": "https://projectes.xtec.cat/nou-curriculum/educacio-basica/decret-educacio-basica/",

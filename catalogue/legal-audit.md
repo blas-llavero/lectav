@@ -183,3 +183,33 @@ Of 1,575 held rows, primary URL statuses are 486 scoped verified, 602 link_only,
 CataloguePacks.kt is byte-for-byte identical as retrieved from ef6d62e and baseline. The pinned earlier version may be retried if the selected file is missing. Cached preferences, embedded assets and direct downloads remain possible. [Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) reported success and artifact 17912360650 unexpired, expiry 2027-01-02 12:29 UTC. No binary inspected or removed.
 
 57 held blob hashes matched. Active gate exits 0 on empty index. Held gate exits 1 with 187 issues. Unindexed gate exits 1 with 515 distinct tracked URLs (188 verified within scope, 197 link_only, 57 blocked, 73 pending). Import input gate remains on hold across 398 rows. New context check exits 1 as intended. Detailed count assertions passed and unmatched rows were independently counted. No catalogue or APK changes.
+
+## 2026-12-27 · Retroactive audit 9 · HOLD
+
+Baseline 4c2e293. 249 registers, 523 distinct URLs. Of 75 pending records, 10 moved to blocked and 7 to link_only. Totals: 192 scoped verified, 206 link_only, 67 blocked, 58 pending. No new grants. Decisions concern commercial adaptation and distribution in LECTAV. They do not determine rights in every underlying fact.
+
+### Historical packs and missing plan inventories
+
+Extended audit-held-context.mjs to distinguish missing territory, stage and expected ID and to check independent packCourses membership. All 48 unmatched tuples occur exactly once in packCourses. None has a corresponding territory key in inventories. No duplicate territory/stage/ID among 1,575 held rows. The five files match the historical GitHub contents at the indicated commits. This does not establish curriculum completeness or permission.
+
+| Pack | Rows | Primary source status | Commit inspected |
+|---|---:|---|---|
+| australia-f10 | 11 | scoped verified | ef6d62e |
+| england-school | 11 | scoped verified | ef6d62e |
+| pt-escola | 12 | link_only | ef6d62e |
+| br-fundamental | 9 | link_only | ef6d62e |
+| it-fvg-sl-scienze | 5 | pending | 949a4ff |
+
+- BR: inspected the registered [MEC PDF](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf#page=29) redirected to the ministry CDN, the adopting resolution and [Lei 9.610 arts. 7–8](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm). Separate official provisions and facts from the publication and its selection and arrangement. No blanket reuse grant established.
+- IT: the [USR directory](https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/quadri-orario) links an Allegato F on a different host with the same path. Annual sums for all five held rows match the linked PDF. The legacy file remains unavailable. Do not assign the current site licence to that copy or infer identity from totals.
+- ES: [UEx data terms](https://opendata.unex.es/terminos) specify a CC BY 3.0 default for datasets there. The separate admissions PDF and compilation have no demonstrated connection to that grant. No matching URV catalogue grant located. SOC and FP feeds held. No importer or live feed run.
+
+### German publications
+
+Source-specific evidence and exceptions are in the DE register. Restricted materials include the Hamburg preschool programme and two school timetables, Hessen BEP, the Nohfelden and Wehrheim school publications, the Thüringen educational plan, Mecklenburg-Vorpommern guidance, Saxony portal material, and the Herder NRW publication. The MV exception for local institutional work is not a general distribution grant. Thüringen imprint evidence came from official indexed excerpts only. No challenge bypassed. The unofficial school ordinance reading edition stays link-only. Other link-only decisions concern Hamburg's Kita guide and overview, Rheinland-Pfalz guidance, the Lebach gazette mirror and the Niedersachsen guide. Direct access to the Brandenburg PDF and Kita Saar target remained unresolved.
+
+### Controls and next steps
+
+All 57 held blob hashes matched. Active check exits 0 on empty index. Held check exits 1 with 187 issues. Unindexed scan exits 1 with 515 distinct tracked URLs (188 scoped verified, 203 link_only, 67 blocked, 57 pending). Import input check exits 1 across 398 already held rows. Context scan exits 1 with 1,527 exact plan matches and 48 unmatched. Detailed output assertions passed. The 352 primary-verified rows with additional unverified references remain review candidates. Counts overlap.
+
+[Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) reported success and artifact 17912360650 unexpired. No push runs returned for 949a4ff. No binary inspected or removed. Continue with blocked host evidence, remaining Spanish and German originals, separate institutional rights and distribution safeguards. Keep catalogues and APKs suspended.

@@ -32,8 +32,14 @@
       "evidence_url": null,
       "last_verified": null,
       "review_attempt": "2026-12-27",
-      "gap": "Legacy usrfvg.gov.it PDF could not be inspected. Do not extend the regional site grant to this separate host.",
-      "notice_candidate": "https://usrfvg.regione.fvg.it/it/home/note-legali.html"
+      "gap": "Legacy URL unavailable. The current USR site links a PDF on another host. All five annual totals match, but neither file identity nor retrospective licence is established.",
+      "notice_candidate": "https://usrfvg.regione.fvg.it/it/home/note-legali.html",
+      "support": [
+        "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/quadri-orario",
+        "https://usrfvg.regione.fvg.it/export/sites/default/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/QuadriorariITA/Licei/Liceo-scientifico-scienze-applicate.pdf",
+        "https://usrfvg.regione.fvg.it/it/home/note-legali.html"
+      ],
+      "release_hold": "No transfer of current portal licence to unavailable legacy copy."
     },
     {
       "source_url": "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html",
