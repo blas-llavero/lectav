@@ -365,3 +365,7 @@ Set decisions a Alemanya (1 verificació limitada, 3 només amb enllaç i 3 bloq
 ### 2026-12-27 · Auditoria 11 · Distribució suspesa
 
 Aragó, Castella-la Manxa, Madrid i Navarra. De 523 fonts, 203 verificades amb abast limitat, 213 només amb enllaç, 70 bloquejades i 37 pendents. Les incidències dels 57 paquets passen de 187 a 179. Cal contrastar la correcció d’FP, la còpia d’infantil, les fonts URV i UEx i la memòria cau independent del SOC, FP i ES-CT. [Proves i pendents](legal-audit.md). Sense canvis de cobertura, altes ni APK.
+
+### 2026-12-28 · Auditoria 12 · Distribució suspesa
+
+15 decisions a Espanya i Alemanya. De 523 fonts, 206 verificades amb límits, 223 només amb enllaç, 72 bloquejades i 22 pendents. URV només amb enllaç i dues còpies de BlogsAverroes bloquejades. Es mantenen 179 incidències als 57 paquets. Continuar amb UEx, SOC/FP, originals regionals i distribucions antigues. [Proves](legal-audit.md). Sense altes ni APK.
