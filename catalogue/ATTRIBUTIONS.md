@@ -46,3 +46,11 @@ Información obtenida del Portal de la Junta de Andalucía. BOJA, text reference
 
 - Fonte: Xunta de Galicia, DOG 110, 15/06/2026, Orde do 4/06/2026. Calendario escolar 2026/27. Datos adaptados por LECTAV. https://www.xunta.gal/dog/Publicados/2026/20260615/AnuncioG0761-050626-0001_es.html [Reuse terms](https://www.xunta.gal/aviso-legal-do-portal-da-xunta). Preserve meaning.
 - USR Friuli Venezia Giulia, Ufficio scuole slovene, Presentazione. https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html · CC BY 3.0 IT https://creativecommons.org/licenses/by/3.0/it/legalcode · Scope summarised by LECTAV. Preserve notices. [Publisher notice](https://usrfvg.regione.fvg.it/it/home/note-legali.html). Excludes linked timetables.
+
+## 2026-12-27 · Audit 5 · StageCatalogue legislative references
+
+[AEBOE conditions III–V](https://www.boe.es/informacion/aviso_legal/). For adapted information retain the link, applicable dates, reuse conditions and indication of changes. No endorsement. Recheck effective versions separately.
+
+- Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2011-10055 · 2011-06-10 · adaptación LECTAV. [Document](https://www.boe.es/buscar/doc.php?id=BOE-A-2011-10055)
+- Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2022-1654 · 2022-02-02 · adaptación LECTAV. [Document](https://www.boe.es/eli/es/rd/2022/02/01/95)
+- Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2022-3296 · 2022-03-02 · adaptación LECTAV. [Document](https://www.boe.es/eli/es/rd/2022/03/01/157)

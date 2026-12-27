@@ -109,3 +109,21 @@ A: current index, ES-CT and AnnualCatalogue paths not found. Inspect alternative
 ### Controls and next checks
 
 57 original blob hashes matched. Active check exits 0 on empty index. Held check exits 1 with 193 issues. Unindexed check exits 1. No clearance for distribution. Next review legacy asset paths, releases, cached copies and feed disablement, outstanding university and API terms, then remaining unresolved source scopes. Keep both curriculum queues frozen.
+
+## 2026-12-27 · Retroactive audit 5 · HOLD
+
+Baseline 5d7f853. Of 157 pending records, 12 moved to link_only and 10 to blocked. Seven previously unregistered URLs already present in Android sources added to the rights register only. Across 249 registers, 523 distinct URLs: 174 verified within stated scope, 167 link_only, 47 blocked, 135 pending. No new course, institution, feed or package. Decision details and official notices in ES and DE sources.json.
+
+### Embedded and historical routes
+
+- Compared [0.9.42 source](https://github.com/blas-llavero/lectav/tree/a2c473f8db4e85cae83a19176e9c2694ed702da5/app/src/main/java/com/blasllavero/lectav) to baseline. StageCatalogue.kt already held five source literals including two restricted XTEC references. Three previously untracked AEBOE sources checked directly against RD 686/2011 annexes I–VI and national RD 95/2022 and 157/2022. AEBOE reuse conditions III–V apply. Verify actual mappings, translations, amendments, certificate validity and rendered attribution before release. National minima do not establish regional curricula.
+- FpCatalunyaCatalogue.kt is identical at both commits. Three XTEC references and one Tria educativa reference were missing from the register. Both site notices limit use to personal noncommercial use and prohibit changes. Block reuse of portal contents. Distinguish references from proof of copying. Trace the independently authored or statutory basis of each hardcoded family, title and module before release.
+- The previous check of run 51869616102 therefore understates potential exposure if limited to the pack index and ES-CT asset. CurriculumConfigurationArchive.kt serializes an optional catalogue into an export via temporary storage and public downloads. AnnualCatalogue.kt at baseline can reuse local snapshots. Index withdrawal cannot recall those files. No binary inspected or removed. Keep exports, caches, direct Git paths and existing artifacts under review without deleting user materials.
+- URV catalogue and UEx admissions searches returned official search results but no substantiated catalogue reuse licence. No status change. SOC and FP feeds remain pending. No live feed or Galicia importer executed.
+
+### Decisions and checks
+
+- Castilla y León education portal (5) and La Rioja (5): official notices distinguish guidance from authentic publications. References only pending document-specific permissions. BOPV (2): inspected both decree headers and the dataset licence target. The legacy notice does not establish a blanket grant. Distinguish statutory facts from adaptations. The 17 held entries include 11 citing Decreto 77/2023. Reconcile [correction 2023/3691](https://www.euskadi.eus/bopv2/datos/2023/07/2303691a.pdf) replacing annexes II–IV before reuse.
+- Rheinland-Pfalz (5) and Schleswig-Holstein (5): block portal content for proposed use under the respective notices. Educational sharing or private copying is insufficient. Verify any independent statutory exceptions separately. Thüringen notice returned a CAPTCHA. No attempt to bypass. Saarland and Hamburg scope unresolved.
+- Rechecked all 57 baseline blob hashes. Unmodified check-data-rights exits 0 on empty index. Unmodified check-held-rights exits 1 with 193 issues. Extended audit-unindexed exits 1 on 515 distinct tracked URLs (170 scoped verified, 165 link_only, 47 blocked, 133 pending, none missing). Includes existing coverage, importer and embedded routes with overlaps. The two added Kotlin checks cover literal HTTPS URLs only.
+- Next: trace remaining Kotlin and historical references, derived URLs and archive restore paths, verify university and feed permissions, and reconcile outstanding source versions. Keep all distributions and curricular queues suspended. These checks do not certify legal compliance.

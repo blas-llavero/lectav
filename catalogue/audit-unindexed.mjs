@@ -38,6 +38,8 @@ for(const [,url] of read(kt+'CurriculumCatalogue.kt').matchAll(/"(https:\/\/[^"]
 for(const [,url] of read('catalogue/import-galicia.mjs').matchAll(/"fp\d+":\s*"(https:\/\/[^"]+)"/g)) track(url,'Galicia')
 for(const stage of ['grau','master']) for(const plan of coverage.inventories['ES-CT'][stage].plans)
   if(plan.source?.startsWith('https://www.upc.edu/')) track(plan.source,'UPC')
+for(const [,url] of read(kt+'StageCatalogue.kt').matchAll(/"(https:\/\/[^"]+)"/g)) track(url,'StageCatalogue')
+for(const [,url] of read(kt+'FpCatalunyaCatalogue.kt').matchAll(/"(https:\/\/[^"]+)"/g)) track(url,'FpCatalunyaCatalogue')
 const counts={}
 for(const [url,locations] of refs) {
   const s=registry.get(url)
