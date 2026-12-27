@@ -160,3 +160,26 @@ Compared 17 Git blob IDs against source commits [81c0415](https://github.com/bla
 New offline check: node catalogue/audit-import-inputs.mjs compares nine UPC input keys (205 rows) with inventory and held pack URLs. It verifies all four Galicia TSV hashes against tables.json and checks held references against importer roots and page numbers. A temporary altered fp21 copy correctly failed SHA-256 validation. Restored test input matched. This checks internal consistency only, not correspondence with external originals or rights. Of 398 already held rows, 20 UPC blocked, 92 Galicia link_only and 286 Galicia scoped verified with release holds. Exit 1. Do not add these counts to URL totals.
 
 All 57 baseline hashes matched. Active check exits 0 on empty index. Held check exits 1 with 190 issues. Unindexed check exits 1 with 515 distinct URLs (178 scoped verified, 185 link_only, 57 blocked and 95 pending). Continue with original publication and mirror evidence, institution and feed permissions, outstanding Arta file and release paths. No distribution clearance.
+
+## 2026-12-27 · Retroactive audit 8 · HOLD
+
+Baseline 9bd742e. Reviewed 22 previously pending dispositions. 249 registers, 523 distinct URLs. 192 scoped verified (+10), 199 link_only (+12), 57 blocked, 75 pending. Register entries separate factual statutory uses from protected portal and editorial layers. No release clearance.
+
+- Cantabria: checked BOC notice, statutory originals and CVEs. Decreto 66/2022 on Educantabria matches the issue listing by title and identifier. The infantil 25-hour rule including recess is in EDU/30/2022. It cannot establish primary hours. Keep STEC copies of EDU/31, 40 and 41 as references only. The official correction to EDU/40 supplies the omitted Annex II. Decreto 73/2022 does not independently clear secondary timetables or diversification. Madrid: only isolated calendar facts from BOCM 131 under Orden 2034/2026. Preserve centre distinctions.
+- Canary Islands: seat notice restricts alteration and direct commercial use. Keep the calendar reference, annotated Libro Azul and school mirror link-only. Reconcile Decreto 196/2022 with BOC 214 correction 3245. Navarra: LexNavarra 55042 redirected to the home page despite an indexed PDF. 54955 had encoding errors and the linked legal notice was inaccessible. Keep both as references.
+- Brandenburg: followed the current GV §7 and VV-Schulbetrieb links to the exact registered annexes. Restrict use to statutory subjects, paired allocations and holiday facts including variable dates. NRW: legacy 19662 redirected to the ministry decree. Do not extend this assessment to the combined 6181 edition. Hamburg publications and Schleswig-Holstein parliamentary reply remain references only.
+- No new source-specific university grants located for URV or UEx. General Generalitat dataset metadata guidance cannot resolve SOC or FP content rights. Unavailable Aragón URLs, DOGV and Murcia originals remain pending. No systematic extraction or importer execution.
+
+### Cross-check of held rows against inventory context
+
+Run node catalogue/audit-held-context.mjs --details offline. This additional check joins held rows to plans by exact territory, stage and expected ID. It considers the matched plan and shared stage metadata, excluding sibling plans. It flags candidates for review, not proof that each source was copied or that every matching ID is correct. It never authorizes release.
+
+Of 1,575 held rows, primary URL statuses are 486 scoped verified, 602 link_only, 295 pending and 192 blocked. 1,527 exact inventory matches. 1,222 matched rows have at least one other reference without verified status, including 352 with a scoped verified primary URL. Cantabria has 19 such flags (6 primary and 13 ESO). These overlap prior counts. Check stage context and actual material before making row-level decisions.
+
+48 unmatched rows: australia-f10 11, england-school 11, pt-escola 12, br-fundamental 9, it-fvg-sl-scienze 5. Next trace their original inventory keys and sources without changing IDs or assuming absence of rights. Continue reviewing remaining mirrors, university terms and distribution controls.
+
+### Distribution and validation
+
+CataloguePacks.kt is byte-for-byte identical as retrieved from ef6d62e and baseline. The pinned earlier version may be retried if the selected file is missing. Cached preferences, embedded assets and direct downloads remain possible. [Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) reported success and artifact 17912360650 unexpired, expiry 2027-01-02 12:29 UTC. No binary inspected or removed.
+
+57 held blob hashes matched. Active gate exits 0 on empty index. Held gate exits 1 with 187 issues. Unindexed gate exits 1 with 515 distinct tracked URLs (188 verified within scope, 197 link_only, 57 blocked, 73 pending). Import input gate remains on hold across 398 rows. New context check exits 1 as intended. Detailed count assertions passed and unmatched rows were independently counted. No catalogue or APK changes.

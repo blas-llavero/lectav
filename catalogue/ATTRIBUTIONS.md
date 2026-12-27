@@ -72,3 +72,18 @@ Información obtenida del Portal de la Junta de Andalucía. BOJA, text reference
 - Bremen, Erlass Nr. 3/2025 vom 10.09.2025, Bildungsplan 0–10 Jahre. Bearbeitung: LECTAV. [Source](https://www.bildung.bremen.de/sixcms/media.php/13/11118-Erlass%20003-2025%20BP%200-10%20Jahre.pdf) · [Statutory basis](https://www.gesetze-im-internet.de/urhg/__5.html)
 
 No clearance for accompanying educational publications, databases, artwork or portal content.
+
+## 2026-12-27 · Audit 8 · Isolated statutory facts
+
+- Gobierno de Cantabria · BOC 151, CVE-2022-6079, Decreto 73/2022 · adaptación LECTAV. [Document](https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374886) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Gobierno de Cantabria · BOC 135, CVE-2022-5545, Decreto 66/2022 · adaptación LECTAV. [Document](https://www.educantabria.es/documents/39930/275224/Decreto%2Bcurr%C3%ADculo%2Binfantil%2By%2Bprimaria.pdf/38e16d8c-57ae-421d-a5ed-c0dc7049b0ba?download=true&t=1660026345017&version=1.0) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Gobierno de Cantabria · BOC 139, CVE-2022-5659, Orden EDU/30/2022 · adaptación LECTAV. [Document](https://aplicacionesweb.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=374422) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Gobierno de Cantabria · BOC 75, CVE-2026-3151, Orden EDU/10/2026 · adaptación LECTAV. [Document](https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=434226) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Gobierno de Cantabria · BOC 162, CVE-2022-6440 · adaptación LECTAV. [Document](https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=375325) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Comunidad de Madrid · BOCM 131, 04/06/2026, Orden 2034/2026 · adaptación LECTAV. [Document](https://bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF) · [Basis](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13)
+- Land Brandenburg · Grundschulverordnung vom 02.08.2007, Stand 21.07.2026, §7 · Bearbeitung: LECTAV. [Document](https://bravors.brandenburg.de/verordnungen/gv) · [Basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+- Land Brandenburg · VV-Schulbetrieb Nr. 6, Anlage 1 · Bearbeitung: LECTAV. [Document](https://bravors.brandenburg.de/sixcms/media.php/66/VV-Schulbetrieb-Anlage-1-2025.pdf) · [Basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+- Land Brandenburg · Grundschulverordnung §7, Anlage 1 · Bearbeitung: LECTAV. [Document](https://bravors.brandenburg.de/fm/68/GVBl_II_01_2017_Anlage_1.pdf) · [Basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+- MSB Nordrhein-Westfalen · RdErl. 19.05.2022, 221-2022-0002901 · Bearbeitung: LECTAV. [Document](https://bass.schul-welt.de/pdf/19662.pdf) · [Basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+
+No reproduction of original tables, third-party content or portal presentation. Check amendments and credit in the client before any distribution.
