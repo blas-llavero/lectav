@@ -1,0 +1,2770 @@
+{
+ "scope": "Andalucía · 2026/27 · sesiones semanales, opciones según centro y autorización",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "eso": "Educación Secundaria Obligatoria",
+  "batx": "Bachillerato"
+ },
+ "courses": [
+  [
+   "infantil",
+   "an-inf-0",
+   "Infantil · 1º ciclo · 0–1 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "an-inf-1",
+   "Infantil · 1º ciclo · 1–2 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "an-inf-2",
+   "Infantil · 1º ciclo · 2–3 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "an-inf-3",
+   "Infantil · 2º ciclo · 3–4 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "an-inf-4",
+   "Infantil · 2º ciclo · 4–5 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "an-inf-5",
+   "Infantil · 2º ciclo · 5–6 años",
+   "https://www.juntadeandalucia.es/boja/2023/90/1",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Lengua extranjera (experiencias integradas opcionales)",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-pdc-3",
+   "3º ESO · Diversificación curricular · 1º PDC",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Ámbito Científico-Tecnológico (Biología y Geología, Física y Química, Matemáticas) · 8",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social (Geografía e Historia, Lengua Castellana y Literatura, Primera Lengua Extranjera) · 9",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Tutoría · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Tecnología y Digitalización o Ámbito práctico · 2",
+     0
+    ],
+    [
+     "Cultura Clásica · elegir dos · 2",
+     0
+    ],
+    [
+     "Computación y Robótica · elegir dos · 2",
+     0
+    ],
+    [
+     "Cultura del Flamenco · elegir dos · 2",
+     0
+    ],
+    [
+     "Filosofía y Argumentación · elegir dos · 2",
+     0
+    ],
+    [
+     "Iniciación a la Actividad Emprendedora y Empresarial · elegir dos · 2",
+     0
+    ],
+    [
+     "Oratoria y Debate · elegir dos · 2",
+     0
+    ],
+    [
+     "Proyecto Interdisciplinar · elegir dos · 2",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir dos · 2",
+     0
+    ],
+    [
+     "Otras materias autorizadas · elegir dos · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "an-eso-pdc-4",
+   "4º ESO · Diversificación curricular · 2º PDC",
+   "https://www.juntadeandalucia.es/boja/2023/104/36",
+   [
+    [
+     "Ámbito Científico-Tecnológico (Biología y Geología, Física y Química, Matemáticas) · 8",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social (Geografía e Historia, Lengua Castellana y Literatura, Primera Lengua Extranjera) · 9",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Tutoría · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Digitalización · elegir dos · 3",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir dos · 3",
+     0
+    ],
+    [
+     "Expresión Artística · elegir dos · 3",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir dos · 3",
+     0
+    ],
+    [
+     "Latín · elegir dos · 3",
+     0
+    ],
+    [
+     "Música · elegir dos · 3",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir dos · 3",
+     0
+    ],
+    [
+     "Tecnología o Ámbito práctico · elegir dos · 3",
+     0
+    ],
+    [
+     "Ampliación de Cultura Clásica · elegir una · 2",
+     0
+    ],
+    [
+     "Aprendizaje Social y Emocional · elegir una · 2",
+     0
+    ],
+    [
+     "Artes Escénicas y Danza · elegir una · 2",
+     0
+    ],
+    [
+     "Cultura Científica · elegir una · 2",
+     0
+    ],
+    [
+     "Dibujo Técnico · elegir una · 2",
+     0
+    ],
+    [
+     "Filosofía · elegir una · 2",
+     0
+    ],
+    [
+     "Proyecto Interdisciplinar · elegir una · 2",
+     0
+    ],
+    [
+     "Otras materias autorizadas · elegir una · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-ct-1",
+   "Bachillerato · Ordinario · Ciencias y Tecnología · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Matemáticas I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Física y Química · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-ct-2",
+   "Bachillerato · Ordinario · Ciencias y Tecnología · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Matemáticas II o Matemáticas Aplicadas a las Ciencias Sociales II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Biología · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Física · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Geología y Ciencias Ambientales · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Química · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ct-1",
+   "Bachillerato · Fraccionamiento art. 47 · Ciencias y Tecnología · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Matemáticas I · dos de las tres de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico I · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Física y Química · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ct-2",
+   "Bachillerato · Fraccionamiento art. 47 · Ciencias y Tecnología · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · tres comunes de II, una de menor carga · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Matemáticas I · pendiente de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico I · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Física y Química · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ct-3",
+   "Bachillerato · Fraccionamiento art. 47 · Ciencias y Tecnología · 3º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · común pendiente de II · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Matemáticas II o Matemáticas Aplicadas a las Ciencias Sociales II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Biología · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Física · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Geología y Ciencias Ambientales · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Química · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-bi-ct-1",
+   "Bachillerato · Programa del Diploma BI · Ciencias y Tecnología · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 1",
+     0
+    ],
+    [
+     "Filosofía · 2",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Matemáticas I · obligatoria de modalidad · 3",
+     0
+    ],
+    [
+     "Biología, Geología y Ciencias Ambientales · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dibujo Técnico I · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Física y Química · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería I · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dos optativas del BI según centro · 11 en conjunto",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-bi-ct-2",
+   "Bachillerato · Programa del Diploma BI · Ciencias y Tecnología · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 2",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 2",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Matemáticas II · obligatoria de modalidad · 3",
+     0
+    ],
+    [
+     "Biología · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dibujo Técnico II · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Física · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Geología y Ciencias Ambientales · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Química · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Tecnología e Ingeniería II · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dos optativas del BI según centro · 10 en conjunto",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-hs-1",
+   "Bachillerato · Ordinario · Humanidades y Ciencias Sociales · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Griego I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Literatura Universal · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-hs-2",
+   "Bachillerato · Ordinario · Humanidades y Ciencias Sociales · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Empresa y Diseño de Modelos de Negocio · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Geografía · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Griego II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia del Arte · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-hs-1",
+   "Bachillerato · Fraccionamiento art. 47 · Humanidades y Ciencias Sociales · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · dos de las tres de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Griego I · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Literatura Universal · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I (no cursada) · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-hs-2",
+   "Bachillerato · Fraccionamiento art. 47 · Humanidades y Ciencias Sociales · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · tres comunes de II, una de menor carga · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · pendiente de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Griego I · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Literatura Universal · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I (no cursada) · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-hs-3",
+   "Bachillerato · Fraccionamiento art. 47 · Humanidades y Ciencias Sociales · 3º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · común pendiente de II · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Empresa y Diseño de Modelos de Negocio · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Geografía · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Griego II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia del Arte · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-bi-hs-1",
+   "Bachillerato · Programa del Diploma BI · Humanidades y Ciencias Sociales · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 1",
+     0
+    ],
+    [
+     "Filosofía · 2",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 3",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · obligatoria de modalidad · 3",
+     0
+    ],
+    [
+     "Economía · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Griego I · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Historia del Mundo Contemporáneo · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Literatura Universal · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I (no cursada) · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dos optativas del BI según centro · 11 en conjunto",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-bi-hs-2",
+   "Bachillerato · Programa del Diploma BI · Humanidades y Ciencias Sociales · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 2",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 2",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II · obligatoria de modalidad · 3",
+     0
+    ],
+    [
+     "Empresa y Diseño de Modelos de Negocio · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Geografía · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Griego II · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Historia del Arte · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II (no cursada) · opciones para dos plazas de modalidad · 3",
+     0
+    ],
+    [
+     "Dos optativas del BI según centro · 10 en conjunto",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-ap-1",
+   "Bachillerato · Ordinario · Artes Plásticas, Imagen y Diseño · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Dibujo Artístico I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Proyectos Artísticos · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Volumen · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-ap-2",
+   "Bachillerato · Ordinario · Artes Plásticas, Imagen y Diseño · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Dibujo Artístico II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Diseño · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Fundamentos Artísticos · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Técnicas de Expresión Gráfico-plástica · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ap-1",
+   "Bachillerato · Fraccionamiento art. 47 · Artes Plásticas, Imagen y Diseño · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Dibujo Artístico I · dos de las tres de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Proyectos Artísticos · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Volumen · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ap-2",
+   "Bachillerato · Fraccionamiento art. 47 · Artes Plásticas, Imagen y Diseño · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · tres comunes de II, una de menor carga · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Dibujo Artístico I · pendiente de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Proyectos Artísticos · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Volumen · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-ap-3",
+   "Bachillerato · Fraccionamiento art. 47 · Artes Plásticas, Imagen y Diseño · 3º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · común pendiente de II · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Dibujo Artístico II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Diseño · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Fundamentos Artísticos · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Técnicas de Expresión Gráfico-plástica · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-mu-1",
+   "Bachillerato · Ordinario · Música y Artes Escénicas · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Lenguaje y Práctica Musical · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-mu-2",
+   "Bachillerato · Ordinario · Música y Artes Escénicas · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Literatura Dramática · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-mu-1",
+   "Bachillerato · Fraccionamiento art. 47 · Música y Artes Escénicas · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I · dos de las tres de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal I · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Lenguaje y Práctica Musical · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I (no cursada) · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-mu-2",
+   "Bachillerato · Fraccionamiento art. 47 · Música y Artes Escénicas · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · tres comunes de II, una de menor carga · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I · pendiente de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal I · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Cultura Audiovisual · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Lenguaje y Práctica Musical · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I (no cursada) · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-mu-3",
+   "Bachillerato · Fraccionamiento art. 47 · Música y Artes Escénicas · 3º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · común pendiente de II · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Coro y Técnica Vocal II · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Historia de la Música y de la Danza · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Literatura Dramática · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II (no cursada) · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-gen-1",
+   "Bachillerato · Ordinario · General · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Matemáticas Generales · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía, Emprendimiento y Actividad Empresarial · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Materias de otras modalidades ofertadas por el centro · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-ord-gen-2",
+   "Bachillerato · Ordinario · General · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Ciencias Generales · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Movimientos Culturales y Artísticos · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Materias de otras modalidades ofertadas por el centro · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-gen-1",
+   "Bachillerato · Fraccionamiento art. 47 · General · 1º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Matemáticas Generales · dos de las tres de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía, Emprendimiento y Actividad Empresarial · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Materias de otras modalidades ofertadas por el centro · dos de las tres de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-gen-2",
+   "Bachillerato · Fraccionamiento art. 47 · General · 2º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · tres comunes de II, una de menor carga · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · tres comunes de II, una de menor carga · 3",
+     0
+    ],
+    [
+     "Matemáticas Generales · pendiente de I · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Economía, Emprendimiento y Actividad Empresarial · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Materias de otras modalidades ofertadas por el centro · pendiente de I · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Anatomía Aplicada · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Antropología y Sociología · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Creación Digital y Pensamiento Computacional · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Cultura Emprendedora y Empresarial · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Patrimonio Cultural y Artístico de Andalucía · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación I · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de I (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de I · otra materia de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "an-bach-frac-gen-3",
+   "Bachillerato · Fraccionamiento art. 47 · General · 3º año",
+   "https://www.juntadeandalucia.es/boja/2023/104/37",
+   [
+    [
+     "Historia de España · común pendiente de II · 4",
+     0
+    ],
+    [
+     "Historia de la Filosofía · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Primera Lengua Extranjera II · común pendiente de II · 3",
+     0
+    ],
+    [
+     "Ciencias Generales · obligatoria de modalidad · 4",
+     0
+    ],
+    [
+     "Movimientos Culturales y Artísticos · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Materias de otras modalidades ofertadas por el centro · opciones para dos plazas de modalidad · 4",
+     0
+    ],
+    [
+     "Actividad Física, Salud y Sociedad · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Ciencias de la Tierra y del Medio Ambiente · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Educación para la Convivencia Democrática II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Electrotecnia · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Finanzas y Economía · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Fundamentos de Administración y Gestión · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Imagen y Sonido · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Mitología Clásica · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Programación y Computación · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Psicología · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Tecnologías de la Información y la Comunicación II · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Materia de diseño propio · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Otras materias autorizadas · optativa de II (dos de 2)",
+     0
+    ],
+    [
+     "Alternativa a las dos optativas de II · otra materia de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Religión o Proyectos transversales de educación en valores · 1",
+     0
+    ]
+   ]
+  ]
+ ]
+}

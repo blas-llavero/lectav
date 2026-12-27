@@ -169,3 +169,15 @@ Següents àmbits ES (retorn circular a l’àmbit estatal, infantil de primer c
 Verificats els totals dels cicles, certificats i horaris, elegibilitat de DE-NI, geo, índex, base ES/FR, inventaris, duplicats, identificadors i URL HTTPS. Persisteixen 95 codis bloquejats. Actions 51947877126 correcte a ef6d62e, sense execució a 9ff7b9c. Flux amb APK omès per dades, proves Android pendents.
 
 Següents àmbits ES-AN (Andalusia, infantil des de 0 anys i reconciliar els deu cursos escolars existents) i DE-NW (Nordrhein-Westfalen, Kita des del primer grup). Aplicar el filtre territorial abans d’indexar.
+
+
+## 2026-12-27 · Lot 14 · ES-AN i DE-NW
+
+119 entrades i 1.421 relacions noves. Índex de 36 paquets amb 585 entrades i 5.798 relacions. Normativa pròpia acreditada als dos territoris. Cap alta provincial per diferències de calendari. Inventaris parcials, amb 0 identificadors pendents dels plans enumerats en aquest lot. Totals territorials desconeguts.
+
+- Andalusia, 37 altes. [Infantil](https://www.juntadeandalucia.es/boja/2023/90/1) 6 trams dels dos cicles de 0 a 6 anys. [Primària](https://www.juntadeandalucia.es/boja/2023/104/39) 6 i [ESO](https://www.juntadeandalucia.es/boja/2023/104/36) 4 ordinaris preservats, més 2 cursos de diversificació curricular. [Batxillerat](https://www.juntadeandalucia.es/boja/2023/104/37) 10 ordinaris, 15 del fraccionament de l’art. 47 i 4 del Diploma Internacional. [Annex I](https://blogsaverroes.juntadeandalucia.es/orientacionacebuche/files/2023/06/Orden-de-30-de-mayo-de-2023-curr%C3%ADculo-BACH-Andaluc%C3%ADa.pdf) amb sessions setmanals, alternatives i mínims del BI. El fraccionament depèn de la tria de l’alumne. Calendaris de Cadis, Almeria i Jaén amb fonts a l’inventari d’infantil, només per a les etapes indicades. Falten la resta de calendaris, oferta de centres, Bachibac de 1r, simultaneïtat i adults.
+- Nordrhein-Westfalen, 82 altes. [Kita](https://www.mkjfgfi.nrw/sites/default/files/documents/bildungsgrundsaetze_161219.pdf) 1 marc transversal amb 10 àrees. Grundschule 4 cursos, [taula nova](https://bass.schule.nrw/6181.htm) per a 1r i 2n i [anterior](https://bass.schul-welt.de/pdf/6181.pdf) per a 3r i 4t el 2026/27. [Vacances escolars](https://bass.schul-welt.de/pdf/19662.pdf) a primària. [Sekundarstufe I](https://bass.schule.nrw/12691.htm) 77 entrades dels annexos 1–9, inclosos 2a, 3a i 3b. Hores per blocs a l’inventari, distribució anual a càrrec dels centres. Pendents els perfils de llengües, Hauptschule 10 A/B, centres, itineraris especials i secundària superior.
+
+Cal inventariar FP, certificats, graus i màsters dels dos territoris. Contrastats els codis geo, la base ES/FR, l’índex, els inventaris, les URL HTTPS i els duplicats. Continuen bloquejats 95 codis. Actions 51947877126 correcte a ef6d62e, cap execució a f415542. Flux Android amb APK omès per canvi de dades.
+
+Següents àmbits ES-AR (Aragó, infantil de 0 anys) i DE-RP (Rheinland-Pfalz, Kita des del primer grup). Verificar abans la normativa i els materials existents.

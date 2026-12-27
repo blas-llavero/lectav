@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-AN","world":"DE-NW"},
+ "next": {"ES":"ES-AR","world":"DE-RP"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -342,6 +342,25 @@
      "https://www.mk.niedersachsen.de/download/98074/Erlass_Die_Arbeit_in_den_Schuljahrgaengen_5_bis_10_des_Gymnasiums_v._01.082025.pdf",
      "https://www.mk.niedersachsen.de/download/4491/Orientierungsplan_fuer_Bildung_und_Erziehung_im_Elementarbereich_niedersaechsischer_Tageseinrichtungen_fuer_Kinder_mit_den_Handlungsempfehlungen_fuer_Kinder_unter_3_Jahren_und_den_Handlungsempfehlungen_Sprachbildung_und_Sprachfoerderung.pdf"
     ]
+   },
+   "ES-AN": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.juntadeandalucia.es/boja/2023/90/1",
+     "https://www.juntadeandalucia.es/boja/2023/104/36",
+     "https://www.juntadeandalucia.es/boja/2023/104/37"
+    ]
+   },
+   "DE-NW": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.mkjfgfi.nrw/sites/default/files/documents/bildungsgrundsaetze_161219.pdf",
+     "https://bass.schule.nrw/6181.htm",
+     "https://bass.schul-welt.de/pdf/6181.pdf",
+     "https://bass.schule.nrw/12691.htm"
+    ]
    }
   }
  },
@@ -511,7 +530,48 @@
     "an-eso-1",
     "an-eso-2",
     "an-eso-3",
-    "an-eso-4"
+    "an-eso-4",
+    "an-eso-pdc-3",
+    "an-eso-pdc-4"
+   ],
+   "infantil": [
+    "an-inf-0",
+    "an-inf-1",
+    "an-inf-2",
+    "an-inf-3",
+    "an-inf-4",
+    "an-inf-5"
+   ],
+   "batx": [
+    "an-bach-ord-ct-1",
+    "an-bach-ord-ct-2",
+    "an-bach-frac-ct-1",
+    "an-bach-frac-ct-2",
+    "an-bach-frac-ct-3",
+    "an-bach-bi-ct-1",
+    "an-bach-bi-ct-2",
+    "an-bach-ord-hs-1",
+    "an-bach-ord-hs-2",
+    "an-bach-frac-hs-1",
+    "an-bach-frac-hs-2",
+    "an-bach-frac-hs-3",
+    "an-bach-bi-hs-1",
+    "an-bach-bi-hs-2",
+    "an-bach-ord-ap-1",
+    "an-bach-ord-ap-2",
+    "an-bach-frac-ap-1",
+    "an-bach-frac-ap-2",
+    "an-bach-frac-ap-3",
+    "an-bach-ord-mu-1",
+    "an-bach-ord-mu-2",
+    "an-bach-frac-mu-1",
+    "an-bach-frac-mu-2",
+    "an-bach-frac-mu-3",
+    "an-bach-ord-gen-1",
+    "an-bach-ord-gen-2",
+    "an-bach-frac-gen-1",
+    "an-bach-frac-gen-2",
+    "an-bach-frac-gen-3"
    ]
   },
   "PT": {
@@ -986,6 +1046,96 @@
     "ni-wahl-8",
     "ni-wahl-9",
     "ni-wahl-10"
+   ]
+  },
+  "DE-NW": {
+   "infantil": [
+    "nw-kita"
+   ],
+   "primaria": [
+    "nw-gs-1",
+    "nw-gs-2",
+    "nw-gs-3",
+    "nw-gs-4"
+   ],
+   "eso": [
+    "nw-hs-5",
+    "nw-hs-6",
+    "nw-hs-7",
+    "nw-hs-8",
+    "nw-hs-9",
+    "nw-hs-10",
+    "nw-rs-5",
+    "nw-rs-6",
+    "nw-rs-7",
+    "nw-rs-8",
+    "nw-rs-9",
+    "nw-rs-10",
+    "nw-rhs-7",
+    "nw-rhs-8",
+    "nw-rhs-9",
+    "nw-rhs-10",
+    "nw-g9-5",
+    "nw-g9-6",
+    "nw-g9-7",
+    "nw-g9-8",
+    "nw-g9-9",
+    "nw-g9-10",
+    "nw-g8-5",
+    "nw-g8-6",
+    "nw-g8-7",
+    "nw-g8-8",
+    "nw-g8-9",
+    "nw-ges-5",
+    "nw-ges-6",
+    "nw-ges-7",
+    "nw-ges-8",
+    "nw-ges-9",
+    "nw-ges-10",
+    "nw-ra-7",
+    "nw-ra-8",
+    "nw-ra-9",
+    "nw-ra-10",
+    "nw-ga-7",
+    "nw-ga-8",
+    "nw-ga-9",
+    "nw-ga-10",
+    "nw-si-5",
+    "nw-si-6",
+    "nw-si-7",
+    "nw-si-8",
+    "nw-si-9",
+    "nw-si-10",
+    "nw-st-5",
+    "nw-st-6",
+    "nw-st-7",
+    "nw-st-8",
+    "nw-st-9",
+    "nw-st-10",
+    "nw-s8-5",
+    "nw-s8-6",
+    "nw-s8gy-7",
+    "nw-s8gy-8",
+    "nw-s8gy-9",
+    "nw-s8gy-10",
+    "nw-s8rs-7",
+    "nw-s8rs-8",
+    "nw-s8rs-9",
+    "nw-s8rs-10",
+    "nw-s8hs-7",
+    "nw-s8hs-8",
+    "nw-s8hs-9",
+    "nw-s8hs-10",
+    "nw-s9-5",
+    "nw-s9-6",
+    "nw-s9ee-7",
+    "nw-s9ee-8",
+    "nw-s9ee-9",
+    "nw-s9ee-10",
+    "nw-s9ge-7",
+    "nw-s9ge-8",
+    "nw-s9ge-9",
+    "nw-s9ge-10"
    ]
   }
  },
@@ -4182,6 +4332,1140 @@
      33
     ],
     "timing": "5è comú a la taula 2, 6è–7è comuns excepte música. Música 4 hores de 6è a 10è. Horaris de referència amb redistribució autoritzada."
+   }
+  },
+  "ES-AN": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.juntadeandalucia.es/boja/2023/90/1",
+    "plans": [
+     {
+      "name": "Primer ciclo · edad inicial",
+      "expected": [
+       "an-inf-0",
+       "an-inf-1",
+       "an-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · edad inicial",
+      "expected": [
+       "an-inf-3",
+       "an-inf-4",
+       "an-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Primer ciclo, 0 años · comprobar oferta específica de centros y horarios.",
+    "pendingInListedPlans": [],
+    "schoolYear": "2026-27",
+    "calendars": [
+     {
+      "province": "Cádiz",
+      "source": "https://www.juntadeandalucia.es/educacion/portales/documents/1197071/0/Resoluci%C3%B3n%20calendario%20escolar%202026_2027.pdf/5c97e0d2-d79a-e80a-9433-d3f1e305f8fd",
+      "firstCycleStart": "2026-09-03",
+      "secondCycleAndPrimaryStart": "2026-09-10",
+      "esoAndBachStart": "2026-09-15",
+      "ordinaryEndExceptFirstCycleAndBach2": "2027-06-23",
+      "bach2End": "2027-05-24",
+      "breaks": [
+       "2026-12-23/2027-01-08",
+       "2027-03-22/2027-03-28"
+      ]
+     },
+     {
+      "province": "Almería",
+      "source": "https://www.juntadeandalucia.es/educacion/portales/documents/1183913/3343033/Resoluci%C3%B3n_calendario_escolar_26_27_Almer%C3%ADa%28F%29.pdf/fb0a8b29-7d79-13a6-dd6d-caf9340047ef?t=1780046260347",
+      "secondCycleAndPrimaryStart": "2026-09-10",
+      "esoAndBachStart": "2026-09-15",
+      "ordinaryEndExceptFirstCycleAndBach2": "2027-06-22",
+      "bach2End": "2027-05-24"
+     },
+     {
+      "province": "Jaén",
+      "source": "https://blogsaverroes.juntadeandalucia.es/iesburyalhamma/files/2026/09/Calendario-escolar-Jaen-2026_2027.pdf",
+      "firstCycleStart": "2026-09-03",
+      "secondCycleAndPrimaryStart": "2026-09-10",
+      "esoAndBachStart": "2026-09-15",
+      "ordinaryEndExceptFirstCycleAndBach2": "2027-06-22",
+      "bach2End": "2027-05-21"
+     }
+    ]
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.juntadeandalucia.es/boja/2023/104/39",
+    "plans": [
+     {
+      "name": "Primaria ordinaria",
+      "expected": [
+       "an-prim-1",
+       "an-prim-2",
+       "an-prim-3",
+       "an-prim-4",
+       "an-prim-5",
+       "an-prim-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º · revisar programas bilingües y horarios por centro.",
+    "pendingInListedPlans": []
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.juntadeandalucia.es/boja/2023/104/36",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "an-eso-1",
+       "an-eso-2",
+       "an-eso-3",
+       "an-eso-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "an-eso-pdc-3",
+       "an-eso-pdc-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "3º PDC · comprobar ámbitos prácticos autorizados y ESO de adultos.",
+    "pendingInListedPlans": []
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.juntadeandalucia.es/boja/2023/104/37",
+    "plans": [
+     {
+      "name": "Ordinario · Ciencias y Tecnología",
+      "expected": [
+       "an-bach-ord-ct-1",
+       "an-bach-ord-ct-2"
+      ]
+     },
+     {
+      "name": "Fraccionamiento art. 47 · Ciencias y Tecnología",
+      "expected": [
+       "an-bach-frac-ct-1",
+       "an-bach-frac-ct-2",
+       "an-bach-frac-ct-3"
+      ]
+     },
+     {
+      "name": "Programa del Diploma BI · Ciencias y Tecnología",
+      "expected": [
+       "an-bach-bi-ct-1",
+       "an-bach-bi-ct-2"
+      ]
+     },
+     {
+      "name": "Ordinario · Humanidades y Ciencias Sociales",
+      "expected": [
+       "an-bach-ord-hs-1",
+       "an-bach-ord-hs-2"
+      ]
+     },
+     {
+      "name": "Fraccionamiento art. 47 · Humanidades y Ciencias Sociales",
+      "expected": [
+       "an-bach-frac-hs-1",
+       "an-bach-frac-hs-2",
+       "an-bach-frac-hs-3"
+      ]
+     },
+     {
+      "name": "Programa del Diploma BI · Humanidades y Ciencias Sociales",
+      "expected": [
+       "an-bach-bi-hs-1",
+       "an-bach-bi-hs-2"
+      ]
+     },
+     {
+      "name": "Ordinario · Artes Plásticas, Imagen y Diseño",
+      "expected": [
+       "an-bach-ord-ap-1",
+       "an-bach-ord-ap-2"
+      ]
+     },
+     {
+      "name": "Fraccionamiento art. 47 · Artes Plásticas, Imagen y Diseño",
+      "expected": [
+       "an-bach-frac-ap-1",
+       "an-bach-frac-ap-2",
+       "an-bach-frac-ap-3"
+      ]
+     },
+     {
+      "name": "Ordinario · Música y Artes Escénicas",
+      "expected": [
+       "an-bach-ord-mu-1",
+       "an-bach-ord-mu-2"
+      ]
+     },
+     {
+      "name": "Fraccionamiento art. 47 · Música y Artes Escénicas",
+      "expected": [
+       "an-bach-frac-mu-1",
+       "an-bach-frac-mu-2",
+       "an-bach-frac-mu-3"
+      ]
+     },
+     {
+      "name": "Ordinario · General",
+      "expected": [
+       "an-bach-ord-gen-1",
+       "an-bach-ord-gen-2"
+      ]
+     },
+     {
+      "name": "Fraccionamiento art. 47 · General",
+      "expected": [
+       "an-bach-frac-gen-1",
+       "an-bach-frac-gen-2",
+       "an-bach-frac-gen-3"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º Bachibac · localizar centros autorizados y oferta 2026-27. Revisar simultaneidad y adultos.",
+    "pendingInListedPlans": [],
+    "annex": "https://blogsaverroes.juntadeandalucia.es/orientacionacebuche/files/2023/06/Orden-de-30-de-mayo-de-2023-curr%C3%ADculo-BACH-Andaluc%C3%ADa.pdf",
+    "unit": "Sesiones semanales. BI mínimos. Art. 47 distribuye la selección de dos cursos entre tres años."
+   }
+  },
+  "DE-NW": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.mkjfgfi.nrw/sites/default/files/documents/bildungsgrundsaetze_161219.pdf",
+    "plans": [
+     {
+      "name": "Kita · Bildungsbereiche",
+      "expected": [
+       "nw-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "U3 · confirmar variantes por entidad. Marco transversal sin anualizar.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://bass.schule.nrw/6181.htm",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "nw-gs-1",
+       "nw-gs-2",
+       "nw-gs-3",
+       "nw-gs-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Schuleingangsphase · modelos flexibles por centro desde el primer año.",
+    "pendingInListedPlans": [],
+    "previousTable": "https://bass.schul-welt.de/pdf/6181.pdf",
+    "schoolYear": "2026-27",
+    "schoolHolidays": {
+     "source": "https://bass.schul-welt.de/pdf/19662.pdf",
+     "periods": [
+      "2026-07-20/2026-09-01",
+      "2026-10-17/2026-10-31",
+      "2026-12-23/2027-01-06",
+      "2027-03-22/2027-04-03",
+      "2027-05-18",
+      "2027-07-19/2027-08-31"
+     ],
+     "movableDays": 3
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://bass.schule.nrw/12691.htm",
+    "plans": [
+     {
+      "name": "Hauptschule",
+      "expected": [
+       "nw-hs-5",
+       "nw-hs-6",
+       "nw-hs-7",
+       "nw-hs-8",
+       "nw-hs-9",
+       "nw-hs-10"
+      ],
+      "annex": "1",
+      "weekly": [
+       "28-31",
+       "29-32",
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "10",
+        "17"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Politik": [
+        "6",
+        "12"
+       ],
+       "Mathematik": [
+        "8",
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "12"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "14"
+       ],
+       "Wirtschaft und Arbeitswelt: Technik Wirtschaft Hauswirtschaft": [
+        "0-2",
+        "12-14"
+       ],
+       "Kunst, Musik, Textilgestaltung": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "8"
+       ]
+      }
+     },
+     {
+      "name": "Realschule",
+      "expected": [
+       "nw-rs-5",
+       "nw-rs-6",
+       "nw-rs-7",
+       "nw-rs-8",
+       "nw-rs-9",
+       "nw-rs-10"
+      ],
+      "annex": "2",
+      "weekly": [
+       "28-31",
+       "29-32",
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "16"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Politik Wirtschaft": [
+        "6",
+        "18"
+       ],
+       "Mathematik": [
+        "8",
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "16"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "14"
+       ],
+       "Kunst, Musik, Textilgestaltung": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "0",
+        "14"
+       ]
+      }
+     },
+     {
+      "name": "Hauptschulbildungsgang an Realschulen",
+      "expected": [
+       "nw-rhs-7",
+       "nw-rhs-8",
+       "nw-rhs-9",
+       "nw-rhs-10"
+      ],
+      "annex": "2a",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "16"
+       ],
+       "Deutsch - Ergänzungsstunde": [
+        "1"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Politik": [
+        "15"
+       ],
+       "Mathematik": [
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "16"
+       ],
+       "Englisch": [
+        "14"
+       ],
+       "Kunst, Musik, Textilgestaltung": [
+        "8"
+       ],
+       "Religionslehre": [
+        "8"
+       ],
+       "Sport": [
+        "10-12"
+       ],
+       "Differenzierung/Wahlpflichtunterricht Wirtschaft und Arbeitswelt: Technik Wirtschaft Hauswirtschaft": [
+        "12"
+       ]
+      }
+     },
+     {
+      "name": "Gymnasium G9",
+      "expected": [
+       "nw-g9-5",
+       "nw-g9-6",
+       "nw-g9-7",
+       "nw-g9-8",
+       "nw-g9-9",
+       "nw-g9-10"
+      ],
+      "annex": "3a",
+      "weekly": [
+       "28-30",
+       "28-30",
+       "30-33",
+       "30-33",
+       "30-33",
+       "30-33"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "9",
+        "13"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "17"
+       ],
+       "Mathematik": [
+        "9",
+        "13"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "17"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "9 (4)",
+        "13 (14)"
+       ],
+       "Zweite Fremdsprache": [
+        "- (5)",
+        "15 (14)"
+       ],
+       "Kunst, Musik": [
+        "7",
+        "10"
+       ],
+       "Religionslehre/Praktische Philosophie": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "7",
+        "11"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "6"
+       ]
+      }
+     },
+     {
+      "name": "Gymnasium G8",
+      "expected": [
+       "nw-g8-5",
+       "nw-g8-6",
+       "nw-g8-7",
+       "nw-g8-8",
+       "nw-g8-9"
+      ],
+      "annex": "3b",
+      "weekly": [
+       "30-32",
+       "30-32",
+       "31-33",
+       "32-34",
+       "32-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-9"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "11"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "12"
+       ],
+       "Mathematik": [
+        "8",
+        "11"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "14"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8 (4)",
+        "10 (10)"
+       ],
+       "Zweite Fremdsprache": [
+        "4 (8)",
+        "10 (10)"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "6"
+       ],
+       "Religionslehre": [
+        "4",
+        "6"
+       ],
+       "Sport": [
+        "6-8",
+        "7-9"
+       ],
+       "Wahlpflichtunterricht": [
+        "0",
+        "4-6"
+       ]
+      }
+     },
+     {
+      "name": "Gesamtschule",
+      "expected": [
+       "nw-ges-5",
+       "nw-ges-6",
+       "nw-ges-7",
+       "nw-ges-8",
+       "nw-ges-9",
+       "nw-ges-10"
+      ],
+      "annex": "4",
+      "weekly": [
+       "28-31",
+       "29-32",
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "16"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "15"
+       ],
+       "Mathematik": [
+        "8",
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "14"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "14"
+       ],
+       "Technik": [
+        "1-2",
+        "2-3"
+       ],
+       "Hauswirtschaft": [
+        "1-2",
+        "2-3"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "12"
+       ]
+      }
+     },
+     {
+      "name": "Realschule in Aufbauform",
+      "expected": [
+       "nw-ra-7",
+       "nw-ra-8",
+       "nw-ra-9",
+       "nw-ra-10"
+      ],
+      "annex": "5",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "16"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Politik": [
+        "15"
+       ],
+       "Mathematik": [
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "16"
+       ],
+       "Englisch": [
+        "14"
+       ],
+       "Kunst, Musik, Textilgestaltung": [
+        "8"
+       ],
+       "Religionslehre": [
+        "8"
+       ],
+       "Sport": [
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "14"
+       ]
+      }
+     },
+     {
+      "name": "Gymnasium in Aufbauform",
+      "expected": [
+       "nw-ga-7",
+       "nw-ga-8",
+       "nw-ga-9",
+       "nw-ga-10"
+      ],
+      "annex": "6",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "30-33",
+       "30-33"
+      ],
+      "bands": [
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "13"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "17"
+       ],
+       "Mathematik": [
+        "13"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "17"
+       ],
+       "Englisch": [
+        "13"
+       ],
+       "Zweite Fremdsprache": [
+        "15"
+       ],
+       "Kunst, Musik": [
+        "10"
+       ],
+       "Religionslehre/Praktische Philosophie": [
+        "8"
+       ],
+       "Sport": [
+        "11"
+       ],
+       "Wahlpflichtunterricht": [
+        "6"
+       ]
+      }
+     },
+     {
+      "name": "Sekundarschule integriert",
+      "expected": [
+       "nw-si-5",
+       "nw-si-6",
+       "nw-si-7",
+       "nw-si-8",
+       "nw-si-9",
+       "nw-si-10"
+      ],
+      "annex": "7",
+      "weekly": [
+       "28-31",
+       "29-32",
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "16"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "15"
+       ],
+       "Mathematik": [
+        "8",
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "14"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "14"
+       ],
+       "Technik": [
+        "1-2",
+        "2-3"
+       ],
+       "Hauswirtschaft": [
+        "1-2",
+        "2-3"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "12"
+       ]
+      }
+     },
+     {
+      "name": "Sekundarschule teilintegriert",
+      "expected": [
+       "nw-st-5",
+       "nw-st-6",
+       "nw-st-7",
+       "nw-st-8",
+       "nw-st-9",
+       "nw-st-10"
+      ],
+      "annex": "7",
+      "weekly": [
+       "28-31",
+       "29-32",
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "16"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "15"
+       ],
+       "Mathematik": [
+        "8",
+        "16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "14"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "14"
+       ],
+       "Technik": [
+        "1-2",
+        "2-3"
+       ],
+       "Hauswirtschaft": [
+        "1-2",
+        "2-3"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "12"
+       ]
+      }
+     },
+     {
+      "name": "Sekundarschule kooperativ (3 Bildungsgänge) · gemeinsam",
+      "expected": [
+       "nw-s8-5",
+       "nw-s8-6"
+      ],
+      "annex": "8",
+      "weekly": [
+       "28-31",
+       "29-32"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "GY: 14 RS: 16 HS: 19"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "GY: 17 RS: 18 HS: 15"
+       ],
+       "Mathematik": [
+        "8",
+        "GY: 14 RS: 16 HS: 16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "GY: 15 RS: 16 HS: 12"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "GY: 14 RS: 14 HS: 14"
+       ],
+       "Zweite Fremdsprache": [
+        "-",
+        "GY: 15 RS: 0 HS: 0"
+       ],
+       "Wirtschaft und Arbeitswelt: Hauswirtschaft Technik": [
+        "2-3",
+        "GY: 0 RS: 0 HS: 5-6"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "9"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "GY: 6 RS: 14 HS: 8"
+       ]
+      }
+     },
+     {
+      "name": "Sekundarschule kooperativ (3 Bildungsgänge) · GY",
+      "expected": [
+       "nw-s8gy-7",
+       "nw-s8gy-8",
+       "nw-s8gy-9",
+       "nw-s8gy-10"
+      ],
+      "annex": "8",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "table": "nw-s8-5"
+     },
+     {
+      "name": "Sekundarschule kooperativ (3 Bildungsgänge) · RS",
+      "expected": [
+       "nw-s8rs-7",
+       "nw-s8rs-8",
+       "nw-s8rs-9",
+       "nw-s8rs-10"
+      ],
+      "annex": "8",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "table": "nw-s8-5"
+     },
+     {
+      "name": "Sekundarschule kooperativ (3 Bildungsgänge) · HS",
+      "expected": [
+       "nw-s8hs-7",
+       "nw-s8hs-8",
+       "nw-s8hs-9",
+       "nw-s8hs-10"
+      ],
+      "annex": "8",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "table": "nw-s8-5"
+     },
+     {
+      "name": "Sekundarschule kooperativ (2 Bildungsgänge) · gemeinsam",
+      "expected": [
+       "nw-s9-5",
+       "nw-s9-6"
+      ],
+      "annex": "9",
+      "weekly": [
+       "28-31",
+       "29-32"
+      ],
+      "bands": [
+       "5-6",
+       "7-10"
+      ],
+      "hours": {
+       "Deutsch": [
+        "8",
+        "EE: 16 GE: 18"
+       ],
+       "Gesellschaftslehre: Geschichte Erdkunde Wirtschaft-Politik": [
+        "6",
+        "EE: 18 GE: 15"
+       ],
+       "Mathematik": [
+        "8",
+        "EE: 16 GE: 16"
+       ],
+       "Naturwissenschaften: Biologie Chemie Physik": [
+        "6",
+        "EE: 16 GE: 12"
+       ],
+       "Informatik": [
+        "2",
+        "-"
+       ],
+       "Englisch": [
+        "8",
+        "EE: 14 GE: 14"
+       ],
+       "Technik": [
+        "1-2",
+        "EE: 0 GE: 2-3"
+       ],
+       "Hauswirtschaft": [
+        "1-2",
+        "EE: 0 GE: 2-3"
+       ],
+       "Kunst, Musik": [
+        "8",
+        "8"
+       ],
+       "Religionslehre": [
+        "4",
+        "8"
+       ],
+       "Sport": [
+        "6-8",
+        "10-12"
+       ],
+       "Wahlpflichtunterricht": [
+        "-",
+        "12-14"
+       ]
+      }
+     },
+     {
+      "name": "Sekundarschule kooperativ (2 Bildungsgänge) · EE",
+      "expected": [
+       "nw-s9ee-7",
+       "nw-s9ee-8",
+       "nw-s9ee-9",
+       "nw-s9ee-10"
+      ],
+      "annex": "9",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "table": "nw-s9-5"
+     },
+     {
+      "name": "Sekundarschule kooperativ (2 Bildungsgänge) · GE",
+      "expected": [
+       "nw-s9ge-7",
+       "nw-s9ge-8",
+       "nw-s9ge-9",
+       "nw-s9ge-10"
+      ],
+      "annex": "9",
+      "weekly": [
+       "30-33",
+       "30-33",
+       "31-34",
+       "31-34"
+      ],
+      "table": "nw-s9-5"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Hauptschule · Klasse 10 Typ A/B, centros y perfiles lingüísticos desde Klasse 5.",
+    "pendingInListedPlans": [],
+    "unit": "Wochenstunden. weekly por curso, hours por bloque completo. Paréntesis para segunda lengua desde 5. Anexos 8/9 remiten a la tabla del tramo común."
    }
   }
  }
