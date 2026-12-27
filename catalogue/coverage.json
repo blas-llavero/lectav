@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CT","world":"DJ-AR"},
+ "next": {"ES":"ES-EX","world":"DJ-AS"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -481,6 +481,14 @@
      "https://www.ull.es/apps/guias/guias/view_degree/587/",
      "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf"
     ]
+   },
+   "ES-CT": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+     "https://www.upc.edu/ca/graus?set_language=ca"
+    ]
    }
   }
  },
@@ -656,10 +664,30 @@
     "urv-gei-2",
     "urv-gei-3",
     "urv-gei-4-sw",
-    "urv-gei-4-comp"
+    "urv-gei-4-comp",
+    "upc-g438-1",
+    "upc-g438-2",
+    "upc-g438-3",
+    "upc-g275-1",
+    "upc-g275-2",
+    "upc-g275-3",
+    "upc-g238-1",
+    "upc-g238-2",
+    "upc-g238-3",
+    "upc-g198-1",
+    "upc-g198-2",
+    "upc-g183-1",
+    "upc-g183-2",
+    "upc-g183-3",
+    "upc-g243-1",
+    "upc-g243-2"
    ],
    "master": [
-    "uoc-data-science"
+    "uoc-data-science",
+    "upc-m353-1",
+    "upc-m62-1",
+    "upc-m62-2",
+    "upc-m302-1"
    ]
   },
   "ES-AN": {
@@ -10564,6 +10592,253 @@
      "https://cripen.dj/wp-content/uploads/2025/05/Programme-compile-Terminale.pdf",
      "https://www.adi.dj/public/index.php/article/14313"
     ]
+   }
+  },
+  "ES-CT": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "0–1 · contrastar els eixos del Decret 21/2023 amb la base abans de crear entrades.",
+    "pendingInListedPlans": []
+   },
+   "grau": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.upc.edu/ca/graus?set_language=ca",
+    "plans": [
+     {
+      "name": "URV · Enginyeria Informàtica (itineraris integrats)",
+      "source": "https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/",
+      "expected": [
+       "urv-gei-1",
+       "urv-gei-2",
+       "urv-gei-3",
+       "urv-gei-4-sw",
+       "urv-gei-4-comp"
+      ]
+     },
+     {
+      "name": "UPC EETAC · Enginyeria de Satèl·lits",
+      "source": "https://www.upc.edu/grau/ca/438/grau-en-enginyeria-de-satel-lits.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g438-1",
+       "upc-g438-2",
+       "upc-g438-3",
+       "upc-g438-4"
+      ]
+     },
+     {
+      "name": "UPC ETSETB · Enginyeria Física",
+      "source": "https://www.upc.edu/grau/ca/275/grau-en-enginyeria-fisica.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g275-1",
+       "upc-g275-2",
+       "upc-g275-3",
+       "upc-g275-4"
+      ]
+     },
+     {
+      "name": "UPC EEBE · Enginyeria de Materials",
+      "source": "https://www.upc.edu/grau/ca/238/grau-en-enginyeria-de-materials.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g238-1",
+       "upc-g238-2",
+       "upc-g238-3",
+       "upc-g238-4"
+      ]
+     },
+     {
+      "name": "UPC EEBE · Enginyeria Química",
+      "source": "https://www.upc.edu/grau/ca/198/grau-en-enginyeria-quimica-barcelona-eebe.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g198-1",
+       "upc-g198-2",
+       "upc-g198-3",
+       "upc-g198-4"
+      ]
+     },
+     {
+      "name": "UPC EEBE · Enginyeria Elèctrica",
+      "source": "https://www.upc.edu/grau/ca/183/grau-en-enginyeria-electrica-barcelona-eebe.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g183-1",
+       "upc-g183-2",
+       "upc-g183-3",
+       "upc-g183-4"
+      ]
+     },
+     {
+      "name": "UPC EPSEM · Enginyeria de Sistemes TIC",
+      "source": "https://www.upc.edu/grau/ca/243/grau-en-enginyeria-de-sistemes-tic.pdf",
+      "ects": 240,
+      "workload": "25–30 hores de treball/ECTS",
+      "expected": [
+       "upc-g243-1",
+       "upc-g243-2",
+       "upc-g243-3",
+       "upc-g243-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "UPC EETAC Satèl·lits 4t Q7, confirmar optatives i desplegament. Revisar mencions URV i resta de centres.",
+    "pendingInListedPlans": [
+     "upc-g438-4",
+     "upc-g275-4",
+     "upc-g238-4",
+     "upc-g198-3",
+     "upc-g198-4",
+     "upc-g183-4",
+     "upc-g243-3",
+     "upc-g243-4"
+    ]
+   },
+   "master": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.upc.edu/master/ca/62/master-universitari-en-seguretat-i-salut-en-el-treball-prevencio-de-riscos-laborals.pdf",
+    "plans": [
+     {
+      "name": "UOC · Ciència de Dades (temps complet)",
+      "source": "https://www.uoc.edu/ca/estudis/masters/master-universitari-data-science",
+      "expected": [
+       "uoc-data-science"
+      ]
+     },
+     {
+      "name": "UPC FIB · Innovació i Recerca en Informàtica",
+      "source": "https://www.upc.edu/master/ca/301.pdf",
+      "ects": 120,
+      "start": "setembre i febrer",
+      "expected": [
+       "upc-m301-1",
+       "upc-m301-2"
+      ]
+     },
+     {
+      "name": "UPC ETSAV · Intervenció Sostenible en el Medi Construït (MISMeC)",
+      "source": "https://www.upc.edu/master/ca/353/master-universitari-en-intervencio-sostenible-en-el-medi-construit-mismec.pdf",
+      "ects": 60,
+      "start": "setembre",
+      "expected": [
+       "upc-m353-1"
+      ]
+     },
+     {
+      "name": "UPC EPSEB · Seguretat i Salut en el Treball: Prevenció de Riscos Laborals",
+      "source": "https://www.upc.edu/master/ca/62/master-universitari-en-seguretat-i-salut-en-el-treball-prevencio-de-riscos-laborals.pdf",
+      "ects": 90,
+      "start": "setembre",
+      "expected": [
+       "upc-m62-1",
+       "upc-m62-2"
+      ]
+     },
+     {
+      "name": "UPC ETSEIB · Enginyeria d'Organització",
+      "source": "https://www.upc.edu/master/ca/302/master-universitari-en-enginyeria-dorganitzacio.pdf",
+      "ects": 120,
+      "start": "setembre",
+      "expected": [
+       "upc-m302-1",
+       "upc-m302-2"
+      ]
+     },
+     {
+      "name": "UPC EPSEB · Desenvolupament i Gestió d'Actius Immobiliaris",
+      "source": "https://www.upc.edu/master/ca/443/master-universitari-en-desenvolupament-i-gestio-dactius-immobiliaris.pdf",
+      "ects": 60,
+      "start": "setembre",
+      "expected": [
+       "upc-m443-1"
+      ]
+     },
+     {
+      "name": "UPC FIB · Enginyeria Informàtica",
+      "source": "https://www.upc.edu/master/ca/295/master-universitari-en-enginyeria-informatica.pdf",
+      "ects": 90,
+      "start": "setembre i febrer",
+      "expected": [
+       "upc-m295-1",
+       "upc-m295-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "UPC FIB Innovació i Recerca en Informàtica 1r Q1 per especialitat. Revisar modalitats UOC i resta de centres.",
+    "pendingInListedPlans": [
+     "upc-m301-1",
+     "upc-m301-2",
+     "upc-m302-2",
+     "upc-m443-1",
+     "upc-m295-1",
+     "upc-m295-2"
+    ]
+   }
+  },
+  "DJ-AR": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "préscolaire 1 · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1re année · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "6e · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ"
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "seconde · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ"
+   },
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "École hôtelière d’Arta, allotjament, 1r. Després Damerjog · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ"
    }
   }
  }

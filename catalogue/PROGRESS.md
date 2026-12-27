@@ -282,3 +282,21 @@ Següents àmbits ES-CN (Canàries, infantil 0–1) i DJ (Djibouti, oferta nacio
 Validats l’índex, 50 paquets, 1.165 entrades i 12.615 relacions, identificadors, duplicats, inventaris, fonts HTTPS, totals horaris aplicables, base ES/FR i geo. Es mantenen 95 codis bloquejats per prefix. Cap execució de push al pare 25bed50. Flux amb APK omès per canvi de dades, proves Android pendents.
 
 Següents àmbits ES-CT (Catalunya, primer cicle 0–1, contrastar materials de base, SOC, URV i UOC) i DJ-AR (Arta, contrastar el pla nacional des de preescolar i l’oferta institucional abans d’indexar).
+
+## 2026-12-27 · Lot 22 · ES-CT i DJ-AR
+
+### Catalunya · UPC · 20 cursos nous i 205 relacions
+
+[Graus UPC](https://www.upc.edu/ca/graus?set_language=ca) i fitxes oficials individuals enllaçades a coverage.json (també els cursos no importats). Inventari parcial de 12 plans UPC. Els cursos corresponen al pla publicat, sense assegurar matrícula oberta per a cada cohort.
+- Graus UPC 16/24. Satèl·lits, Física, Materials i Elèctrica fins a 3r, Química i Sistemes TIC fins a 2n. Falten 8 cursos. Reprendre EETAC Satèl·lits 4t Q7, confirmar optatives i implantació.
+- Màsters UPC 4/10. Intervenció Sostenible 1r, [Prevenció de Riscos Laborals](https://www.upc.edu/master/ca/62/master-universitari-en-seguretat-i-salut-en-el-treball-prevencio-de-riscos-laborals.pdf) 1r i 2n, Organització 1r. Falten 6 cursos. Reprendre FIB Innovació i Recerca 1r Q1 per especialitat. Incorporar també les opcions de segon d’Organització, Actius Immobiliaris i Enginyeria Informàtica.
+- Amb els identificadors previs URV i UOC, 21/29 i 5/11 entrades enumerades. Falten censos, modalitats, mencions, calendaris i altres centres. [Infantil](https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023) pendent des de 0–1. Conservar base i materials ES-CT, revisar també SOC i etapes escolars.
+- Reproducció amb `node catalogue/import-upc.mjs catalogue/upc-20261227.json` des de l’arrel. Taules normalitzades revisades, 39 quadrimestres de 30 ECTS obligatoris o de projecte i Ètica optativa de 2 ECTS a Física Q3. No convertir treball total en hores lectives.
+
+### Arta · cap alta regional
+
+El [pla regional 2021–2025](https://decentralisation.gouv.dj/wp-content/uploads/2023/07/PDR-Arta-2021-2025.pdf) documenta serveis escolars i centres, sense acreditar una variant curricular vigent. Mantenir DJ com a referència. Reprendre preescolar 1 i verificar al MENFOP l’oferta actual d’hoteleria d’Arta i Damerjog. Totals desconeguts.
+
+Validats 51 paquets, 1.185 entrades, 12.820 relacions, identificadors, duplicats, inventaris, geo i base ES/FR. Persisteixen 95 codis amb prefix bloquejats. Importació reproduïda amb Node, prova negativa de Q3 incomplet superada. Cap execució de push al pare 81c0415. CI amb APK omesa, proves Android pendents.
+
+Següents territoris ES-EX (Extremadura, infantil 0–1, contrastar base) i DJ-AS (Ali Sabieh, preescolar 1, comprovar normativa i oferta diferencial).
