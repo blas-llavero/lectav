@@ -202,5 +202,29 @@
  "cat-upc-plans": [
   "ES-CT",
   1
+ ],
+ "extremadura-escuela": [
+  "ES-EX",
+  1
+ ],
+ "galicia-fp-gb": [
+  "ES-GA",
+  1
+ ],
+ "galicia-fp-cm": [
+  "ES-GA",
+  1
+ ],
+ "galicia-fp-cs": [
+  "ES-GA",
+  1
+ ],
+ "galicia-fp-gm": [
+  "ES-GA",
+  1
+ ],
+ "galicia-fp-gs": [
+  "ES-GA",
+  1
  ]
 }

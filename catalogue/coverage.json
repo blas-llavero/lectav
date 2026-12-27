@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-EX","world":"DJ-AS"},
+ "next": {"ES":"ES-IB","world":"DK"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -489,6 +489,26 @@
      "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
      "https://www.upc.edu/ca/graus?set_language=ca"
     ]
+   },
+   "ES-EX": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://doe.juntaex.es/otrosFormatos/html.php?anio=2022&doe=1430o&xml=2022040148",
+     "https://doe.juntaex.es/pdfs/doe/2022/1510o/22040159C.pdf",
+     "https://doe.juntaex.es/otrosFormatos/html.php?anio=2023&doe=1800o&xml=2023040319"
+    ]
+   },
+   "ES-GA": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.edu.xunta.gal/fp/curriculos-vixentes-formacion-profesional",
+     "https://www.edu.xunta.gal/fp/webfm_send/12021",
+     "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf",
+     "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf",
+     "https://www.edu.xunta.gal/fp/webfm_send/12024"
+    ]
    }
   }
  },
@@ -808,6 +828,388 @@
     "ga-ei-3",
     "ga-ei-4",
     "ga-ei-5"
+   ],
+   "cfgm": [
+    "ga-gb-mm6v80-1",
+    "ga-gb-mm6v80-2",
+    "ga-gb-17r8iox-1",
+    "ga-gb-17r8iox-2",
+    "ga-gb-1y15g2q-1",
+    "ga-gb-1y15g2q-2",
+    "ga-gb-zf2b66-1",
+    "ga-gb-zf2b66-2",
+    "ga-gb-1dyai1g-1",
+    "ga-gb-1dyai1g-2",
+    "ga-gb-1jy3yj4-1",
+    "ga-gb-1jy3yj4-2",
+    "ga-gb-f5kda9-1",
+    "ga-gb-f5kda9-2",
+    "ga-gb-5hkc8m-1",
+    "ga-gb-5hkc8m-2",
+    "ga-gb-l7vhjf-1",
+    "ga-gb-l7vhjf-2",
+    "ga-gb-12q9is5-1",
+    "ga-gb-12q9is5-2",
+    "ga-gb-1c3awsa-1",
+    "ga-gb-1c3awsa-2",
+    "ga-gb-ckn8v3-1",
+    "ga-gb-ckn8v3-2",
+    "ga-gb-1bq25j9-1",
+    "ga-gb-1bq25j9-2",
+    "ga-gb-fxnnul-1",
+    "ga-gb-fxnnul-2",
+    "ga-gb-ptclgm-1",
+    "ga-gb-ptclgm-2",
+    "ga-gb-1hcrckd-1",
+    "ga-gb-1hcrckd-2",
+    "ga-gb-17ysaoj-1",
+    "ga-gb-17ysaoj-2",
+    "ga-gb-gklf6i-1",
+    "ga-gb-gklf6i-2",
+    "ga-gb-130y2lh-1",
+    "ga-gb-130y2lh-2",
+    "ga-gb-rlhsdm-1",
+    "ga-gb-rlhsdm-2",
+    "ga-gb-6dh4yv-1",
+    "ga-gb-6dh4yv-2",
+    "ga-gb-zol995-1",
+    "ga-gb-zol995-2",
+    "ga-gb-kdtwyh-1",
+    "ga-gb-kdtwyh-2",
+    "ga-gb-1jva38j-1",
+    "ga-gb-1jva38j-2",
+    "ga-gb-mxaxwq-1",
+    "ga-gb-mxaxwq-2",
+    "ga-gb-1x35v1s-1",
+    "ga-gb-1x35v1s-2",
+    "ga-gb-td8y2c-1",
+    "ga-gb-td8y2c-2",
+    "ga-gb-pof5zq-1",
+    "ga-gb-pof5zq-2",
+    "ga-cm-12tg65k-1",
+    "ga-cm-12tg65k-2",
+    "ga-cm-14ha9t9-1",
+    "ga-cm-14ha9t9-2",
+    "ga-cm-1j7cv14-1",
+    "ga-cm-1j7cv14-2",
+    "ga-cm-1ku3uwt-1",
+    "ga-cm-1ku3uwt-2",
+    "ga-cm-zpyw4s-1",
+    "ga-cm-zpyw4s-2",
+    "ga-cm-n8iwxv-1",
+    "ga-cm-n8iwxv-2",
+    "ga-cm-1ufsozw-1",
+    "ga-cm-1ufsozw-2",
+    "ga-cm-18d25d0-1",
+    "ga-cm-18d25d0-2",
+    "ga-cm-1c4h2i1-1",
+    "ga-cm-1c4h2i1-2",
+    "ga-cm-1vqjahx-1",
+    "ga-cm-1vqjahx-2",
+    "ga-cm-17r6fpo-1",
+    "ga-cm-17r6fpo-2",
+    "ga-cm-1vow79k-1",
+    "ga-cm-1vow79k-2",
+    "ga-cm-95tbl-1",
+    "ga-cm-95tbl-2",
+    "ga-cm-r4q6z2-1",
+    "ga-cm-r4q6z2-2",
+    "ga-cm-10v1erv-1",
+    "ga-cm-10v1erv-2",
+    "ga-cm-77ou7i-1",
+    "ga-cm-77ou7i-2",
+    "ga-cm-bur9k4-1",
+    "ga-cm-bur9k4-2",
+    "ga-cm-1fty3je-1",
+    "ga-cm-1fty3je-2",
+    "ga-cm-tc0dcm-1",
+    "ga-cm-tc0dcm-2",
+    "ga-cm-6mouv2-1",
+    "ga-cm-6mouv2-2",
+    "ga-cm-1jy4n65-1",
+    "ga-cm-1jy4n65-2",
+    "ga-cm-r7r6ox-1",
+    "ga-cm-r7r6ox-2",
+    "ga-cm-ww4phb-1",
+    "ga-cm-ww4phb-2",
+    "ga-cm-xyjvts-1",
+    "ga-cm-xyjvts-2",
+    "ga-cm-19rqf5a-1",
+    "ga-cm-19rqf5a-2",
+    "ga-cm-89y8i9-1",
+    "ga-cm-89y8i9-2",
+    "ga-cm-yudh84-1",
+    "ga-cm-yudh84-2",
+    "ga-cm-d1g8vi-1",
+    "ga-cm-d1g8vi-2",
+    "ga-cm-kl66ri-1",
+    "ga-cm-kl66ri-2",
+    "ga-cm-1icqfnu-1",
+    "ga-cm-1icqfnu-2",
+    "ga-cm-5rczq4-1",
+    "ga-cm-5rczq4-2",
+    "ga-cm-12xddvn-1",
+    "ga-cm-12xddvn-2",
+    "ga-cm-dogysk-1",
+    "ga-cm-dogysk-2",
+    "ga-cm-6dh4yv-1",
+    "ga-cm-6dh4yv-2",
+    "ga-cm-116y4kh-1",
+    "ga-cm-116y4kh-2",
+    "ga-cm-18b59jm-1",
+    "ga-cm-18b59jm-2",
+    "ga-cm-1r4w890-1",
+    "ga-cm-1r4w890-2",
+    "ga-cm-swmx4g-1",
+    "ga-cm-swmx4g-2",
+    "ga-cm-1syakv-1",
+    "ga-cm-1syakv-2",
+    "ga-cm-8mezeg-1",
+    "ga-cm-8mezeg-2",
+    "ga-cm-ysx2hn-1",
+    "ga-cm-ysx2hn-2",
+    "ga-cm-11xnw7u-1",
+    "ga-cm-11xnw7u-2",
+    "ga-cm-8spy0u-1",
+    "ga-cm-8spy0u-2",
+    "ga-cm-vjsodk-1",
+    "ga-cm-vjsodk-2",
+    "ga-cm-1224kf-1",
+    "ga-cm-1224kf-2",
+    "ga-cm-1gkr4uq-1",
+    "ga-cm-1gkr4uq-2",
+    "ga-cm-3a4x5o-1",
+    "ga-cm-3a4x5o-2",
+    "ga-cm-1mbuf5r-1",
+    "ga-cm-1mbuf5r-2",
+    "ga-cm-5sno5k-1",
+    "ga-cm-5sno5k-2",
+    "ga-cm-ywaidw-1",
+    "ga-cm-ywaidw-2",
+    "ga-cm-wggq92-1",
+    "ga-cm-wggq92-2",
+    "ga-cm-7u9dih-1",
+    "ga-cm-7u9dih-2",
+    "ga-cm-1ytjuh6-1",
+    "ga-cm-1ytjuh6-2",
+    "ga-cm-3ogzs7-1",
+    "ga-cm-3ogzs7-2",
+    "ga-cm-kucys5-1",
+    "ga-cm-kucys5-2",
+    "ga-cm-1dlm7ym-1",
+    "ga-cm-1dlm7ym-2",
+    "ga-cm-1lbtzas-1",
+    "ga-cm-1lbtzas-2",
+    "ga-cm-18wlc0w-1",
+    "ga-cm-18wlc0w-2",
+    "ga-gm-1i8j3a-1",
+    "ga-gm-6kgsce-1",
+    "ga-gm-rksv8c-1",
+    "ga-gm-4epp89-1",
+    "ga-gm-1kn7n9s-1",
+    "ga-gm-ylucd5-1",
+    "ga-gm-uch980-1",
+    "ga-gm-1pgils4-1"
+   ],
+   "cfgs": [
+    "ga-cs-akhu5d-1",
+    "ga-cs-akhu5d-2",
+    "ga-cs-18ayqbz-1",
+    "ga-cs-18ayqbz-2",
+    "ga-cs-182ygqt-1",
+    "ga-cs-182ygqt-2",
+    "ga-cs-yo0z4q-1",
+    "ga-cs-yo0z4q-2",
+    "ga-cs-1ek4rdf-1",
+    "ga-cs-1ek4rdf-2",
+    "ga-cs-1qiastm-1",
+    "ga-cs-1qiastm-2",
+    "ga-cs-1bwopr6-1",
+    "ga-cs-1bwopr6-2",
+    "ga-cs-aevtw1-1",
+    "ga-cs-aevtw1-2",
+    "ga-cs-nnub06-1",
+    "ga-cs-nnub06-2",
+    "ga-cs-3km9mt-1",
+    "ga-cs-3km9mt-2",
+    "ga-cs-dudghq-1",
+    "ga-cs-dudghq-2",
+    "ga-cs-xx3bus-1",
+    "ga-cs-xx3bus-2",
+    "ga-cs-6m9x7y-1",
+    "ga-cs-6m9x7y-2",
+    "ga-cs-12y716t-1",
+    "ga-cs-12y716t-2",
+    "ga-cs-1mop46x-1",
+    "ga-cs-1mop46x-2",
+    "ga-cs-q5x1tg-1",
+    "ga-cs-q5x1tg-2",
+    "ga-cs-1f1ou6-1",
+    "ga-cs-1f1ou6-2",
+    "ga-cs-1nacsq4-1",
+    "ga-cs-1nacsq4-2",
+    "ga-cs-bfvxvm-1",
+    "ga-cs-bfvxvm-2",
+    "ga-cs-7dfwb4-1",
+    "ga-cs-7dfwb4-2",
+    "ga-cs-16xysgd-1",
+    "ga-cs-16xysgd-2",
+    "ga-cs-1qfri41-1",
+    "ga-cs-1qfri41-2",
+    "ga-cs-h1okge-1",
+    "ga-cs-h1okge-2",
+    "ga-cs-spo0xb-1",
+    "ga-cs-spo0xb-2",
+    "ga-cs-9x68qa-1",
+    "ga-cs-9x68qa-2",
+    "ga-cs-19ffawm-1",
+    "ga-cs-19ffawm-2",
+    "ga-cs-1dfwlvb-1",
+    "ga-cs-1dfwlvb-2",
+    "ga-cs-1n4ifum-1",
+    "ga-cs-1n4ifum-2",
+    "ga-cs-x7cf6y-1",
+    "ga-cs-x7cf6y-2",
+    "ga-cs-1h2j5jw-1",
+    "ga-cs-1h2j5jw-2",
+    "ga-cs-ija1u8-1",
+    "ga-cs-ija1u8-2",
+    "ga-cs-mzcvw4-1",
+    "ga-cs-mzcvw4-2",
+    "ga-cs-csp6ki-1",
+    "ga-cs-csp6ki-2",
+    "ga-cs-afi21c-1",
+    "ga-cs-afi21c-2",
+    "ga-cs-1igmm3y-1",
+    "ga-cs-1igmm3y-2",
+    "ga-cs-3eh8vz-1",
+    "ga-cs-3eh8vz-2",
+    "ga-cs-12jbcd7-1",
+    "ga-cs-12jbcd7-2",
+    "ga-cs-1kys5ec-1",
+    "ga-cs-1kys5ec-2",
+    "ga-cs-3m2887-1",
+    "ga-cs-3m2887-2",
+    "ga-cs-rohwdp-1",
+    "ga-cs-rohwdp-2",
+    "ga-cs-1x2zzoe-1",
+    "ga-cs-1x2zzoe-2",
+    "ga-cs-1ekid2l-1",
+    "ga-cs-1ekid2l-2",
+    "ga-cs-cngsfq-1",
+    "ga-cs-cngsfq-2",
+    "ga-cs-1dqn2xz-1",
+    "ga-cs-1dqn2xz-2",
+    "ga-cs-1l451lc-1",
+    "ga-cs-1l451lc-2",
+    "ga-cs-1i4pvb-1",
+    "ga-cs-1i4pvb-2",
+    "ga-cs-8g5oep-1",
+    "ga-cs-8g5oep-2",
+    "ga-cs-rliow4-1",
+    "ga-cs-rliow4-2",
+    "ga-cs-14ismfi-1",
+    "ga-cs-14ismfi-2",
+    "ga-cs-r376u8-1",
+    "ga-cs-r376u8-2",
+    "ga-cs-8exy90-1",
+    "ga-cs-8exy90-2",
+    "ga-cs-1yz7h0u-1",
+    "ga-cs-1yz7h0u-2",
+    "ga-cs-k6pzno-1",
+    "ga-cs-k6pzno-2",
+    "ga-cs-13hlfwn-1",
+    "ga-cs-13hlfwn-2",
+    "ga-cs-uk4mff-1",
+    "ga-cs-uk4mff-2",
+    "ga-cs-1r14s8a-1",
+    "ga-cs-1r14s8a-2",
+    "ga-cs-1flm4mj-1",
+    "ga-cs-1flm4mj-2",
+    "ga-cs-xrpeua-1",
+    "ga-cs-xrpeua-2",
+    "ga-cs-4obb9b-1",
+    "ga-cs-4obb9b-2",
+    "ga-cs-mo8a4b-1",
+    "ga-cs-mo8a4b-2",
+    "ga-cs-rlkqm-1",
+    "ga-cs-rlkqm-2",
+    "ga-cs-1r4vd1-1",
+    "ga-cs-1r4vd1-2",
+    "ga-cs-pdjyf8-1",
+    "ga-cs-pdjyf8-2",
+    "ga-cs-1yrxit3-1",
+    "ga-cs-1yrxit3-2",
+    "ga-cs-19auyu2-1",
+    "ga-cs-19auyu2-2",
+    "ga-cs-1edwktb-1",
+    "ga-cs-1edwktb-2",
+    "ga-cs-fogk0g-1",
+    "ga-cs-fogk0g-2",
+    "ga-cs-188qpfq-1",
+    "ga-cs-188qpfq-2",
+    "ga-cs-15ebald-1",
+    "ga-cs-15ebald-2",
+    "ga-cs-znpxo9-1",
+    "ga-cs-znpxo9-2",
+    "ga-cs-1lmvt7s-1",
+    "ga-cs-1lmvt7s-2",
+    "ga-cs-6ytufj-1",
+    "ga-cs-6ytufj-2",
+    "ga-cs-ypszs8-1",
+    "ga-cs-ypszs8-2",
+    "ga-cs-1dn4m03-1",
+    "ga-cs-1dn4m03-2",
+    "ga-cs-ycvq11-1",
+    "ga-cs-ycvq11-2",
+    "ga-cs-1ykxg59-1",
+    "ga-cs-1ykxg59-2",
+    "ga-cs-r5zqb9-1",
+    "ga-cs-r5zqb9-2",
+    "ga-cs-1dyac5u-1",
+    "ga-cs-1dyac5u-2",
+    "ga-cs-1f73gzi-1",
+    "ga-cs-1f73gzi-2",
+    "ga-cs-1gg8cwv-1",
+    "ga-cs-1gg8cwv-2",
+    "ga-cs-fabstt-1",
+    "ga-cs-fabstt-2",
+    "ga-cs-1d0bdhv-1",
+    "ga-cs-1d0bdhv-2",
+    "ga-cs-1qtd76r-1",
+    "ga-cs-1qtd76r-2",
+    "ga-cs-1qtd76r-3",
+    "ga-cs-17rtxld-1",
+    "ga-cs-17rtxld-2",
+    "ga-cs-17rtxld-3",
+    "ga-gs-48odzd-1",
+    "ga-gs-t52txx-1",
+    "ga-gs-kwro4u-1",
+    "ga-gs-vpcw9j-1",
+    "ga-gs-vo8xlv-1",
+    "ga-gs-xoq3qk-1",
+    "ga-gs-jpvl-1",
+    "ga-gs-7lgtos-1",
+    "ga-gs-c4tlce-1",
+    "ga-gs-6xaj54-1",
+    "ga-gs-5lfv2v-1",
+    "ga-gs-1eci4pb-1",
+    "ga-gs-1lnbut0-1",
+    "ga-gs-irbbmq-1",
+    "ga-gs-1ttpa02-1",
+    "ga-gs-1hclvq6-1",
+    "ga-gs-y4vxnz-1",
+    "ga-gs-1ghhdh0-1",
+    "ga-gs-vxugy9-1",
+    "ga-gs-7ue4lb-1",
+    "ga-gs-idth13-1",
+    "ga-gs-2cj5y8-1",
+    "ga-gs-6bqm6-1",
+    "ga-gs-114nri6-1",
+    "ga-gs-1dd24jw-1",
+    "ga-gs-vk1on0-1",
+    "ga-gs-1ljuk4u-1",
+    "ga-gs-1eb6ijy-1"
    ]
   },
   "DE": {
@@ -1987,6 +2389,24 @@
     "dj-moy-8",
     "dj-moy-9"
    ]
+  },
+  "ES-EX": {
+   "infantil": [
+    "ex-ei-0",
+    "ex-ei-1",
+    "ex-ei-2",
+    "ex-ei-3",
+    "ex-ei-4",
+    "ex-ei-5"
+   ],
+   "primaria": [
+    "ex-ep-1",
+    "ex-ep-2",
+    "ex-ep-3",
+    "ex-ep-4",
+    "ex-ep-5",
+    "ex-ep-6"
+   ]
   }
  },
  "inventories": {
@@ -2052,6 +2472,2694 @@
     "resume": "Xunta · infantil · revisar variants locals i agrupaments mixtos. Primària ordinària 1r pendent.",
     "pendingInListedPlans": [],
     "totalRegionalOrNationalOffer": null
+   },
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.edu.xunta.gal/fp/curriculos-vixentes-formacion-profesional",
+    "plans": [
+     {
+      "name": "Grao básico · Acceso e conservación en instalacións deportivas",
+      "family": "Actividades físicas e deportivas",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=19",
+      "expected": [
+       "ga-gb-mm6v80-1",
+       "ga-gb-mm6v80-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Servizos administrativos",
+      "family": "Administración e xestión",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=21",
+      "expected": [
+       "ga-gb-17r8iox-1",
+       "ga-gb-17r8iox-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Actividades agropecuarias",
+      "family": "Agraria",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=22",
+      "expected": [
+       "ga-gb-1y15g2q-1",
+       "ga-gb-1y15g2q-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Agroxardinaría e composicións florais",
+      "family": "Agraria",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=23",
+      "expected": [
+       "ga-gb-zf2b66-1",
+       "ga-gb-zf2b66-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Aproveitamentos forestais",
+      "family": "Agraria",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=24",
+      "expected": [
+       "ga-gb-1dyai1g-1",
+       "ga-gb-1dyai1g-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Artes gráficas",
+      "family": "Artes gráficas",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=25",
+      "expected": [
+       "ga-gb-1jy3yj4-1",
+       "ga-gb-1jy3yj4-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Servizos comerciais",
+      "family": "Comercio e márketing",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=26",
+      "expected": [
+       "ga-gb-f5kda9-1",
+       "ga-gb-f5kda9-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Reforma e mantemento de edificios",
+      "family": "Edificación e obra civil",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=27",
+      "expected": [
+       "ga-gb-5hkc8m-1",
+       "ga-gb-5hkc8m-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Electricidade e electrónica",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=28",
+      "expected": [
+       "ga-gb-l7vhjf-1",
+       "ga-gb-l7vhjf-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Instalacións electrotécnicas e mecánica",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=29",
+      "expected": [
+       "ga-gb-12q9is5-1",
+       "ga-gb-12q9is5-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Fabricación de elementos metálicos",
+      "family": "Fabricación mecánica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=31",
+      "expected": [
+       "ga-gb-1c3awsa-1",
+       "ga-gb-1c3awsa-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Fabricación e montaxe",
+      "family": "Fabricación mecánica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=32",
+      "expected": [
+       "ga-gb-ckn8v3-1",
+       "ga-gb-ckn8v3-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Actividades de panadaría e pastelaría",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=33",
+      "expected": [
+       "ga-gb-1bq25j9-1",
+       "ga-gb-1bq25j9-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Aloxamento e lavandaría",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=35",
+      "expected": [
+       "ga-gb-fxnnul-1",
+       "ga-gb-fxnnul-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Cociña e restauración",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=36",
+      "expected": [
+       "ga-gb-ptclgm-1",
+       "ga-gb-ptclgm-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Peiteado e estética",
+      "family": "Imaxe persoal",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=37",
+      "expected": [
+       "ga-gb-1hcrckd-1",
+       "ga-gb-1hcrckd-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Industrias alimentarias",
+      "family": "Industrias alimentarias",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=38",
+      "expected": [
+       "ga-gb-17ysaoj-1",
+       "ga-gb-17ysaoj-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Informática de oficina",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=40",
+      "expected": [
+       "ga-gb-gklf6i-1",
+       "ga-gb-gklf6i-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Informática e comunicación",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=41",
+      "expected": [
+       "ga-gb-130y2lh-1",
+       "ga-gb-130y2lh-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Mantemento de vivendas",
+      "family": "Instalación e mantemento",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=42",
+      "expected": [
+       "ga-gb-rlhsdm-1",
+       "ga-gb-rlhsdm-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Carpintaría e moble",
+      "family": "Madeira, moble e cortiza",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=43",
+      "expected": [
+       "ga-gb-6dh4yv-1",
+       "ga-gb-6dh4yv-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Actividades marítimo-pesqueiras",
+      "family": "Marítimo-pesqueira",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=44",
+      "expected": [
+       "ga-gb-zol995-1",
+       "ga-gb-zol995-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Actividades domésticas e limpeza de edificios",
+      "family": "Servizos socioculturais e á comunidade",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=45",
+      "expected": [
+       "ga-gb-kdtwyh-1",
+       "ga-gb-kdtwyh-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Arranxos e reparación de artigos téxtiles e de pel",
+      "family": "Téxtil, confección e pel",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=47",
+      "expected": [
+       "ga-gb-1jva38j-1",
+       "ga-gb-1jva38j-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Tapizaría e cortinaxe",
+      "family": "Téxtil, confección e pel",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=48",
+      "expected": [
+       "ga-gb-mxaxwq-1",
+       "ga-gb-mxaxwq-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Mantemento de embarcacións deportivas e de recreo",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=49",
+      "expected": [
+       "ga-gb-1x35v1s-1",
+       "ga-gb-1x35v1s-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Mantemento de vehículos",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=50",
+      "expected": [
+       "ga-gb-td8y2c-1",
+       "ga-gb-td8y2c-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao básico · Vidraría e olaría",
+      "family": "Vidro e cerámica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12021#page=51",
+      "expected": [
+       "ga-gb-pof5zq-1",
+       "ga-gb-pof5zq-2"
+      ],
+      "hours": [
+       910,
+       1030
+      ]
+     },
+     {
+      "name": "Grao medio · Guía no medio natural e de tempo libre",
+      "family": "Actividades físicas e deportivas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=24",
+      "expected": [
+       "ga-cm-12tg65k-1",
+       "ga-cm-12tg65k-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Xestión administrativa",
+      "family": "Administración e xestión",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=26",
+      "expected": [
+       "ga-cm-14ha9t9-1",
+       "ga-cm-14ha9t9-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Aproveitamento e conservación do medio natural",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=27",
+      "expected": [
+       "ga-cm-1j7cv14-1",
+       "ga-cm-1j7cv14-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Xardinaría e floraría",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=29",
+      "expected": [
+       "ga-cm-1ku3uwt-1",
+       "ga-cm-1ku3uwt-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Produción agroecolóxica",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=31",
+      "expected": [
+       "ga-cm-zpyw4s-1",
+       "ga-cm-zpyw4s-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Produción agropecuaria",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=33",
+      "expected": [
+       "ga-cm-n8iwxv-1",
+       "ga-cm-n8iwxv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Impresión gráfica",
+      "family": "Artes gráficas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=35",
+      "expected": [
+       "ga-cm-1ufsozw-1",
+       "ga-cm-1ufsozw-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Postimpresión e acabamentos gráficos",
+      "family": "Artes gráficas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=36",
+      "expected": [
+       "ga-cm-18d25d0-1",
+       "ga-cm-18d25d0-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Preimpresión dixital",
+      "family": "Artes gráficas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=37",
+      "expected": [
+       "ga-cm-1c4h2i1-1",
+       "ga-cm-1c4h2i1-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Actividades comerciais",
+      "family": "Comercio e márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=39",
+      "expected": [
+       "ga-cm-1vqjahx-1",
+       "ga-cm-1vqjahx-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Comercialización de produtos alimentarios",
+      "family": "Comercio e márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=40",
+      "expected": [
+       "ga-cm-17r6fpo-1",
+       "ga-cm-17r6fpo-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Construción",
+      "family": "Edificación e obra civil",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=42",
+      "expected": [
+       "ga-cm-1vow79k-1",
+       "ga-cm-1vow79k-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Obras de interior, decoración e rehabilitación",
+      "family": "Edificación e obra civil",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=43",
+      "expected": [
+       "ga-cm-95tbl-1",
+       "ga-cm-95tbl-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Instalacións eléctricas e automáticas",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=44",
+      "expected": [
+       "ga-cm-r4q6z2-1",
+       "ga-cm-r4q6z2-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Instalacións de telecomunicacións",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=46",
+      "expected": [
+       "ga-cm-10v1erv-1",
+       "ga-cm-10v1erv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Redes e estacións de tratamento de augas",
+      "family": "Enerxía e auga",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=48",
+      "expected": [
+       "ga-cm-77ou7i-1",
+       "ga-cm-77ou7i-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Conformación por moldeamento de metais e polímeros",
+      "family": "Fabricación mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=49",
+      "expected": [
+       "ga-cm-bur9k4-1",
+       "ga-cm-bur9k4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mecanizado",
+      "family": "Fabricación mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=51",
+      "expected": [
+       "ga-cm-1fty3je-1",
+       "ga-cm-1fty3je-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Soldadura e caldeiraría",
+      "family": "Fabricación mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=52",
+      "expected": [
+       "ga-cm-tc0dcm-1",
+       "ga-cm-tc0dcm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Cociña e gastronomía",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=54",
+      "expected": [
+       "ga-cm-6mouv2-1",
+       "ga-cm-6mouv2-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Servizos en restauración",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=55",
+      "expected": [
+       "ga-cm-1jy4n65-1",
+       "ga-cm-1jy4n65-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Estética e beleza",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=57",
+      "expected": [
+       "ga-cm-r7r6ox-1",
+       "ga-cm-r7r6ox-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Peiteado e cosmética capilar",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=58",
+      "expected": [
+       "ga-cm-ww4phb-1",
+       "ga-cm-ww4phb-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Vídeo disc-jóckey e son",
+      "family": "Imaxe e son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=60",
+      "expected": [
+       "ga-cm-xyjvts-1",
+       "ga-cm-xyjvts-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Aceites de oliva e viños",
+      "family": "Industrias alimentarias",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=62",
+      "expected": [
+       "ga-cm-19rqf5a-1",
+       "ga-cm-19rqf5a-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Elaboración de produtos alimentarios",
+      "family": "Industrias alimentarias",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=63",
+      "expected": [
+       "ga-cm-89y8i9-1",
+       "ga-cm-89y8i9-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Panadaría, repostaría e confeitaría",
+      "family": "Industrias alimentarias",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=65",
+      "expected": [
+       "ga-cm-yudh84-1",
+       "ga-cm-yudh84-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Escavacións e sondaxes",
+      "family": "Industrias extractivas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=67",
+      "expected": [
+       "ga-cm-d1g8vi-1",
+       "ga-cm-d1g8vi-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Pedra natural",
+      "family": "Industrias extractivas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=70",
+      "expected": [
+       "ga-cm-kl66ri-1",
+       "ga-cm-kl66ri-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Sistemas microinformáticos e redes",
+      "family": "Informática e comunicacións",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=71",
+      "expected": [
+       "ga-cm-1icqfnu-1",
+       "ga-cm-1icqfnu-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Instalacións frigoríficas e de climatización",
+      "family": "Instalación e mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=73",
+      "expected": [
+       "ga-cm-5rczq4-1",
+       "ga-cm-5rczq4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Instalacións de produción de calor",
+      "family": "Instalación e mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=75",
+      "expected": [
+       "ga-cm-12xddvn-1",
+       "ga-cm-12xddvn-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mantemento electromecánico",
+      "family": "Instalación e mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=76",
+      "expected": [
+       "ga-cm-dogysk-1",
+       "ga-cm-dogysk-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Carpintaría e moble",
+      "family": "Madeira, moble e cortiza",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=77",
+      "expected": [
+       "ga-cm-6dh4yv-1",
+       "ga-cm-6dh4yv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Instalacións e amoblamento",
+      "family": "Madeira, moble e cortiza",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=79",
+      "expected": [
+       "ga-cm-116y4kh-1",
+       "ga-cm-116y4kh-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Procesamento e transformación da madeira",
+      "family": "Madeira, moble e cortiza",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=81",
+      "expected": [
+       "ga-cm-18b59jm-1",
+       "ga-cm-18b59jm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Cultivos acuícolas",
+      "family": "Marítimo-pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=83",
+      "expected": [
+       "ga-cm-1r4w890-1",
+       "ga-cm-1r4w890-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mantemento e control de maquinaria de buques e embarcacións",
+      "family": "Marítimo-pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=84",
+      "expected": [
+       "ga-cm-swmx4g-1",
+       "ga-cm-swmx4g-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Navegación e pesca de litoral",
+      "family": "Marítimo-pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=86",
+      "expected": [
+       "ga-cm-1syakv-1",
+       "ga-cm-1syakv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Operacións subacuáticas e hiperbáricas",
+      "family": "Marítimo-pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=88",
+      "expected": [
+       "ga-cm-8mezeg-1",
+       "ga-cm-8mezeg-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Operacións de laboratorio",
+      "family": "Química",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=90",
+      "expected": [
+       "ga-cm-ysx2hn-1",
+       "ga-cm-ysx2hn-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Planta química",
+      "family": "Química",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=92",
+      "expected": [
+       "ga-cm-11xnw7u-1",
+       "ga-cm-11xnw7u-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Emerxencias sanitarias",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=93",
+      "expected": [
+       "ga-cm-8spy0u-1",
+       "ga-cm-8spy0u-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Farmacia e parafarmacia",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=95",
+      "expected": [
+       "ga-cm-vjsodk-1",
+       "ga-cm-vjsodk-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Emerxencias e protección civil",
+      "family": "Seguridade e medio ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=96",
+      "expected": [
+       "ga-cm-1224kf-1",
+       "ga-cm-1224kf-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Sanidade ambiental aplicada",
+      "family": "Seguridade e medio ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=98",
+      "expected": [
+       "ga-cm-1gkr4uq-1",
+       "ga-cm-1gkr4uq-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Seguridade",
+      "family": "Seguridade e medio ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=100",
+      "expected": [
+       "ga-cm-3a4x5o-1",
+       "ga-cm-3a4x5o-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Atención a persoas en situación de dependencia",
+      "family": "Servizos socioculturais e á comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=102",
+      "expected": [
+       "ga-cm-1mbuf5r-1",
+       "ga-cm-1mbuf5r-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Calzado e complementos de moda",
+      "family": "Téxtil, confección e pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=103",
+      "expected": [
+       "ga-cm-5sno5k-1",
+       "ga-cm-5sno5k-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Confección e moda",
+      "family": "Téxtil, confección e pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=105",
+      "expected": [
+       "ga-cm-ywaidw-1",
+       "ga-cm-ywaidw-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Fabricación e ennobrecemento de produtos téxtiles",
+      "family": "Téxtil, confección e pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=106",
+      "expected": [
+       "ga-cm-wggq92-1",
+       "ga-cm-wggq92-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Carrozaría",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=108",
+      "expected": [
+       "ga-cm-7u9dih-1",
+       "ga-cm-7u9dih-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Condución de vehículos de transporte por estrada",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=109",
+      "expected": [
+       "ga-cm-1ytjuh6-1",
+       "ga-cm-1ytjuh6-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Electromecánica de maquinaria",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=111",
+      "expected": [
+       "ga-cm-3ogzs7-1",
+       "ga-cm-3ogzs7-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Electromecánica de vehículos automóbiles",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=113",
+      "expected": [
+       "ga-cm-kucys5-1",
+       "ga-cm-kucys5-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mantemento de embarcacións de recreo",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=115",
+      "expected": [
+       "ga-cm-1dlm7ym-1",
+       "ga-cm-1dlm7ym-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mantemento de estruturas de madeira e moblaxe de embarcacións de recreo",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=117",
+      "expected": [
+       "ga-cm-1lbtzas-1",
+       "ga-cm-1lbtzas-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao medio · Mantemento de material rodante ferroviario",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf#page=119",
+      "expected": [
+       "ga-cm-18wlc0w-1",
+       "ga-cm-18wlc0w-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Especialización GM · Floraría e arte floral",
+      "family": "Agraria",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=11",
+      "expected": [
+       "ga-gm-1i8j3a-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GM · Insecticultura",
+      "family": "Agraria",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=12",
+      "expected": [
+       "ga-gm-6kgsce-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GM · Implementación de redes 5G",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=17",
+      "expected": [
+       "ga-gm-rksv8c-1"
+      ],
+      "hours": [
+       300
+      ]
+     },
+     {
+      "name": "Especialización GM · Instalación e mantemento de sistemas conectados a internet (IoT)",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=18",
+      "expected": [
+       "ga-gm-4epp89-1"
+      ],
+      "hours": [
+       360
+      ]
+     },
+     {
+      "name": "Especialización GM · Coordinación do persoal en reunións profesionais, congresos, feiras, exposicións e eventos",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=23",
+      "expected": [
+       "ga-gm-1kn7n9s-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GM · Mestría de corte e cata de xamón e paleta curados",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=23",
+      "expected": [
+       "ga-gm-ylucd5-1"
+      ],
+      "hours": [
+       300
+      ]
+     },
+     {
+      "name": "Especialización GM · Panadaría e bolaría artesanais",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=24",
+      "expected": [
+       "ga-gm-uch980-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GM · Mantemento de vehículos híbridos e eléctricos",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=48",
+      "expected": [
+       "ga-gm-1pgils4-1"
+      ],
+      "hours": [
+       650
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Xunta · GB Acceso e conservación en instalacións deportivas 1r, cens de centres, oferta modular i dual.",
+    "pendingInListedPlans": [],
+    "effective": "2026-12-18",
+    "scope": "Currículums DOG 241. Les claus tècniques agrupen nivells explícits. Oferta efectiva de centre pendent.",
+    "calendar": {
+     "source": "https://www.xunta.gal/dog/Publicados/2026/20260615/AnuncioG0761-050626-0001_es.html",
+     "start": "2026-09-09",
+     "end": "2027-06-21",
+     "holidays": [
+      [
+       "2026-12-22",
+       "2027-01-07"
+      ],
+      [
+       "2027-02-08",
+       "2027-02-10"
+      ],
+      [
+       "2027-03-22",
+       "2027-03-29"
+      ]
+     ],
+     "assessment": "dates parcials de centre",
+     "scope": "centros sostidos con fondos públicos · primeiros cursos e especialización",
+     "secondYearEnd": "2027-06-15",
+     "secondYearAssessment": [
+      "2027-06-15",
+      "2027-06-16"
+     ],
+     "thirdYear": null
+    }
+   },
+   "cfgs": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.edu.xunta.gal/fp/curriculos-vixentes-formacion-profesional",
+    "plans": [
+     {
+      "name": "Grao superior · Acondicionamento físico",
+      "family": "Actividades Físicas e Deportivas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=26",
+      "expected": [
+       "ga-cs-akhu5d-1",
+       "ga-cs-akhu5d-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Ensinanza e Animación Sociodeportiva",
+      "family": "Actividades Físicas e Deportivas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=27",
+      "expected": [
+       "ga-cs-18ayqbz-1",
+       "ga-cs-18ayqbz-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Administración e Finanzas",
+      "family": "Administración e Xestión",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=29",
+      "expected": [
+       "ga-cs-182ygqt-1",
+       "ga-cs-182ygqt-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Asistencia á Dirección",
+      "family": "Administración e Xestión",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=30",
+      "expected": [
+       "ga-cs-yo0z4q-1",
+       "ga-cs-yo0z4q-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Gandaría e Asistencia en Sanidade Animal",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=31",
+      "expected": [
+       "ga-cs-1ek4rdf-1",
+       "ga-cs-1ek4rdf-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Xestión Forestal e do Medio Natural",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=34",
+      "expected": [
+       "ga-cs-1qiastm-1",
+       "ga-cs-1qiastm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Paisaxismo e Medio Rural",
+      "family": "Agraria",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=36",
+      "expected": [
+       "ga-cs-1bwopr6-1",
+       "ga-cs-1bwopr6-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Deseño e Edición de Publicacións Impresas e Multimedia",
+      "family": "Artes Gráficas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=38",
+      "expected": [
+       "ga-cs-aevtw1-1",
+       "ga-cs-aevtw1-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Deseño e Xestión da Produción Gráfica",
+      "family": "Artes Gráficas",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=39",
+      "expected": [
+       "ga-cs-nnub06-1",
+       "ga-cs-nnub06-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Comercio internacional",
+      "family": "Comercio e Márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=41",
+      "expected": [
+       "ga-cs-3km9mt-1",
+       "ga-cs-3km9mt-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Xestión de Vendas e Espazos Comerciais",
+      "family": "Comercio e Márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=42",
+      "expected": [
+       "ga-cs-dudghq-1",
+       "ga-cs-dudghq-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Márketing e publicidade",
+      "family": "Comercio e Márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=43",
+      "expected": [
+       "ga-cs-xx3bus-1",
+       "ga-cs-xx3bus-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Transporte e Loxística",
+      "family": "Comercio e Márketing",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=44",
+      "expected": [
+       "ga-cs-6m9x7y-1",
+       "ga-cs-6m9x7y-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Organización e Control de Obras de Construción",
+      "family": "Edificación e Obra Civil",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=45",
+      "expected": [
+       "ga-cs-12y716t-1",
+       "ga-cs-12y716t-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Proxectos de Edificación",
+      "family": "Edificación e Obra Civil",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=47",
+      "expected": [
+       "ga-cs-1mop46x-1",
+       "ga-cs-1mop46x-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Proxectos de Obra Civil",
+      "family": "Edificación e Obra Civil",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=48",
+      "expected": [
+       "ga-cs-q5x1tg-1",
+       "ga-cs-q5x1tg-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Automatización e Robótica Industrial",
+      "family": "Electricidade e Electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=49",
+      "expected": [
+       "ga-cs-1f1ou6-1",
+       "ga-cs-1f1ou6-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Electromedicina Clínica",
+      "family": "Electricidade e Electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=50",
+      "expected": [
+       "ga-cs-1nacsq4-1",
+       "ga-cs-1nacsq4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Mantemento Electrónico",
+      "family": "Electricidade e Electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=51",
+      "expected": [
+       "ga-cs-bfvxvm-1",
+       "ga-cs-bfvxvm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Sistemas Electrotécnicos e Automatizados",
+      "family": "Electricidade e Electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=54",
+      "expected": [
+       "ga-cs-7dfwb4-1",
+       "ga-cs-7dfwb4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Sistemas de Telecomunicacións e Informáticos",
+      "family": "Electricidade e Electrónica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=56",
+      "expected": [
+       "ga-cs-16xysgd-1",
+       "ga-cs-16xysgd-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Centrais eléctricas",
+      "family": "Enerxía e Auga",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=57",
+      "expected": [
+       "ga-cs-1qfri41-1",
+       "ga-cs-1qfri41-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Eficiencia Enerxética e Enerxía Solar Térmica",
+      "family": "Enerxía e Auga",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=59",
+      "expected": [
+       "ga-cs-h1okge-1",
+       "ga-cs-h1okge-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Enerxías Renovables",
+      "family": "Enerxía e Auga",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=60",
+      "expected": [
+       "ga-cs-spo0xb-1",
+       "ga-cs-spo0xb-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Xestión da Auga",
+      "family": "Enerxía e Auga",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=61",
+      "expected": [
+       "ga-cs-9x68qa-1",
+       "ga-cs-9x68qa-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Construcións Metálicas",
+      "family": "Fabricación Mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=63",
+      "expected": [
+       "ga-cs-19ffawm-1",
+       "ga-cs-19ffawm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Deseño en Fabricación Mecánica",
+      "family": "Fabricación Mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=64",
+      "expected": [
+       "ga-cs-1dfwlvb-1",
+       "ga-cs-1dfwlvb-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Programación da Produción en Fabricación Mecánica",
+      "family": "Fabricación Mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=66",
+      "expected": [
+       "ga-cs-1n4ifum-1",
+       "ga-cs-1n4ifum-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Programación da Produción en Moldeamento de Metais e Polímeros",
+      "family": "Fabricación Mecánica",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=67",
+      "expected": [
+       "ga-cs-x7cf6y-1",
+       "ga-cs-x7cf6y-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Axencias de Viaxes e Xestión de Eventos",
+      "family": "Hostalaría e Turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=69",
+      "expected": [
+       "ga-cs-1h2j5jw-1",
+       "ga-cs-1h2j5jw-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Dirección de Cociña",
+      "family": "Hostalaría e Turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=70",
+      "expected": [
+       "ga-cs-ija1u8-1",
+       "ga-cs-ija1u8-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Dirección de Servizos de Restauración",
+      "family": "Hostalaría e Turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=71",
+      "expected": [
+       "ga-cs-mzcvw4-1",
+       "ga-cs-mzcvw4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Xestión de Aloxamentos Turísticos",
+      "family": "Hostalaría e Turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=73",
+      "expected": [
+       "ga-cs-csp6ki-1",
+       "ga-cs-csp6ki-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Guía, Información e Asistencia Turísticas",
+      "family": "Hostalaría e Turismo",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=74",
+      "expected": [
+       "ga-cs-afi21c-1",
+       "ga-cs-afi21c-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Asesoría de Imaxe Persoal e Corporativa",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=75",
+      "expected": [
+       "ga-cs-1igmm3y-1",
+       "ga-cs-1igmm3y-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Caracterización e Maquillaxe Profesional",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=76",
+      "expected": [
+       "ga-cs-3eh8vz-1",
+       "ga-cs-3eh8vz-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Estilismo e Dirección de Peiteado",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=78",
+      "expected": [
+       "ga-cs-12jbcd7-1",
+       "ga-cs-12jbcd7-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Estética Integral e Benestar",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=79",
+      "expected": [
+       "ga-cs-1kys5ec-1",
+       "ga-cs-1kys5ec-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Termalismo e Benestar",
+      "family": "Imaxe persoal",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=81",
+      "expected": [
+       "ga-cs-3m2887-1",
+       "ga-cs-3m2887-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Animacións 3D, Xogos e Contornas Interactivas",
+      "family": "Imaxe e Son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=82",
+      "expected": [
+       "ga-cs-rohwdp-1",
+       "ga-cs-rohwdp-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Iluminación, Captación e Tratamento de Imaxe",
+      "family": "Imaxe e Son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=83",
+      "expected": [
+       "ga-cs-1x2zzoe-1",
+       "ga-cs-1x2zzoe-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Produción de Audiovisuais e Espectáculos",
+      "family": "Imaxe e Son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=86",
+      "expected": [
+       "ga-cs-1ekid2l-1",
+       "ga-cs-1ekid2l-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Realización de Proxectos Audiovisuais e Espectáculos",
+      "family": "Imaxe e Son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=87",
+      "expected": [
+       "ga-cs-cngsfq-1",
+       "ga-cs-cngsfq-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Son para Audiovisuais e Espectáculos",
+      "family": "Imaxe e Son",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=89",
+      "expected": [
+       "ga-cs-1dqn2xz-1",
+       "ga-cs-1dqn2xz-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Procesos e calidade na industria alimentaria",
+      "family": "Industrias Alimentarias",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=90",
+      "expected": [
+       "ga-cs-1l451lc-1",
+       "ga-cs-1l451lc-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Vitivinicultura",
+      "family": "Industrias Alimentarias",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=92",
+      "expected": [
+       "ga-cs-1i4pvb-1",
+       "ga-cs-1i4pvb-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Administración de Sistemas Informáticos en Rede",
+      "family": "Informática e Comunicacións",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=94",
+      "expected": [
+       "ga-cs-8g5oep-1",
+       "ga-cs-8g5oep-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Desenvolvemento de Aplicacións Multiplataforma",
+      "family": "Informática e Comunicacións",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=95",
+      "expected": [
+       "ga-cs-rliow4-1",
+       "ga-cs-rliow4-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Desenvolvemento de Aplicacións Web",
+      "family": "Informática e Comunicacións",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=96",
+      "expected": [
+       "ga-cs-14ismfi-1",
+       "ga-cs-14ismfi-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Desenvolvemento de Proxectos de Instalacións Térmicas e de Fluídos",
+      "family": "Instalación e Mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=98",
+      "expected": [
+       "ga-cs-r376u8-1",
+       "ga-cs-r376u8-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Mantemento de Instalacións Térmicas e de Fluídos",
+      "family": "Instalación e Mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=99",
+      "expected": [
+       "ga-cs-8exy90-1",
+       "ga-cs-8exy90-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Mecatrónica Industrial",
+      "family": "Instalación e Mantemento",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=100",
+      "expected": [
+       "ga-cs-1yz7h0u-1",
+       "ga-cs-1yz7h0u-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Deseño e Amoblamento",
+      "family": "Madeira, Moble e Cortiza",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=102",
+      "expected": [
+       "ga-cs-k6pzno-1",
+       "ga-cs-k6pzno-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Acuicultura",
+      "family": "Marítimo-Pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=104",
+      "expected": [
+       "ga-cs-13hlfwn-1",
+       "ga-cs-13hlfwn-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Organización do Mantemento de Maquinaria de Buques e Embarcacións",
+      "family": "Marítimo-Pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=105",
+      "expected": [
+       "ga-cs-uk4mff-1",
+       "ga-cs-uk4mff-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Transporte Marítimo e Pesca de Altura",
+      "family": "Marítimo-Pesqueira",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=107",
+      "expected": [
+       "ga-cs-1r14s8a-1",
+       "ga-cs-1r14s8a-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Fabricación de Produtos Farmacéuticos, Biotecnolóxicos e Afíns",
+      "family": "Química",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=108",
+      "expected": [
+       "ga-cs-1flm4mj-1",
+       "ga-cs-1flm4mj-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Laboratorio de Análise e de Control de Calidade",
+      "family": "Química",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=110",
+      "expected": [
+       "ga-cs-xrpeua-1",
+       "ga-cs-xrpeua-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Química Industrial",
+      "family": "Química",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=113",
+      "expected": [
+       "ga-cs-4obb9b-1",
+       "ga-cs-4obb9b-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Anatomía Patolóxica e Citodiagnóstico",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=115",
+      "expected": [
+       "ga-cs-mo8a4b-1",
+       "ga-cs-mo8a4b-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Audioloxía Protésica",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=116",
+      "expected": [
+       "ga-cs-rlkqm-1",
+       "ga-cs-rlkqm-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Documentación e Administración Sanitarias",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=118",
+      "expected": [
+       "ga-cs-1r4vd1-1",
+       "ga-cs-1r4vd1-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Hixiene Bucodental",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=119",
+      "expected": [
+       "ga-cs-pdjyf8-1",
+       "ga-cs-pdjyf8-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Imaxe para o Diagnóstico e Medicina Nuclear",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=121",
+      "expected": [
+       "ga-cs-1yrxit3-1",
+       "ga-cs-1yrxit3-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Laboratorio Clínico e Biomédico",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=122",
+      "expected": [
+       "ga-cs-19auyu2-1",
+       "ga-cs-19auyu2-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Ortoprótese e Produtos de Apoio",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=123",
+      "expected": [
+       "ga-cs-1edwktb-1",
+       "ga-cs-1edwktb-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Próteses Dentais",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=125",
+      "expected": [
+       "ga-cs-fogk0g-1",
+       "ga-cs-fogk0g-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Radioterapia e Dosimetría",
+      "family": "Sanidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=127",
+      "expected": [
+       "ga-cs-188qpfq-1",
+       "ga-cs-188qpfq-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Coordinación Emerxencias e Protección Civil",
+      "family": "Seguridade e Medio Ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=128",
+      "expected": [
+       "ga-cs-15ebald-1",
+       "ga-cs-15ebald-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Educación e Control Ambiental",
+      "family": "Seguridade e Medio Ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=130",
+      "expected": [
+       "ga-cs-znpxo9-1",
+       "ga-cs-znpxo9-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Prevención de Riscos Profesionais",
+      "family": "Seguridade e Medio Ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=132",
+      "expected": [
+       "ga-cs-1lmvt7s-1",
+       "ga-cs-1lmvt7s-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Química e Saúde Ambiental",
+      "family": "Seguridade e Medio Ambiente",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=133",
+      "expected": [
+       "ga-cs-6ytufj-1",
+       "ga-cs-6ytufj-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Animación Sociocultural e Turística",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=135",
+      "expected": [
+       "ga-cs-ypszs8-1",
+       "ga-cs-ypszs8-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Educación Infantil",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=136",
+      "expected": [
+       "ga-cs-1dn4m03-1",
+       "ga-cs-1dn4m03-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Formación para a Mobilidade Segura e Sostible",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=137",
+      "expected": [
+       "ga-cs-ycvq11-1",
+       "ga-cs-ycvq11-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Integración Social",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=139",
+      "expected": [
+       "ga-cs-1ykxg59-1",
+       "ga-cs-1ykxg59-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Mediación Comunicativa",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=140",
+      "expected": [
+       "ga-cs-r5zqb9-1",
+       "ga-cs-r5zqb9-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Promoción de Igualdade de Xénero",
+      "family": "Servizos Socioculturais e á Comunidade",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=141",
+      "expected": [
+       "ga-cs-1dyac5u-1",
+       "ga-cs-1dyac5u-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Deseño e Produción de Calzado e Complementos",
+      "family": "Téxtil, Confección e Pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=142",
+      "expected": [
+       "ga-cs-1f73gzi-1",
+       "ga-cs-1f73gzi-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Padronaxe e Moda",
+      "family": "Téxtil, Confección e Pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=143",
+      "expected": [
+       "ga-cs-1gg8cwv-1",
+       "ga-cs-1gg8cwv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Vestiario á Medida e de Espectáculos",
+      "family": "Téxtil, Confección e Pel",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=145",
+      "expected": [
+       "ga-cs-fabstt-1",
+       "ga-cs-fabstt-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Automoción",
+      "family": "Transporte e Mantemento de Vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=147",
+      "expected": [
+       "ga-cs-1d0bdhv-1",
+       "ga-cs-1d0bdhv-2"
+      ],
+      "hours": [
+       960,
+       1040
+      ]
+     },
+     {
+      "name": "Grao superior · Mantemento Aeromecánico de Avións con Motor de Pistón",
+      "family": "Transporte e Mantemento de Vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=149",
+      "expected": [
+       "ga-cs-1qtd76r-1",
+       "ga-cs-1qtd76r-2",
+       "ga-cs-1qtd76r-3"
+      ],
+      "hours": [
+       1110,
+       1380,
+       50
+      ]
+     },
+     {
+      "name": "Grao superior · Mantemento Aeromecánico de Avións con Motor de Turbina",
+      "family": "Transporte e Mantemento de Vehículos",
+      "source": "https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf#page=151",
+      "expected": [
+       "ga-cs-17rtxld-1",
+       "ga-cs-17rtxld-2",
+       "ga-cs-17rtxld-3"
+      ],
+      "hours": [
+       1110,
+       1380,
+       50
+      ]
+     },
+     {
+      "name": "Especialización GS · Comercio electrónico",
+      "family": "Comercio e márketing",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=14",
+      "expected": [
+       "ga-gs-48odzd-1"
+      ],
+      "hours": [
+       700
+      ]
+     },
+     {
+      "name": "Especialización GS · Posicionamento en buscadores (SEO/SEM) e comunicación en redes sociais",
+      "family": "Comercio e márketing",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=14",
+      "expected": [
+       "ga-gs-t52txx-1"
+      ],
+      "hours": [
+       710
+      ]
+     },
+     {
+      "name": "Especialización GS · Redacción de contidos dixitais para márketing e vendas",
+      "family": "Comercio e márketing",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=15",
+      "expected": [
+       "ga-gs-kwro4u-1"
+      ],
+      "hours": [
+       410
+      ]
+     },
+     {
+      "name": "Especialización GS · Ciberseguridade en contornas das tecnoloxías de operación",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=16",
+      "expected": [
+       "ga-gs-vpcw9j-1"
+      ],
+      "hours": [
+       720
+      ]
+     },
+     {
+      "name": "Especialización GS · Robótica colaborativa",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=19",
+      "expected": [
+       "ga-gs-vo8xlv-1"
+      ],
+      "hours": [
+       400
+      ]
+     },
+     {
+      "name": "Especialización GS · Sistemas de sinalización e telecomunicacións ferroviarias",
+      "family": "Electricidade e electrónica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=19",
+      "expected": [
+       "ga-gs-xoq3qk-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Auditoría enerxética",
+      "family": "Enerxía e auga",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=20",
+      "expected": [
+       "ga-gs-jpvl-1"
+      ],
+      "hours": [
+       420
+      ]
+     },
+     {
+      "name": "Especialización GS · Fabricación aditiva",
+      "family": "Fabricación mecánica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=21",
+      "expected": [
+       "ga-gs-7lgtos-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Materiais compostos na industria aeroespacial",
+      "family": "Fabricación mecánica",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=22",
+      "expected": [
+       "ga-gs-c4tlce-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Turismo micolóxico",
+      "family": "Hostalaría e turismo",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=25",
+      "expected": [
+       "ga-gs-6xaj54-1"
+      ],
+      "hours": [
+       500
+      ]
+     },
+     {
+      "name": "Especialización GS · Audiodescrición e subtitulación",
+      "family": "Imaxe e son",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=26",
+      "expected": [
+       "ga-gs-5lfv2v-1"
+      ],
+      "hours": [
+       500
+      ]
+     },
+     {
+      "name": "Especialización GS · Tecnoloxía e xestión queixeira",
+      "family": "Industrias alimentarias",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=28",
+      "expected": [
+       "ga-gs-1eci4pb-1"
+      ],
+      "hours": [
+       680
+      ]
+     },
+     {
+      "name": "Especialización GS · Ciberseguridade en contornas das tecnoloxías da información",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=30",
+      "expected": [
+       "ga-gs-1lnbut0-1"
+      ],
+      "hours": [
+       720
+      ]
+     },
+     {
+      "name": "Especialización GS · Desenvolvemento de aplicacións en linguaxe Python",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=31",
+      "expected": [
+       "ga-gs-irbbmq-1"
+      ],
+      "hours": [
+       430
+      ]
+     },
+     {
+      "name": "Especialización GS · Desenvolvemento de videoxogos e realidade virtual",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=31",
+      "expected": [
+       "ga-gs-1ttpa02-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Despregamento de produtos software en contedores",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=32",
+      "expected": [
+       "ga-gs-1hclvq6-1"
+      ],
+      "hours": [
+       630
+      ]
+     },
+     {
+      "name": "Especialización GS · Intelixencia artificial e big data",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=33",
+      "expected": [
+       "ga-gs-y4vxnz-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Recursos e servizos na nube",
+      "family": "Informática e comunicacións",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=34",
+      "expected": [
+       "ga-gs-1ghhdh0-1"
+      ],
+      "hours": [
+       700
+      ]
+     },
+     {
+      "name": "Especialización GS · Dixitalización do mantemento industrial",
+      "family": "Instalación e mantemento",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=35",
+      "expected": [
+       "ga-gs-vxugy9-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Fabricación intelixente",
+      "family": "Instalación e mantemento",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=36",
+      "expected": [
+       "ga-gs-7ue4lb-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Modelaxe da información da construción (BIM)",
+      "family": "Instalación e mantemento",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=38",
+      "expected": [
+       "ga-gs-idth13-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Aprendizaxe automática: xestión de datos e adestramento",
+      "family": "Intelixencia artificial e data",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=39",
+      "expected": [
+       "ga-gs-2cj5y8-1"
+      ],
+      "hours": [
+       800
+      ]
+     },
+     {
+      "name": "Especialización GS · Aprendizaxe automática: instalación, despregamento e explotación de sistemas",
+      "family": "Intelixencia artificial e data",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=40",
+      "expected": [
+       "ga-gs-6bqm6-1"
+      ],
+      "hours": [
+       540
+      ]
+     },
+     {
+      "name": "Especialización GS · Cultivos celulares",
+      "family": "Química",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=41",
+      "expected": [
+       "ga-gs-114nri6-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Aeronaves pilotadas de forma remota. Drons",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=42",
+      "expected": [
+       "ga-gs-1dd24jw-1"
+      ],
+      "hours": [
+       500
+      ]
+     },
+     {
+      "name": "Especialización GS · Inspección técnica e peritaxe de sinistros en vehículos",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=44",
+      "expected": [
+       "ga-gs-vk1on0-1"
+      ],
+      "hours": [
+       600
+      ]
+     },
+     {
+      "name": "Especialización GS · Mantemento avanzado de sistemas de material rodante ferroviario",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=45",
+      "expected": [
+       "ga-gs-1ljuk4u-1"
+      ],
+      "hours": [
+       530
+      ]
+     },
+     {
+      "name": "Especialización GS · Mantemento e seguridade en sistemas de vehículos híbridos e eléctricos",
+      "family": "Transporte e mantemento de vehículos",
+      "source": "https://www.edu.xunta.gal/fp/webfm_send/12024#page=49",
+      "expected": [
+       "ga-gs-1eb6ijy-1"
+      ],
+      "hours": [
+       650
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Xunta · CS Acondicionamento físico 1r, cens de centres, oferta modular i dual.",
+    "pendingInListedPlans": [],
+    "effective": "2026-12-18",
+    "scope": "Currículums DOG 241. Les claus tècniques agrupen nivells explícits. Oferta efectiva de centre pendent.",
+    "calendar": {
+     "source": "https://www.xunta.gal/dog/Publicados/2026/20260615/AnuncioG0761-050626-0001_es.html",
+     "start": "2026-09-09",
+     "end": "2027-06-21",
+     "holidays": [
+      [
+       "2026-12-22",
+       "2027-01-07"
+      ],
+      [
+       "2027-02-08",
+       "2027-02-10"
+      ],
+      [
+       "2027-03-22",
+       "2027-03-29"
+      ]
+     ],
+     "assessment": "dates parcials de centre",
+     "scope": "centros sostidos con fondos públicos · primeiros cursos e especialización",
+     "secondYearEnd": "2027-06-15",
+     "secondYearAssessment": [
+      "2027-06-15",
+      "2027-06-16"
+     ],
+     "thirdYear": null
+    }
    }
   },
   "DE": {
@@ -10839,6 +13947,840 @@
     "resume": "École hôtelière d’Arta, allotjament, 1r. Després Damerjog · verificar oferta MENFOP vigent i diferències respecte de DJ. PDR 2021–25 històric, sense prova de currículum propi.",
     "pendingInListedPlans": [],
     "nationalReference": "DJ"
+   }
+  },
+  "ES-EX": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://doe.juntaex.es/otrosFormatos/html.php?anio=2022&doe=1430o&xml=2022040148",
+    "plans": [
+     {
+      "name": "Primer ciclo",
+      "expected": [
+       "ex-ei-0",
+       "ex-ei-1",
+       "ex-ei-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "ex-ei-3",
+       "ex-ei-4",
+       "ex-ei-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · primer cicle 0–1, contrastar horari de cada centre i agrupaments mixtos.",
+    "pendingInListedPlans": [],
+    "firstCycle": {
+     "minimumWeeklyHours": 20,
+     "calendar": {
+      "source": "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf",
+      "scope": "centros dependientes de la Consejería",
+      "start": "2026-09-10",
+      "end": "2027-07-23"
+     }
+    },
+    "secondCycle": {
+     "weeklyHours": 25,
+     "minimumForeignLanguage": "2 × 30 min/setmana",
+     "calendar": {
+      "year": "2026/27",
+      "source": "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf",
+      "start": "2026-09-10",
+      "end": "2027-06-18",
+      "grades": "2027-06-23",
+      "holidays": [
+       [
+        "2026-12-23",
+        "2027-01-07"
+       ],
+       [
+        "2027-03-22",
+        "2027-03-29"
+       ]
+      ]
+     }
+    }
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://doe.juntaex.es/pdfs/doe/2022/1510o/22040159C.pdf",
+    "plans": [
+     {
+      "name": "Ciclo 1",
+      "expected": [
+       "ex-ep-1",
+       "ex-ep-2"
+      ]
+     },
+     {
+      "name": "Ciclo 2",
+      "expected": [
+       "ex-ep-3",
+       "ex-ep-4"
+      ]
+     },
+     {
+      "name": "Ciclo 3",
+      "expected": [
+       "ex-ep-5",
+       "ex-ep-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Junta · 1r, distribució horària de centre i variants bilingües.",
+    "pendingInListedPlans": [],
+    "amendment": "https://doe.juntaex.es/otrosFormatos/html.php?anio=2023&doe=1800o&xml=2023040319",
+    "calendar": {
+     "year": "2026/27",
+     "source": "https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf",
+     "start": "2026-09-10",
+     "end": "2027-06-18",
+     "grades": "2027-06-23",
+     "holidays": [
+      [
+       "2026-12-23",
+       "2027-01-07"
+      ],
+      [
+       "2027-03-22",
+       "2027-03-29"
+      ]
+     ]
+    },
+    "weeklyHoursByTwoYearCycle": {
+     "Medio": [
+      7,
+      8,
+      7.5
+     ],
+     "Artística": [
+      5,
+      5,
+      4
+     ],
+     "Física": [
+      6,
+      5,
+      5
+     ],
+     "Valores": [
+      0,
+      0,
+      1.5
+     ],
+     "Castellano": [
+      9,
+      9,
+      9
+     ],
+     "Extranjera": [
+      6,
+      6,
+      6
+     ],
+     "Matemáticas": [
+      8,
+      8,
+      8
+     ],
+     "ReligiónAtención": [
+      3,
+      2,
+      2
+     ],
+     "SegundaLenguaTransversal": [
+      1,
+      2,
+      2
+     ],
+     "Recreos": [
+      5,
+      5,
+      5
+     ]
+    }
+   },
+   "grau": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://alumnado.unex.es/wp-content/uploads/sites/51/2026/05/OfertaTitGradoUEx_2026-27.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "UEx · Facultad de Ciencias, 0120 Biología 1r, verificar durada i pla abans d’assignar identificadors. Pendents els 80 codis.",
+    "pendingInListedPlans": [],
+    "institution": "Universidad de Extremadura",
+    "year": "2026/27",
+    "offer": [
+     {
+      "code": "0120",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Biología"
+     },
+     {
+      "code": "0121",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Ciencias Ambientales"
+     },
+     {
+      "code": "0124",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Matemáticas"
+     },
+     {
+      "code": "0125",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Química"
+     },
+     {
+      "code": "0129",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Estadística"
+     },
+     {
+      "code": "0130",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Enología"
+     },
+     {
+      "code": "0136",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Biotecnología"
+     },
+     {
+      "code": "0139",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Ingeniería Química Industrial"
+     },
+     {
+      "code": "0140",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Grado en Física"
+     },
+     {
+      "code": "0190",
+      "centre": "FACULTAD DE CIENCIAS (BADAJOZ)",
+      "name": "Doble Grado en: Matemáticas/ Estadística (3)"
+     },
+     {
+      "code": "0210",
+      "centre": "FACULTAD DE MEDICINA Y CIENCIAS DE LA SALUD (BADAJOZ)",
+      "name": "Grado en Enfermería"
+     },
+     {
+      "code": "0216",
+      "centre": "FACULTAD DE MEDICINA Y CIENCIAS DE LA SALUD (BADAJOZ)",
+      "name": "Grado en Fisioterapia"
+     },
+     {
+      "code": "0218",
+      "centre": "FACULTAD DE MEDICINA Y CIENCIAS DE LA SALUD (BADAJOZ)",
+      "name": "Grado en Medicina"
+     },
+     {
+      "code": "0305",
+      "centre": "FACULTAD DE DERECHO (CÁCERES)",
+      "name": "Grado en Administración y Gestión Pública"
+     },
+     {
+      "code": "0306",
+      "centre": "FACULTAD DE DERECHO (CÁCERES)",
+      "name": "Grado en Derecho"
+     },
+     {
+      "code": "0310",
+      "centre": "FACULTAD DE DERECHO (CÁCERES)",
+      "name": "Grado en Criminología"
+     },
+     {
+      "code": "0391",
+      "centre": "FACULTAD DE DERECHO (CÁCERES)",
+      "name": "Doble Grado en: Criminología/ Derecho (3)"
+     },
+     {
+      "code": "0392",
+      "centre": "FACULTAD DE DERECHO (CÁCERES)",
+      "name": "Doble Grado en: Derecho/ Administración y Dirección de Empresas (1) (3)"
+     },
+     {
+      "code": "0424",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Estudios Ingleses"
+     },
+     {
+      "code": "0425",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Filología Clásica"
+     },
+     {
+      "code": "0426",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Filología Hispánica"
+     },
+     {
+      "code": "0430",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Lenguas y Literaturas Modernas - Francés"
+     },
+     {
+      "code": "0431",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Lenguas y Literaturas Modernas - Portugués"
+     },
+     {
+      "code": "0439",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Geografía y Ordenación del Territorio"
+     },
+     {
+      "code": "0440",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Historia y Patrimonio Histórico"
+     },
+     {
+      "code": "0445",
+      "centre": "FACULTAD DE FILOSOFÍA Y LETRAS (CÁCERES)",
+      "name": "Grado en Historia del Arte y Patrimonio Histórico Artístico"
+     },
+     {
+      "code": "0511",
+      "centre": "ESCUELA DE INGENIERÍAS AGRARIAS (BADAJOZ)",
+      "name": "Grado en Ingeniería de las Explotaciones Agropecuarias"
+     },
+     {
+      "code": "0512",
+      "centre": "ESCUELA DE INGENIERÍAS AGRARIAS (BADAJOZ)",
+      "name": "Grado en Ingeniería de las Industrias Agrarias y Alimentarias"
+     },
+     {
+      "code": "0513",
+      "centre": "ESCUELA DE INGENIERÍAS AGRARIAS (BADAJOZ)",
+      "name": "Grado en Ingeniería Hortofrutícola y Jardinería"
+     },
+     {
+      "code": "0516",
+      "centre": "ESCUELA DE INGENIERÍAS AGRARIAS (BADAJOZ)",
+      "name": "Grado en Ciencia y Tecnología de los Alimentos"
+     },
+     {
+      "code": "0616",
+      "centre": "FACULTAD DE EDUCACIÓN Y PSICOLOGÍA (BADAJOZ)",
+      "name": "Grado en Educación Infantil"
+     },
+     {
+      "code": "0617",
+      "centre": "FACULTAD DE EDUCACIÓN Y PSICOLOGÍA (BADAJOZ)",
+      "name": "Grado en Educación Primaria"
+     },
+     {
+      "code": "0624",
+      "centre": "FACULTAD DE EDUCACIÓN Y PSICOLOGÍA (BADAJOZ)",
+      "name": "Grado en Psicología"
+     },
+     {
+      "code": "0716",
+      "centre": "FACULTAD DE FORMACIÓN DEL PROFESORADO (CÁCERES)",
+      "name": "Grado en Educación Infantil"
+     },
+     {
+      "code": "0717",
+      "centre": "FACULTAD DE FORMACIÓN DEL PROFESORADO (CÁCERES)",
+      "name": "Grado en Educación Primaria"
+     },
+     {
+      "code": "0724",
+      "centre": "FACULTAD DE FORMACIÓN DEL PROFESORADO (CÁCERES)",
+      "name": "Grado en Educación Primaria - Modalidad Bilingüe (4)"
+     },
+     {
+      "code": "0726",
+      "centre": "FACULTAD DE FORMACIÓN DEL PROFESORADO (CÁCERES)",
+      "name": "Grado en Educación Social"
+     },
+     {
+      "code": "0816",
+      "centre": "ESCUELA DE INGENIERÍAS INDUSTRIALES (BADAJOZ)",
+      "name": "Grado en Ingeniería Eléctrica (Rama Industrial)"
+     },
+     {
+      "code": "0817",
+      "centre": "ESCUELA DE INGENIERÍAS INDUSTRIALES (BADAJOZ)",
+      "name": "Grado en Ingeniería en Electrónica y Automática (Rama Industrial)"
+     },
+     {
+      "code": "0818",
+      "centre": "ESCUELA DE INGENIERÍAS INDUSTRIALES (BADAJOZ)",
+      "name": "Grado en Ingeniería Mecánica (Rama Industrial)"
+     },
+     {
+      "code": "0828",
+      "centre": "ESCUELA DE INGENIERÍAS INDUSTRIALES (BADAJOZ)",
+      "name": "Grado en Ingeniería en Tecnologías Industriales"
+     },
+     {
+      "code": "0890",
+      "centre": "ESCUELA DE INGENIERÍAS INDUSTRIALES (BADAJOZ)",
+      "name": "Doble Grado en: Ingeniería en Tecnologías Industriales/ Administración y Dirección de Empresas (3)"
+     },
+     {
+      "code": "0903",
+      "centre": "FACULTAD DE CIENCIAS DEL DEPORTE (CÁCERES)",
+      "name": "Grado en Ciencias de la Actividad Física y del Deporte"
+     },
+     {
+      "code": "1006",
+      "centre": "FACULTAD DE VETERINARIA (CÁCERES)",
+      "name": "Grado en Veterinaria"
+     },
+     {
+      "code": "1010",
+      "centre": "FACULTAD DE VETERINARIA (CÁCERES)",
+      "name": "Grado en Bioquímica"
+     },
+     {
+      "code": "1112",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Grado en Administración y Dirección de Empresas"
+     },
+     {
+      "code": "1114",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Grado en Economía"
+     },
+     {
+      "code": "1117",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Grado en Relaciones Laborales y Recursos Humanos"
+     },
+     {
+      "code": "1197",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Doble Grado en: Administración y Dirección de Empresas/ Economía (3)"
+     },
+     {
+      "code": "1198",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Doble Grado en: Administración y Dirección de Empresas/ Relaciones Laborales y Recursos Humanos (3)"
+     },
+     {
+      "code": "1199",
+      "centre": "FACULTAD DE CIENCIAS ECONÓMICAS Y EMPRESARIALES (BADAJOZ)",
+      "name": "Doble Grado en: Administración y Dirección de Empresas / Derecho (2) (3)"
+     },
+     {
+      "code": "1209",
+      "centre": "CENTRO UNIVERSITARIO DE PLASENCIA",
+      "name": "Grado en Administración y Dirección de Empresas"
+     },
+     {
+      "code": "1210",
+      "centre": "CENTRO UNIVERSITARIO DE PLASENCIA",
+      "name": "Grado en Enfermería"
+     },
+     {
+      "code": "1211",
+      "centre": "CENTRO UNIVERSITARIO DE PLASENCIA",
+      "name": "Grado en Ingeniería Forestal y del Medio Natural"
+     },
+     {
+      "code": "1212",
+      "centre": "CENTRO UNIVERSITARIO DE PLASENCIA",
+      "name": "Grado en Podología"
+     },
+     {
+      "code": "1305",
+      "centre": "FACULTAD DE ENFERMERÍA Y TERAPIA OCUPACIONAL (CÁCERES)",
+      "name": "Grado en Enfermería"
+     },
+     {
+      "code": "1306",
+      "centre": "FACULTAD DE ENFERMERÍA Y TERAPIA OCUPACIONAL (CÁCERES)",
+      "name": "Grado en Terapia Ocupacional"
+     },
+     {
+      "code": "1407",
+      "centre": "FACULTAD DE EMPRESA, FINANZAS Y TURISMO (CÁCERES)",
+      "name": "Grado Administración y Dirección de Empresas"
+     },
+     {
+      "code": "1408",
+      "centre": "FACULTAD DE EMPRESA, FINANZAS Y TURISMO (CÁCERES)",
+      "name": "Grado en Turismo"
+     },
+     {
+      "code": "1413",
+      "centre": "FACULTAD DE EMPRESA, FINANZAS Y TURISMO (CÁCERES)",
+      "name": "Grado en Finanzas y Contabilidad"
+     },
+     {
+      "code": "1491",
+      "centre": "FACULTAD DE EMPRESA, FINANZAS Y TURISMO (CÁCERES)",
+      "name": "Doble Grado en: Administración y Dirección de Empresas/ Turismo (3)"
+     },
+     {
+      "code": "1511",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Grado en Enfermería"
+     },
+     {
+      "code": "1512",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Grado en Ingeniería en Diseño Industrial y Desarrollo de Productos"
+     },
+     {
+      "code": "1520",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Grado en Ingeniería en Geoinformación y Geomática"
+     },
+     {
+      "code": "1523",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Grado en Ingeniería de Tecnologías de Telecomunicación"
+     },
+     {
+      "code": "1524",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Grado en Ingeniería Informática"
+     },
+     {
+      "code": "1592",
+      "centre": "CENTRO UNIVERSITARIO DE MÉRIDA",
+      "name": "Doble Grado en Ingeniería de Tecnología de Telecomunicación- Mención Telemática/ Ingeniería Informática- Mención Tecnologías de la Información"
+     },
+     {
+      "code": "1626",
+      "centre": "ESCUELA POLITÉCNICA (CÁCERES)",
+      "name": "Grado en Edificación"
+     },
+     {
+      "code": "1640",
+      "centre": "ESCUELA POLITÉCNICA (CÁCERES)",
+      "name": "Grado en Ingeniería Civil"
+     },
+     {
+      "code": "1647",
+      "centre": "ESCUELA POLITÉCNICA (CÁCERES)",
+      "name": "Grado en Ingeniería Informática"
+     },
+     {
+      "code": "1648",
+      "centre": "ESCUELA POLITÉCNICA (CÁCERES)",
+      "name": "Grado en Ingeniería de Tecnologías de Telecomunicación"
+     },
+     {
+      "code": "1704",
+      "centre": "FACULTAD DE CIENCIAS DE LA DOCUMENTACIÓN Y LA COMUNICACIÓN (BADAJOZ)",
+      "name": "Grado en Comunicación Audiovisual"
+     },
+     {
+      "code": "1709",
+      "centre": "FACULTAD DE CIENCIAS DE LA DOCUMENTACIÓN Y LA COMUNICACIÓN (BADAJOZ)",
+      "name": "Grado en Periodismo"
+     },
+     {
+      "code": "1710",
+      "centre": "FACULTAD DE CIENCIAS DE LA DOCUMENTACIÓN Y LA COMUNICACIÓN (BADAJOZ)",
+      "name": "Grado en Documentación y Gestión de la Información Digital"
+     },
+     {
+      "code": "1792",
+      "centre": "FACULTAD DE CIENCIAS DE LA DOCUMENTACIÓN Y LA COMUNICACIÓN (BADAJOZ)",
+      "name": "Doble Grado en: Periodismo/ Comunicación Audiovisual (3)"
+     },
+     {
+      "code": "1807",
+      "centre": "CENTRO UNIVERSITARIO \"SANTA.  ANA\" (ALMENDRALEJO) (5)",
+      "name": "Grado en Trabajo Social"
+     },
+     {
+      "code": "1808",
+      "centre": "CENTRO UNIVERSITARIO \"SANTA.  ANA\" (ALMENDRALEJO) (5)",
+      "name": "Grado en Educación Infantil"
+     },
+     {
+      "code": "1809",
+      "centre": "CENTRO UNIVERSITARIO \"SANTA.  ANA\" (ALMENDRALEJO) (5)",
+      "name": "Grado en Educación Primaria"
+     },
+     {
+      "code": "1813",
+      "centre": "CENTRO UNIVERSITARIO \"SANTA.  ANA\" (ALMENDRALEJO) (5)",
+      "name": "Grado en Ingeniería de las Industrias Agrarias y Alimentarias"
+     },
+     {
+      "code": "1890",
+      "centre": "CENTRO UNIVERSITARIO \"SANTA.  ANA\" (ALMENDRALEJO) (5)",
+      "name": "Doble Grado en: Educación Primaria/ Educación Infantil (3)"
+     }
+    ],
+    "courseCount": null,
+    "notes": "(1)/(2) canvi de centre a 4t, (3) simultaneïtat, (4) 0724 condicionat a 40 matrícules, (5) adscrit privat."
+   }
+  },
+  "DJ-AS": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-AS · préscolaire 1, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-pre-1",
+     "dj-pre-2"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-AS · 1re année, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-base-1",
+     "dj-base-2",
+     "dj-base-3",
+     "dj-base-4",
+     "dj-base-5"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-AS · 6e, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-moy-6",
+     "dj-moy-7",
+     "dj-moy-8",
+     "dj-moy-9"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   }
+  },
+  "DJ-DI": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DI · préscolaire 1, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-pre-1",
+     "dj-pre-2"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DI · 1re année, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-base-1",
+     "dj-base-2",
+     "dj-base-3",
+     "dj-base-4",
+     "dj-base-5"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DI · 6e, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-moy-6",
+     "dj-moy-7",
+     "dj-moy-8",
+     "dj-moy-9"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   }
+  },
+  "DJ-DJ": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DJ · préscolaire 1, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-pre-1",
+     "dj-pre-2"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DJ · 1re année, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-base-1",
+     "dj-base-2",
+     "dj-base-3",
+     "dj-base-4",
+     "dj-base-5"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-DJ · 6e, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-moy-6",
+     "dj-moy-7",
+     "dj-moy-8",
+     "dj-moy-9"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   }
+  },
+  "DJ-OB": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-OB · préscolaire 1, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-pre-1",
+     "dj-pre-2"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-OB · 1re année, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-base-1",
+     "dj-base-2",
+     "dj-base-3",
+     "dj-base-4",
+     "dj-base-5"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-OB · 6e, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-moy-6",
+     "dj-moy-7",
+     "dj-moy-8",
+     "dj-moy-9"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   }
+  },
+  "DJ-TA": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-TA · préscolaire 1, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-pre-1",
+     "dj-pre-2"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-TA · 1re année, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-base-1",
+     "dj-base-2",
+     "dj-base-3",
+     "dj-base-4",
+     "dj-base-5"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP · DJ-TA · 6e, verificar oferta institucional, modalitats i eventuals excepcions locals.",
+    "pendingInListedPlans": [],
+    "nationalReference": "DJ",
+    "referenceIds": [
+     "dj-moy-6",
+     "dj-moy-7",
+     "dj-moy-8",
+     "dj-moy-9"
+    ],
+    "competenceSource": "https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf"
    }
   }
  }

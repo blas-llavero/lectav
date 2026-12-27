@@ -1,0 +1,240 @@
+{
+ "scope": "Galicia · DOG 241/2026 · Especialización GM · horas do currículo",
+ "stages": {
+  "cfgm": "FP · básica, media e especialización GM"
+ },
+ "courses": [
+  [
+   "cfgm",
+   "ga-gm-1i8j3a-1",
+   "Especialización GM · Floraría e arte floral",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=11",
+   [
+    [
+     "MP5139 · Fundamentos da arte floral",
+     110,
+     null,
+     "ga-mp5139"
+    ],
+    [
+     "MP5140 · Composicións con flores",
+     140,
+     null,
+     "ga-mp5140"
+    ],
+    [
+     "MP5141 · Composicións con plantas naturais",
+     80,
+     null,
+     "ga-mp5141"
+    ],
+    [
+     "MP5142 · Composicións para eventos sociais e conmemorativos",
+     140,
+     null,
+     "ga-mp5142"
+    ],
+    [
+     "MP5143 · Ornamentación de grandes espazos con flores e plantas",
+     130,
+     null,
+     "ga-mp5143"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-6kgsce-1",
+   "Especialización GM · Insecticultura",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=12",
+   [
+    [
+     "MP5150 · Reprodución de insectos con estadios de ninfa",
+     170,
+     null,
+     "ga-mp5150"
+    ],
+    [
+     "MP5151 · Reprodución de insectos con estadios larvarios",
+     170,
+     null,
+     "ga-mp5151"
+    ],
+    [
+     "MP5152 · Ceba de insectos con estadios de ninfa e con estadios larvarios",
+     200,
+     null,
+     "ga-mp5152"
+    ],
+    [
+     "MP5154 · Certificación da produción ecolóxica",
+     60,
+     null,
+     "ga-mp5154"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-rksv8c-1",
+   "Especialización GM · Implementación de redes 5G",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=17",
+   [
+    [
+     "MP5053 · Implementación de redes 5G",
+     198,
+     null,
+     "ga-mp5053"
+    ],
+    [
+     "MP5054 · Mantemento de infraestruturas e redes 5G",
+     102,
+     null,
+     "ga-mp5054"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-4epp89-1",
+   "Especialización GM · Instalación e mantemento de sistemas conectados a internet (IoT)",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=18",
+   [
+    [
+     "MP5081 · Instalación de dispositivos e sistemas conectados, IoT",
+     198,
+     null,
+     "ga-mp5081"
+    ],
+    [
+     "MP5082 · Mantemento de dispositivos e sistemas conectados, IoT",
+     162,
+     null,
+     "ga-mp5082"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-1kn7n9s-1",
+   "Especialización GM · Coordinación do persoal en reunións profesionais, congresos, feiras, exposicións e eventos",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=23",
+   [
+    [
+     "MP5135 · Reunións profesionais, congresos, incentivos, feiras e exposicións (MICE)",
+     200,
+     null,
+     "ga-mp5135"
+    ],
+    [
+     "MP5136 · Operativa en accións de márketing, promocións e venda de eventos",
+     180,
+     null,
+     "ga-mp5136"
+    ],
+    [
+     "MP5137 · Protocolo aplicado a reunións profesionais e eventos",
+     130,
+     null,
+     "ga-mp5137"
+    ],
+    [
+     "MP5138 · Inglés de especialización",
+     90,
+     null,
+     "ga-mp5138"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-ylucd5-1",
+   "Especialización GM · Mestría de corte e cata de xamón e paleta curados",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=23",
+   [
+    [
+     "MP5158 · Corte e loncheado de xamón e paleta curados.",
+     150,
+     null,
+     "ga-mp5158"
+    ],
+    [
+     "MP5159 · Cata de xamón e paleta curados",
+     150,
+     null,
+     "ga-mp5159"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-uch980-1",
+   "Especialización GM · Panadaría e bolaría artesanais",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=24",
+   [
+    [
+     "MP5016 · Masas nai de cultivo e prefermentos",
+     118,
+     null,
+     "ga-mp5016"
+    ],
+    [
+     "MP5017 · Tecnoloxía do frío aplicada á panadaría artesanal",
+     100,
+     null,
+     "ga-mp5017"
+    ],
+    [
+     "MP5018 · Pans artesáns de cereais tradicionais, especiais e pseudocereais",
+     164,
+     null,
+     "ga-mp5018"
+    ],
+    [
+     "MP5019 · Bolaría artesanal e follados",
+     164,
+     null,
+     "ga-mp5019"
+    ],
+    [
+     "MP5020 · Cata e maridaxe de produtos de panificación",
+     54,
+     null,
+     "ga-mp5020"
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "ga-gm-1pgils4-1",
+   "Especialización GM · Mantemento de vehículos híbridos e eléctricos",
+   "https://www.edu.xunta.gal/fp/webfm_send/12024#page=48",
+   [
+    [
+     "MP5060 · Seguridade en vehículos híbridos e eléctricos",
+     100,
+     null,
+     "ga-mp5060"
+    ],
+    [
+     "MP5061 · Sistemas de propulsión en vehículos híbridos e eléctricos",
+     200,
+     null,
+     "ga-mp5061"
+    ],
+    [
+     "MP5062 · Sistemas eléctricos de alta voltaxe, baterías e recarga",
+     190,
+     null,
+     "ga-mp5062"
+    ],
+    [
+     "MP5063 · Transmisión de forzas e xestión térmica",
+     160,
+     null,
+     "ga-mp5063"
+    ]
+   ]
+  ]
+ ]
+}

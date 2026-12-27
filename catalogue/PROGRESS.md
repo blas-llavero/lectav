@@ -300,3 +300,24 @@ El [pla regional 2021–2025](https://decentralisation.gouv.dj/wp-content/upload
 Validats 51 paquets, 1.185 entrades, 12.820 relacions, identificadors, duplicats, inventaris, geo i base ES/FR. Persisteixen 95 codis amb prefix bloquejats. Importació reproduïda amb Node, prova negativa de Q3 incomplet superada. Cap execució de push al pare 81c0415. CI amb APK omesa, proves Android pendents.
 
 Següents territoris ES-EX (Extremadura, infantil 0–1, contrastar base) i DJ-AS (Ali Sabieh, preescolar 1, comprovar normativa i oferta diferencial).
+
+## 2026-12-27 · Lot 23 · ES-EX, DJ-AS, ES-GA i DJ-DI fins a DJ-TA
+
+### Extremadura
+
+- [Infantil](https://doe.juntaex.es/otrosFormatos/html.php?anio=2022&doe=1430o&xml=2022040148) 6/6 agrupaments per edat dels dos cicles. Tres àrees comunes. Al segon cicle, llengua estrangera amb un mínim de dos períodes de 30 minuts i religió voluntària o atenció educativa.
+- [Primària](https://doe.juntaex.es/pdfs/doe/2022/1510o/22040159C.pdf#page=268) 6/6 cursos ordinaris. Valors a 6è. [Decret 241/2023](https://doe.juntaex.es/otrosFormatos/html.php?anio=2023&doe=1800o&xml=2023040319) i annex IV, 50 hores setmanals sumant els dos cursos de cada cicle amb esbarjo. Repartiment per centre, sense dividir per dos. [Calendari 2026/27](https://doe.juntaex.es/pdfs/doe/2026/1160o/26061567.pdf) a coverage.json. Revisar variants bilingües i ESO 1r.
+- [Universitat d’Extremadura](https://alumnado.unex.es/wp-content/uploads/sites/51/2026/05/OfertaTitGradoUEx_2026-27.pdf) 80 codis de grau i doble grau en 18 centres inventariats, cap curs publicat. Oferta de preinscripció, inclou 0724 condicionat. La pàgina general de graus no s’ha pogut obrir. Reprendre 0120 Biologia 1r. Falten durades, assignatures, itineraris, màsters, altres centres, FP i certificats.
+
+### Galícia · FP
+
+[Ordes vigents](https://www.edu.xunta.gal/fp/curriculos-vixentes-formacion-profesional) del DOG 241 de 17/12/2026, vigents des del 18/12. Cens dels annexos amb 206 plans i 378 cursos publicats, 2.927 relacions. Cap curs pendent dins les taules tractades. Sense inferir quins centres imparteixen cada pla.
+- [Bàsica](https://www.edu.xunta.gal/fp/webfm_send/12021) 28 plans, 56 cursos. [Mitjana](https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0003_gl.pdf) 58 plans, 116 cursos. [Superior](https://www.xunta.gal/dog/Publicados/2026/20261217/AnuncioG0761-111126-0004_gl.pdf) 84 plans, 170 cursos, inclosos dos de manteniment aeromecànic amb tercer curs de projecte.
+- [Especialització](https://www.edu.xunta.gal/fp/webfm_send/12024) 8 de grau mitjà i 28 de superior, 36 cursos. Claus tècniques cfgm per GB, CM i especialització GM i cfgs per CS i especialització GS. Nivell visible diferenciat, sense equiparar títols. Mòduls MO marcats optatius. [Calendari públic 2026/27](https://www.xunta.gal/dog/Publicados/2026/20260615/AnuncioG0761-050626-0001_es.html) per curs, pendent tercer aeronàutic. Revisar centres des del primer pla de cada nivell, dual, oferta modular, certificats, primària 1r i resta d’etapes.
+- Reproduir amb `node catalogue/import-galicia.mjs` des de l’arrel. Entrada de taules oficials a catalogue/galicia-20261217, pàgina i línia. Extracció, inventari i paquets a out-galicia. Comparar tables.json amb les empremtes desades després de renovar els TSV. Revisar canvis de nom abans de versionar només paquets modificats. Segona execució sense escriptures, total alterat rebutjat. El portal antic remet a decrets derogats.
+
+### Djibouti
+
+Ali Sabieh, Dikhil, Djibouti, Obock i Tadjourah. La [Llei 113/2024, art. 2](https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/) atribueix al ministeri programes i horaris. El [Decret 2007-0099](https://decentralisation.gouv.dj/wp-content/uploads/2020/11/Djibouti-De%CC%81cret-2007-99-transfert-et-re%CC%81partition-de-compe%CC%81tences-entre-Etat-et-les-Collectivite%CC%81s-Territoriales.pdf) descriu competències locals de gestió. Referències als 11 cursos DJ de preescolar a ensenyament mitjà, sense duplicar paquets ni donar per tancades les variants. Verificar institucions des de preescolar 1 a cada subdivisió. Queden secundària superior, FP, certificats i universitats.
+
+Control de dades de 57 paquets, 1.575 cursos i 15.820 relacions. Revisats referències, inventaris, duplicats, base ES/FR i geo. Continuen 95 codis amb prefix bloquejats. Cap execució de push al pare bb458fa. CI amb APK omesa, proves Android pendents. Següents ES-IB (infantil 0–1) i DK (preescolar, revisar prefixos abans d’indexar regions).
