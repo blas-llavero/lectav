@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CN","world":"DJ"},
+ "next": {"ES":"ES-CT","world":"DJ-AR"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -466,6 +466,20 @@
     "sources": [
      "https://bildung.thueringen.de/fileadmin/bildung/bildungsplan/thueringer_bildungsplan_18_dasnetz.pdf",
      "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf"
+    ]
+   },
+   "ES-CN": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+     "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+     "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+     "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+     "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+     "https://www.ull.es/apps/guias/guias/view_degree/588/",
+     "https://www.ull.es/apps/guias/guias/view_degree/587/",
+     "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf"
     ]
    }
   }
@@ -1835,6 +1849,115 @@
     "th-gem-6",
     "th-igs-5",
     "th-igs-6"
+   ]
+  },
+  "ES-CN": {
+   "infantil": [
+    "cn-inf-0",
+    "cn-inf-1",
+    "cn-inf-2",
+    "cn-inf-3",
+    "cn-inf-4",
+    "cn-inf-5"
+   ],
+   "primaria": [
+    "cn-p55-1",
+    "cn-p55-2",
+    "cn-p55-3",
+    "cn-p55-4",
+    "cn-p55-5",
+    "cn-p55-6",
+    "cn-p45-1",
+    "cn-p45-2",
+    "cn-p45-3",
+    "cn-p45-4",
+    "cn-p45-5",
+    "cn-p45-6"
+   ],
+   "eso": [
+    "cn-eso-1",
+    "cn-eso-2",
+    "cn-eso-3",
+    "cn-eso-a-4",
+    "cn-eso-b-4",
+    "cn-eso-c-4",
+    "cn-eso-d-4",
+    "cn-eso-e-4",
+    "cn-pdc-1",
+    "cn-pdc-2"
+   ],
+   "batx": [
+    "cn-b2-ct-1",
+    "cn-b2-ct-2",
+    "cn-b3-ct-1",
+    "cn-b3-ct-2",
+    "cn-b3-ct-3",
+    "cn-b2-hcs-1",
+    "cn-b2-hcs-2",
+    "cn-b3-hcs-1",
+    "cn-b3-hcs-2",
+    "cn-b3-hcs-3",
+    "cn-b2-art-1",
+    "cn-b2-art-2",
+    "cn-b3-art-1",
+    "cn-b3-art-2",
+    "cn-b3-art-3",
+    "cn-b2-mus-1",
+    "cn-b2-mus-2",
+    "cn-b3-mus-1",
+    "cn-b3-mus-2",
+    "cn-b3-mus-3",
+    "cn-b2-gen-1",
+    "cn-b2-gen-2",
+    "cn-b3-gen-1",
+    "cn-b3-gen-2",
+    "cn-b3-gen-3"
+   ],
+   "grau": [
+    "cn-ull-ii-1",
+    "cn-ull-ii-2",
+    "cn-ull-ii1-3",
+    "cn-ull-ii1-4",
+    "cn-ull-ii2-3",
+    "cn-ull-ii2-4",
+    "cn-ull-ii3-3",
+    "cn-ull-ii3-4",
+    "cn-ull-ii5-3",
+    "cn-ull-ii5-4"
+   ],
+   "master": [
+    "cn-ull-cid-1"
+   ],
+   "cfgm": [
+    "cn-smr-1",
+    "cn-smr-2"
+   ],
+   "cfgs": [
+    "cn-asir-1",
+    "cn-asir-2",
+    "cn-dam-1",
+    "cn-dam-2",
+    "cn-daw-1",
+    "cn-daw-2"
+   ]
+  },
+  "DJ": {
+   "infantil": [
+    "dj-pre-1",
+    "dj-pre-2"
+   ],
+   "primaria": [
+    "dj-base-1",
+    "dj-base-2",
+    "dj-base-3",
+    "dj-base-4",
+    "dj-base-5"
+   ],
+   "eso": [
+    "dj-moy-6",
+    "dj-moy-7",
+    "dj-moy-8",
+    "dj-moy-9"
    ]
   }
  },
@@ -9675,6 +9798,772 @@
      "2027-05-07"
     ],
     "flexibleDays": 2
+   }
+  },
+  "ES-CN": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+    "plans": [
+     {
+      "name": "Primer ciclo",
+      "expected": [
+       "cn-inf-0",
+       "cn-inf-1",
+       "cn-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "cn-inf-3",
+       "cn-inf-4",
+       "cn-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Gobierno de Canarias · primer ciclo 0–1 años, verificar oferta por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "start": "2026-09-09",
+    "end": "2027-06-22",
+    "finalReports": "2027-06-21",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "intensiveSecondCycleOnly": [
+     [
+      "2026-09-09",
+      "2026-09-11"
+     ],
+     [
+      "2027-06-14",
+      "2027-06-22"
+     ]
+    ]
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+    "plans": [
+     {
+      "name": "25 sesiones de 55 min",
+      "expected": [
+       "cn-p55-1",
+       "cn-p55-2",
+       "cn-p55-3",
+       "cn-p55-4",
+       "cn-p55-5",
+       "cn-p55-6"
+      ]
+     },
+     {
+      "name": "30 sesiones de 45 min",
+      "expected": [
+       "cn-p45-1",
+       "cn-p45-2",
+       "cn-p45-3",
+       "cn-p45-4",
+       "cn-p45-5",
+       "cn-p45-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Gobierno de Canarias · 1º, horarios flexibles y lenguas por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "start": "2026-09-09",
+    "end": "2027-06-22",
+    "finalReports": "2027-06-21",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "rule": "https://www3.gobiernodecanarias.org/medusa/edublog/ceiplaluz/wp-content/uploads/sites/860/2024/05/decreto-2112022-de-10-de-noviembre-por-el-que-se-establece-la-ordenacion-y-el-curriculo-de-la-educacion-primaria-en-la-comunidad-autonoma-de-canarias.pdf",
+    "weeklyMinimumHoursIncludingRecess": 25,
+    "dailyRecessMinutes": 30,
+    "adjustment": "Art. 9.4 · Religión 60 min semanales, con ajustes en modelo de 45 min sin reducir áreas de dos sesiones o menos.",
+    "intensive": [
+     [
+      "2026-09-09",
+      "2026-09-11"
+     ],
+     [
+      "2027-06-14",
+      "2027-06-22"
+     ]
+    ]
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "cn-eso-1",
+       "cn-eso-2",
+       "cn-eso-3"
+      ]
+     },
+     {
+      "name": "4º opción A",
+      "expected": [
+       "cn-eso-a-4"
+      ]
+     },
+     {
+      "name": "4º opción B",
+      "expected": [
+       "cn-eso-b-4"
+      ]
+     },
+     {
+      "name": "4º opción C",
+      "expected": [
+       "cn-eso-c-4"
+      ]
+     },
+     {
+      "name": "4º opción D",
+      "expected": [
+       "cn-eso-d-4"
+      ]
+     },
+     {
+      "name": "4º opción E",
+      "expected": [
+       "cn-eso-e-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "cn-pdc-1",
+       "cn-pdc-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Gobierno de Canarias · ESO 1º, verificar oferta real de lenguas y programas por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "start": "2026-09-10",
+    "end": "2027-06-22",
+    "finalReports": "2027-06-21",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "instructions": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-1-instrucciones-imparticion-materias-eso-26-27.pdf",
+    "weeklySessions": 30
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+    "plans": [
+     {
+      "name": "Ciencias y Tecnología · 2 años",
+      "expected": [
+       "cn-b2-ct-1",
+       "cn-b2-ct-2"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf"
+     },
+     {
+      "name": "Ciencias y Tecnología · 3 años",
+      "expected": [
+       "cn-b3-ct-1",
+       "cn-b3-ct-2",
+       "cn-b3-ct-3"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf"
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales · 2 años",
+      "expected": [
+       "cn-b2-hcs-1",
+       "cn-b2-hcs-2"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf"
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales · 3 años",
+      "expected": [
+       "cn-b3-hcs-1",
+       "cn-b3-hcs-2",
+       "cn-b3-hcs-3"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf"
+     },
+     {
+      "name": "Artes Plásticas, Imagen y Diseño · 2 años",
+      "expected": [
+       "cn-b2-art-1",
+       "cn-b2-art-2"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf"
+     },
+     {
+      "name": "Artes Plásticas, Imagen y Diseño · 3 años",
+      "expected": [
+       "cn-b3-art-1",
+       "cn-b3-art-2",
+       "cn-b3-art-3"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf"
+     },
+     {
+      "name": "Música y Artes Escénicas · 2 años",
+      "expected": [
+       "cn-b2-mus-1",
+       "cn-b2-mus-2"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf"
+     },
+     {
+      "name": "Música y Artes Escénicas · 3 años",
+      "expected": [
+       "cn-b3-mus-1",
+       "cn-b3-mus-2",
+       "cn-b3-mus-3"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf"
+     },
+     {
+      "name": "General · 2 años",
+      "expected": [
+       "cn-b2-gen-1",
+       "cn-b2-gen-2"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf"
+     },
+     {
+      "name": "General · 3 años",
+      "expected": [
+       "cn-b3-gen-1",
+       "cn-b3-gen-2",
+       "cn-b3-gen-3"
+      ],
+      "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Gobierno de Canarias · Ciencias y Tecnología 1º, verificar centros autorizados y flexibilización, nocturno y distancia.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "ordinaryTwoYearCalendar": [
+     [
+      "2026-09-11",
+      "2027-06-18"
+     ],
+     [
+      "2026-09-11",
+      "2027-05-14"
+     ]
+    ],
+    "grades": [
+     [
+      "2027-06-11",
+      "2027-06-23"
+     ],
+     [
+      "2027-05-14",
+      "2027-06-11"
+     ]
+    ],
+    "instructions": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+    "options": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2a-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+    "regulation": "https://www.gobiernodecanarias.org/boc/2023/058/001.html"
+   },
+   "grau": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.ull.es/apps/guias/guias/view_degree/588/",
+    "plans": [
+     {
+      "name": "Ingeniería Informática · común",
+      "expected": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ]
+     },
+     {
+      "name": "Computación",
+      "expected": [
+       "cn-ull-ii1-3",
+       "cn-ull-ii1-4"
+      ],
+      "shared": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ]
+     },
+     {
+      "name": "Ingeniería de Computadores",
+      "expected": [
+       "cn-ull-ii2-3",
+       "cn-ull-ii2-4"
+      ],
+      "shared": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ]
+     },
+     {
+      "name": "Ingeniería del Software",
+      "expected": [
+       "cn-ull-ii3-3",
+       "cn-ull-ii3-4"
+      ],
+      "shared": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ]
+     },
+     {
+      "name": "Sistemas de Información",
+      "expected": [
+       "cn-ull-ii4-3",
+       "cn-ull-ii4-4"
+      ],
+      "shared": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ],
+      "status": "pending",
+      "reason": "Guía 2026–27 sin docencia en las ocho asignaturas de itinerario. Revisar siguiente publicación de la ULL."
+     },
+     {
+      "name": "Tecnologías de la Información",
+      "expected": [
+       "cn-ull-ii5-3",
+       "cn-ull-ii5-4"
+      ],
+      "shared": [
+       "cn-ull-ii-1",
+       "cn-ull-ii-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "ULL · Sistemas de Información 3º, comprobar reactivación y revisar el resto de titulaciones.",
+    "pendingInListedPlans": [
+     "cn-ull-ii4-3",
+     "cn-ull-ii4-4"
+    ],
+    "institution": "Universidad de La Laguna",
+    "calendarSource": "https://www.ull.es/portal/noticias/2026/04/10/el-consejo-de-gobierno-de-la-ull-aprueba-los-calendarios-academicos-de-grado-y-master-para-el-proximo-curso/",
+    "plan": "https://www.ull.es/grados/ingenieria-informatica/plan-de-estudios/estructura-del-plan-de-estudios/",
+    "ects": 240,
+    "terms": [
+     [
+      "2026-09-08",
+      "2026-12-18"
+     ],
+     [
+      "2027-01-25",
+      "2027-05-13"
+     ]
+    ]
+   },
+   "master": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.ull.es/apps/guias/guias/view_degree/587/",
+    "plans": [
+     {
+      "name": "Máster Universitario en Ciberseguridad e Inteligencia de Datos",
+      "expected": [
+       "cn-ull-cid-1"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "ULL · Ciberseguridad e Inteligencia de Datos 1º, revisar discrepancia de códigos 835871202–204 con la tabla estática. Se usa guía 2026–27. Inventariar otros másteres.",
+    "pendingInListedPlans": [],
+    "institution": "Universidad de La Laguna",
+    "calendarSource": "https://www.ull.es/portal/noticias/2026/04/10/el-consejo-de-gobierno-de-la-ull-aprueba-los-calendarios-academicos-de-grado-y-master-para-el-proximo-curso/",
+    "plan": "https://www.ull.es/masteres/ciberseguridad-inteligencia-datos/plan-de-estudios/estructura-del-plan-de-estudios/",
+    "ects": 60,
+    "terms": [
+     [
+      "2026-09-21",
+      "2027-01-19"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-18"
+     ]
+    ]
+   },
+   "cfgm": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+    "regulations": "https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/ensenanzas/implantacion_curriculos/imolantacion-curriculos-lomloe-looifp/",
+    "plans": [
+     {
+      "name": "Sistemas Microinformáticos y Redes",
+      "code": "12142001",
+      "expected": [
+       "cn-smr-1",
+       "cn-smr-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "start": "2026-09-16",
+    "endFirstYear": "2027-06-22",
+    "endSecondYear": "2027-06-22",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "resume": "Gobierno de Canarias · Informática y Comunicaciones · Sistemas Microinformáticos y Redes 1º, comprobar modalidades, oferta de optativas y centros. Inventariar demás familias del anexo VI."
+   },
+   "cfgs": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+    "regulations": "https://www.gobiernodecanarias.org/educacion/web/formacion_profesional/ensenanzas/implantacion_curriculos/imolantacion-curriculos-lomloe-looifp/",
+    "plans": [
+     {
+      "name": "Administración de Sistemas Informáticos en Red",
+      "code": "12242001",
+      "expected": [
+       "cn-asir-1",
+       "cn-asir-2"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Multiplataforma",
+      "code": "12242002",
+      "expected": [
+       "cn-dam-1",
+       "cn-dam-2"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Web",
+      "code": "12242003",
+      "expected": [
+       "cn-daw-1",
+       "cn-daw-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "pendingInListedPlans": [],
+    "calendarSource": "https://sede.gobiernodecanarias.org/boc/boc-a-2026-061-1025.pdf",
+    "start": "2026-09-16",
+    "endFirstYear": "2027-06-22",
+    "endSecondYear": "2027-05-27",
+    "breaks": [
+     [
+      "2026-12-22",
+      "2027-01-07"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-26"
+     ]
+    ],
+    "resume": "Gobierno de Canarias · Informática y Comunicaciones · Administración de Sistemas Informáticos en Red 1º, comprobar modalidades, oferta de optativas y centros. Inventariar demás familias del anexo VI."
+   }
+  },
+  "DJ": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://cripen.dj/index.php/manuels-scolaires-fondamentaux/",
+    "plans": [
+     {
+      "name": "Préscolaire niveau 1",
+      "expected": [
+       "dj-pre-1"
+      ],
+      "source": "https://cripen.dj/wp-content/uploads/2024/07/Guide-prescolaire-niveau-1.pdf"
+     },
+     {
+      "name": "Préscolaire niveau 2",
+      "expected": [
+       "dj-pre-2"
+      ],
+      "source": "https://cripen.dj/wp-content/uploads/2024/07/Guide-prescolaire-niveau-2.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP / CRIPEN · niveau 1 · vérifier langues et autres dispositifs de petite enfance.",
+    "pendingInListedPlans": [],
+    "weeklyMinutes": 1350,
+    "periods": [
+     "oct.–nov.",
+     "nov.–déc.",
+     "janv.–févr.",
+     "févr.–mars",
+     "avr.–mai"
+    ],
+    "weeksPerPeriod": {
+     "learning": 3,
+     "consolidation": 1,
+     "integration": 1
+    },
+    "timing": "Adaptation à partir de mi-septembre (2 semaines), apprentissages octobre à mi-mai, évaluations intercalées. Calendrier annuel à confirmer.",
+    "languages": "Niveau 1 : somali, arabe ou afar. Niveau 2 : somali ou afar selon le guide. Initiation au français. Ne pas déduire une exclusion de l’arabe.",
+    "regionalReview": {
+     "pending": [
+      "DJ-AR",
+      "DJ-AS",
+      "DJ-DI",
+      "DJ-DJ",
+      "DJ-OB",
+      "DJ-TA"
+     ],
+     "reference": "https://www.journalofficiel.dj/wp-content/uploads/2024/08/schema_directeur_2021-2035.pdf",
+     "reason": "Aucune différence locale établie par les sources nationales consultées. Contrôler les modalités et institutions avant toute duplication."
+    }
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://cripen.dj/index.php/curricula-de-base/",
+    "plans": [
+     {
+      "name": "Enseignement de base",
+      "expected": [
+       "dj-base-1",
+       "dj-base-2",
+       "dj-base-3",
+       "dj-base-4",
+       "dj-base-5"
+      ]
+     },
+     {
+      "name": "Primaire en braille",
+      "expected": [
+       "dj-braille-1",
+       "dj-braille-2",
+       "dj-braille-3",
+       "dj-braille-4",
+       "dj-braille-5"
+      ],
+      "source": "https://www.journalofficiel.dj/wp-content/uploads/2024/08/schema_directeur_2021-2035.pdf"
+     },
+     {
+      "name": "Bilingue · guide disponible",
+      "expected": [
+       "dj-bil-1"
+      ],
+      "source": "https://education.dj/portail/guideBi1er.php"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP / CRIPEN · bilingue 1re, recenser autres niveaux, braille 1re et compléter disciplines, TIC, EMT et volumes. EMCI 5e : volumes contradictoires dans le guide.",
+    "pendingInListedPlans": [
+     "dj-braille-1",
+     "dj-braille-2",
+     "dj-braille-3",
+     "dj-braille-4",
+     "dj-braille-5",
+     "dj-bil-1"
+    ],
+    "curriculumSources": [
+     "https://cripen.dj/index.php/manuels-scolaires-fondamentaux/",
+     "https://cripen.dj/index.php/guides-de-lenseignement-de-base/",
+     "https://education.dj/portail/metier/ManuelsExp/curriculumfr.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-maths-Fondamental.pdf",
+     "https://www.journalofficiel.dj/wp-content/uploads/2024/08/schema_directeur_2021-2035.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-EMCI-de-base-pdf.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-HG.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-SVT.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/curriculum-Anglais-Fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-EPS-fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-PC-Fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-Enseignement-artistique.pdf",
+     "https://education.dj/portail/guide5e.php"
+    ],
+    "calendarStatus": "Dates MENFOP 2026–27 pendents. Programes de referència CRIPEN, comprovar possibles actualitzacions anuals.",
+    "emciReview": "https://education.dj/portail/metier/guides/5eme/emci.pdf",
+    "coverage": "Disciplines attestées uniquement, sans présumer la grille complète.",
+    "disputedHours": "Guide EMCI 5e, p. 7 : répétition du cycle 1 avec 48 et 32 heures, pas de répartition déduite."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://cripen.dj/index.php/curricula-de-base/",
+    "plans": [
+     {
+      "name": "Enseignement moyen",
+      "expected": [
+       "dj-moy-6",
+       "dj-moy-7",
+       "dj-moy-8",
+       "dj-moy-9"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP / CRIPEN · 6e, vérifier grille intégrale, langues, vie scolaire et parcours adaptés.",
+    "pendingInListedPlans": [],
+    "curriculumSources": [
+     "https://cripen.dj/index.php/manuels-scolaires-fondamentaux/",
+     "https://cripen.dj/index.php/guides-de-lenseignement-de-base/",
+     "https://education.dj/portail/metier/ManuelsExp/curriculumfr.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-maths-Fondamental.pdf",
+     "https://www.journalofficiel.dj/wp-content/uploads/2024/08/schema_directeur_2021-2035.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-EMCI-de-base-pdf.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-HG.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curricula-SVT.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/curriculum-Anglais-Fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-EPS-fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-PC-Fondamental.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-Enseignement-artistique.pdf",
+     "https://www.education.dj/portail/rel9ememaths.php"
+    ],
+    "calendarStatus": "Dates MENFOP 2026–27 pendents. Programes de referència CRIPEN, comprovar possibles actualitzacions anuals.",
+    "additionalSources": [
+     "https://cripen.dj/index.php/guides-de-lenseignement-de-moyen/",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-EMCI-Moyen.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/curriculum-informatique.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-de-la-vie-scolaire.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Curriculum-de-decouverte-du-metiers-20.02.2023.pdf"
+    ],
+    "coverage": "Matières documentées, grille exhaustive à confirmer. Vérifier particulièrement les guides de 9e."
+   },
+   "batx": {
+    "status": "blocked",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://cripen.dj/index.php/curricula-secondaire/",
+    "plans": [
+     {
+      "name": "Seconde · répartition à confirmer",
+      "expected": [
+       "dj-seconde"
+      ]
+     },
+     {
+      "name": "ES",
+      "expected": [
+       "dj-es-premiere",
+       "dj-es-terminale"
+      ]
+     },
+     {
+      "name": "L",
+      "expected": [
+       "dj-l-premiere",
+       "dj-l-terminale"
+      ]
+     },
+     {
+      "name": "S",
+      "expected": [
+       "dj-s-premiere",
+       "dj-s-terminale"
+      ]
+     },
+     {
+      "name": "SG-OGRH",
+      "expected": [
+       "dj-sg-ogrh-premiere",
+       "dj-sg-ogrh-terminale"
+      ]
+     },
+     {
+      "name": "SG-GFM",
+      "expected": [
+       "dj-sg-gfm-premiere",
+       "dj-sg-gfm-terminale"
+      ]
+     },
+     {
+      "name": "SG-IAG",
+      "expected": [
+       "dj-sg-iag-premiere",
+       "dj-sg-iag-terminale"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MENFOP / CRIPEN · Seconde, accès au PDF bloqué. Vérifier les séries actuelles et la répartition des spécialités SG avant intégration, puis baccalauréats arabe et professionnel.",
+    "pendingInListedPlans": [
+     "dj-seconde",
+     "dj-es-premiere",
+     "dj-es-terminale",
+     "dj-l-premiere",
+     "dj-l-terminale",
+     "dj-s-premiere",
+     "dj-s-terminale",
+     "dj-sg-ogrh-premiere",
+     "dj-sg-ogrh-terminale",
+     "dj-sg-gfm-premiere",
+     "dj-sg-gfm-terminale",
+     "dj-sg-iag-premiere",
+     "dj-sg-iag-terminale"
+    ],
+    "sources": [
+     "https://www.journalofficiel.dj/texte-juridique/decret-n2015-346-pr-menfop-portant-creation-organisation-et-definition-du-reglement-general-du-baccalaureat-de-lenseignement-secondaire-general/",
+     "https://cripen.dj/wp-content/uploads/2025/05/Programmes-compile-seconde.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Programme-compile-1ere.pdf",
+     "https://cripen.dj/wp-content/uploads/2025/05/Programme-compile-Terminale.pdf",
+     "https://www.adi.dj/public/index.php/article/14313"
+    ]
    }
   }
  }

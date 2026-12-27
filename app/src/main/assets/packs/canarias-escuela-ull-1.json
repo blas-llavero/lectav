@@ -1,0 +1,4475 @@
+{
+ "scope": "Canarias · 2026–27 · sesiones semanales y oferta por centro. ULL por cuatrimestre",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "Educación Secundaria Obligatoria",
+  "batx": "Bachillerato",
+  "grau": "Universidad de La Laguna · Grado",
+  "master": "Universidad de La Laguna · Máster",
+  "cfgm": "FP · Grado Medio",
+  "cfgs": "FP · Grado Superior"
+ },
+ "courses": [
+  [
+   "infantil",
+   "cn-inf-0",
+   "0–1 años · Primer ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cn-inf-1",
+   "1–2 años · Primer ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cn-inf-2",
+   "2–3 años · Primer ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cn-inf-3",
+   "3–4 años · Segundo ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cn-inf-4",
+   "4–5 años · Segundo ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "cn-inf-5",
+   "5–6 años · Segundo ciclo",
+   "https://www3.gobiernodecanarias.org/libroazul/pdf/79146.pdf",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación oral a la lengua extranjera integrada en las rutinas",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-1",
+   "1º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-2",
+   "2º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-3",
+   "3º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-4",
+   "4º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-5",
+   "5º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 2",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 1",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p55-6",
+   "6º · 25 sesiones de 55 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 3",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 1",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-1",
+   "1º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 5",
+     0
+    ],
+    [
+     "Educación Artística · 4",
+     0
+    ],
+    [
+     "Educación Física · 4",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 6",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-2",
+   "2º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 5",
+     0
+    ],
+    [
+     "Educación Artística · 4",
+     0
+    ],
+    [
+     "Educación Física · 4",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 6",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-3",
+   "3º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 5",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 4",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 6",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-4",
+   "4º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 5",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 4",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 6",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-5",
+   "5º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 3",
+     0
+    ],
+    [
+     "Educación Física · 4",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 1",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "cn-p45-6",
+   "6º · 30 sesiones de 45 min (modelo ajustable)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20221123-horarios-ed-primaria-22.pdf",
+   [
+    [
+     "Conocimiento del Medio Natural, Social y Cultural · 4",
+     0
+    ],
+    [
+     "Educación Artística · 4",
+     0
+    ],
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 5",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Educación Emocional y para la Creatividad · 1",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Religión (60 min, art. 9.4) / Atención educativa · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-1",
+   "1º ESO · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Biología y Geología · 3",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Música · 1",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-2",
+   "2º ESO · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Física y Química · 3",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Trabajo Monográfico (En docencia compartida) · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 1",
+     0
+    ],
+    [
+     "Música · 2",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-3",
+   "3º ESO · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Biología y Geología · 2",
+     0
+    ],
+    [
+     "Física y Química · 2",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 2",
+     0
+    ],
+    [
+     "Historia y Geografía de Canarias · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Bloque 1 (una) · Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Bloque 1 (una) · Música · 2",
+     0
+    ],
+    [
+     "Bloque 2 (una) · Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Bloque 2 (una) · Cultura Clásica · 2",
+     0
+    ],
+    [
+     "Bloque 2 (una) · Cultura y Ciudadanía Digital · 2",
+     0
+    ],
+    [
+     "Bloque 2 (una) · Economía Personal y Social · 2",
+     0
+    ],
+    [
+     "Bloque 2 (una) · Plástica o Música no cursada en bloque 1 · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-a-4",
+   "4º ESO · Opción A · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A o B · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Biología y Geología · 3",
+     0
+    ],
+    [
+     "Física y Química · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Tecnología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Economía y Emprendimiento · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Latín · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Segunda Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Expresión Artística · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Música · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Digitalización · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Filosofía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-b-4",
+   "4º ESO · Opción B · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A o B · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Tecnología · 3",
+     0
+    ],
+    [
+     "Física y Química · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Biología y Geología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Economía y Emprendimiento · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Latín · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Segunda Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Expresión Artística · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Música · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Digitalización · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Filosofía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-c-4",
+   "4º ESO · Opción C · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A o B · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · 3",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Biología y Geología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Física y Química · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Tecnología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Latín · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Segunda Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Expresión Artística · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Música · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Digitalización · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Filosofía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-d-4",
+   "4º ESO · Opción D · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A o B · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Latín · 3",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Biología y Geología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Física y Química · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Tecnología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Economía y Emprendimiento · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Expresión Artística · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Música · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Digitalización · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Filosofía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-eso-e-4",
+   "4º ESO · Opción E · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A o B · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Expresión Artística · 3",
+     0
+    ],
+    [
+     "Música · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Biología y Geología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Física y Química · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Tecnología · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Economía y Emprendimiento · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Latín · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Segunda Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Tercera materia (una) · Digitalización · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Filosofía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-pdc-1",
+   "1º Diversificación · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Ámbito Lingüístico y Social (Geografía e Historia, Lengua Castellana y Literatura) · 7",
+     0
+    ],
+    [
+     "Ámbito Científico y Tecnológico (Matemáticas, Biología y Geología, Física y Química, Tecnología y Digitalización) · 9",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Economía Personal y Social · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Elegir una · Música · 2",
+     0
+    ],
+    [
+     "Elegir una · Cultura y Ciudadanía Digital · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "cn-pdc-2",
+   "2º Diversificación · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsweb/export/sites/educacion/web/secundaria/_galeria/descargas/ordenacion-curriculo-lomloe/anexo-5-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Ámbito Lingüístico y Social (Geografía e Historia, Lengua Castellana y Literatura) · 7",
+     0
+    ],
+    [
+     "Ámbito Científico y Tecnológico (Matemáticas, Biología y Geología, Física y Química) · 7",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Ámbito Práctico (Tecnología, Digitalización) · 3",
+     0
+    ],
+    [
+     "Trabajo Monográfico (docencia compartida) · 2",
+     0
+    ],
+    [
+     "Elegir una · Expresión Artística · 3",
+     0
+    ],
+    [
+     "Elegir una · Formación y Orientación Personal y Profesional · 3",
+     0
+    ],
+    [
+     "Elegir una · Música · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-ct-1",
+   "1º · Ciencias y Tecnología · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Matemáticas I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Dibujo Técnico I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Tecnología e Ingeniería I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Biología, Geología y Ciencias Ambientales · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Física y Química · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-ct-2",
+   "2º · Ciencias y Tecnología · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Matemáticas II o Matemáticas Aplicadas a las Ciencias Sociales II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Dibujo Técnico II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Tecnología e Ingeniería II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Biología · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Física · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Química · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Geología y Ciencias Ambientales · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-ct-1",
+   "1º · Ciencias y Tecnología · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Modalidad I (2) · Dibujo Técnico I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Tecnología e Ingeniería I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Biología, Geología y Ciencias Ambientales · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Física y Química · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-ct-2",
+   "2º · Ciencias y Tecnología · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Matemáticas I · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Dibujo Técnico II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Tecnología e Ingeniería II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Biología · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Física · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Química · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Geología y Ciencias Ambientales · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-ct-3",
+   "3º · Ciencias y Tecnología · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Matemáticas II o Matemáticas Aplicadas a las Ciencias Sociales II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Dibujo Técnico II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Tecnología e Ingeniería II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Biología · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Física · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Química · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Geología y Ciencias Ambientales · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-hcs-1",
+   "1º · Humanidades y Ciencias Sociales · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Griego I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Economía · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Historia del Mundo Contemporáneo · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Literatura Universal · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-hcs-2",
+   "2º · Humanidades y Ciencias Sociales · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Griego II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Empresa y Diseño de Modelos de Negocio · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Geografía · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Historia del Arte · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-hcs-1",
+   "1º · Humanidades y Ciencias Sociales · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Modalidad I (2) · Griego I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Economía · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Historia del Mundo Contemporáneo · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Literatura Universal · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-hcs-2",
+   "2º · Humanidades y Ciencias Sociales · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Latín I o Matemáticas Aplicadas a las Ciencias Sociales I · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Griego II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Empresa y Diseño de Modelos de Negocio · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Geografía · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Historia del Arte · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-hcs-3",
+   "3º · Humanidades y Ciencias Sociales · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Latín II o Matemáticas Aplicadas a las Ciencias Sociales II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Griego II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Empresa y Diseño de Modelos de Negocio · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Geografía · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Historia del Arte · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Obligatoria de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-art-1",
+   "1º · Artes Plásticas, Imagen y Diseño · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Dibujo Artístico I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Cultura Audiovisual · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Proyectos Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Volumen · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-art-2",
+   "2º · Artes Plásticas, Imagen y Diseño · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Dibujo Artístico II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Diseño · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Fundamentos Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Técnicas de Expresión Gráfico-Plástica · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-art-1",
+   "1º · Artes Plásticas, Imagen y Diseño · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Modalidad I (2) · Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Cultura Audiovisual · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Proyectos Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Volumen · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-art-2",
+   "2º · Artes Plásticas, Imagen y Diseño · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Dibujo Artístico I · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Diseño · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Fundamentos Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Técnicas de Expresión Gráfico-Plástica · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-art-3",
+   "3º · Artes Plásticas, Imagen y Diseño · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Dibujo Artístico II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Dibujo Técnico Aplicado a las Artes Plásticas y al Diseño II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Diseño · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Fundamentos Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Técnicas de Expresión Gráfico-Plástica · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-mus-1",
+   "1º · Música y Artes Escénicas · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Coro y Técnica Vocal I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Cultura Audiovisual · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Lenguaje y Práctica Musical · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-mus-2",
+   "2º · Música y Artes Escénicas · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Coro y Técnica Vocal II · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Historia de la Música y de la Danza · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Literatura Dramática · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-mus-1",
+   "1º · Música y Artes Escénicas · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Modalidad I (2) · Coro y Técnica Vocal I · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Cultura Audiovisual · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Lenguaje y Práctica Musical · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-mus-2",
+   "2º · Música y Artes Escénicas · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Análisis Musical I o Artes Escénicas I · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Coro y Técnica Vocal II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Historia de la Música y de la Danza · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Literatura Dramática · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Obligatoria de modalidad no cursada · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-mus-3",
+   "3º · Música y Artes Escénicas · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Análisis Musical II o Artes Escénicas II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Coro y Técnica Vocal II · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Historia de la Música y de la Danza · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Literatura Dramática · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Obligatoria de modalidad no cursada · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-gen-1",
+   "1º · General · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Matemáticas Generales · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Economía, Emprendimiento y Actividad Empresarial · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Específicas de otras modalidades del curso ofertadas en el centro · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b2-gen-2",
+   "2º · General · 2 años · 30 sesiones",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/bachillerato/_galerias/descargas/ordenacion-curriculo-lomloe/anexo-6-decreto-30-ordenacion-curriculo-eso-bachillerato.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Ciencias Generales · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Movimientos Culturales y Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (2) · Específicas de otras modalidades del curso ofertadas en el centro · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-gen-1",
+   "1º · General · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Educación Física · 3",
+     0
+    ],
+    [
+     "Filosofía · 3",
+     0
+    ],
+    [
+     "Lengua Extranjera I · 4",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Modalidad I (2) · Economía, Emprendimiento y Actividad Empresarial · 4",
+     0
+    ],
+    [
+     "Modalidad I (2) · Específicas de otras modalidades del curso ofertadas en el centro · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera I · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Historia de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Medio Natural Canario · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Anatomía Aplicada · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Cultura Científica · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Fotografía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización I · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Iniciación a la Astronomía · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Juegos y Deportes Tradicionales de Canarias · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Música, Expresión y Espectáculo · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Taller de Etimología Grecolatina · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres Artísticos: Cerámica y Estampación · 2",
+     0
+    ],
+    [
+     "Optativa (una) · Técnicas de Laboratorio · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-gen-2",
+   "2º · General · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Lengua Castellana y Literatura I · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Matemáticas Generales · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Movimientos Culturales y Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Específicas de otras modalidades del curso ofertadas en el centro · 4",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Segunda Lengua Extranjera II · 3",
+     0
+    ],
+    [
+     "Optativa (una, oferta obligatoria) · Literatura Canaria · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Acondicionamiento Físico · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Antropología y Sociología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Bioestadística · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Biología Humana · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Electrotecnia · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Fundamentos de Administración y Gestión · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Imagen y Sonido · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Informática y Digitalización II · 3",
+     0
+    ],
+    [
+     "Optativa (una) · La Mitología y las Artes · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Música y Sociedad · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Psicología · 3",
+     0
+    ],
+    [
+     "Optativa (una) · Talleres de Artes Integradas · 3",
+     0
+    ]
+   ]
+  ],
+  [
+   "batx",
+   "cn-b3-gen-3",
+   "3º · General · 3 años (bloque flexible)",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/20260526-anexo-2b-instrucciones-imparticion-materias-bachillerato-26-27.pdf",
+   [
+    [
+     "Historia de la Filosofía · 3",
+     0
+    ],
+    [
+     "Historia de España · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura II · 4",
+     0
+    ],
+    [
+     "Ciencias Generales · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Movimientos Culturales y Artísticos · 4",
+     0
+    ],
+    [
+     "Modalidad II (1, sin repetir) · Específicas de otras modalidades del curso ofertadas en el centro · 4",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii-1",
+   "ULL · Ingeniería Informática · 1º · Común",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139261011 Informática Básica · C1",
+     0
+    ],
+    [
+     "139261012 Álgebra · C1",
+     0
+    ],
+    [
+     "139261013 Cálculo · C1",
+     0
+    ],
+    [
+     "139261014 Fundamentos Físicos para la Ingeniería · C1",
+     0
+    ],
+    [
+     "139261015 Organizaciones Empresariales · C1",
+     0
+    ],
+    [
+     "139261021 Algoritmos y Estructuras de Datos · C2",
+     0
+    ],
+    [
+     "139261022 Principios de Computadores · C2",
+     0
+    ],
+    [
+     "139261023 Optimización · C2",
+     0
+    ],
+    [
+     "139261024 Sistemas Electrónicos Digitales · C2",
+     0
+    ],
+    [
+     "139261025 Expresión Gráfica en Ingeniería · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii-2",
+   "ULL · Ingeniería Informática · 2º · Común",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139262011 Estadística · C1",
+     0
+    ],
+    [
+     "139262012 Computabilidad y Algoritmia · C1",
+     0
+    ],
+    [
+     "139262013 Estructura de Computadores · C1",
+     0
+    ],
+    [
+     "139262014 Sistemas Operativos · C1",
+     0
+    ],
+    [
+     "139262015 Inglés Técnico · C1",
+     0
+    ],
+    [
+     "139262021 Algoritmos y Estructuras de Datos Avanzadas · C2",
+     0
+    ],
+    [
+     "139262022 Redes y Sistemas Distribuidos · C2",
+     0
+    ],
+    [
+     "139262023 Administración de Sistemas · C2",
+     0
+    ],
+    [
+     "139262024 Fundamentos de Ingeniería del Software · C2",
+     0
+    ],
+    [
+     "139262025 Código Deontológico y Aspectos Legales · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii1-3",
+   "ULL · Ingeniería Informática · 3º · Computación",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139263011 Bases de Datos · C1",
+     0
+    ],
+    [
+     "139263012 Inteligencia Artificial · C1",
+     0
+    ],
+    [
+     "139263013 Sistemas de Interacción Persona-Computador · C1",
+     0
+    ],
+    [
+     "139263014 Lenguajes y Paradigmas de Programación · C1",
+     0
+    ],
+    [
+     "139263015 Gestión de Proyectos Informáticos · C1",
+     0
+    ],
+    [
+     "139263121 Procesadores de Lenguajes · C2",
+     0
+    ],
+    [
+     "139263122 Diseño y Análisis de Algoritmos · C2",
+     0
+    ],
+    [
+     "139263123 Programación de Aplicaciones Interactivas · C2",
+     0
+    ],
+    [
+     "139263124 Inteligencia Artificial Avanzada · C2",
+     0
+    ],
+    [
+     "139263125 Tratamiento Inteligente de Datos · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii1-4",
+   "ULL · Ingeniería Informática · 4º · Computación",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139260901 Administración y Diseño de Bases de Datos · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260902 Visión por Computador · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260903 Ingeniería Logística · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260904 Robótica Computacional · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139264111 Interfaces Inteligentes · C1",
+     0
+    ],
+    [
+     "139264112 Sistemas Inteligentes · C1",
+     0
+    ],
+    [
+     "139264113 Complejidad Computacional · C1",
+     0
+    ],
+    [
+     "139264021 Inteligencia Emocional · C2",
+     0
+    ],
+    [
+     "139264022 Prácticas Externas · C2 · 12 ECTS",
+     0
+    ],
+    [
+     "139264023 Trabajo de Fin de Grado · C2 · 12 ECTS",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii2-3",
+   "ULL · Ingeniería Informática · 3º · Ingeniería de Computadores",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139263011 Bases de Datos · C1",
+     0
+    ],
+    [
+     "139263012 Inteligencia Artificial · C1",
+     0
+    ],
+    [
+     "139263013 Sistemas de Interacción Persona-Computador · C1",
+     0
+    ],
+    [
+     "139263014 Lenguajes y Paradigmas de Programación · C1",
+     0
+    ],
+    [
+     "139263015 Gestión de Proyectos Informáticos · C1",
+     0
+    ],
+    [
+     "139263221 Diseño de Procesadores · C2",
+     0
+    ],
+    [
+     "139263222 Arquitectura de Computadores · C2",
+     0
+    ],
+    [
+     "139263225 Sistemas Operativos Avanzados · C2",
+     0
+    ],
+    [
+     "139263226 Redes de Computadores en Ingeniería de Computadores · C2",
+     0
+    ],
+    [
+     "139263227 Laboratorio de Redes en Ingeniería de Computadores · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii2-4",
+   "ULL · Ingeniería Informática · 4º · Ingeniería de Computadores",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139260901 Administración y Diseño de Bases de Datos · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260902 Visión por Computador · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260903 Ingeniería Logística · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260904 Robótica Computacional · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139264211 Sistemas Empotrados · C1",
+     0
+    ],
+    [
+     "139264212 Arquitecturas Avanzadas y de Propósito Específico · C1",
+     0
+    ],
+    [
+     "139264213 Seguridad de Sistemas Informáticos · C1",
+     0
+    ],
+    [
+     "139264021 Inteligencia Emocional · C2",
+     0
+    ],
+    [
+     "139264022 Prácticas Externas · C2 · 12 ECTS",
+     0
+    ],
+    [
+     "139264023 Trabajo de Fin de Grado · C2 · 12 ECTS",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii3-3",
+   "ULL · Ingeniería Informática · 3º · Ingeniería del Software",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139263011 Bases de Datos · C1",
+     0
+    ],
+    [
+     "139263012 Inteligencia Artificial · C1",
+     0
+    ],
+    [
+     "139263013 Sistemas de Interacción Persona-Computador · C1",
+     0
+    ],
+    [
+     "139263014 Lenguajes y Paradigmas de Programación · C1",
+     0
+    ],
+    [
+     "139263015 Gestión de Proyectos Informáticos · C1",
+     0
+    ],
+    [
+     "139263321 Modelado de Sistemas Software · C2",
+     0
+    ],
+    [
+     "139263322 Análisis de Sistemas Software · C2",
+     0
+    ],
+    [
+     "139263323 Modelado de Datos · C2",
+     0
+    ],
+    [
+     "139263325 Gestión de la Calidad · C2",
+     0
+    ],
+    [
+     "139263326 Gestión de Riesgos en Ingeniería del Software · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii3-4",
+   "ULL · Ingeniería Informática · 4º · Ingeniería del Software",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139260901 Administración y Diseño de Bases de Datos · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260902 Visión por Computador · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260903 Ingeniería Logística · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260904 Robótica Computacional · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139264311 Laboratorio de Desarrollo y Herramientas · C1",
+     0
+    ],
+    [
+     "139264312 Normativa y Regulación · C1",
+     0
+    ],
+    [
+     "139264313 Diseño Arquitectónico y Patrones · C1",
+     0
+    ],
+    [
+     "139264021 Inteligencia Emocional · C2",
+     0
+    ],
+    [
+     "139264022 Prácticas Externas · C2 · 12 ECTS",
+     0
+    ],
+    [
+     "139264023 Trabajo de Fin de Grado · C2 · 12 ECTS",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii5-3",
+   "ULL · Ingeniería Informática · 3º · Tecnologías de la Información",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139263011 Bases de Datos · C1",
+     0
+    ],
+    [
+     "139263012 Inteligencia Artificial · C1",
+     0
+    ],
+    [
+     "139263013 Sistemas de Interacción Persona-Computador · C1",
+     0
+    ],
+    [
+     "139263014 Lenguajes y Paradigmas de Programación · C1",
+     0
+    ],
+    [
+     "139263015 Gestión de Proyectos Informáticos · C1",
+     0
+    ],
+    [
+     "139263521 Redes de Computadores en Tecnologías de la Información · C2",
+     0
+    ],
+    [
+     "139263522 Laboratorio de Redes en Tecnologías de la Información · C2",
+     0
+    ],
+    [
+     "139263523 Seguridad en Sistemas Informáticos · C2",
+     0
+    ],
+    [
+     "139263524 Desarrollo de Sistemas Informáticos · C2",
+     0
+    ],
+    [
+     "139263525 Usabilidad y Accesibilidad · C2",
+     0
+    ]
+   ]
+  ],
+  [
+   "grau",
+   "cn-ull-ii5-4",
+   "ULL · Ingeniería Informática · 4º · Tecnologías de la Información",
+   "https://www.ull.es/apps/guias/guias/view_degree/588/",
+   [
+    [
+     "139260901 Administración y Diseño de Bases de Datos · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260902 Visión por Computador · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260903 Ingeniería Logística · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139260904 Robótica Computacional · C1 · optativa (12 ECTS entre las cuatro)",
+     0
+    ],
+    [
+     "139264511 Tecnologías de la Información para las Organizaciones · C1",
+     0
+    ],
+    [
+     "139264512 Sistemas y Tecnologías Web · C1",
+     0
+    ],
+    [
+     "139264513 Gestión del Conocimiento en las Organizaciones · C1",
+     0
+    ],
+    [
+     "139264021 Inteligencia Emocional · C2",
+     0
+    ],
+    [
+     "139264022 Prácticas Externas · C2 · 12 ECTS",
+     0
+    ],
+    [
+     "139264023 Trabajo de Fin de Grado · C2 · 12 ECTS",
+     0
+    ]
+   ]
+  ],
+  [
+   "master",
+   "cn-ull-cid-1",
+   "ULL · Ciberseguridad e Inteligencia de Datos · 1º · 60 ECTS",
+   "https://www.ull.es/apps/guias/guias/view_degree/587/",
+   [
+    [
+     "835870901 Criptografía de Clave Secreta · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835870902 Infraestructuras de Seguridad · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835870903 Extracción de Conocimiento en Bases de Datos · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835870904 Preprocesado de Datos · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871101 Identidad Digital · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871102 Seguridad de las Comunicaciones Inalámbricas · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871103 Seguridad de las Comunicaciones por Internet · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871104 Infraestructuras para Datos Masivos · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871105 Tecnologías para Datos Masivos · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871106 Adquisición e Integración de Datos · C1 · 3 ECTS",
+     0
+    ],
+    [
+     "835871107 Técnicas Avanzadas de Análisis de Datos · C2 · 3 ECTS",
+     0
+    ],
+    [
+     "835871201 Consultoría y Auditoría de Seguridad · C2 · 3 ECTS",
+     0
+    ],
+    [
+     "835871202 Programación de Código Seguro · C2 · 3 ECTS",
+     0
+    ],
+    [
+     "835871203 Hacking Ético y Análisis Forense · C2 · 3 ECTS",
+     0
+    ],
+    [
+     "835871204 Visualización · C2 · 3 ECTS",
+     0
+    ],
+    [
+     "835871205 Prácticas Externas · C2 · 6 ECTS",
+     0
+    ],
+    [
+     "835871206 Trabajo Fin de Máster · C2 · 6 ECTS",
+     0
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "cn-smr-1",
+   "1º · Sistemas Microinformáticos y Redes · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0221 · Montaje y mantenimiento de equipo · 6 h/sem",
+     202
+    ],
+    [
+     "0222 · Sistemas operativos monopuesto · 5 h/sem",
+     170
+    ],
+    [
+     "0223 · Aplicaciones ofimáticas · 6 h/sem",
+     202
+    ],
+    [
+     "0225 · Redes locales · 6 h/sem",
+     202
+    ],
+    [
+     "0156 · Inglés profesional (GM) · 2 h/sem",
+     64
+    ],
+    [
+     "1664 · Digitalización aplicada a los sectores productivos (GM) · 2 h/sem",
+     64
+    ],
+    [
+     "1709 · Itinerario personal para la empleabilidad I · 3 h/sem",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgm",
+   "cn-smr-2",
+   "2º · Sistemas Microinformáticos y Redes · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0224 · Sistemas operativos en red · 7 h/sem",
+     237
+    ],
+    [
+     "0226 · Seguridad informática · 4 h/sem",
+     142
+    ],
+    [
+     "0227 · Servicios en red · 7 h/sem",
+     237
+    ],
+    [
+     "0228 · Aplicaciones web · 3 h/sem",
+     96
+    ],
+    [
+     "1708 · Sostenibilidad aplicada al sistema productivo · 1 h/sem",
+     32
+    ],
+    [
+     "1710 · Itinerario personal para la empleabilidad II · 3 h/sem",
+     96
+    ],
+    [
+     "1713 · Proyecto intermodular · 2 h/sem",
+     64
+    ],
+    [
+     "Módulo profesional optativo · 3 h/sem",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-asir-1",
+   "1º · Administración de Sistemas Informáticos en Red · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0369 · Implantación de sistemas operativos · 6 h/sem · 16 ECTS",
+     202
+    ],
+    [
+     "0370 · Planificación y administración de redes · 5 h/sem · 12 ECTS",
+     170
+    ],
+    [
+     "0371 · Fundamentos de hardware · 3 h/sem · 7 ECTS",
+     96
+    ],
+    [
+     "0372 · Gestión de bases de datos · 5 h/sem · 12 ECTS",
+     170
+    ],
+    [
+     "0373 · Lenguajes de marcas y sistemas de gestión de información · 4 h/sem · 7 ECTS",
+     138
+    ],
+    [
+     "0179 · Inglés profesional (GS) · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "1665 · Digitalización aplicada a los sectores productivos (GS) · 2 h/sem · 3 ECTS",
+     64
+    ],
+    [
+     "1709 · Itinerario personal para la empleabilidad I · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-asir-2",
+   "2º · Administración de Sistemas Informáticos en Red · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0374 · Administración de sistemas operativos · 5 h/sem · 8 ECTS",
+     170
+    ],
+    [
+     "0375 · Servicios de red e internet · 5 h/sem · 8 ECTS",
+     170
+    ],
+    [
+     "0376 · Implantación de aplicaciones web · 4 h/sem · 7 ECTS",
+     138
+    ],
+    [
+     "0377 · Administración de sistemas gestores de bases de datos · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "0378 · Seguridad y alta disponibilidad · 5 h/sem · 7 ECTS",
+     170
+    ],
+    [
+     "1708 · Sostenibilidad aplicada al sistema productivo · 1 h/sem · 3 ECTS",
+     32
+    ],
+    [
+     "1710 · Itinerario personal para la empleabilidad II · 3 h/sem · 5 ECTS",
+     96
+    ],
+    [
+     "0379 · Proyecto intermodular de administración de sistemas informáticos en red · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "Módulo profesional optativo · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-dam-1",
+   "1º · Desarrollo de Aplicaciones Multiplataforma · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0373 · Lenguajes de marcas y sistemas de gestión de información · 4 h/sem · 7 ECTS",
+     138
+    ],
+    [
+     "0483 · Sistemas informáticos · 5 h/sem · 11 ECTS",
+     170
+    ],
+    [
+     "0484 · Base de datos · 5 h/sem · 12 ECTS",
+     170
+    ],
+    [
+     "0485 · Programación · 6 h/sem · 15 ECTS",
+     202
+    ],
+    [
+     "0487 · Entornos de desarrollo · 3 h/sem · 6 ECTS",
+     96
+    ],
+    [
+     "0179 · Inglés profesional (GS) · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "1665 · Digitalización aplicada a los sectores productivos (GS) · 2 h/sem · 3 ECTS",
+     64
+    ],
+    [
+     "1709 · Itinerario personal para la empleabilidad I · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-dam-2",
+   "2º · Desarrollo de Aplicaciones Multiplataforma · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0486 · Acceso a datos · 6 h/sem · 10 ECTS",
+     206
+    ],
+    [
+     "0488 · Desarrollo de interfaces · 5 h/sem · 10 ECTS",
+     173
+    ],
+    [
+     "0489 · Programación multimedia y dispositivos móviles · 4 h/sem · 7 ECTS",
+     141
+    ],
+    [
+     "0490 · Programación de servicios y procesos · 3 h/sem · 5 ECTS",
+     96
+    ],
+    [
+     "0491 · Sistemas de gestión empresarial · 3 h/sem · 6 ECTS",
+     96
+    ],
+    [
+     "1708 · Sostenibilidad aplicada al sistema productivo · 1 h/sem · 3 ECTS",
+     32
+    ],
+    [
+     "1710 · Itinerario personal para la empleabilidad II · 3 h/sem · 5 ECTS",
+     96
+    ],
+    [
+     "0492 · Proyecto intermodular de desarrollo de aplicaciones multiplataforma · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "Módulo profesional optativo · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-daw-1",
+   "1º · Desarrollo de Aplicaciones Web · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0373 · Lenguajes de marcas y sistemas de gestión de información · 4 h/sem · 7 ECTS",
+     138
+    ],
+    [
+     "0483 · Sistemas informáticos · 5 h/sem · 11 ECTS",
+     170
+    ],
+    [
+     "0484 · Base de datos · 5 h/sem · 12 ECTS",
+     170
+    ],
+    [
+     "0485 · Programación · 6 h/sem · 15 ECTS",
+     202
+    ],
+    [
+     "0487 · Entornos de desarrollo · 3 h/sem · 6 ECTS",
+     96
+    ],
+    [
+     "0179 · Inglés profesional (GS) · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "1665 · Digitalización aplicada a los sectores productivos (GS) · 2 h/sem · 3 ECTS",
+     64
+    ],
+    [
+     "1709 · Itinerario personal para la empleabilidad I · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ],
+  [
+   "cfgs",
+   "cn-daw-2",
+   "2º · Desarrollo de Aplicaciones Web · 1.000 h",
+   "https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/anexo-6-resolucion-instrucciones-implantacion-distribucion-horaria-curriculos-24.pdf",
+   [
+    [
+     "0612 · Desarrollo web en entorno cliente · 5 h/sem · 10 ECTS",
+     170
+    ],
+    [
+     "0613 · Desarrollo web en entorno servidor · 7 h/sem · 13 ECTS",
+     234
+    ],
+    [
+     "0614 · Despliegue de aplicaciones web · 5 h/sem · 5 ECTS",
+     170
+    ],
+    [
+     "0615 · Diseño de interfaces web · 4 h/sem · 10 ECTS",
+     138
+    ],
+    [
+     "1708 · Sostenibilidad aplicada al sistema productivo · 1 h/sem · 3 ECTS",
+     32
+    ],
+    [
+     "1710 · Itinerario personal para la empleabilidad II · 3 h/sem · 5 ECTS",
+     96
+    ],
+    [
+     "0616 · Proyecto intermodular de desarrollo de aplicaciones web · 2 h/sem · 5 ECTS",
+     64
+    ],
+    [
+     "Módulo profesional optativo · 3 h/sem · 5 ECTS",
+     96
+    ]
+   ]
+  ]
+ ]
+}
