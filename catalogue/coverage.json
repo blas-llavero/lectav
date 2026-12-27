@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CE","world":"DE-SN"},
+ "next": {"ES":"ES-CL","world":"DE-ST"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -417,6 +417,14 @@
      "https://tgbbz1.de/index.php/ausbildung/informationstechnik/fachinformatiker-daten-prozessanalyse",
      "https://tgbbz1.de/ausbildung/informationstechnik/fachinformatiker-digitale-vernetzung"
     ]
+   },
+   "DE-SN": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.revosax.sachsen.de/vorschrift/17744-VwV-Stundentafeln",
+     "https://www.kita.sachsen.de/bildungsinhalte-1897.html"
+    ]
    }
   }
  },
@@ -462,7 +470,32 @@
     "es-bach-mu-1",
     "es-bach-mu-2",
     "es-bach-gen-1",
-    "es-bach-gen-2"
+    "es-bach-gen-2",
+    "mefd-bach-ct-2y-1",
+    "mefd-bach-ct-2y-2",
+    "mefd-bach-ct-3y-1",
+    "mefd-bach-ct-3y-2",
+    "mefd-bach-ct-3y-3",
+    "mefd-bach-hs-2y-1",
+    "mefd-bach-hs-2y-2",
+    "mefd-bach-hs-3y-1",
+    "mefd-bach-hs-3y-2",
+    "mefd-bach-hs-3y-3",
+    "mefd-bach-ap-2y-1",
+    "mefd-bach-ap-2y-2",
+    "mefd-bach-ap-3y-1",
+    "mefd-bach-ap-3y-2",
+    "mefd-bach-ap-3y-3",
+    "mefd-bach-mu-2y-1",
+    "mefd-bach-mu-2y-2",
+    "mefd-bach-mu-3y-1",
+    "mefd-bach-mu-3y-2",
+    "mefd-bach-mu-3y-3",
+    "mefd-bach-gen-2y-1",
+    "mefd-bach-gen-2y-2",
+    "mefd-bach-gen-3y-1",
+    "mefd-bach-gen-3y-2",
+    "mefd-bach-gen-3y-3"
    ],
    "cert": [
     "ifcd0110",
@@ -1450,6 +1483,125 @@
     "sl-fi-dv-1",
     "sl-fi-dv-2",
     "sl-fi-dv-3"
+   ]
+  },
+  "DE-SN": {
+   "infantil": [
+    "sn-krippe",
+    "sn-kiga"
+   ],
+   "primaria": [
+    "sn-gs16-1",
+    "sn-gs16-2",
+    "sn-gs16-3",
+    "sn-gs16-4",
+    "sn-isl16-1",
+    "sn-isl16-2",
+    "sn-isl16-3",
+    "sn-isl16-4",
+    "sn-gs17-1",
+    "sn-gs17-2",
+    "sn-gs17-3",
+    "sn-gs17-4",
+    "sn-gs18-1",
+    "sn-gs18-2",
+    "sn-gs18-3",
+    "sn-gs18-4",
+    "sn-gs20-1",
+    "sn-gs20-2",
+    "sn-gs20-3",
+    "sn-gs20-4",
+    "sn-isl20-1",
+    "sn-isl20-2",
+    "sn-isl20-3",
+    "sn-isl20-4",
+    "sn-lrs0-1",
+    "sn-lrs0-2",
+    "sn-lrs1-1",
+    "sn-lrs1-2"
+   ],
+   "eso": [
+    "sn-os0-5",
+    "sn-os0-6",
+    "sn-os0-7",
+    "sn-os0-8",
+    "sn-os0-9",
+    "sn-os0-10",
+    "sn-os0fs-6",
+    "sn-os0fs-7",
+    "sn-os0fs-8",
+    "sn-os0fs-9",
+    "sn-os0fs-10",
+    "sn-os1-5",
+    "sn-os1-6",
+    "sn-os1-7",
+    "sn-os1-8",
+    "sn-os1-9",
+    "sn-os1-10",
+    "sn-os1fs-6",
+    "sn-os1fs-7",
+    "sn-os1fs-8",
+    "sn-os1fs-9",
+    "sn-os1fs-10",
+    "sn-os2-5",
+    "sn-os2-6",
+    "sn-os2-7",
+    "sn-os2-8",
+    "sn-os2-9",
+    "sn-os2-10",
+    "sn-os3-5",
+    "sn-os3-6",
+    "sn-os3-7",
+    "sn-os3-8",
+    "sn-os3-9",
+    "sn-os3-10",
+    "sn-os4-5",
+    "sn-os4-6",
+    "sn-os4-7",
+    "sn-os4-8",
+    "sn-os4-9",
+    "sn-os4-10",
+    "sn-os4fs-6",
+    "sn-os4fs-7",
+    "sn-os4fs-8",
+    "sn-os4fs-9",
+    "sn-os4fs-10",
+    "sn-gy0-5",
+    "sn-gy0-6",
+    "sn-gy0-7",
+    "sn-gy0fr-5",
+    "sn-gy0pr-8",
+    "sn-gy0pr-9",
+    "sn-gy0pr-10",
+    "sn-gy0fs-8",
+    "sn-gy0fs-9",
+    "sn-gy0fs-10",
+    "sn-gy2-5",
+    "sn-gy2-6",
+    "sn-gy2-7",
+    "sn-gy2pr-8",
+    "sn-gy2pr-9",
+    "sn-gy2fs-8",
+    "sn-gy2fs-9",
+    "sn-gy3-5",
+    "sn-gy3-6",
+    "sn-gy3-7",
+    "sn-gy3fr-5",
+    "sn-gy3pr-8",
+    "sn-gy3pr-9",
+    "sn-gy3pr-10",
+    "sn-gy3fs-8",
+    "sn-gy3fs-9",
+    "sn-gy3fs-10",
+    "sn-abend-vor",
+    "sn-abend-9",
+    "sn-abend-10"
+   ],
+   "batx": [
+    "sn-zweiter50-vor",
+    "sn-zweiter50-ein",
+    "sn-zweiter51-vor",
+    "sn-zweiter51-ein"
    ]
   }
  },
@@ -2688,7 +2840,7 @@
   "ES-ML": {
    "infantil": {
     "status": "partial",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "source": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-10958",
     "plans": [
      {
@@ -2709,7 +2861,7 @@
    },
    "primaria": {
     "status": "partial",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-12066",
     "plans": [
      {
@@ -2782,7 +2934,7 @@
    },
    "eso": {
     "status": "partial",
-    "checked": "2026-12-26",
+    "checked": "2026-12-27",
     "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13172",
     "plans": [
      {
@@ -2817,6 +2969,113 @@
       2
      ]
     },
+    "pendingInListedPlans": []
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+    "plans": [],
+    "sharedPlans": [
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-2y-1",
+       "mefd-bach-ct-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-3y-1",
+       "mefd-bach-ct-3y-2",
+       "mefd-bach-ct-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-2y-1",
+       "mefd-bach-hs-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-3y-1",
+       "mefd-bach-hs-3y-2",
+       "mefd-bach-hs-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-2y-1",
+       "mefd-bach-ap-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-3y-1",
+       "mefd-bach-ap-3y-2",
+       "mefd-bach-ap-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-2y-1",
+       "mefd-bach-mu-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-3y-1",
+       "mefd-bach-mu-3y-2",
+       "mefd-bach-mu-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-2y-1",
+       "mefd-bach-gen-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-3y-1",
+       "mefd-bach-gen-3y-2",
+       "mefd-bach-gen-3y-3"
+      ]
+     }
+    ],
+    "sharedArea": "ES",
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º de Ciencias y Tecnología · confirmar modalidades autorizadas y optativas por centro.",
     "pendingInListedPlans": []
    }
   },
@@ -4109,11 +4368,107 @@
        "es-bach-gen-1",
        "es-bach-gen-2"
       ]
+     },
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-2y-1",
+       "mefd-bach-ct-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-3y-1",
+       "mefd-bach-ct-3y-2",
+       "mefd-bach-ct-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-2y-1",
+       "mefd-bach-hs-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-3y-1",
+       "mefd-bach-hs-3y-2",
+       "mefd-bach-hs-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-2y-1",
+       "mefd-bach-ap-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-3y-1",
+       "mefd-bach-ap-3y-2",
+       "mefd-bach-ap-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-2y-1",
+       "mefd-bach-mu-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-3y-1",
+       "mefd-bach-mu-3y-2",
+       "mefd-bach-mu-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-2y-1",
+       "mefd-bach-gen-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-3y-1",
+       "mefd-bach-gen-3y-2",
+       "mefd-bach-gen-3y-3"
+      ]
      }
     ],
     "totalRegionalOrNationalOffer": null,
     "resume": "MEFD · 1r General · revisar opcions i organització excepcional en tres anys.",
-    "pendingInListedPlans": []
+    "pendingInListedPlans": [],
+    "ministry": "EFP/755/2022, arts. 10–16 y anexos IV–V. En tres años, cursar dos optativas en dos bloques distintos. No trasladar las horas anuales del plan ordinario a los bloques."
    },
    "cfgm": {
     "status": "partial",
@@ -6990,6 +7345,963 @@
     "framework": "https://www.kmk.org/fileadmin/Dateien/pdf/Bildung/BeruflicheBildung/rlp/Fachinformatiker_19-12-13_EL.pdf",
     "regionalSystemintegration": "https://www.saarland.de/SharedDocs/Downloads/DE/mbk/Bildungsserver/unterricht.und-bildungsthemen/Stundentafeln/Ausbildungsberufe/F/Fachinformatiker_FR_Systemintegration_2020.pdf?__blob=publicationFile&v=2",
     "note": "FP dual sin equivalencia española. Tiempos KMK orientativos, confirmación regional solo para Systemintegration. En esta última se añaden 120 Religion, 120 Deutsch, 160 Wirtschafts- und Sozialkunde, 80 Sport y 80 de oferta complementaria obligatoria durante el ciclo. Hasta 80 de Wirtschafts- und Sozialkunde transferibles a oferta complementaria si los contenidos se integran en Lernfelder."
+   }
+  },
+  "ES-CE": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://boe.es/buscar/act.php?id=BOE-A-2022-10958",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · verificar oferta de centro desde 0 años. Mantener pendientes otros ámbitos estatales.",
+    "pendingInListedPlans": [],
+    "sharedArea": "ES-ML",
+    "sharedPlans": [
+     {
+      "name": "MEFP · Infantil",
+      "expected": [
+       "ml-ei-1",
+       "ml-ei-2",
+       "ml-ei-3",
+       "ml-ei-4",
+       "ml-ei-5",
+       "ml-ei-6"
+      ]
+     }
+    ],
+    "management": "https://educagob.educacionfpydeportes.gob.es/comunidad-educativa/administraciones-educativas.html",
+    "calendar": {
+     "source": "https://eaceuta.educacion.es/documents/d/escuela-de-arte-de-ceuta/26-070-01-calendario-escolar-26-27-v1-1-pdf",
+     "confirmation": "https://www.educacionfpydeportes.gob.es/prensa/actualidad/2026/08/20260826-ceutasee.html",
+     "scope": "Infantil, Primaria, ESO y Bachillerato · Ceuta",
+     "start": "2026-09-08",
+     "breaks": [
+      "2026-12-23/2027-01-07",
+      "2027-03-22/2027-03-26"
+     ],
+     "localDiscretion": [
+      "2026-11-02/2026-11-03",
+      "2026-12-07",
+      "2027-01-08",
+      "2027-02-12",
+      "2027-03-29/2027-04-02",
+      "2027-05-18"
+     ],
+     "end": "2027-06-23",
+     "academicEnd": "2027-06-30",
+     "fpEoiArtsStart": "2026-09-10",
+     "adultStart": "2026-09-23"
+    },
+    "referenceOnly": "Mismo currículo ministerial. Paquete melilla-escuela restringido a ES-ML. Verificar acceso en ES-CE sin duplicar identificadores."
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.boe.es/buscar/pdf/2022/BOE-A-2022-12066-consolidado.pdf",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · verificar oferta de centro desde 1º y reparto horario por ciclo. Mantener pendientes otros ámbitos estatales.",
+    "pendingInListedPlans": [],
+    "sharedArea": "ES-ML",
+    "sharedPlans": [
+     {
+      "name": "MEFP · Primaria",
+      "expected": [
+       "ml-ep-1",
+       "ml-ep-2",
+       "ml-ep-3",
+       "ml-ep-4",
+       "ml-ep-5",
+       "ml-ep-6"
+      ]
+     }
+    ],
+    "management": "https://educagob.educacionfpydeportes.gob.es/comunidad-educativa/administraciones-educativas.html",
+    "referenceOnly": "Mismo currículo ministerial. Paquete melilla-escuela restringido a ES-ML. Verificar acceso en ES-CE sin duplicar identificadores."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.boe.es/eli/es/o/2022/07/28/efp754",
+    "plans": [],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "MEFD · verificar oferta de centro desde 1º y optativas propias. Mantener pendientes otros ámbitos estatales.",
+    "pendingInListedPlans": [],
+    "sharedArea": "ES-ML",
+    "sharedPlans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "ml-eso-1",
+       "ml-eso-2",
+       "ml-eso-3",
+       "ml-eso-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "ml-pdc-1",
+       "ml-pdc-2"
+      ]
+     }
+    ],
+    "management": "https://educagob.educacionfpydeportes.gob.es/comunidad-educativa/administraciones-educativas.html",
+    "referenceOnly": "Mismo currículo ministerial. Paquete melilla-escuela restringido a ES-ML. Verificar acceso en ES-CE sin duplicar identificadores."
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+    "plans": [],
+    "sharedPlans": [
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-2y-1",
+       "mefd-bach-ct-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Ciencias y Tecnología · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ct-3y-1",
+       "mefd-bach-ct-3y-2",
+       "mefd-bach-ct-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-2y-1",
+       "mefd-bach-hs-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Humanidades y Ciencias Sociales · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-hs-3y-1",
+       "mefd-bach-hs-3y-2",
+       "mefd-bach-hs-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-2y-1",
+       "mefd-bach-ap-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Artes Plásticas, Imagen y Diseño · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-ap-3y-1",
+       "mefd-bach-ap-3y-2",
+       "mefd-bach-ap-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-2y-1",
+       "mefd-bach-mu-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · Música y Artes Escénicas · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-mu-3y-1",
+       "mefd-bach-mu-3y-2",
+       "mefd-bach-mu-3y-3"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 2 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-2y-1",
+       "mefd-bach-gen-2y-2"
+      ]
+     },
+     {
+      "name": "Gestión MEFD · General · 3 años",
+      "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-13173",
+      "checked": "2026-12-27",
+      "expected": [
+       "mefd-bach-gen-3y-1",
+       "mefd-bach-gen-3y-2",
+       "mefd-bach-gen-3y-3"
+      ]
+     }
+    ],
+    "sharedArea": "ES",
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º de Ciencias y Tecnología · confirmar modalidades autorizadas y optativas por centro.",
+    "pendingInListedPlans": []
+   }
+  },
+  "DE-SN": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.kita.sachsen.de/bildungsinhalte-1897.html",
+    "plans": [
+     {
+      "name": "Sächsischer Bildungsplan",
+      "expected": [
+       "sn-krippe",
+       "sn-kiga"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Krippe · Angebote einzelner Träger prüfen.",
+    "pendingInListedPlans": []
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.revosax.sachsen.de/vorschrift/17744-VwV-Stundentafeln",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "sn-gs16-1",
+       "sn-gs16-2",
+       "sn-gs16-3",
+       "sn-gs16-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38081",
+      "annexId": 16
+     },
+     {
+      "name": "Grundschule · Intensives Sprachenlernen",
+      "expected": [
+       "sn-isl16-1",
+       "sn-isl16-2",
+       "sn-isl16-3",
+       "sn-isl16-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38081",
+      "annexId": 16
+     },
+     {
+      "name": "Sorbisch 2plus",
+      "expected": [
+       "sn-gs17-1",
+       "sn-gs17-2",
+       "sn-gs17-3",
+       "sn-gs17-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38082",
+      "annexId": 17
+     },
+     {
+      "name": "Sorbisch als Fremdsprache",
+      "expected": [
+       "sn-gs18-1",
+       "sn-gs18-2",
+       "sn-gs18-3",
+       "sn-gs18-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38083",
+      "annexId": 18
+     },
+     {
+      "name": "Jüdische Religion",
+      "expected": [
+       "sn-gs20-1",
+       "sn-gs20-2",
+       "sn-gs20-3",
+       "sn-gs20-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38084",
+      "annexId": 20
+     },
+     {
+      "name": "Jüdische Religion · Intensives Sprachenlernen",
+      "expected": [
+       "sn-isl20-1",
+       "sn-isl20-2",
+       "sn-isl20-3",
+       "sn-isl20-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38084",
+      "annexId": 20
+     },
+     {
+      "name": "LRS",
+      "expected": [
+       "sn-lrs0-1",
+       "sn-lrs0-2"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31904",
+      "annexId": 19
+     },
+     {
+      "name": "LRS · Sorbisch Fremdsprache",
+      "expected": [
+       "sn-lrs1-1",
+       "sn-lrs1-2"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31904",
+      "annexId": 19
+     },
+     {
+      "name": "LRS · 2plus",
+      "expected": [
+       "sn-lrs2-1",
+       "sn-lrs2-2"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31904",
+      "annexId": 19
+     },
+     {
+      "name": "Förderschule · Sehen",
+      "expected": [
+       "sn-fs21-1",
+       "sn-fs21-2",
+       "sn-fs21-3",
+       "sn-fs21-4",
+       "sn-fs21-dj"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38085",
+      "annexId": 21
+     },
+     {
+      "name": "Förderschule · Sehen und Lernen",
+      "expected": [
+       "sn-fs23-1",
+       "sn-fs23-2",
+       "sn-fs23-3",
+       "sn-fs23-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35158",
+      "annexId": 23
+     },
+     {
+      "name": "Förderschule · Hören",
+      "expected": [
+       "sn-fs25-1",
+       "sn-fs25-2",
+       "sn-fs25-3",
+       "sn-fs25-4",
+       "sn-fs25-dj"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38086",
+      "annexId": 25
+     },
+     {
+      "name": "Förderschule · Hören und Lernen",
+      "expected": [
+       "sn-fs27-1",
+       "sn-fs27-2",
+       "sn-fs27-3",
+       "sn-fs27-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35161",
+      "annexId": 27
+     },
+     {
+      "name": "Förderschule · Körperliche und motorische Entwicklung",
+      "expected": [
+       "sn-fs30-1",
+       "sn-fs30-2",
+       "sn-fs30-3",
+       "sn-fs30-4",
+       "sn-fs30-dj"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38088",
+      "annexId": 30
+     },
+     {
+      "name": "Förderschule · Lernen",
+      "expected": [
+       "sn-fs32-1",
+       "sn-fs32-2",
+       "sn-fs32-3",
+       "sn-fs32-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31560",
+      "annexId": 32
+     },
+     {
+      "name": "Förderschule · Sprache",
+      "expected": [
+       "sn-fs36-1",
+       "sn-fs36-2",
+       "sn-fs36-3",
+       "sn-fs36-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38089",
+      "annexId": 36
+     },
+     {
+      "name": "Förderschule · Emotionale und soziale Entwicklung",
+      "expected": [
+       "sn-fs38-1",
+       "sn-fs38-2",
+       "sn-fs38-3",
+       "sn-fs38-4"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38091",
+      "annexId": 38
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Anlage 2a · Sehen, Klasse 1 und Dehnungsjahr prüfen.",
+    "pendingInListedPlans": [
+     "sn-lrs2-1",
+     "sn-lrs2-2",
+     "sn-fs21-1",
+     "sn-fs21-2",
+     "sn-fs21-3",
+     "sn-fs21-4",
+     "sn-fs21-dj",
+     "sn-fs23-1",
+     "sn-fs23-2",
+     "sn-fs23-3",
+     "sn-fs23-4",
+     "sn-fs25-1",
+     "sn-fs25-2",
+     "sn-fs25-3",
+     "sn-fs25-4",
+     "sn-fs25-dj",
+     "sn-fs27-1",
+     "sn-fs27-2",
+     "sn-fs27-3",
+     "sn-fs27-4",
+     "sn-fs30-1",
+     "sn-fs30-2",
+     "sn-fs30-3",
+     "sn-fs30-4",
+     "sn-fs30-dj",
+     "sn-fs32-1",
+     "sn-fs32-2",
+     "sn-fs32-3",
+     "sn-fs32-4",
+     "sn-fs36-1",
+     "sn-fs36-2",
+     "sn-fs36-3",
+     "sn-fs36-4",
+     "sn-fs38-1",
+     "sn-fs38-2",
+     "sn-fs38-3",
+     "sn-fs38-4"
+    ],
+    "schoolHolidays": {
+     "source": "https://www.revosax.sachsen.de/vorschrift/21547-VwV-Bedarf-und-Schuljahresablauf-2026-2027",
+     "periods": [
+      "2026-10-12/2026-10-24",
+      "2026-12-23/2027-01-02",
+      "2027-02-08/2027-02-19",
+      "2027-03-26/2027-04-02",
+      "2027-05-15/2027-05-18",
+      "2027-07-10/2027-08-20"
+     ],
+     "dayOff": "2027-05-07",
+     "movable": 1,
+     "exceptions": "VwV Schuljahresablauf · Ausnahmen u.a. Sankt Afra, zweiter Bildungsweg und berufliche Schulen.",
+     "classesStart": "2026-08-17"
+    },
+    "review": "Anlage 1d, LRS 2plus · 3/I y 3/II pendientes. La sustitución por el bloque de 1b da 26/27 frente a 25/26 en la nota."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.revosax.sachsen.de/vorschrift/17744-VwV-Stundentafeln",
+    "plans": [
+     {
+      "name": "Förderschule · Sehen",
+      "expected": [
+       "sn-fs22-5",
+       "sn-fs22-6",
+       "sn-fs22-7",
+       "sn-fs22-8",
+       "sn-fs22-9",
+       "sn-fs22-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35157",
+      "annexId": 22
+     },
+     {
+      "name": "Förderschule · Sehen und Lernen",
+      "expected": [
+       "sn-fs24-5",
+       "sn-fs24-6",
+       "sn-fs24-7",
+       "sn-fs24-8",
+       "sn-fs24-9"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35159",
+      "annexId": 24
+     },
+     {
+      "name": "Förderschule · Hören",
+      "expected": [
+       "sn-fs26-5",
+       "sn-fs26-6",
+       "sn-fs26-7",
+       "sn-fs26-8",
+       "sn-fs26-9",
+       "sn-fs26-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31909",
+      "annexId": 26
+     },
+     {
+      "name": "Förderschule · Hören und Lernen",
+      "expected": [
+       "sn-fs28-5",
+       "sn-fs28-6",
+       "sn-fs28-7",
+       "sn-fs28-8",
+       "sn-fs28-9"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35162",
+      "annexId": 28
+     },
+     {
+      "name": "Förderschule · Geistige Entwicklung",
+      "expected": [
+       "sn-fs29-unter",
+       "sn-fs29-mittel",
+       "sn-fs29-ober",
+       "sn-fs29-beruf"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38087",
+      "annexId": 29
+     },
+     {
+      "name": "Förderschule · Körperliche und motorische Entwicklung",
+      "expected": [
+       "sn-fs31-5",
+       "sn-fs31-6",
+       "sn-fs31-7",
+       "sn-fs31-8",
+       "sn-fs31-9",
+       "sn-fs31-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31911",
+      "annexId": 31
+     },
+     {
+      "name": "Förderschule · Lernen",
+      "expected": [
+       "sn-fs33-5",
+       "sn-fs33-6",
+       "sn-fs33-7",
+       "sn-fs33-8",
+       "sn-fs33-9"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35165",
+      "annexId": 33
+     },
+     {
+      "name": "Förderschule · Berufsreife",
+      "expected": [
+       "sn-fs34-b9",
+       "sn-fs34-b10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35166",
+      "annexId": 34
+     },
+     {
+      "name": "Förderschule · Hauptschulabschluss",
+      "expected": [
+       "sn-fs35-h8",
+       "sn-fs35-h9",
+       "sn-fs35-h10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35167",
+      "annexId": 35
+     },
+     {
+      "name": "Förderschule · Sprache",
+      "expected": [
+       "sn-fs37-5",
+       "sn-fs37-6"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38090",
+      "annexId": 37
+     },
+     {
+      "name": "Förderschule · Emotionale und soziale Entwicklung",
+      "expected": [
+       "sn-fs39-5",
+       "sn-fs39-6",
+       "sn-fs39-7",
+       "sn-fs39-8",
+       "sn-fs39-9",
+       "sn-fs39-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35171",
+      "annexId": 39
+     },
+     {
+      "name": "Oberschule",
+      "expected": [
+       "sn-os0-5",
+       "sn-os0-6",
+       "sn-os0-7",
+       "sn-os0-8",
+       "sn-os0-9",
+       "sn-os0-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31917",
+      "annexId": 40
+     },
+     {
+      "name": "Oberschule · 2. Fremdsprache",
+      "expected": [
+       "sn-os0fs-6",
+       "sn-os0fs-7",
+       "sn-os0fs-8",
+       "sn-os0fs-9",
+       "sn-os0fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31917",
+      "annexId": 40
+     },
+     {
+      "name": "Oberschule · Sorbisch",
+      "expected": [
+       "sn-os1-5",
+       "sn-os1-6",
+       "sn-os1-7",
+       "sn-os1-8",
+       "sn-os1-9",
+       "sn-os1-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31918",
+      "annexId": 41
+     },
+     {
+      "name": "Oberschule · Sorbisch · 2. Fremdsprache",
+      "expected": [
+       "sn-os1fs-6",
+       "sn-os1fs-7",
+       "sn-os1fs-8",
+       "sn-os1fs-9",
+       "sn-os1fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/31918",
+      "annexId": 41
+     },
+     {
+      "name": "Oberschule · Sport",
+      "expected": [
+       "sn-os2-5",
+       "sn-os2-6",
+       "sn-os2-7",
+       "sn-os2-8",
+       "sn-os2-9",
+       "sn-os2-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35172",
+      "annexId": 42
+     },
+     {
+      "name": "Palucca Hochschule für Tanz Dresden",
+      "expected": [
+       "sn-os3-5",
+       "sn-os3-6",
+       "sn-os3-7",
+       "sn-os3-8",
+       "sn-os3-9",
+       "sn-os3-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35173",
+      "annexId": 43
+     },
+     {
+      "name": "Oberschule · Jüdische Religion",
+      "expected": [
+       "sn-os4-5",
+       "sn-os4-6",
+       "sn-os4-7",
+       "sn-os4-8",
+       "sn-os4-9",
+       "sn-os4-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/32763",
+      "annexId": 44
+     },
+     {
+      "name": "Oberschule · Jüdische Religion · 2. Fremdsprache",
+      "expected": [
+       "sn-os4fs-6",
+       "sn-os4fs-7",
+       "sn-os4fs-8",
+       "sn-os4fs-9",
+       "sn-os4fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/32763",
+      "annexId": 44
+     },
+     {
+      "name": "Gymnasium",
+      "expected": [
+       "sn-gy0-5",
+       "sn-gy0-6",
+       "sn-gy0-7"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35174",
+      "annexId": 45
+     },
+     {
+      "name": "Gymnasium · zwei Fremdsprachen ab 5",
+      "expected": [
+       "sn-gy0fr-5"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35174",
+      "annexId": 45
+     },
+     {
+      "name": "Gymnasium · Schulprofil",
+      "expected": [
+       "sn-gy0pr-8",
+       "sn-gy0pr-9",
+       "sn-gy0pr-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35174",
+      "annexId": 45
+     },
+     {
+      "name": "Gymnasium · 3. Fremdsprache",
+      "expected": [
+       "sn-gy0fs-8",
+       "sn-gy0fs-9",
+       "sn-gy0fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35174",
+      "annexId": 45
+     },
+     {
+      "name": "Gymnasium · vertiefte Ausbildung",
+      "expected": [
+       "sn-gy1-5",
+       "sn-gy1-6",
+       "sn-gy1-7"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35175",
+      "annexId": 46
+     },
+     {
+      "name": "Gymnasium · vertiefte Ausbildung · zwei Fremdsprachen ab 5",
+      "expected": [
+       "sn-gy1fr-5"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35175",
+      "annexId": 46
+     },
+     {
+      "name": "Gymnasium · vertiefte Ausbildung · Vertiefung",
+      "expected": [
+       "sn-gy1pr-8",
+       "sn-gy1pr-9",
+       "sn-gy1pr-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35175",
+      "annexId": 46
+     },
+     {
+      "name": "Sorbisches Gymnasium",
+      "expected": [
+       "sn-gy2-5",
+       "sn-gy2-6",
+       "sn-gy2-7"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35176",
+      "annexId": 47
+     },
+     {
+      "name": "Sorbisches Gymnasium · Schulprofil",
+      "expected": [
+       "sn-gy2pr-8",
+       "sn-gy2pr-9",
+       "sn-gy2pr-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35176",
+      "annexId": 47
+     },
+     {
+      "name": "Sorbisches Gymnasium · 3. Fremdsprache",
+      "expected": [
+       "sn-gy2fs-8",
+       "sn-gy2fs-9",
+       "sn-gy2fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35176",
+      "annexId": 47
+     },
+     {
+      "name": "Gymnasium · Jüdische Religion",
+      "expected": [
+       "sn-gy3-5",
+       "sn-gy3-6",
+       "sn-gy3-7"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35177",
+      "annexId": 48
+     },
+     {
+      "name": "Gymnasium · Jüdische Religion · zwei Fremdsprachen ab 5",
+      "expected": [
+       "sn-gy3fr-5"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35177",
+      "annexId": 48
+     },
+     {
+      "name": "Gymnasium · Jüdische Religion · Schulprofil",
+      "expected": [
+       "sn-gy3pr-8",
+       "sn-gy3pr-9",
+       "sn-gy3pr-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35177",
+      "annexId": 48
+     },
+     {
+      "name": "Gymnasium · Jüdische Religion · 3. Fremdsprache",
+      "expected": [
+       "sn-gy3fs-8",
+       "sn-gy3fs-9",
+       "sn-gy3fs-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35177",
+      "annexId": 48
+     },
+     {
+      "name": "Abendoberschule",
+      "expected": [
+       "sn-abend-vor",
+       "sn-abend-9",
+       "sn-abend-10"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/38092",
+      "annexId": 49
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Anlage 2b · Sehen, Klasse 5. Anlage 2i umfasst vier Stufen ohne direkte ESO-Entsprechung. Schulprofile und Gemeinschaftsschulen prüfen.",
+    "pendingInListedPlans": [
+     "sn-fs22-5",
+     "sn-fs22-6",
+     "sn-fs22-7",
+     "sn-fs22-8",
+     "sn-fs22-9",
+     "sn-fs22-10",
+     "sn-fs24-5",
+     "sn-fs24-6",
+     "sn-fs24-7",
+     "sn-fs24-8",
+     "sn-fs24-9",
+     "sn-fs26-5",
+     "sn-fs26-6",
+     "sn-fs26-7",
+     "sn-fs26-8",
+     "sn-fs26-9",
+     "sn-fs26-10",
+     "sn-fs28-5",
+     "sn-fs28-6",
+     "sn-fs28-7",
+     "sn-fs28-8",
+     "sn-fs28-9",
+     "sn-fs29-unter",
+     "sn-fs29-mittel",
+     "sn-fs29-ober",
+     "sn-fs29-beruf",
+     "sn-fs31-5",
+     "sn-fs31-6",
+     "sn-fs31-7",
+     "sn-fs31-8",
+     "sn-fs31-9",
+     "sn-fs31-10",
+     "sn-fs33-5",
+     "sn-fs33-6",
+     "sn-fs33-7",
+     "sn-fs33-8",
+     "sn-fs33-9",
+     "sn-fs34-b9",
+     "sn-fs34-b10",
+     "sn-fs35-h8",
+     "sn-fs35-h9",
+     "sn-fs35-h10",
+     "sn-fs37-5",
+     "sn-fs37-6",
+     "sn-fs39-5",
+     "sn-fs39-6",
+     "sn-fs39-7",
+     "sn-fs39-8",
+     "sn-fs39-9",
+     "sn-fs39-10",
+     "sn-gy1-5",
+     "sn-gy1-6",
+     "sn-gy1-7",
+     "sn-gy1fr-5",
+     "sn-gy1pr-8",
+     "sn-gy1pr-9",
+     "sn-gy1pr-10",
+     "sn-gy2pr-10",
+     "sn-gy2fs-10"
+    ],
+    "review": "Anlage 4c · Klasse 10 suma 35/37 frente a 34/36 en tabla. Ambas vías pendientes. 4b pendiente por adaptación de centro. Anexos 2a–2s pendientes de validar por modalidad.",
+    "support": "3a–3c y 3e · apoyo de 2 períodos en 5 y 6 redistribuibles. 3d · 12 en total. 4a y 4d · 5 períodos de refuerzo entre 5 y 10, 4c · 3. Aprendizaje autónomo de 2 entre 8 y 10. En las vías con dos lenguas en 5 se usan dos períodos del refuerzo."
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.revosax.sachsen.de/vorschrift/17744-VwV-Stundentafeln",
+    "plans": [
+     {
+      "name": "Abendgymnasium",
+      "expected": [
+       "sn-zweiter50-vor",
+       "sn-zweiter50-ein"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35179",
+      "annexId": 50
+     },
+     {
+      "name": "Kolleg",
+      "expected": [
+       "sn-zweiter51-vor",
+       "sn-zweiter51-ein"
+      ],
+      "source": "https://www.revosax.sachsen.de/attachments/35180",
+      "annexId": 51
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Abendgymnasium · Qualifikationsphase 1 und gymnasiale Oberstufe prüfen.",
+    "pendingInListedPlans": []
    }
   }
  }
