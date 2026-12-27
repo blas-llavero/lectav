@@ -1,0 +1,1154 @@
+{
+ "scope": "Rheinland-Pfalz · 2026/27 · Realschule plus nach Stufenblock und Schulangebot",
+ "stages": {
+  "infantil": "Kindertagesbetreuung",
+  "primaria": "Grundschule",
+  "eso": "Sekundarstufe I"
+ },
+ "courses": [
+  [
+   "infantil",
+   "rp-kita",
+   "Kita · Bildungsbereiche (altersübergreifend)",
+   "https://kinderrechte.rlp.de/fileadmin/kinderrechte/Programme_und_Projekte/Projekt_Schlaglicht/Broschuere_Bildungs-_und_Erziehungsempfehlungen.pdf",
+   [
+    [
+     "Wahrnehmung",
+     0
+    ],
+    [
+     "Sprache",
+     0
+    ],
+    [
+     "Bewegung",
+     0
+    ],
+    [
+     "Künstlerische Ausdrucksformen",
+     0
+    ],
+    [
+     "Religiöse Bildung",
+     0
+    ],
+    [
+     "Gestaltung von Gemeinschaft und Beziehungen",
+     0
+    ],
+    [
+     "Interkulturelles und interreligiöses Lernen",
+     0
+    ],
+    [
+     "Mathematik – Naturwissenschaft – Technik",
+     0
+    ],
+    [
+     "Naturerfahrung - Ökologie",
+     0
+    ],
+    [
+     "Körper - Gesundheit - Sexualität",
+     0
+    ],
+    [
+     "Medien",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "rp-gs-1",
+   "Grundschule · Klasse 1 · 950 Min./Woche",
+   "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
+   [
+    [
+     "Religion / Ethik · 100",
+     0
+    ],
+    [
+     "Deutsch und Sachunterricht · zusammen 325",
+     0
+    ],
+    [
+     "Mathematik · 225",
+     0
+    ],
+    [
+     "Musik, Sport und Kunst · zusammen 300",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "rp-gs-2",
+   "Grundschule · Klasse 2 · 1050 Min./Woche",
+   "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
+   [
+    [
+     "Religion / Ethik · 100",
+     0
+    ],
+    [
+     "Deutsch und Sachunterricht · zusammen 375",
+     0
+    ],
+    [
+     "Mathematik · 225",
+     0
+    ],
+    [
+     "Musik, Sport und Kunst · zusammen 350",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "rp-gs-3",
+   "Grundschule · Klasse 3 · 1200 Min./Woche",
+   "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
+   [
+    [
+     "Religion / Ethik · 100",
+     0
+    ],
+    [
+     "Deutsch und Sachunterricht · zusammen 450",
+     0
+    ],
+    [
+     "Mathematik · 225",
+     0
+    ],
+    [
+     "Musik, Sport und Kunst · zusammen 300",
+     0
+    ],
+    [
+     "Englisch oder Französisch · 100",
+     0
+    ],
+    [
+     "Verfügungszeit · 25",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "rp-gs-4",
+   "Grundschule · Klasse 4 · 1200 Min./Woche",
+   "https://bildung.rlp.de/grundschule/fortbildung-und-beratung/fremdsprachen/faqs-1",
+   [
+    [
+     "Religion / Ethik · 100",
+     0
+    ],
+    [
+     "Deutsch und Sachunterricht · zusammen 500",
+     0
+    ],
+    [
+     "Mathematik · 225",
+     0
+    ],
+    [
+     "Musik, Sport und Bildendes / Textiles Gestalten und Werken · zusammen 350",
+     0
+    ],
+    [
+     "Integrierte Fremdsprachenarbeit · 50 im Gesamtumfang enthalten",
+     0
+    ],
+    [
+     "Verfügungszeit · 25",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-5",
+   "Realschule plus · Klasse 5 · Realschule plus · gemeinsam · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftswissenschaftlicher Bereich (Block 5–6)",
+     0
+    ],
+    [
+     "Naturwissenschaften",
+     0
+    ],
+    [
+     "Klassenstunde",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-or-6",
+   "Realschule plus · Klasse 6 · Orientierung · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftswissenschaftlicher Bereich (Block 5–6)",
+     0
+    ],
+    [
+     "Naturwissenschaften",
+     0
+    ],
+    [
+     "Klassenstunde",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Technik und Naturwissenschaft · Orientierung",
+     0
+    ],
+    [
+     "Hauswirtschaft und Sozialwesen · Orientierung",
+     0
+    ],
+    [
+     "Wirtschaft und Verwaltung · Orientierung",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-fr-6",
+   "Realschule plus · Klasse 6 · Französisch · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftswissenschaftlicher Bereich (Block 5–6)",
+     0
+    ],
+    [
+     "Naturwissenschaften",
+     0
+    ],
+    [
+     "Klassenstunde",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Französisch",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-fr-7",
+   "Realschule plus · Klasse 7 · Französisch · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Französisch",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-fr-8",
+   "Realschule plus · Klasse 8 · Französisch · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Französisch",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-fr-9",
+   "Realschule plus · Klasse 9 · Französisch · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Französisch",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-fr-10",
+   "Realschule plus · Klasse 10 · Französisch · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Französisch",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-tun-7",
+   "Realschule plus · Klasse 7 · Technik und Naturwissenschaft · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Technik und Naturwissenschaft",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-tun-8",
+   "Realschule plus · Klasse 8 · Technik und Naturwissenschaft · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Technik und Naturwissenschaft",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-tun-9",
+   "Realschule plus · Klasse 9 · Technik und Naturwissenschaft · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Technik und Naturwissenschaft",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-tun-10",
+   "Realschule plus · Klasse 10 · Technik und Naturwissenschaft · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Technik und Naturwissenschaft",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-hus-7",
+   "Realschule plus · Klasse 7 · Hauswirtschaft und Sozialwesen · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Hauswirtschaft und Sozialwesen",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-hus-8",
+   "Realschule plus · Klasse 8 · Hauswirtschaft und Sozialwesen · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Hauswirtschaft und Sozialwesen",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-hus-9",
+   "Realschule plus · Klasse 9 · Hauswirtschaft und Sozialwesen · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Hauswirtschaft und Sozialwesen",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-hus-10",
+   "Realschule plus · Klasse 10 · Hauswirtschaft und Sozialwesen · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Hauswirtschaft und Sozialwesen",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-wuv-7",
+   "Realschule plus · Klasse 7 · Wirtschaft und Verwaltung · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Wirtschaft und Verwaltung",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-wuv-8",
+   "Realschule plus · Klasse 8 · Wirtschaft und Verwaltung · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Wirtschaft und Verwaltung",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-wuv-9",
+   "Realschule plus · Klasse 9 · Wirtschaft und Verwaltung · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Wirtschaft und Verwaltung",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "rp-rs-wuv-10",
+   "Realschule plus · Klasse 10 · Wirtschaft und Verwaltung · 30 Wochenstunden",
+   "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+   [
+    [
+     "Religion / Ethik",
+     0
+    ],
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Erste Fremdsprache",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Gesellschaftslehre oder Erdkunde, Geschichte und Sozialkunde (Block 7–10)",
+     0
+    ],
+    [
+     "Biologie, Chemie und Physik (Block 7–10)",
+     0
+    ],
+    [
+     "Klassenstunde nach Schulplan",
+     0
+    ],
+    [
+     "Bildende Kunst und Musik (Stufenblock)",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Wahlpflichtfach · Wirtschaft und Verwaltung",
+     0
+    ],
+    [
+     "Weitere Wahlpflichtangebote nach Schulplan",
+     0
+    ]
+   ]
+  ]
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-AR","world":"DE-RP"},
+ "next": {"ES":"ES-AS","world":"DE-SH"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -360,6 +360,24 @@
      "https://bass.schule.nrw/6181.htm",
      "https://bass.schul-welt.de/pdf/6181.pdf",
      "https://bass.schule.nrw/12691.htm"
+    ]
+   },
+   "ES-AR": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+     "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587"
+    ]
+   },
+   "DE-RP": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://kinderrechte.rlp.de/fileadmin/kinderrechte/Programme_und_Projekte/Projekt_Schlaglicht/Broschuere_Bildungs-_und_Erziehungsempfehlungen.pdf",
+     "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
+     "https://bildung.rlp.de/grundschule/fortbildung-und-beratung/fremdsprachen/faqs-1",
+     "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf"
     ]
    }
   }
@@ -1136,6 +1154,82 @@
     "nw-s9ge-8",
     "nw-s9ge-9",
     "nw-s9ge-10"
+   ]
+  },
+  "ES-AR": {
+   "infantil": [
+    "ar-inf-0",
+    "ar-inf-1",
+    "ar-inf-2",
+    "ar-inf-3",
+    "ar-inf-4",
+    "ar-inf-5"
+   ],
+   "primaria": [
+    "ar-prim-1",
+    "ar-prim-2",
+    "ar-prim-3",
+    "ar-prim-4",
+    "ar-prim-5",
+    "ar-prim-6",
+    "ar-prim-arg-1",
+    "ar-prim-arg-2",
+    "ar-prim-arg-3",
+    "ar-prim-arg-4",
+    "ar-prim-arg-5",
+    "ar-prim-arg-6",
+    "ar-prim-cat-1",
+    "ar-prim-cat-2",
+    "ar-prim-cat-3",
+    "ar-prim-cat-4",
+    "ar-prim-cat-5",
+    "ar-prim-cat-6",
+    "ar-prim-fr-1",
+    "ar-prim-fr-2",
+    "ar-prim-fr-3",
+    "ar-prim-fr-4",
+    "ar-prim-fr-5",
+    "ar-prim-fr-6",
+    "ar-prim-de-1",
+    "ar-prim-de-2",
+    "ar-prim-de-3",
+    "ar-prim-de-4",
+    "ar-prim-de-5",
+    "ar-prim-de-6",
+    "ar-prim-l2-5",
+    "ar-prim-l2-6"
+   ]
+  },
+  "DE-RP": {
+   "infantil": [
+    "rp-kita"
+   ],
+   "primaria": [
+    "rp-gs-1",
+    "rp-gs-2",
+    "rp-gs-3",
+    "rp-gs-4"
+   ],
+   "eso": [
+    "rp-rs-5",
+    "rp-rs-or-6",
+    "rp-rs-fr-6",
+    "rp-rs-fr-7",
+    "rp-rs-fr-8",
+    "rp-rs-fr-9",
+    "rp-rs-fr-10",
+    "rp-rs-tun-7",
+    "rp-rs-tun-8",
+    "rp-rs-tun-9",
+    "rp-rs-tun-10",
+    "rp-rs-hus-7",
+    "rp-rs-hus-8",
+    "rp-rs-hus-9",
+    "rp-rs-hus-10",
+    "rp-rs-wuv-7",
+    "rp-rs-wuv-8",
+    "rp-rs-wuv-9",
+    "rp-rs-wuv-10"
    ]
   }
  },
@@ -5466,6 +5560,320 @@
     "resume": "Hauptschule · Klasse 10 Typ A/B, centros y perfiles lingüísticos desde Klasse 5.",
     "pendingInListedPlans": [],
     "unit": "Wochenstunden. weekly por curso, hours por bloque completo. Paréntesis para segunda lengua desde 5. Anexos 8/9 remiten a la tabla del tramo común."
+   }
+  },
+  "ES-AR": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+    "plans": [
+     {
+      "name": "Primer ciclo · edad inicial",
+      "expected": [
+       "ar-inf-0",
+       "ar-inf-1",
+       "ar-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · edad inicial",
+      "expected": [
+       "ar-inf-3",
+       "ar-inf-4",
+       "ar-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "0 años · comprobar horarios por escuela infantil y programas autorizados.",
+    "pendingInListedPlans": [],
+    "calendar": {
+     "source": "https://educa.aragon.es/documents/20126/2820569/Calendario%2BEscolar%2B2026-2027%2B-%2BEducaragon.pdf/50447fc8-06ec-56ce-0fb0-3906719f4b18",
+     "appliesTo": "3º de primer ciclo solo en CEIP, CPI y CRA, segundo ciclo y Primaria",
+     "start": "2026-09-08",
+     "end": "2027-06-18",
+     "breaks": [
+      "2026-12-22 tras la mañana / 2027-01-06",
+      "2027-03-25/2027-04-02"
+     ]
+    }
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+    "plans": [
+     {
+      "name": "Primaria común",
+      "expected": [
+       "ar-prim-1",
+       "ar-prim-2",
+       "ar-prim-3",
+       "ar-prim-4",
+       "ar-prim-5",
+       "ar-prim-6"
+      ]
+     },
+     {
+      "name": "Lengua propia · Aragonés",
+      "expected": [
+       "ar-prim-arg-1",
+       "ar-prim-arg-2",
+       "ar-prim-arg-3",
+       "ar-prim-arg-4",
+       "ar-prim-arg-5",
+       "ar-prim-arg-6"
+      ]
+     },
+     {
+      "name": "Lengua propia · Catalán",
+      "expected": [
+       "ar-prim-cat-1",
+       "ar-prim-cat-2",
+       "ar-prim-cat-3",
+       "ar-prim-cat-4",
+       "ar-prim-cat-5",
+       "ar-prim-cat-6"
+      ]
+     },
+     {
+      "name": "Bilingüismo · Francés",
+      "expected": [
+       "ar-prim-fr-1",
+       "ar-prim-fr-2",
+       "ar-prim-fr-3",
+       "ar-prim-fr-4",
+       "ar-prim-fr-5",
+       "ar-prim-fr-6"
+      ]
+     },
+     {
+      "name": "Bilingüismo · Alemán",
+      "expected": [
+       "ar-prim-de-1",
+       "ar-prim-de-2",
+       "ar-prim-de-3",
+       "ar-prim-de-4",
+       "ar-prim-de-5",
+       "ar-prim-de-6"
+      ]
+     },
+     {
+      "name": "Segunda lengua extranjera",
+      "expected": [
+       "ar-prim-l2-5",
+       "ar-prim-l2-6"
+      ]
+     },
+     {
+      "name": "Bilingüismo · Inglés",
+      "expected": [
+       "ar-prim-en-1",
+       "ar-prim-en-2",
+       "ar-prim-en-3",
+       "ar-prim-en-4",
+       "ar-prim-en-5",
+       "ar-prim-en-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º de bilingüismo en inglés · confirmar áreas vehiculares y horas por centro. Revisar autorizaciones y combinaciones.",
+    "pendingInListedPlans": [
+     "ar-prim-en-1",
+     "ar-prim-en-2",
+     "ar-prim-en-3",
+     "ar-prim-en-4",
+     "ar-prim-en-5",
+     "ar-prim-en-6"
+    ],
+    "annex": "https://educa.aragon.es/documents/20126/2789386/%5B03%5D%2BAnexo%2BIII%2BHorario.pdf/51fc3c7b-49ba-c680-f266-283f0f92be0d?t=1661506541323",
+    "unit": "Minutos semanales de referencia redistribuibles dentro del ciclo sin eliminar áreas. 1350 lectivos y recreo diario de 30. Programas dentro de los 150 de autonomía."
+   }
+  },
+  "DE-RP": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://kita.rlp.de/fileadmin/kita/Service/BEE/files/basic-html/page67.html",
+    "plans": [
+     {
+      "name": "Kita · Bildungs- und Erziehungsbereiche",
+      "expected": [
+       "rp-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "U3 · variantes por entidad. Marco transversal.",
+    "pendingInListedPlans": [],
+    "framework": "https://kinderrechte.rlp.de/fileadmin/kinderrechte/Programme_und_Projekte/Projekt_Schlaglicht/Broschuere_Bildungs-_und_Erziehungsempfehlungen.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "rp-gs-1",
+       "rp-gs-2",
+       "rp-gs-3",
+       "rp-gs-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Klasse 1 · confirmar centros con programas bilingües. Revisar 4 al cambiar la cohorte.",
+    "pendingInListedPlans": [],
+    "previous": "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/VV/VV_Unterrichtsorganisation_in_der_Grundschule.pdf",
+    "transition": "https://bildung.rlp.de/grundschule/fortbildung-und-beratung/fremdsprachen/faqs-1",
+    "schoolHolidays": {
+     "source": "https://bm.rlp.de/service/ferientermine/seite",
+     "periods": [
+      "2026-06-29/2026-08-07",
+      "2026-10-05/2026-10-16",
+      "2026-12-23/2027-01-08",
+      "2027-03-22/2027-04-02",
+      "2027-06-28/2027-08-06"
+     ]
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf",
+    "plans": [
+     {
+      "name": "Realschule plus · gemeinsam",
+      "expected": [
+       "rp-rs-5"
+      ]
+     },
+     {
+      "name": "Orientierung",
+      "expected": [
+       "rp-rs-or-6"
+      ]
+     },
+     {
+      "name": "Französisch",
+      "expected": [
+       "rp-rs-fr-6",
+       "rp-rs-fr-7",
+       "rp-rs-fr-8",
+       "rp-rs-fr-9",
+       "rp-rs-fr-10"
+      ]
+     },
+     {
+      "name": "Technik und Naturwissenschaft",
+      "expected": [
+       "rp-rs-tun-7",
+       "rp-rs-tun-8",
+       "rp-rs-tun-9",
+       "rp-rs-tun-10"
+      ]
+     },
+     {
+      "name": "Hauswirtschaft und Sozialwesen",
+      "expected": [
+       "rp-rs-hus-7",
+       "rp-rs-hus-8",
+       "rp-rs-hus-9",
+       "rp-rs-hus-10"
+      ]
+     },
+     {
+      "name": "Wirtschaft und Verwaltung",
+      "expected": [
+       "rp-rs-wuv-7",
+       "rp-rs-wuv-8",
+       "rp-rs-wuv-9",
+       "rp-rs-wuv-10"
+      ]
+     },
+     {
+      "name": "Informatik-Profil-Schulen · Realschule plus",
+      "expected": [
+       "rp-ips-5",
+       "rp-ips-6",
+       "rp-ips-7",
+       "rp-ips-8",
+       "rp-ips-9",
+       "rp-ips-10"
+      ],
+      "source": "https://bildung.rlp.de/informatik/projekte-und-themen/ips/unterrichtsorganisation"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Realschule plus · IPS Klasse 5, confirmar centros y calendario de implantación. Revisar combinaciones desde 7, Gymnasium e IGS.",
+    "pendingInListedPlans": [
+     "rp-ips-5",
+     "rp-ips-6",
+     "rp-ips-7",
+     "rp-ips-8",
+     "rp-ips-9",
+     "rp-ips-10"
+    ],
+    "bands": [
+     "5–6",
+     "7–10"
+    ],
+    "weeklyPerGrade": 30,
+    "weeklyByBand": {
+     "ReligionEthik": [
+      4,
+      7
+     ],
+     "Deutsch": [
+      9,
+      "15–17"
+     ],
+     "Fremdsprache": [
+      9,
+      "14–15"
+     ],
+     "Mathematik": [
+      8,
+      "16–17"
+     ],
+     "Gesellschaft": [
+      3,
+      "15–16"
+     ],
+     "Naturwissenschaften": [
+      7,
+      16
+     ],
+     "KunstMusik": [
+      8,
+      "8–11"
+     ],
+     "Sport": [
+      6,
+      10
+     ],
+     "Klassenstunde": [
+      2,
+      "0–3"
+     ],
+     "Wahlpflicht": [
+      4,
+      14
+     ],
+     "Profil": [
+      0,
+      "0–5"
+     ]
+    }
    }
   }
  }

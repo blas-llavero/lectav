@@ -1,0 +1,1841 @@
+{
+ "scope": "Aragón · 2026/27 · Primaria en minutos semanales de referencia redistribuibles dentro del ciclo, programas según autorización",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria"
+ },
+ "courses": [
+  [
+   "infantil",
+   "ar-inf-0",
+   "Infantil · 1º ciclo · 0–1 años",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ar-inf-1",
+   "Infantil · 1º ciclo · 1–2 años",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ar-inf-2",
+   "Infantil · 1º ciclo · 2–3 años",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ar-inf-3",
+   "Infantil · 2º ciclo · 3–4 años · 25 h con descansos",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ar-inf-4",
+   "Infantil · 2º ciclo · 4–5 años · 25 h con descansos",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "ar-inf-5",
+   "Infantil · 2º ciclo · 5–6 años · 25 h con descansos",
+   "https://educa.aragon.es/documents/20126/2730279/Orden%2BECD%2B853%2B2022%2Bde%2B13%2Bde%2Bjunio%2B%28BOA%2B17%2Bde%2Bjunio%29.pdf/a0b464d6-97e9-92cc-a4a4-b01d1c895836?disableGlobalInfoCollect=false&t=1658906295606",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera",
+     0
+    ],
+    [
+     "Religión o atención educativa",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-1",
+   "1º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-2",
+   "2º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-3",
+   "3º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-4",
+   "4º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-5",
+   "5º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-6",
+   "6º · Primaria común",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-1",
+   "1º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-2",
+   "2º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-3",
+   "3º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-4",
+   "4º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-5",
+   "5º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-arg-6",
+   "6º · Lengua propia · Aragonés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Lengua propia · Aragonés · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-1",
+   "1º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-2",
+   "2º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-3",
+   "3º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-4",
+   "4º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-5",
+   "5º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-cat-6",
+   "6º · Lengua propia · Catalán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Lengua propia · Catalán · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-1",
+   "1º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-2",
+   "2º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-3",
+   "3º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-4",
+   "4º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-5",
+   "5º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-fr-6",
+   "6º · Bilingüismo · Francés",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Francés como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-1",
+   "1º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-2",
+   "2º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-3",
+   "3º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-4",
+   "4º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 180",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-5",
+   "5º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-de-6",
+   "6º · Bilingüismo · Alemán",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Bilingüismo · Alemán como segunda lengua distinta de la primera · máximo 135",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-l2-5",
+   "5º · Segunda lengua extranjera",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Segunda lengua extranjera · 90",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "ar-prim-l2-6",
+   "6º · Segunda lengua extranjera",
+   "https://educa.aragon.es/documents/20126/4654798/Orden%2Bmodif.%2Bcurr.%2BPRIMARIA%2B-BOA%2B7-8-24.pdf/5cbfce38-dc34-69f7-059d-1f1fbc275cc7?t=1724059128587",
+   [
+    [
+     "Ciencias de la Naturaleza · 90",
+     0
+    ],
+    [
+     "Ciencias Sociales · 90",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 240",
+     0
+    ],
+    [
+     "Educación Plástica y Visual · 60",
+     0
+    ],
+    [
+     "Música y Danza · 60",
+     0
+    ],
+    [
+     "Primera Lengua extranjera · 150",
+     0
+    ],
+    [
+     "Matemáticas · 225",
+     0
+    ],
+    [
+     "Religión/Atención educativa · 60",
+     0
+    ],
+    [
+     "Educación Física · 135",
+     0
+    ],
+    [
+     "Tutoría · 45",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 45",
+     0
+    ],
+    [
+     "Segunda lengua extranjera · 90",
+     0
+    ]
+   ]
+  ]
+ ]
+}
