@@ -1,0 +1,2034 @@
+{
+ "scope": "Schleswig-Holstein · 2026/27 · Fächer nach Stufenblock, Verteilung und Wahlangebote nach Schule",
+ "stages": {
+  "infantil": "Kindertageseinrichtungen",
+  "primaria": "Grundschule",
+  "eso": "Sekundarstufe I"
+ },
+ "courses": [
+  [
+   "infantil",
+   "sh-kita",
+   "Kita · Bildungsbereiche nach § 19 KiTaG",
+   "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/IV/Service/GVOBl/GVOBl/2019/gvobl_18_2019.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Körper, Gesundheit und Bewegung",
+     0
+    ],
+    [
+     "Sprachen, Zeichen, Schrift und Kommunikation",
+     0
+    ],
+    [
+     "Mathematik, Naturwissenschaft und Technik",
+     0
+    ],
+    [
+     "Kultur, Gesellschaft und Demokratie",
+     0
+    ],
+    [
+     "Ethik, Religion und Philosophie",
+     0
+    ],
+    [
+     "Musisch-ästhetische Bildung und Medien",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "sh-gs-1",
+   "Grundschule · Klasse 1 · Block 1–2",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Textillehre",
+     0
+    ],
+    [
+     "Technik",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "sh-gs-2",
+   "Grundschule · Klasse 2 · Block 1–2",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Textillehre",
+     0
+    ],
+    [
+     "Technik",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "sh-gs-3",
+   "Grundschule · Klasse 3 · Block 3–4",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Textillehre",
+     0
+    ],
+    [
+     "Technik",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "sh-gs-4",
+   "Grundschule · Klasse 4 · Block 3–4",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Sachunterricht",
+     0
+    ],
+    [
+     "Kunst",
+     0
+    ],
+    [
+     "Musik",
+     0
+    ],
+    [
+     "Textillehre",
+     0
+    ],
+    [
+     "Technik",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Englisch",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-5",
+   "Gemeinschaftsschule · Klasse 5 · Gemeinschaftsschule · gemeinsam · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-6",
+   "Gemeinschaftsschule · Klasse 6 · Gemeinschaftsschule · gemeinsam · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-fs-7",
+   "Gemeinschaftsschule · Klasse 7 · Wahlpflicht I · 2. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · 2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-fs-8",
+   "Gemeinschaftsschule · Klasse 8 · Wahlpflicht I · 2. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · 2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-fs-9",
+   "Gemeinschaftsschule · Klasse 9 · Wahlpflicht I · 2. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · 2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-fs-10",
+   "Gemeinschaftsschule · Klasse 10 · Wahlpflicht I · 2. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · 2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-wi-7",
+   "Gemeinschaftsschule · Klasse 7 · Wahlpflicht I · Wirtschaftslehre · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Wirtschaftslehre",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-wi-8",
+   "Gemeinschaftsschule · Klasse 8 · Wahlpflicht I · Wirtschaftslehre · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Wirtschaftslehre",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-wi-9",
+   "Gemeinschaftsschule · Klasse 9 · Wahlpflicht I · Wirtschaftslehre · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Wirtschaftslehre",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-wi-10",
+   "Gemeinschaftsschule · Klasse 10 · Wahlpflicht I · Wirtschaftslehre · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Wirtschaftslehre",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-te-7",
+   "Gemeinschaftsschule · Klasse 7 · Wahlpflicht I · Technik · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Technik",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-te-8",
+   "Gemeinschaftsschule · Klasse 8 · Wahlpflicht I · Technik · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Technik",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-te-9",
+   "Gemeinschaftsschule · Klasse 9 · Wahlpflicht I · Technik · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Technik",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-te-10",
+   "Gemeinschaftsschule · Klasse 10 · Wahlpflicht I · Technik · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Technik",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-ge-7",
+   "Gemeinschaftsschule · Klasse 7 · Wahlpflicht I · Gestalten · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Gestalten",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-ge-8",
+   "Gemeinschaftsschule · Klasse 8 · Wahlpflicht I · Gestalten · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Gestalten",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-ge-9",
+   "Gemeinschaftsschule · Klasse 9 · Wahlpflicht I · Gestalten · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Gestalten",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-gem-ge-10",
+   "Gemeinschaftsschule · Klasse 10 · Wahlpflicht I · Gestalten · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte, Geografie oder Weltkunde",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "Arbeit und Verbraucherbildung (Technik, Textillehre, Verbraucherbildung)",
+     0
+    ],
+    [
+     "Wahlpflicht I · Gestalten",
+     0
+    ],
+    [
+     "Wahlpflicht II · weiteres Fach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-5",
+   "Gymnasium G9 · Klasse 5 · Regelzweig · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-6",
+   "Gymnasium G9 · Klasse 6 · Regelzweig · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-7",
+   "Gymnasium G9 · Klasse 7 · Regelzweig · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-8",
+   "Gymnasium G9 · Klasse 8 · Regelzweig · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-fs-9",
+   "Gymnasium G9 · Klasse 9 · G9 · 3. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "3. Fremdsprache · 8 Std. im Wahlpflichtblock",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-fs-10",
+   "Gymnasium G9 · Klasse 10 · G9 · 3. Fremdsprache · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "3. Fremdsprache · 8 Std. im Wahlpflichtblock",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-wp-9",
+   "Gymnasium G9 · Klasse 9 · G9 · anderes Wahlpflichtfach · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflichtfach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g9-wp-10",
+   "Gymnasium G9 · Klasse 10 · G9 · anderes Wahlpflichtfach · Block 7–10",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflichtfach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-5",
+   "Gymnasium G8 · Klasse 5 · Regelzweig · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-6",
+   "Gymnasium G8 · Klasse 6 · Regelzweig · Block 5–6",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-7",
+   "Gymnasium G8 · Klasse 7 · Regelzweig · Block 7–9",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-fs-8",
+   "Gymnasium G8 · Klasse 8 · G8 · 3. Fremdsprache · Block 7–9",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "3. Fremdsprache · 8 Std. im Wahlpflichtblock",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-fs-9",
+   "Gymnasium G8 · Klasse 9 · G8 · 3. Fremdsprache · Block 7–9",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "3. Fremdsprache · 8 Std. im Wahlpflichtblock",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-wp-8",
+   "Gymnasium G8 · Klasse 8 · G8 · anderes Wahlpflichtfach · Block 7–9",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflichtfach nach Schulangebot",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "sh-g8-wp-9",
+   "Gymnasium G8 · Klasse 9 · G8 · anderes Wahlpflichtfach · Block 7–9",
+   "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+   [
+    [
+     "Deutsch",
+     0
+    ],
+    [
+     "Mathematik",
+     0
+    ],
+    [
+     "1. Fremdsprache",
+     0
+    ],
+    [
+     "Naturwissenschaften (Biologie, Physik, Chemie)",
+     0
+    ],
+    [
+     "Geschichte und Geografie",
+     0
+    ],
+    [
+     "Wirtschaft/Politik mit Berufsorientierung",
+     0
+    ],
+    [
+     "Religion oder Philosophie",
+     0
+    ],
+    [
+     "Kunst, Musik und Darstellendes Spiel",
+     0
+    ],
+    [
+     "Sport",
+     0
+    ],
+    [
+     "Informatik (Stufenkontingent)",
+     0
+    ],
+    [
+     "2. Fremdsprache",
+     0
+    ],
+    [
+     "Wahlpflichtfach nach Schulangebot",
+     0
+    ]
+   ]
+  ]
+ ]
+}

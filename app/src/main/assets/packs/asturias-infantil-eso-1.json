@@ -1,0 +1,1462 @@
+{
+ "scope": "Asturias · 2026/27 · Primaria por ciclos, ESO en sesiones semanales",
+ "stages": {
+  "infantil": "Educación Infantil",
+  "primaria": "Educación Primaria",
+  "eso": "Educación Secundaria Obligatoria"
+ },
+ "courses": [
+  [
+   "infantil",
+   "as-inf-0",
+   "Infantil · 1º ciclo · 0–1 años",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "as-inf-1",
+   "Infantil · 1º ciclo · 1–2 años",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "as-inf-2",
+   "Infantil · 1º ciclo · 2–3 años",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "as-inf-3",
+   "Infantil · 2º ciclo · 3–4 años · 25 h con recreos",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera · 1 h semanal",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h semanal",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "as-inf-4",
+   "Infantil · 2º ciclo · 4–5 años · 25 h con recreos",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h semanal",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "as-inf-5",
+   "Infantil · 2º ciclo · 5–6 años · 25 h con recreos",
+   "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+   [
+    [
+     "Crecimiento en Armonía",
+     0
+    ],
+    [
+     "Descubrimiento y Exploración del Entorno",
+     0
+    ],
+    [
+     "Comunicación y Representación de la Realidad",
+     0
+    ],
+    [
+     "Aproximación a la lengua extranjera",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1 h semanal",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-1",
+   "1º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-2",
+   "2º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-3",
+   "3º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-4",
+   "4º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-5",
+   "5º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-ast-6",
+   "6º Primaria · Lengua Asturiana y Literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-1",
+   "1º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-2",
+   "2º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-3",
+   "3º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-4",
+   "4º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-5",
+   "5º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-eo-6",
+   "6º Primaria · Gallego-asturiano o eonaviego y literatura · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Gallego-asturiano o eonaviego y literatura · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-1",
+   "1º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-2",
+   "2º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 11 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 6 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 9 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-3",
+   "3º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-4",
+   "4º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 9,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-5",
+   "5º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "as-prim-cul-6",
+   "6º Primaria · Cultura Asturiana · 25 h semanales",
+   "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+   [
+    [
+     "Ciencias de la Naturaleza · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Ciencias Sociales · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Artística · 3,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación Física · 4,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 8,5 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Lengua Extranjera · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Matemáticas · 8 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Cultura Asturiana · 3 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Religión o atención educativa · 2 h/sem entre los dos cursos",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 1,5 h/sem",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-eso-1",
+   "1º ESO · ESO ordinaria",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 5",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Biología y Geología · 4",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Música · 2",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Digitalización Aplicada · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-eso-2",
+   "2º ESO · ESO ordinaria",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Música · 2",
+     0
+    ],
+    [
+     "Física y Química · 4",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 3",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Cultura Clásica · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-eso-3",
+   "3º ESO · ESO ordinaria",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Matemáticas · 4",
+     0
+    ],
+    [
+     "Biología y Geología · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Física y Química · 2",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Educación en Valores Cívicos y Éticos · 2",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Proyecto de Emprendimiento Social o Empresarial · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-eso-a-4",
+   "4º ESO · Matemáticas A",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas A · 4",
+     0
+    ],
+    [
+     "Digitalización · elegir 3 · 3",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 3 · 3",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 3 · 3",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 3 · 3",
+     0
+    ],
+    [
+     "Latín · elegir 3 · 3",
+     0
+    ],
+    [
+     "Música · elegir 3 · 3",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 3 · 3",
+     0
+    ],
+    [
+     "Tecnología · elegir 3 · 3",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 3 · 3",
+     0
+    ],
+    [
+     "Física y Química · elegir 3 · 3",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Taller de Economía Aplicada · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Materia del centro · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Filosofía · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-eso-b-4",
+   "4º ESO · Matemáticas B",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Geografía e Historia · 3",
+     0
+    ],
+    [
+     "Lengua Castellana y Literatura · 4",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Matemáticas B · 4",
+     0
+    ],
+    [
+     "Digitalización · elegir 3 · 3",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 3 · 3",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 3 · 3",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 3 · 3",
+     0
+    ],
+    [
+     "Latín · elegir 3 · 3",
+     0
+    ],
+    [
+     "Música · elegir 3 · 3",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 3 · 3",
+     0
+    ],
+    [
+     "Tecnología · elegir 3 · 3",
+     0
+    ],
+    [
+     "Biología y Geología · elegir 3 · 3",
+     0
+    ],
+    [
+     "Física y Química · elegir 3 · 3",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Taller de Economía Aplicada · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Materia del centro · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Filosofía · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-pdc-3",
+   "3º ESO · Diversificación curricular",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 9",
+     0
+    ],
+    [
+     "Ámbito Científico-Tecnológico · 8",
+     0
+    ],
+    [
+     "Lengua Extranjera · 3",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Educación Plástica, Visual y Audiovisual · 2",
+     0
+    ],
+    [
+     "Tecnología y Digitalización · 2",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Proyecto de Emprendimiento Social o Empresarial · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Materia del centro para el programa · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "as-pdc-4",
+   "4º ESO · Diversificación curricular",
+   "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+   [
+    [
+     "Tutoría · 1",
+     0
+    ],
+    [
+     "Religión o atención educativa · 1",
+     0
+    ],
+    [
+     "Ámbito Lingüístico y Social · 7",
+     0
+    ],
+    [
+     "Ámbito Científico-Tecnológico · 7",
+     0
+    ],
+    [
+     "Lengua Extranjera · 4",
+     0
+    ],
+    [
+     "Educación Física · 2",
+     0
+    ],
+    [
+     "Digitalización · elegir 2 · 3",
+     0
+    ],
+    [
+     "Economía y Emprendimiento · elegir 2 · 3",
+     0
+    ],
+    [
+     "Expresión Artística · elegir 2 · 3",
+     0
+    ],
+    [
+     "Formación y Orientación Personal y Profesional · elegir 2 · 3",
+     0
+    ],
+    [
+     "Latín · elegir 2 · 3",
+     0
+    ],
+    [
+     "Música · elegir 2 · 3",
+     0
+    ],
+    [
+     "Segunda Lengua Extranjera · elegir 2 · 3",
+     0
+    ],
+    [
+     "Tecnología · elegir 2 · 3",
+     0
+    ],
+    [
+     "Lengua Asturiana y Literatura · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Taller de Economía Aplicada · elegir una optativa · 2",
+     0
+    ],
+    [
+     "Materia del centro · elegir una optativa · 2",
+     0
+    ]
+   ]
+  ]
+ ]
+}

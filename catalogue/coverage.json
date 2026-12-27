@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-AS","world":"DE-SH"},
+ "next": {"ES":"ES-CB","world":"DE-SL"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -378,6 +378,23 @@
      "https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Rechtsgrundlagen/Verwaltungsvorschrift_Unterrichtsorganisation_in_der_Grundschule-2024.pdf",
      "https://bildung.rlp.de/grundschule/fortbildung-und-beratung/fremdsprachen/faqs-1",
      "https://bildung.rlp.de/fileadmin/user_upload/realschuleplus.bildung.rlp.de/Service/Rechtliche_Grundlagen/VV_Stundentafel_RS_plus.pdf"
+    ]
+   },
+   "ES-AS": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+     "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+     "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682"
+    ]
+   },
+   "DE-SH": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/IV/Service/GVOBl/GVOBl/2019/gvobl_18_2019.pdf?__blob=publicationFile&v=3",
+     "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3"
     ]
    }
   }
@@ -1230,6 +1247,91 @@
     "rp-rs-wuv-8",
     "rp-rs-wuv-9",
     "rp-rs-wuv-10"
+   ]
+  },
+  "ES-AS": {
+   "infantil": [
+    "as-inf-0",
+    "as-inf-1",
+    "as-inf-2",
+    "as-inf-3",
+    "as-inf-4",
+    "as-inf-5"
+   ],
+   "primaria": [
+    "as-prim-ast-1",
+    "as-prim-ast-2",
+    "as-prim-ast-3",
+    "as-prim-ast-4",
+    "as-prim-ast-5",
+    "as-prim-ast-6",
+    "as-prim-eo-1",
+    "as-prim-eo-2",
+    "as-prim-eo-3",
+    "as-prim-eo-4",
+    "as-prim-eo-5",
+    "as-prim-eo-6",
+    "as-prim-cul-1",
+    "as-prim-cul-2",
+    "as-prim-cul-3",
+    "as-prim-cul-4",
+    "as-prim-cul-5",
+    "as-prim-cul-6"
+   ],
+   "eso": [
+    "as-eso-1",
+    "as-eso-2",
+    "as-eso-3",
+    "as-eso-a-4",
+    "as-eso-b-4",
+    "as-pdc-3",
+    "as-pdc-4"
+   ]
+  },
+  "DE-SH": {
+   "infantil": [
+    "sh-kita"
+   ],
+   "primaria": [
+    "sh-gs-1",
+    "sh-gs-2",
+    "sh-gs-3",
+    "sh-gs-4"
+   ],
+   "eso": [
+    "sh-gem-5",
+    "sh-gem-6",
+    "sh-gem-fs-7",
+    "sh-gem-fs-8",
+    "sh-gem-fs-9",
+    "sh-gem-fs-10",
+    "sh-gem-wi-7",
+    "sh-gem-wi-8",
+    "sh-gem-wi-9",
+    "sh-gem-wi-10",
+    "sh-gem-te-7",
+    "sh-gem-te-8",
+    "sh-gem-te-9",
+    "sh-gem-te-10",
+    "sh-gem-ge-7",
+    "sh-gem-ge-8",
+    "sh-gem-ge-9",
+    "sh-gem-ge-10",
+    "sh-g9-5",
+    "sh-g9-6",
+    "sh-g9-7",
+    "sh-g9-8",
+    "sh-g9-fs-9",
+    "sh-g9-fs-10",
+    "sh-g9-wp-9",
+    "sh-g9-wp-10",
+    "sh-g8-5",
+    "sh-g8-6",
+    "sh-g8-7",
+    "sh-g8-fs-8",
+    "sh-g8-fs-9",
+    "sh-g8-wp-8",
+    "sh-g8-wp-9"
    ]
   }
  },
@@ -5874,6 +5976,468 @@
       "0–5"
      ]
     }
+   }
+  },
+  "ES-AS": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educastur.es/documents/34868/38805/2022-08-con-sis-curriculo-infantil.pdf/91c446e5-8f7e-9847-00a2-adeb710561ce?t=1659971269149",
+    "plans": [
+     {
+      "name": "Primer ciclo · edad inicial",
+      "expected": [
+       "as-inf-0",
+       "as-inf-1",
+       "as-inf-2"
+      ]
+     },
+     {
+      "name": "Segundo ciclo · edad inicial",
+      "expected": [
+       "as-inf-3",
+       "as-inf-4",
+       "as-inf-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "0 años · comprobar horarios por escuela y programa lingüístico.",
+    "pendingInListedPlans": [],
+    "firstCycle": "Permanencia general máxima 8 horas al día.",
+    "secondCycle": "25 h semanales con recreos. Lengua extranjera 3–4 h semanales entre los tres cursos, una en 1º. Sesiones preferentes de 30 o 45 min.",
+    "calendar": {
+     "source": "https://miprincipado.asturias.es/ast/bopa/disposiciones?_pa_sede_bopa_web_portlet_SedeBopaDispositionWeb_cur=1&_pa_sede_bopa_web_portlet_SedeBopaDispositionWeb_delta=20&_pa_sede_bopa_web_portlet_SedeBopaDispositionWeb_isTextDateSearch=true&_pa_sede_bopa_web_portlet_SedeBopaDispositionWeb_mvcRenderCommandName=%2Fdisposition%2Fdetail&p_p_id=pa_sede_bopa_web_portlet_SedeBopaDispositionWeb&p_p_lifecycle=0&p_p_mode=view&p_p_state=normal&p_r_p_dispositionDate=01%2F06%2F2026&p_r_p_dispositionReference=+2026-04361",
+     "appliesTo": "Infantil 3–6, Primaria, ESO y Bachillerato",
+     "start": "2026-09-09",
+     "end": "2027-06-23",
+     "breaks": [
+      "2026-12-23/2027-01-10",
+      "2027-03-22/2027-03-28"
+     ],
+     "otherNonTeachingDays": [
+      "2026-10-30",
+      "2026-11-03",
+      "2026-11-04",
+      "2027-02-08",
+      "2027-02-09",
+      "2027-04-30",
+      "2027-05-03"
+     ],
+     "localHolidays": 2
+    }
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educastur.es/documents/34868/907664/2023-02-LOMLOE-curriculo-educacion-primaria.pdf/0b63eb99-293e-acab-e7d9-e93453b68dc4?t=1676375306469&version=3.0",
+    "plans": [
+     {
+      "name": "Lengua Asturiana y Literatura",
+      "expected": [
+       "as-prim-ast-1",
+       "as-prim-ast-2",
+       "as-prim-ast-3",
+       "as-prim-ast-4",
+       "as-prim-ast-5",
+       "as-prim-ast-6"
+      ]
+     },
+     {
+      "name": "Gallego-asturiano o eonaviego y literatura",
+      "expected": [
+       "as-prim-eo-1",
+       "as-prim-eo-2",
+       "as-prim-eo-3",
+       "as-prim-eo-4",
+       "as-prim-eo-5",
+       "as-prim-eo-6"
+      ]
+     },
+     {
+      "name": "Cultura Asturiana",
+      "expected": [
+       "as-prim-cul-1",
+       "as-prim-cul-2",
+       "as-prim-cul-3",
+       "as-prim-cul-4",
+       "as-prim-cul-5",
+       "as-prim-cul-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º · oferta bilingüe por centro y distribución anual del primer ciclo.",
+    "pendingInListedPlans": [],
+    "annex": "https://www.asturias.es/documents/217090/1380560/2022%2B05%2B05%2Bhorario%2Beducacion%2Bprimaria%2B%28pdf%29.pdf/b1bf19bc-f7b3-64f1-2f68-e012faaaa63e?t=1651751438680",
+    "unit": "Horas semanales sumadas por ciclo de dos cursos. 45 de clase y 5 de recreo. Sesiones de 45–60 min. Proyectos integrados al menos 20%."
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.educastur.es/documents/34868/38871/2024-02-pub-curriculo-LOMLOE-ESO-llingua-ast.pdf/703cc2ce-d46e-4b6e-41e8-dc3761217c81?t=1708524226682",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "as-eso-1",
+       "as-eso-2",
+       "as-eso-3"
+      ]
+     },
+     {
+      "name": "Matemáticas A",
+      "expected": [
+       "as-eso-a-4"
+      ]
+     },
+     {
+      "name": "Matemáticas B",
+      "expected": [
+       "as-eso-b-4"
+      ]
+     },
+     {
+      "name": "Diversificación curricular",
+      "expected": [
+       "as-pdc-3",
+       "as-pdc-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "1º · contrastar optativas por centro, variante eonaviega y programas bilingües.",
+    "pendingInListedPlans": [],
+    "weeklySessions": 30
+   }
+  },
+  "DE-SH": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/IV/Service/GVOBl/GVOBl/2019/gvobl_18_2019.pdf?__blob=publicationFile&v=3",
+    "plans": [
+     {
+      "name": "KiTaG § 19 · Bildungsbereiche",
+      "expected": [
+       "sh-kita"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "U3 · contrastar orientaciones 2026 y modalidades por entidad.",
+    "pendingInListedPlans": [],
+    "guidance": "https://www.schleswig-holstein.de/DE/landesregierung/ministerien-behoerden/VIII/Service/Broschueren/Broschueren_VIII/Kita/bildungsleitlinien?nn=0c712d2d-e392-43a2-b19b-1c1fd9b92ad7"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "sh-gs-1",
+       "sh-gs-2",
+       "sh-gs-3",
+       "sh-gs-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Klasse 1 · modelos flexibles y lenguas minoritarias por centro.",
+    "pendingInListedPlans": [],
+    "bands": [
+     "1–2",
+     "3–4"
+    ],
+    "weeklyByBand": {
+     "Deutsch": [
+      13,
+      12
+     ],
+     "Mathematik": [
+      11,
+      10
+     ],
+     "Englisch": [
+      0,
+      4
+     ],
+     "SachunterrichtReligionPhilosophie": [
+      8,
+      12
+     ],
+     "KunstMusikTextillehreTechnikSport": [
+      10,
+      14
+     ]
+    },
+    "schoolHolidays": {
+     "source": "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Verordnungen/Downloads/Ferientermine_26_27.pdf?__blob=publicationFile&v=2",
+     "periods": [
+      "2026-07-04/2026-08-15",
+      "2026-10-12/2026-10-24",
+      "2026-12-21/2027-01-06",
+      "2027-03-30/2027-04-10",
+      "2027-05-07"
+     ],
+     "movableDays": 2,
+     "exceptions": "Sylt, Föhr, Amrum, Helgoland und Halligen · Sommerende und Herbstbeginn jeweils eine Woche früher."
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Kontingentstundentafeln_2025_quer.pdf?__blob=publicationFile&v=3",
+    "plans": [
+     {
+      "name": "Gemeinschaftsschule · gemeinsam",
+      "expected": [
+       "sh-gem-5",
+       "sh-gem-6"
+      ]
+     },
+     {
+      "name": "Wahlpflicht I · 2. Fremdsprache",
+      "expected": [
+       "sh-gem-fs-7",
+       "sh-gem-fs-8",
+       "sh-gem-fs-9",
+       "sh-gem-fs-10"
+      ]
+     },
+     {
+      "name": "Wahlpflicht I · Wirtschaftslehre",
+      "expected": [
+       "sh-gem-wi-7",
+       "sh-gem-wi-8",
+       "sh-gem-wi-9",
+       "sh-gem-wi-10"
+      ]
+     },
+     {
+      "name": "Wahlpflicht I · Technik",
+      "expected": [
+       "sh-gem-te-7",
+       "sh-gem-te-8",
+       "sh-gem-te-9",
+       "sh-gem-te-10"
+      ]
+     },
+     {
+      "name": "Wahlpflicht I · Gestalten",
+      "expected": [
+       "sh-gem-ge-7",
+       "sh-gem-ge-8",
+       "sh-gem-ge-9",
+       "sh-gem-ge-10"
+      ]
+     },
+     {
+      "name": "Gymnasium G9",
+      "expected": [
+       "sh-g9-5",
+       "sh-g9-6",
+       "sh-g9-7",
+       "sh-g9-8"
+      ]
+     },
+     {
+      "name": "G9 · 3. Fremdsprache",
+      "expected": [
+       "sh-g9-fs-9",
+       "sh-g9-fs-10"
+      ]
+     },
+     {
+      "name": "G9 · anderes Wahlpflichtfach",
+      "expected": [
+       "sh-g9-wp-9",
+       "sh-g9-wp-10"
+      ]
+     },
+     {
+      "name": "Gymnasium G8",
+      "expected": [
+       "sh-g8-5",
+       "sh-g8-6",
+       "sh-g8-7"
+      ]
+     },
+     {
+      "name": "G8 · 3. Fremdsprache",
+      "expected": [
+       "sh-g8-fs-8",
+       "sh-g8-fs-9"
+      ]
+     },
+     {
+      "name": "G8 · anderes Wahlpflichtfach",
+      "expected": [
+       "sh-g8-wp-8",
+       "sh-g8-wp-9"
+      ]
+     },
+     {
+      "name": "Regelunterricht",
+      "expected": [
+       "sh-rhs-reg-5",
+       "sh-rhs-reg-6",
+       "sh-rhs-reg-7",
+       "sh-rhs-reg-8",
+       "sh-rhs-reg-9",
+       "sh-rhs-reg-10"
+      ],
+      "institution": "Ricarda-Huch-Schule Kiel",
+      "source": "https://www.rhs-kiel.de/unterricht/kontingentstundentafel.php",
+      "edition": "2025-06"
+     },
+     {
+      "name": "Bilingual",
+      "expected": [
+       "sh-rhs-bil-6",
+       "sh-rhs-bil-7",
+       "sh-rhs-bil-8",
+       "sh-rhs-bil-9",
+       "sh-rhs-bil-10"
+      ],
+      "institution": "Ricarda-Huch-Schule Kiel",
+      "source": "https://www.rhs-kiel.de/unterricht/kontingentstundentafel.php",
+      "edition": "2025-06"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Ricarda-Huch-Schule Kiel · G9 Klasse 5, confirmar vigencia de junio 2025 y aclarar bilingüe desde 6. Revisar elecciones reales por centro.",
+    "pendingInListedPlans": [
+     "sh-rhs-reg-5",
+     "sh-rhs-reg-6",
+     "sh-rhs-reg-7",
+     "sh-rhs-reg-8",
+     "sh-rhs-reg-9",
+     "sh-rhs-reg-10",
+     "sh-rhs-bil-6",
+     "sh-rhs-bil-7",
+     "sh-rhs-bil-8",
+     "sh-rhs-bil-9",
+     "sh-rhs-bil-10"
+    ],
+    "unit": "Wochenstunden por bloque, distribución del centro. G8 según corrección de 22.07.2025. En Gemeinschaftsschule las cuatro de informática se detraen de otros ámbitos.",
+    "subjects": [
+     "Deutsch",
+     "Mathematik",
+     "1. Fremdsprache",
+     "2. Fremdsprache (Gymnasium)",
+     "Naturwissenschaften",
+     "Gesellschaftswissenschaften",
+     "Ästhetik/Sport",
+     "Arbeit/Verbraucherbildung",
+     "Wahlpflicht I",
+     "Wahlpflicht II",
+     "Informatik"
+    ],
+    "hours": {
+     "Gemeinschaft 5–6": [
+      10,
+      10,
+      10,
+      0,
+      8,
+      10,
+      8,
+      4,
+      0,
+      0,
+      0
+     ],
+     "Gemeinschaft 7–9": [
+      12,
+      12,
+      12,
+      0,
+      9,
+      15,
+      13,
+      3,
+      12,
+      2,
+      4
+     ],
+     "Gemeinschaft 7–10": [
+      16,
+      16,
+      15,
+      0,
+      15,
+      19,
+      17,
+      5,
+      15,
+      4,
+      4
+     ],
+     "G9 5–6": [
+      9,
+      10,
+      10,
+      0,
+      4,
+      8,
+      14,
+      0,
+      0,
+      0,
+      0
+     ],
+     "G9 7–10": [
+      16,
+      14,
+      12,
+      15,
+      17,
+      18,
+      19,
+      0,
+      "6–8",
+      0,
+      4
+     ],
+     "G8 5–6": [
+      10,
+      10,
+      10,
+      4,
+      6,
+      9,
+      14,
+      0,
+      0,
+      0,
+      0
+     ],
+     "G8 7–9": [
+      13,
+      13,
+      10,
+      10,
+      16,
+      18,
+      15,
+      0,
+      "6–8",
+      0,
+      4
+     ]
+    },
+    "additionalG8": "5 Wahlunterricht",
+    "wp": "https://www.schleswig-holstein.de/DE/fachinhalte/S/schulrecht/Downloads/Erlasse/Downloads/Wahl_Pflicht_Unterricht.pdf?__blob=publicationFile&v=1",
+    "gymWahlpflicht": "https://www.landtag.ltsh.de/infothek/wahl20/drucks/02600/drucksache-20-02676.pdf"
    }
   }
  }
