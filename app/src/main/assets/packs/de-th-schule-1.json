@@ -1,0 +1,1858 @@
+{
+ "scope": "Thüringen · 2026/27 · Wochenstunden, Doppeljahrgänge mit gemeinsamen Kontingenten",
+ "stages": {
+  "infantil": "Kindertagesbetreuung",
+  "primaria": "Primarbereich",
+  "eso": "Sekundarstufe I"
+ },
+ "courses": [
+  [
+   "infantil",
+   "th-krippe",
+   "Kinderkrippe · bis drei Jahre",
+   "https://bildung.thueringen.de/fileadmin/bildung/bildungsplan/thueringer_bildungsplan_18_dasnetz.pdf",
+   [
+    [
+     "Sprachliche und schriftsprachliche Bildung",
+     0
+    ],
+    [
+     "Physische und psychische Gesundheitsbildung",
+     0
+    ],
+    [
+     "Naturwissenschaftliche Bildung",
+     0
+    ],
+    [
+     "Mathematische Bildung",
+     0
+    ],
+    [
+     "Musikalische Bildung",
+     0
+    ],
+    [
+     "Künstlerisch-ästhetische Bildung",
+     0
+    ],
+    [
+     "Philosophisch-weltanschauliche Bildung",
+     0
+    ],
+    [
+     "Religiöse Bildung",
+     0
+    ],
+    [
+     "Medienbildung",
+     0
+    ],
+    [
+     "Zivilgesellschaftliche Bildung",
+     0
+    ]
+   ]
+  ],
+  [
+   "infantil",
+   "th-kiga",
+   "Kindergarten · ab drei bis Schuleintritt",
+   "https://bildung.thueringen.de/fileadmin/bildung/bildungsplan/thueringer_bildungsplan_18_dasnetz.pdf",
+   [
+    [
+     "Sprachliche und schriftsprachliche Bildung",
+     0
+    ],
+    [
+     "Physische und psychische Gesundheitsbildung",
+     0
+    ],
+    [
+     "Naturwissenschaftliche Bildung",
+     0
+    ],
+    [
+     "Mathematische Bildung",
+     0
+    ],
+    [
+     "Musikalische Bildung",
+     0
+    ],
+    [
+     "Künstlerisch-ästhetische Bildung",
+     0
+    ],
+    [
+     "Philosophisch-weltanschauliche Bildung",
+     0
+    ],
+    [
+     "Religiöse Bildung",
+     0
+    ],
+    [
+     "Medienbildung",
+     0
+    ],
+    [
+     "Zivilgesellschaftliche Bildung",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gs-1",
+   "Grundschule · Klasse 1 · 23 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunsterziehung · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gs-2",
+   "Grundschule · Klasse 2 · 23 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunsterziehung · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gs-3",
+   "Grundschule · Klasse 3 · 27 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunsterziehung · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gs-4",
+   "Grundschule · Klasse 4 · 27 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · 3",
+     0
+    ],
+    [
+     "Werken · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Schulgarten · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Kunsterziehung · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Musik · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-fg-1",
+   "Förderschule · Grundschulbildungsgang · Klasse 1 · 35 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 12",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-fg-2",
+   "Förderschule · Grundschulbildungsgang · Klasse 2 · 35 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 12",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-fg-3",
+   "Förderschule · Grundschulbildungsgang · Klasse 3 · 35 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 8",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-fg-4",
+   "Förderschule · Grundschulbildungsgang · Klasse 4 · 35 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · 3",
+     0
+    ],
+    [
+     "Werken · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Schulgarten · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Kunst · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Musik · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 8",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gg-1",
+   "Gemeinschaftsschule · Klasse 1 · 23 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gg-2",
+   "Gemeinschaftsschule · Klasse 2 · 23 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 10–11",
+     0
+    ],
+    [
+     "Mathematik · zusammen 10–11",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 2",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gg-3",
+   "Gemeinschaftsschule · Klasse 3 · 27 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Werken · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Schulgarten · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Kunst · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Musik · Sachkunde, Werken, Schulgarten, Kunst und Musik zusammen 8–7",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "primaria",
+   "th-gg-4",
+   "Gemeinschaftsschule · Klasse 4 · 27 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · zusammen 11–12",
+     0
+    ],
+    [
+     "Mathematik · zusammen 11–12",
+     0
+    ],
+    [
+     "Heimat- und Sachkunde · 3",
+     0
+    ],
+    [
+     "Werken · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Schulgarten · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Kunst · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Musik · Werk-, Garten- und Kunstbereich inkl. Musik zusammen 5–4",
+     0
+    ],
+    [
+     "Fremdsprache · 2",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 2",
+     0
+    ],
+    [
+     "Sport · 3",
+     0
+    ],
+    [
+     "Ergänzungsstunden · 1",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-rs-5",
+   "Regelschule · Klasse 5 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-rs-6",
+   "Regelschule · Klasse 6 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sprachwerkstatt in Klasse 6 (2. Fremdsprache oder Sprachbildung) · 3",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-fs-5",
+   "Förderschule · Regelschulbildungsgang · Klasse 5 · Σ 5+6 = 70 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 8 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-fs-6",
+   "Förderschule · Regelschulbildungsgang · Klasse 6 · Σ 5+6 = 70 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sprachwerkstatt in Klasse 6 (2. Fremdsprache oder Sprachbildung) · 3",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sonderpädagogische Förderung · 8 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-gym-5",
+   "Gymnasium · Klasse 5 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-gym-6",
+   "Gymnasium · Klasse 6 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-bi-5",
+   "Gymnasium bilingual · Klasse 5 · Σ 5+6 = 66 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 12 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-bi-6",
+   "Gymnasium bilingual · Klasse 6 · Σ 5+6 = 66 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 12 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-mus-5",
+   "Spezialgymnasium Musik · Klasse 5 · Σ 5+6 = 63 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 7 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musikkunde · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musiktheorie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Gehörbildung · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Rhythmik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Instrumentalunterricht · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-mus-6",
+   "Spezialgymnasium Musik · Klasse 6 · Σ 5+6 = 63 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 7 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musikkunde · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musiktheorie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Gehörbildung · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Rhythmik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Instrumentalunterricht · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-sport-5",
+   "Spezialgymnasium Sport · Klasse 5 · Σ 5+6 = 64 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Englisch · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Begabungsförderung Sport · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Spezialsport · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-sport-6",
+   "Spezialgymnasium Sport · Klasse 6 · Σ 5+6 = 64 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Englisch · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Begabungsförderung Sport · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Spezialsport · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-spr-5",
+   "Spezialgymnasium Sprachen · Klasse 5 · Σ 5+6 = 71 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 10 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache Englisch · 13 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache (Arabisch, Chinesisch oder Japanisch) · 5 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte (ab Klasse 6 auf Englisch) · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ],
+    [
+     "Fremdsprache (Wahlbereich, je 2) · 4 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-spr-6",
+   "Spezialgymnasium Sprachen · Klasse 6 · Σ 5+6 = 71 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 10 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache Englisch · 13 (Σ 5+6)",
+     0
+    ],
+    [
+     "2. Fremdsprache (Arabisch, Chinesisch oder Japanisch) · 5 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte (ab Klasse 6 auf Englisch) · 3 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 1 (Σ 5+6)",
+     0
+    ],
+    [
+     "Fremdsprache (Wahlbereich, je 2) · 4 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-gem-5",
+   "Gemeinschaftsschule · Klasse 5 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-gem-6",
+   "Gemeinschaftsschule · Klasse 6 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sprachwerkstatt in Klasse 6 (2. Fremdsprache oder Sprachbildung) · 3",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-igs-5",
+   "Integrierte Gesamtschule · Klasse 5 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ],
+  [
+   "eso",
+   "th-igs-6",
+   "Integrierte Gesamtschule · Klasse 6 · Σ 5+6 = 62 Std.",
+   "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+   [
+    [
+     "Deutsch · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "1. Fremdsprache · 8 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sprachwerkstatt in Klasse 6 (2. Fremdsprache oder Sprachbildung) · 3",
+     0
+    ],
+    [
+     "Mathematik · 9 (Σ 5+6)",
+     0
+    ],
+    [
+     "Mensch-Natur-Technik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Technisches Werken · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Kunst · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Musik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geschichte · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Geografie · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Religionslehre oder Ethik · 4 (Σ 5+6)",
+     0
+    ],
+    [
+     "Medienbildung und Informatik · 2 (Σ 5+6)",
+     0
+    ],
+    [
+     "Sport · 6 (Σ 5+6)",
+     0
+    ],
+    [
+     "Flexible Stunden · 5 (Σ 5+6)",
+     0
+    ]
+   ]
+  ]
+ ]
+}

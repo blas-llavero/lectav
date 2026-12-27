@@ -1,7 +1,7 @@
 {
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
- "next": {"ES":"ES-CM","world":"DE-TH"},
+ "next": {"ES":"ES-CN","world":"DJ"},
  "regions": {
   "AD": ["AD-02","AD-03","AD-04","AD-05","AD-06","AD-07","AD-08"],
   "AE": ["AE-AJ","AE-AZ","AE-DU","AE-FU","AE-RK","AE-SH","AE-UQ"],
@@ -445,6 +445,27 @@
      "https://bildung.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Grundschulen.pdf",
      "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Sekundarschulen_und_an_den_Gemeinschaftsschulen.pdf",
      "https://mb.sachsen-anhalt.de/fileadmin/Bibliothek/Landesjournal/Bildung_und_Wissenschaft/Erlasse/Unterrichtsorganisation_an_den_Gymnasien_und_Schulen_des_zweiten_Bildungsweges__Abendgymnasien_un.pdf"
+    ]
+   },
+   "ES-CM": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Infantil.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2081-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20primaria.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2019-20024%20modificaci%C3%B3n%20Decreto%2083-2022.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+     "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf"
+    ]
+   },
+   "DE-TH": {
+    "reason": "ownEducationRegulation",
+    "checked": "2026-12-27",
+    "sources": [
+     "https://bildung.thueringen.de/fileadmin/bildung/bildungsplan/thueringer_bildungsplan_18_dasnetz.pdf",
+     "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf"
     ]
    }
   }
@@ -1691,6 +1712,129 @@
     "st-gym-7",
     "st-gym-8",
     "st-gym-9"
+   ]
+  },
+  "ES-CM": {
+   "infantil": [
+    "cm-inf-0",
+    "cm-inf-1",
+    "cm-inf-2",
+    "cm-inf-3",
+    "cm-inf-4",
+    "cm-inf-5"
+   ],
+   "primaria": [
+    "cm-a-1",
+    "cm-a-2",
+    "cm-a-3",
+    "cm-a-4",
+    "cm-a-5",
+    "cm-a-6",
+    "cm-b-1",
+    "cm-b-2",
+    "cm-b-3",
+    "cm-b-4",
+    "cm-b-5",
+    "cm-b-6"
+   ],
+   "eso": [
+    "cm-eso-1",
+    "cm-eso-2",
+    "cm-eso-3",
+    "cm-eso-4",
+    "cm-div-00-3",
+    "cm-div-00-4",
+    "cm-div-01-3",
+    "cm-div-01-4",
+    "cm-div-10-3",
+    "cm-div-10-4",
+    "cm-div-11-3",
+    "cm-div-11-4",
+    "cm-div-20-3",
+    "cm-div-20-4",
+    "cm-div-21-3",
+    "cm-div-21-4"
+   ],
+   "batx": [
+    "cm-bach-ct-1",
+    "cm-bach-ct-2",
+    "cm-bach-hcs-1",
+    "cm-bach-hcs-2",
+    "cm-bach-art-1",
+    "cm-bach-art-2",
+    "cm-bach-mus-1",
+    "cm-bach-mus-2",
+    "cm-bach-gen-1",
+    "cm-bach-gen-2"
+   ],
+   "cfgs": [
+    "cm-asir2-1",
+    "cm-asir2-2",
+    "cm-asir3-1",
+    "cm-asir3-2",
+    "cm-asir3-3",
+    "cm-daw2-1",
+    "cm-daw2-2",
+    "cm-daw3-1",
+    "cm-daw3-2",
+    "cm-daw3-3",
+    "cm-dam2-1",
+    "cm-dam2-2",
+    "cm-dam3-1",
+    "cm-dam3-2",
+    "cm-dam3-3",
+    "cm-asir-v3-1",
+    "cm-asir-v3-2",
+    "cm-asir-v3-3",
+    "cm-asir-v4-1",
+    "cm-asir-v4-2",
+    "cm-asir-v4-3",
+    "cm-asir-v4-4",
+    "cm-asir-v5-1",
+    "cm-asir-v5-2",
+    "cm-asir-v5-3",
+    "cm-asir-v5-4",
+    "cm-asir-v5-5"
+   ]
+  },
+  "DE-TH": {
+   "infantil": [
+    "th-krippe",
+    "th-kiga"
+   ],
+   "primaria": [
+    "th-gs-1",
+    "th-gs-2",
+    "th-gs-3",
+    "th-gs-4",
+    "th-fg-1",
+    "th-fg-2",
+    "th-fg-3",
+    "th-fg-4",
+    "th-gg-1",
+    "th-gg-2",
+    "th-gg-3",
+    "th-gg-4"
+   ],
+   "eso": [
+    "th-rs-5",
+    "th-rs-6",
+    "th-fs-5",
+    "th-fs-6",
+    "th-gym-5",
+    "th-gym-6",
+    "th-bi-5",
+    "th-bi-6",
+    "th-mus-5",
+    "th-mus-6",
+    "th-sport-5",
+    "th-sport-6",
+    "th-spr-5",
+    "th-spr-6",
+    "th-gem-5",
+    "th-gem-6",
+    "th-igs-5",
+    "th-igs-6"
    ]
   }
  },
@@ -8736,6 +8880,799 @@
       "2027-07-10",
       "2027-08-20"
      ]
+    ],
+    "flexibleDays": 2
+   }
+  },
+  "ES-CM": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Infantil.pdf",
+    "plans": [
+     {
+      "name": "Primer ciclo · orientativo",
+      "expected": [
+       "cm-inf-0",
+       "cm-inf-1",
+       "cm-inf-2"
+      ],
+      "endAutonomousNurseries": "2027-07-23"
+     },
+     {
+      "name": "Segundo ciclo",
+      "expected": [
+       "cm-inf-3",
+       "cm-inf-4",
+       "cm-inf-5"
+      ],
+      "end": "2027-06-22"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "JCCM · escuelas infantiles autonómicas · 0–1 años, verificar instrucciones de centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Orden%2079-2026%20calendario%20escolar%20curso%2026-27.pdf",
+    "start": "2026-09-08",
+    "breaks": [
+     [
+      "2026-12-23",
+      "2027-01-08"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-29"
+     ]
+    ],
+    "nonTeaching": [
+     "2026-11-20",
+     "2026-12-07",
+     "2027-05-28"
+    ],
+    "conditionalDaysSecondCycle": [
+     "2027-02-08",
+     "2027-02-09"
+    ]
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2081-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20primaria.pdf",
+    "plans": [
+     {
+      "name": "A · General",
+      "expected": [
+       "cm-a-1",
+       "cm-a-2",
+       "cm-a-3",
+       "cm-a-4",
+       "cm-a-5",
+       "cm-a-6"
+      ]
+     },
+     {
+      "name": "B · Segunda lengua extranjera",
+      "expected": [
+       "cm-b-1",
+       "cm-b-2",
+       "cm-b-3",
+       "cm-b-4",
+       "cm-b-5",
+       "cm-b-6"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "JCCM · 1º A · proyectos y lenguas autorizados por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Orden%2079-2026%20calendario%20escolar%20curso%2026-27.pdf",
+    "start": "2026-09-08",
+    "end": "2027-06-22",
+    "breaks": [
+     [
+      "2026-12-23",
+      "2027-01-08"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-29"
+     ]
+    ],
+    "nonTeaching": [
+     "2026-11-20",
+     "2026-12-07",
+     "2027-05-28"
+    ],
+    "conditionalDays": [
+     "2027-02-08",
+     "2027-02-09"
+    ],
+    "weeklySessions": 30,
+    "minutesPerSession": 45
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2031-2024%20modifica%20DECRETO%2082-20224.pdf",
+    "plans": [
+     {
+      "name": "ESO ordinaria",
+      "expected": [
+       "cm-eso-1",
+       "cm-eso-2",
+       "cm-eso-3",
+       "cm-eso-4"
+      ]
+     },
+     {
+      "name": "Tecnología separada en 3º y opción en 4º · Lengua extranjera separada",
+      "expected": [
+       "cm-div-00-3",
+       "cm-div-00-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     },
+     {
+      "name": "Tecnología separada en 3º y opción en 4º · Lengua extranjera integrada",
+      "expected": [
+       "cm-div-01-3",
+       "cm-div-01-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     },
+     {
+      "name": "Ámbito práctico · Lengua extranjera separada",
+      "expected": [
+       "cm-div-10-3",
+       "cm-div-10-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     },
+     {
+      "name": "Ámbito práctico · Lengua extranjera integrada",
+      "expected": [
+       "cm-div-11-3",
+       "cm-div-11-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     },
+     {
+      "name": "Tecnología integrada en científico-tecnológico · Lengua extranjera separada",
+      "expected": [
+       "cm-div-20-3",
+       "cm-div-20-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     },
+     {
+      "name": "Tecnología integrada en científico-tecnológico · Lengua extranjera integrada",
+      "expected": [
+       "cm-div-21-3",
+       "cm-div-21-4"
+      ],
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/ORDEN%20166-2022%20regula%20los%20programas%20de%20DIVER_0.pdf"
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "JCCM · 1º ESO, comprobar oferta de centros y optativas. Las combinaciones de diversificación son configuraciones normativas, sin confirmar implantación por centro.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Orden%2079-2026%20calendario%20escolar%20curso%2026-27.pdf",
+    "start": "2026-09-08",
+    "end": "2027-06-22",
+    "breaks": [
+     [
+      "2026-12-23",
+      "2027-01-08"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-29"
+     ]
+    ],
+    "nonTeaching": [
+     "2026-11-20",
+     "2026-12-07",
+     "2027-05-28"
+    ],
+    "conditionalDays": [
+     "2027-02-08",
+     "2027-02-09"
+    ],
+    "weeklyPeriods": 30
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2019-20024%20modificaci%C3%B3n%20Decreto%2083-2022.pdf",
+    "plans": [
+     {
+      "name": "Ciencias y Tecnología",
+      "expected": [
+       "cm-bach-ct-1",
+       "cm-bach-ct-2"
+      ]
+     },
+     {
+      "name": "Humanidades y Ciencias Sociales",
+      "expected": [
+       "cm-bach-hcs-1",
+       "cm-bach-hcs-2"
+      ]
+     },
+     {
+      "name": "Artes Plásticas, Imagen y Diseño",
+      "expected": [
+       "cm-bach-art-1",
+       "cm-bach-art-2"
+      ]
+     },
+     {
+      "name": "Música y Artes Escénicas",
+      "expected": [
+       "cm-bach-mus-1",
+       "cm-bach-mus-2"
+      ]
+     },
+     {
+      "name": "General",
+      "expected": [
+       "cm-bach-gen-1",
+       "cm-bach-gen-2"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "JCCM · Ciencias y Tecnología 1º, revisar centros, nocturno, distancia y tres años.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Orden%2079-2026%20calendario%20escolar%20curso%2026-27.pdf",
+    "start": "2026-09-08",
+    "breaks": [
+     [
+      "2026-12-23",
+      "2027-01-08"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-29"
+     ]
+    ],
+    "nonTeaching": [
+     "2026-11-20",
+     "2026-12-07",
+     "2027-05-28"
+    ],
+    "conditionalDays": [
+     "2027-02-08",
+     "2027-02-09"
+    ],
+    "endFirstYear": "2027-06-22",
+    "endSecondYear": "Según pruebas de acceso a la Universidad",
+    "weeklyPeriods": 30
+   },
+   "cfgs": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+    "plans": [
+     {
+      "name": "Administración de Sistemas Informáticos en Red · 2 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-asir2-1",
+       "cm-asir2-2"
+      ]
+     },
+     {
+      "name": "Administración de Sistemas Informáticos en Red · 3 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-asir3-1",
+       "cm-asir3-2",
+       "cm-asir3-3"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Web · 2 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-daw2-1",
+       "cm-daw2-2"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Web · 3 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-daw3-1",
+       "cm-daw3-2",
+       "cm-daw3-3"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Multiplataforma · 2 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-dam2-1",
+       "cm-dam2-2"
+      ]
+     },
+     {
+      "name": "Desarrollo de Aplicaciones Multiplataforma · 3 cursos",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2024%20modificaci%C3%B3n%20determinados%20curr%C3%ADculos%20CFGS.pdf",
+      "expected": [
+       "cm-dam3-1",
+       "cm-dam3-2",
+       "cm-dam3-3"
+      ]
+     },
+     {
+      "name": "ASIR virtual · propuesta 1 (orientativa)",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf",
+      "expected": [
+       "cm-asir-v3-1",
+       "cm-asir-v3-2",
+       "cm-asir-v3-3"
+      ]
+     },
+     {
+      "name": "ASIR virtual · propuesta 2 (orientativa)",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf",
+      "expected": [
+       "cm-asir-v4-1",
+       "cm-asir-v4-2",
+       "cm-asir-v4-3",
+       "cm-asir-v4-4"
+      ]
+     },
+     {
+      "name": "ASIR virtual · propuesta 3 (orientativa)",
+      "source": "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf",
+      "expected": [
+       "cm-asir-v5-1",
+       "cm-asir-v5-2",
+       "cm-asir-v5-3",
+       "cm-asir-v5-4",
+       "cm-asir-v5-5"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "pendingInListedPlans": [],
+    "calendarSource": "https://educacion.castillalamancha.es/sites/default/files/2026-06/Orden%2079-2026%20calendario%20escolar%20curso%2026-27.pdf",
+    "start": "2026-09-08",
+    "end": "2027-06-22",
+    "breaks": [
+     [
+      "2026-12-23",
+      "2027-01-08"
+     ],
+     [
+      "2027-03-22",
+      "2027-03-29"
+     ]
+    ],
+    "resume": "JCCM · DAW virtual 1º, después DAM virtual y oferta por centro. ASIR virtual 3ª propuesta permite 0377 en 3º o 4º, contabilizar una sola vez. Pendientes las demás familias.",
+    "sharedModules": "Proyecto intermodular 55 h de ciclo, no se divide por año. Horas semanales de cada curso según anexo. Virtual sin reparto semanal."
+   }
+  },
+  "DE-TH": {
+   "infantil": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://bildung.thueringen.de/fileadmin/bildung/bildungsplan/thueringer_bildungsplan_18_dasnetz.pdf",
+    "plans": [
+     {
+      "name": "Thüringer Bildungsplan",
+      "expected": [
+       "th-krippe",
+       "th-kiga"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · altersgemischte Einrichtung, Eintritt und Kindertagespflege prüfen.",
+    "pendingInListedPlans": [],
+    "institutionSource": "https://bildung.thueringen.de/fileadmin/bildung/kindergarten/recht/2024-07-02_ThuerKigaG_Lesefassung.pdf"
+   },
+   "primaria": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+    "plans": [
+     {
+      "name": "Grundschule",
+      "expected": [
+       "th-gs-1",
+       "th-gs-2",
+       "th-gs-3",
+       "th-gs-4"
+      ]
+     },
+     {
+      "name": "Förderschule · Grundschulbildungsgang",
+      "expected": [
+       "th-fg-1",
+       "th-fg-2",
+       "th-fg-3",
+       "th-fg-4"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule",
+      "expected": [
+       "th-gg-1",
+       "th-gg-2",
+       "th-gg-3",
+       "th-gg-4"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Anlage 12a Unterstufe 1, Zuordnung prüfen. Danach Schulprofile Klasse 1.",
+    "pendingInListedPlans": [],
+    "calendarSource": "https://bildung.thueringen.de/fileadmin/ministerium/amtsblatt/2022/Amtsblatt_12_2022.pdf",
+    "holidays": [
+     [
+      "2026-10-12",
+      "2026-10-24"
+     ],
+     [
+      "2026-12-23",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-04-03"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "nonTeaching": [
+     "2027-05-07"
+    ],
+    "flexibleDays": 2,
+    "localTrack": {
+     "name": "Individuelle Lebensbewältigung, Anlage 12a · 13–15 freiwillig, stufenübergreifend",
+     "expected": [
+      "th-il-1",
+      "th-il-2",
+      "th-il-3",
+      "th-il-4",
+      "th-il-5",
+      "th-il-6",
+      "th-il-7",
+      "th-il-8",
+      "th-il-9",
+      "th-il-10",
+      "th-il-11",
+      "th-il-12",
+      "th-il-13",
+      "th-il-14",
+      "th-il-15"
+     ],
+     "status": "pending",
+     "stageMapping": null,
+     "pendingInListedPlans": [
+      "th-il-1",
+      "th-il-2",
+      "th-il-3",
+      "th-il-4",
+      "th-il-5",
+      "th-il-6",
+      "th-il-7",
+      "th-il-8",
+      "th-il-9",
+      "th-il-10",
+      "th-il-11",
+      "th-il-12",
+      "th-il-13",
+      "th-il-14",
+      "th-il-15"
+     ]
+    }
+   },
+   "eso": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+    "plans": [
+     {
+      "name": "Regelschule",
+      "expected": [
+       "th-rs-5",
+       "th-rs-6",
+       "th-rs-7",
+       "th-rs-8",
+       "th-rs-9",
+       "th-rs-10"
+      ]
+     },
+     {
+      "name": "Förderschule · Regelschulbildungsgang",
+      "expected": [
+       "th-fs-5",
+       "th-fs-6",
+       "th-fs-7",
+       "th-fs-8",
+       "th-fs-9",
+       "th-fs-10"
+      ]
+     },
+     {
+      "name": "Gymnasium",
+      "expected": [
+       "th-gym-5",
+       "th-gym-6",
+       "th-gym-7",
+       "th-gym-8",
+       "th-gym-9",
+       "th-gym-10"
+      ]
+     },
+     {
+      "name": "Gymnasium bilingual",
+      "expected": [
+       "th-bi-5",
+       "th-bi-6",
+       "th-bi-7",
+       "th-bi-8",
+       "th-bi-9",
+       "th-bi-10"
+      ]
+     },
+     {
+      "name": "Spezialgymnasium Musik",
+      "expected": [
+       "th-mus-5",
+       "th-mus-6",
+       "th-mus-7",
+       "th-mus-8",
+       "th-mus-9",
+       "th-mus-10"
+      ]
+     },
+     {
+      "name": "Spezialgymnasium Sport",
+      "expected": [
+       "th-sport-5",
+       "th-sport-6",
+       "th-sport-7",
+       "th-sport-8",
+       "th-sport-9",
+       "th-sport-10"
+      ]
+     },
+     {
+      "name": "Spezialgymnasium Sprachen",
+      "expected": [
+       "th-spr-5",
+       "th-spr-6",
+       "th-spr-7",
+       "th-spr-8",
+       "th-spr-9",
+       "th-spr-10"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule",
+      "expected": [
+       "th-gem-5",
+       "th-gem-6",
+       "th-gem-7",
+       "th-gem-8",
+       "th-gem-9",
+       "th-gem-10"
+      ]
+     },
+     {
+      "name": "Integrierte Gesamtschule",
+      "expected": [
+       "th-igs-5",
+       "th-igs-6",
+       "th-igs-7",
+       "th-igs-8",
+       "th-igs-9",
+       "th-igs-10"
+      ]
+     },
+     {
+      "name": "Praxisklassen",
+      "expected": [
+       "th-px-7",
+       "th-px-8"
+      ]
+     },
+     {
+      "name": "IAP · 9.1/9.2",
+      "expected": [
+       "th-iap-1",
+       "th-iap-2"
+      ]
+     },
+     {
+      "name": "Zusätzliches 10. Schuljahr",
+      "expected": [
+       "th-z-10"
+      ]
+     },
+     {
+      "name": "Regelschule am Spezialgymnasium Sport",
+      "expected": [
+       "th-rsport-7",
+       "th-rsport-8",
+       "th-rsport-9",
+       "th-rsport-10"
+      ]
+     },
+     {
+      "name": "Mathematisch-naturwissenschaftliche Spezialklassen",
+      "expected": [
+       "th-mn-9",
+       "th-mn-10"
+      ]
+     },
+     {
+      "name": "Rutheneum seit 1608 · Musik",
+      "expected": [
+       "th-ruth-9",
+       "th-ruth-10"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · Anlage 2 Regelschule 7, §155 Abs.1 und Fassung 31.07.2024 für die älteren Kohorten abgleichen. Gymnasium 10 umfasst die Einführungsphase.",
+    "pendingInListedPlans": [
+     "th-rs-7",
+     "th-rs-8",
+     "th-rs-9",
+     "th-rs-10",
+     "th-fs-7",
+     "th-fs-8",
+     "th-fs-9",
+     "th-fs-10",
+     "th-gym-7",
+     "th-gym-8",
+     "th-gym-9",
+     "th-gym-10",
+     "th-bi-7",
+     "th-bi-8",
+     "th-bi-9",
+     "th-bi-10",
+     "th-mus-7",
+     "th-mus-8",
+     "th-mus-9",
+     "th-mus-10",
+     "th-sport-7",
+     "th-sport-8",
+     "th-sport-9",
+     "th-sport-10",
+     "th-spr-7",
+     "th-spr-8",
+     "th-spr-9",
+     "th-spr-10",
+     "th-gem-7",
+     "th-gem-8",
+     "th-gem-9",
+     "th-gem-10",
+     "th-igs-7",
+     "th-igs-8",
+     "th-igs-9",
+     "th-igs-10",
+     "th-px-7",
+     "th-px-8",
+     "th-iap-1",
+     "th-iap-2",
+     "th-z-10",
+     "th-rsport-7",
+     "th-rsport-8",
+     "th-rsport-9",
+     "th-rsport-10",
+     "th-mn-9",
+     "th-mn-10",
+     "th-ruth-9",
+     "th-ruth-10"
+    ],
+    "calendarSource": "https://bildung.thueringen.de/fileadmin/ministerium/amtsblatt/2022/Amtsblatt_12_2022.pdf",
+    "holidays": [
+     [
+      "2026-10-12",
+      "2026-10-24"
+     ],
+     [
+      "2026-12-23",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-04-03"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "nonTeaching": [
+     "2027-05-07"
+    ],
+    "flexibleDays": 2,
+    "languageSource": "https://bildung.thueringen.de/fileadmin/schule/schulwesen/schulrecht/FAQ_AEnderungen_Thueringer_Schulordnungen.pdf",
+    "transition": "§ 155 Abs. 1 · Klassen 6–10 im Schuljahr 2024/25 behalten Anlagen 2–12 Stand 31.07.2024. Ab Klasse 7 den Doppeljahrgang und tatsächliche Kohorte prüfen."
+   },
+   "batx": {
+    "status": "partial",
+    "checked": "2026-12-27",
+    "schoolYear": "2026-27",
+    "source": "https://schulamt.thueringen.de/fileadmin/ministerium/publikationen/thueringer_schulordnung.pdf",
+    "plans": [
+     {
+      "name": "11 S",
+      "expected": [
+       "th-s-11"
+      ]
+     },
+     {
+      "name": "Rutheneum · 11 Sp",
+      "expected": [
+       "th-ruth-11"
+      ]
+     },
+     {
+      "name": "Gemeinschaftsschule E-Ph",
+      "expected": [
+       "th-gem-eph"
+      ]
+     }
+    ],
+    "totalRegionalOrNationalOffer": null,
+    "resume": "Land · 11 S Übergangsrecht, dann Anlage 13 Qualifikationsphase ab erstem Halbjahr.",
+    "pendingInListedPlans": [
+     "th-s-11",
+     "th-ruth-11",
+     "th-gem-eph"
+    ],
+    "calendarSource": "https://bildung.thueringen.de/fileadmin/ministerium/amtsblatt/2022/Amtsblatt_12_2022.pdf",
+    "holidays": [
+     [
+      "2026-10-12",
+      "2026-10-24"
+     ],
+     [
+      "2026-12-23",
+      "2027-01-02"
+     ],
+     [
+      "2027-02-01",
+      "2027-02-06"
+     ],
+     [
+      "2027-03-22",
+      "2027-04-03"
+     ],
+     [
+      "2027-07-10",
+      "2027-08-20"
+     ]
+    ],
+    "nonTeaching": [
+     "2027-05-07"
     ],
     "flexibleDays": 2
    }
