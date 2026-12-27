@@ -345,3 +345,7 @@ Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 
 ## 2026-12-27 · Auditoria de permisos 6
 
 20 decisions noves a Espanya i Alemanya. De 523 fonts, 179 verificades amb abast limitat, 176 només com a enllaç, 53 bloquejades i 115 pendents. Els 57 paquets continuen retinguts amb 192 incidències. La restauració de còpies pot recuperar matèries antigues. Cal validar-ne la procedència abans de reactivar la distribució. [Auditoria](legal-audit.md). Sense canvis curriculars ni APK.
+
+## 2026-12-27 · Auditoria de permisos 7
+
+18 decisions a Djibouti i Alemanya. De 523 fonts, 182 verificades amb abast limitat, 187 només com a enllaç, 57 bloquejades i 97 pendents. Nou control de traçabilitat de 398 entrades ja retingudes de la UPC i Galícia. Els 57 paquets segueixen retinguts amb 190 incidències. Sense altes ni APK. [Auditoria](legal-audit.md).

@@ -64,3 +64,11 @@ Información obtenida del Portal de la Junta de Andalucía. BOJA, text reference
 - Fonte: Xunta de Galicia · Política Social · Criterios técnicos de creación de centros de atención á infancia · p. 4 · adaptación LECTAV. https://politicasocial.xunta.gal/sites/default/files/arquivos/asesor_virtual/criterios_tecnicos_creacion_centros_atencion_infancia.pdf#page=4
 - Información obtenida del Portal de la Junta de Andalucía · Delegación Territorial de Cádiz · calendario escolar 2026/27 · adaptación LECTAV. https://www.juntadeandalucia.es/educacion/portales/documents/1197071/0/Resoluci%C3%B3n%20calendario%20escolar%202026_2027.pdf/5c97e0d2-d79a-e80a-9433-d3f1e305f8fd
 - Información obtenida del Portal de la Junta de Andalucía · Delegación Territorial de Almería · calendario escolar 2026/27 · adaptación LECTAV. https://www.juntadeandalucia.es/educacion/portales/documents/1183913/3343033/Resoluci%C3%B3n_calendario_escolar_26_27_Almer%C3%ADa%28F%29.pdf/fb0a8b29-7d79-13a6-dd6d-caf9340047ef?t=1780046260347
+
+## 2026-12-27 · Audit 7 · Statutory facts only
+
+- République de Djibouti, eJO, Loi 113/AN/24/9ème L, art. 2. Synthèse LECTAV. [Source](https://www.journalofficiel.dj/arabe/texte-juridique/loi-n113-an-24-9eme-l-portant-reorganisation-du-ministere-de-leducation-nationale-et-de-la-formation-professionnelle/) · [Statutory basis](https://www.journalofficiel.dj/arabe/texte-juridique/loi-n154-an-06-5eme-l-relative-a-la-protection-du-droit-dauteur-et-du-droit-voisin/)
+- GBl. BW 2025 Nr. 114, Sprachbildungsverordnung vom 25.11.2025, Anlage 1 (§ 9 Abs. 1), S. 25. Bearbeitung: LECTAV. [Source](https://www.baden-wuerttemberg.de/index.php?dl=1&eID=dumpFile&fn=GBl._2025_Nr._114_vom_01.12.2025-signed.pdf&r=456193&t=r&token=2c59d8eb13689eeefd74cf0a3969899abcd4a65d) · [Statutory basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+- Bremen, Erlass Nr. 3/2025 vom 10.09.2025, Bildungsplan 0–10 Jahre. Bearbeitung: LECTAV. [Source](https://www.bildung.bremen.de/sixcms/media.php/13/11118-Erlass%20003-2025%20BP%200-10%20Jahre.pdf) · [Statutory basis](https://www.gesetze-im-internet.de/urhg/__5.html)
+
+No clearance for accompanying educational publications, databases, artwork or portal content.
