@@ -79,3 +79,33 @@ MainActivity.kt invokes AnnualCatalogue.refresh for SOC, FP and SCHOOL. AnnualCa
 - [Run 51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126), ef6d62e, artifact 17912360650, reported expiry 2027-01-02 12:29 UTC. All nine indexed Git blobs match the held baseline. Both commits have identical ES-CT.json to current main. Artifact 17481805681 also reported unexpired. These are source and workflow observations only. No binary inspected or removed. Other releases, branches and copies remain unaccounted for.
 - Checked 249 registers and all 57 original pack hashes. node catalogue/check-data-rights.mjs exits 0 on empty index. node catalogue/check-held-rights.mjs exits 1 with 193 failures (previously 198). New offline node catalogue/audit-unindexed.mjs exits 1. Its selected inventory, embedded, importer and feed routes reference 508 unique URLs, all registered, including 174 pending. Counts overlap the pack register. This additional check does not exercise every code path or replace either original gate.
 - Next: verify direct feed access and field permissions, remaining university and mirror evidence, additional historical artifacts, other client URLs and release safeguards, then remaining pending records. Keep curriculum queues frozen. No global rights conclusion.
+
+## 2026-12-27 · Retroactive audit 4 · HOLD
+
+Baseline b3903ac. All 249 registers, 516 distinct URLs. Reviewed 19 pending source dispositions against official notices. Totals now 171 verified within recorded scope, 155 link_only, 33 blocked, 157 pending. No new sources or curriculum entries. Negative decisions concern the proposed catalogue use, not ownership of individual facts. Document-specific exceptions still need evidence. Dates, terms, evidence URLs and limits are in the ES, DE and IT registers.
+
+- ES: Galicia DOG 110 school calendar facts for publicly funded schools only. Check client credit and faithful rendering before release. Four Extremadura DOE documents and four Balearic files remain references only. Separate legislative text from portal rights and resolve the scope and version of share-alike terms. Three Educastur compilations blocked under user obligations item 6 pending separate authority.
+- DE: two Hessen and two KMK records blocked for the proposed adaptation and republication. Two Bavarian pages limited to references pending statutory classification.
+- IT: regional office's Slovenian-language education overview only, CC BY 3.0 IT. The older timetable PDF on a different host remains pending.
+- University priority: no usable catalogue-specific evidence from the URV degree page or alumnado.unex.es/aviso-legal/ on retry. Both remain pending. Castilla-La Mancha document attempts also inconclusive. Socrata token guidance only clarifies throttling. SOC and FP field permissions and automated access remain unresolved. No live feed extraction.
+- Unindexed scan: 508 unique URLs, 167 scoped verified, 155 pending, 33 blocked and 153 link_only. Includes four ES-CT asset references (two blocked and two link_only), 12 blocked UPC plan references and two link_only plus two scoped verified Galicia importer references. Overlaps the register. No importer run.
+
+### Older push runs and possible exposure
+
+GitHub reported the following artifacts unexpired at inspection. Dates are UTC, not proof of withdrawal. Compared source snapshots, not binaries.
+
+| Commit | Run | Artifact | Reported expiry | Source observation |
+|---|---|---|---|---|
+| 29865cc | [51257461818](https://github.com/blas-llavero/lectav/actions/runs/51257461818) | 17630348619 | 2026-12-30 05:34 | A |
+| f039a58 | [51263458769](https://github.com/blas-llavero/lectav/actions/runs/51263458769) | 17633348447 | 2026-12-30 06:12 | A |
+| a2c473f | [51869616102](https://github.com/blas-llavero/lectav/actions/runs/51869616102) | 17881825199 | 2027-01-02 00:16 | A |
+| 65dd012 | [51877063070](https://github.com/blas-llavero/lectav/actions/runs/51877063070) | 17884211051 | 2027-01-02 01:23 | B |
+| bbd2ace | [51940686851](https://github.com/blas-llavero/lectav/actions/runs/51940686851) | none returned | — | C, failed run |
+| 257e8da | [51945502507](https://github.com/blas-llavero/lectav/actions/runs/51945502507) | 17911091557 | 2027-01-02 12:08 | C |
+| edbb881 | [51946606906](https://github.com/blas-llavero/lectav/actions/runs/51946606906) | 17911815950 | 2027-01-02 12:18 | D |
+
+A: current index, ES-CT and AnnualCatalogue paths not found. Inspect alternative legacy paths before drawing conclusions. B: no index at current path, identical ES-CT asset and SOC ID in earlier annual client. C: no index at current path, identical ES-CT and annual client to baseline. D: same asset and client, plus six indexed blobs matching held versions, including cat-universitats. Emptying the remote index does not revoke these copies or annual feeds. No artifacts or history removed.
+
+### Controls and next checks
+
+57 original blob hashes matched. Active check exits 0 on empty index. Held check exits 1 with 193 issues. Unindexed check exits 1. No clearance for distribution. Next review legacy asset paths, releases, cached copies and feed disablement, outstanding university and API terms, then remaining unresolved source scopes. Keep both curriculum queues frozen.

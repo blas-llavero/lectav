@@ -333,3 +333,7 @@ Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 
 ## 2026-12-27 · Auditoria de permisos 3
 
 516 URL registrades, 176 pendents. Els 57 paquets continuen retinguts, amb 193 incidències. El control complementari de fonts no indexades també bloqueja la distribució. Les descàrregues anuals de Catalunya són independents de l’índex remot. Vegeu [l’auditoria](legal-audit.md). Sense canvis curriculars ni APK.
+
+## 2026-12-27 · Auditoria de permisos 4
+
+19 decisions noves a ES, DE i IT. De 516 fonts, 171 amb permís delimitat, 155 només com a enllaç, 33 bloquejades i 157 pendents. Sis artefactes antics més constaven sense caducar. Continuen retinguts els 57 paquets i les cues curriculars. Cal revisar rutes antigues, còpies locals, distribucions, universitats i descàrregues anuals. Vegeu [l’auditoria](legal-audit.md). Sense altes ni APK.

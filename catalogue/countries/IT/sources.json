@@ -20,25 +20,7 @@
       "license": null,
       "license_url": null,
       "rights_holder": null,
-      "jurisdiction": null,
-      "scope": null,
-      "legal_basis": null,
-      "access_terms": null,
-      "database_rights": null,
-      "redistribution_allowed": null,
-      "adaptation_allowed": null,
-      "commercial_use_allowed": null,
-      "attribution": null,
-      "evidence_url": null,
-      "last_verified": null
-    },
-    {
-      "source_url": "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html",
-      "status": "pending",
-      "license": null,
-      "license_url": null,
-      "rights_holder": null,
-      "jurisdiction": null,
+      "jurisdiction": "IT / EU",
       "scope": null,
       "legal_basis": null,
       "access_terms": null,
@@ -49,7 +31,34 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null,
-      "origin": "coverage.json.subdivisionPolicy.groups.4.source"
+      "review_attempt": "2026-12-27",
+      "gap": "Legacy usrfvg.gov.it PDF could not be inspected. Do not extend the regional site grant to this separate host.",
+      "notice_candidate": "https://usrfvg.regione.fvg.it/it/home/note-legali.html"
+    },
+    {
+      "source_url": "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html",
+      "status": "verified",
+      "license": "CC BY 3.0 IT",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/it/legalcode",
+      "rights_holder": "Ufficio Scolastico Regionale per il Friuli Venezia Giulia · Ufficio scuole slovene",
+      "jurisdiction": "IT / EU",
+      "scope": "Institutional description of Slovenian-language education on Presentazione only. Excludes linked timetables, external sites, third-party material and marks. coverage.json.subdivisionPolicy.groups.4.source",
+      "legal_basis": "Note legali grants CC BY 3.0 IT unless indicated otherwise. Licence §§3–4 allow commercial adaptation and redistribution with attribution.",
+      "access_terms": "Individual public page only. No automated retrieval authorised by this assessment.",
+      "database_rights": "§3 waives assertion of licensor-held sui generis rights in licensed databases. No wider database assessed.",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true,
+      "attribution": "USR Friuli Venezia Giulia, Ufficio scuole slovene, Presentazione. https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html · CC BY 3.0 IT https://creativecommons.org/licenses/by/3.0/it/legalcode · Scope summarised by LECTAV. Preserve notices.",
+      "evidence_url": "https://usrfvg.regione.fvg.it/it/home/note-legali.html",
+      "last_verified": "2026-12-27",
+      "origin": "coverage.json.subdivisionPolicy.groups.4.source",
+      "reviewed_on": "2026-12-27",
+      "support": [
+        "https://usrfvg.regione.fvg.it/it/home/menu/uffici/ufficio-scuole-slovene/presentazione/index.html",
+        "https://creativecommons.org/licenses/by/3.0/it/legalcode"
+      ],
+      "release_hold": "No release. Confirm version, content, access, attribution and client handling separately."
     }
   ]
 }
