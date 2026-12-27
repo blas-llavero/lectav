@@ -54,3 +54,13 @@ Información obtenida del Portal de la Junta de Andalucía. BOJA, text reference
 - Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2011-10055 · 2011-06-10 · adaptación LECTAV. [Document](https://www.boe.es/buscar/doc.php?id=BOE-A-2011-10055)
 - Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2022-1654 · 2022-02-02 · adaptación LECTAV. [Document](https://www.boe.es/eli/es/rd/2022/02/01/95)
 - Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es · BOE-A-2022-3296 · 2022-03-02 · adaptación LECTAV. [Document](https://www.boe.es/eli/es/rd/2022/03/01/157)
+
+## 2026-12-27 · Audit 6 · Limited factual uses
+
+[Política Social terms](https://politicasocial.xunta.gal/es/aviso-legal) and [Junta notice](https://www.juntadeandalucia.es/informacion/legal.html). Preserve meaning and scope. No implied endorsement. Retain the Junta credit obligation in derivative terms where applicable.
+
+- Fonte: Xunta de Galicia · Política Social · DOG 172, 09/09/2022 · Decreto 150/2022 · adaptación LECTAV. https://politicasocial.xunta.gal/sites/default/files/arquivos/normativa/decreto_150_2022_cas.pdf#page=10
+- Fonte: Xunta de Galicia · Política Social · DOG 50, 16/03/2026 · Axencia Galega de Servizos Sociais · adaptación LECTAV. https://politicasocial.xunta.gal/sites/default/files/arquivos/xeral/2026-agass-dog_gal.pdf#page=5
+- Fonte: Xunta de Galicia · Política Social · Criterios técnicos de creación de centros de atención á infancia · p. 4 · adaptación LECTAV. https://politicasocial.xunta.gal/sites/default/files/arquivos/asesor_virtual/criterios_tecnicos_creacion_centros_atencion_infancia.pdf#page=4
+- Información obtenida del Portal de la Junta de Andalucía · Delegación Territorial de Cádiz · calendario escolar 2026/27 · adaptación LECTAV. https://www.juntadeandalucia.es/educacion/portales/documents/1197071/0/Resoluci%C3%B3n%20calendario%20escolar%202026_2027.pdf/5c97e0d2-d79a-e80a-9433-d3f1e305f8fd
+- Información obtenida del Portal de la Junta de Andalucía · Delegación Territorial de Almería · calendario escolar 2026/27 · adaptación LECTAV. https://www.juntadeandalucia.es/educacion/portales/documents/1183913/3343033/Resoluci%C3%B3n_calendario_escolar_26_27_Almer%C3%ADa%28F%29.pdf/fb0a8b29-7d79-13a6-dd6d-caf9340047ef?t=1780046260347

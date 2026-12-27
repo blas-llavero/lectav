@@ -341,3 +341,7 @@ Sense altes ni distribució. 513 referències registrades, 262 pendents. Els 57 
 ## 2026-12-27 · Auditoria de permisos 5
 
 22 pendents classificats i 7 fonts ja integrades al codi antic incorporades al registre de drets. 523 URL úniques, 174 verificades amb abast limitat, 167 només com a enllaç, 47 bloquejades i 135 pendents. El control complementari ara inclou StageCatalogue i FpCatalunyaCatalogue. Revisar també les còpies exportades i els annexos corregits del País Basc. Els 57 paquets segueixen retinguts. Sense canvis curriculars ni APK. [Auditoria](legal-audit.md).
+
+## 2026-12-27 · Auditoria de permisos 6
+
+20 decisions noves a Espanya i Alemanya. De 523 fonts, 179 verificades amb abast limitat, 176 només com a enllaç, 53 bloquejades i 115 pendents. Els 57 paquets continuen retinguts amb 192 incidències. La restauració de còpies pot recuperar matèries antigues. Cal validar-ne la procedència abans de reactivar la distribució. [Auditoria](legal-audit.md). Sense canvis curriculars ni APK.
