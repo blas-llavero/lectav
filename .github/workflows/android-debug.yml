@@ -44,6 +44,15 @@ jobs:
           gradle-version: '8.13'
       - name: Test mathematical speech normalization
         run: gradle --no-daemon :app:testDebugUnitTest
+      - name: Check catalogue rights before packaging
+        shell: bash
+        run: |
+          set -euo pipefail
+          node catalogue/check-data-rights.mjs
+          node catalogue/check-held-rights.mjs
+          node catalogue/audit-unindexed.mjs
+          node catalogue/audit-import-inputs.mjs
+          node catalogue/audit-held-context.mjs
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
       # Gradle signs debug builds using Android's generated debug keystore.

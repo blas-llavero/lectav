@@ -381,3 +381,7 @@ Set decisions a Alemanya, Espanya, Djibouti i Itàlia. De 523 fonts, 213 verific
 ### 2026-12-28 · Auditoria 15 · Distribució suspesa
 
 Múrcia, verificació limitada de les àrees d’infantil i hores de primària. De 523 fonts, 215 verificades amb límits, 230 només amb enllaç, 73 bloquejades i cinc pendents. Queden 175 incidències als 57 paquets. Revisats els avisos dels dos motors de renderització per separat. Continuar amb Castella-la Manxa, Galícia, la Comunitat Valenciana i les distribucions antigues. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-28 · Auditoria 16 · Distribució suspesa
+
+Castella-la Manxa, verificació limitada de les àrees d’infantil i els mínims de llengua estrangera. De 523 fonts, 216 verificades amb límits, 230 només amb enllaç, 73 bloquejades i quatre pendents. El nou pas de control previ a l’APK s’ha aturat localment amb 174 incidències. Continuar amb Galícia, els tres originals del DOGV i les vies antigues de distribució. [Auditoria](legal-audit.md). Sense altes ni APK.

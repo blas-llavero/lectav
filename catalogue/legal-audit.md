@@ -307,3 +307,17 @@ The preparation script at 879804a and both historical build revisions ef6d62e an
 [51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) still list unexpired artifacts. No binary inspected or removed. Manifest disables backup but cannot establish deletion of installed caches. Manual build path remains a risk. No push runs returned for 879804a.
 
 Active gate passed on empty index. Integrity passed for 57 held revisions and 1,575 rows. Held check failed with 175 issues. Unindexed review failed (515 URLs, 211 scoped verified, 227 link_only, 72 blocked, five pending). UPC and Galicia input review remains held across 398 overlapping rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved secondary references. No release. Continue with the five originals, ancillary rights and distribution safeguards.
+
+## 2026-12-28 · Retroactive audit 16 · HOLD
+
+[ES register](countries/ES/sources.json). One additional scoped decision across 523 URLs and 249 registers. 216 scoped verified, 230 link_only, 73 blocked and four pending.
+
+The [regional library](https://educacion.castillalamancha.es/biblioteca-normativa/educacion-infantil/educacion-infantil/curriculo/decreto-802022-de-12-de-julio) lists the exact registered filename. Indexed excerpts of [DOCM 134, Decreto 80/2022, arts. 9 and 11.3](https://docm.jccm.es/docm/eli/es-cm/d/2022/07/12/80/dof/spa/pdf#page=5) independently support the three common areas in six held Infantil rows and second-cycle foreign language minima (90 minutes weekly per course, sessions of at least 20 minutes). [TRLPI art. 13](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13) limited to those facts. No byte identity assumed for the inaccessible route or alternate suffix. No PDF, full table or database grant. Galicia landing path and three DOGV documents remain unresolved after direct attempts and official searches. No new import.
+
+### APK distribution
+
+The workflows at afa2dd9 and the two earlier builds [51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) matched (blob 14a0cc1615a6d282c154441e460fa4381c27b56f). They lacked a rights check before assembly. Both artifacts still reported unexpired. No push runs for afa2dd9. No download or removal. Cached bodies and saved indices can survive upstream withdrawal.
+
+Added a mandatory step before assembleDebug and artifact upload in android-debug.yml. Parsed the YAML and executed its check block locally. Active gate passed on empty index, then held gate stopped the shell with exit 1 and 174 issues. No validator changed. This protects future runs of the updated workflow only. Historical reruns, other build routes, Git objects and installed caches remain open.
+
+Separately, 57 held revisions and 1,575 rows passed integrity. Unindexed review failed (515 URLs, 212 scoped verified, 227 link_only, 72 blocked, four pending). UPC and Galicia import checks still held across 398 overlapping rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved secondary references. No primary rows remain pending, but 713 link_only and 222 blocked primary rows still require exclusion or permission. Next examine the four remaining references and release paths. No APK or catalogue release.
