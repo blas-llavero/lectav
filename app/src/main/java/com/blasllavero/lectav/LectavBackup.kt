@@ -354,6 +354,16 @@ internal object LectavBackup {
             .put("plans",subsetPlans)
             .put("locale",if(selection==null)language.take(80) else "")
             .put("generator",if(selection==null)generatorPrefs(context) else JSONObject())
+            .put("ownCourses",JSONArray().apply {
+                // A selective export must never include unrelated personal programmes.
+                if(selection==null) {
+                    val areas=settings.savedCourses.map { it.countryCode to it.regionCode } +
+                        listOf(settings.countryCode to settings.regionCode)
+                    for((country,region) in areas.distinct()) {
+                        RegionalCurriculumCatalogue.snapshotRaw(context,country,region)?.let { put(JSONObject(it)) }
+                    }
+                }
+            })
             .put("userConfirmedSourceSchema",2)
             .put("curriculum",if(selection==null)curricularSources(context) else JSONObject())
             .put("chatgptHint",ChatGPTAuth.state.value.email.take(254))
@@ -489,6 +499,10 @@ internal object LectavBackup {
                 val plans=manifest.getString("plans")
                 require(plans.length <= 350_000)
                 val curriculum=manifest.getJSONObject("curriculum")
+                val own=manifest.optJSONArray("ownCourses") ?: JSONArray()
+                val personal=(0 until own.length()).map { i ->
+                    RegionalCurriculumCatalogue.checkedPersonal(own.getJSONObject(i))
+                }
                 val items=manifest.getJSONArray("materials")
                 val sourceEntries=(0 until items.length()).count {
                     items.getJSONObject(it).has("sourceEntry")
@@ -639,6 +653,8 @@ internal object LectavBackup {
                     plansRepo.restoreBackup(plans)
                     settingsRepo.restoreBackup(restoredSettings)
                     library.restoreBackup(restored)
+                    for(value in personal)
+                        RegionalCurriculumCatalogue.save(context,value,preserveFetchedAt=true)
                     if(manifest.optInt("userConfirmedSourceSchema")==2) restoreSources(context,curriculum)
                     restoreGeneratorPrefs(context,manifest.optJSONObject("generator") ?: JSONObject())
                 }

@@ -122,10 +122,23 @@ internal object RegionalCurriculumCatalogue {
     /** Import only matching country/region data and merge, never delete courses. */
     fun mergePortable(context:Context,country:String,region:String,raw:String) {
         require(raw.length in 60..350_000)
-        val value=parse(JSONObject(raw),country,region,false)
-        if(value.programmes.all { it.id.startsWith("own-") && it.sourceUrl.isBlank() &&
-            it.subjects.all { m -> m.reference.isBlank() && m.id.startsWith("own-") } })
-            save(context,value,preserveFetchedAt=true)
+        val obj=JSONObject(raw)
+        if(obj.optInt("ownSchema")!=1)return
+        val value=checkedPersonal(obj)
+        require(value.country==country && value.region==region)
+        save(context,value,preserveFetchedAt=true)
+    }
+    fun checkedPersonal(obj:JSONObject):RegionalCatalogue {
+        val country=obj.getString("country")
+        val region=obj.getString("region")
+        require(validTerritory(country,region) && obj.getInt("ownSchema")==1)
+        val value=parse(obj,country,region,false)
+        require(value.programmes.all { p ->
+            p.id.startsWith("own-") && p.sourceUrl.isBlank() && p.family=="Personal" &&
+                p.subjects.all { m -> m.reference.isBlank() && m.id.startsWith("own-") &&
+                    m.raSummary.isEmpty() && m.criteriaSummary.isEmpty() && m.schedule==null }
+        })
+        return value
     }
 
     fun createOwn(context:Context,country:String,region:String,stage:String,
@@ -160,7 +173,8 @@ internal object RegionalCurriculumCatalogue {
                 // incremental AI response has an empty sourceUrl.
                 sourceUrl=proposal.sourceUrl.ifBlank { previous.sourceUrl })
         }
-        val programs=merged.values.toList().take(250)
+        require(merged.size<=250) { "Límit de 250 cursos propis per territori" }
+        val programs=merged.values.toList()
         val stageTimes=old?.fetchedByPathway.orEmpty().toMutableMap()
         value.programmes.map { it.pathway }.distinct().forEach { stage ->
             val incomingTime=if(preserveFetchedAt)
@@ -168,7 +182,7 @@ internal object RegionalCurriculumCatalogue {
             else System.currentTimeMillis()
             stageTimes[stage]=maxOf(incomingTime,stageTimes[stage] ?:0L)
         }
-        val obj=JSONObject()
+        val obj=JSONObject().put("ownSchema",1)
             .put("country",value.country)
             .put("region",value.region)
             .put("fetchedAt",if(preserveFetchedAt)

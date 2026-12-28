@@ -33,4 +33,28 @@ class StageCatalogueTest {
         assertEquals("Seguretat en equips",modules.first().name)
         assertTrue(modules.any { it.id=="mp0175" })
     }
+
+    @Test fun shippedDirectoryUsesOnlyReviewedScopes() {
+        val root=org.json.JSONObject(java.io.File("build/reviewedAssets/territories.json").readText())
+        assertEquals(setOf("ES","ES-CE","ES-ML","FR"),root.keys().asSequence().toSet())
+        val plans=root.keys().asSequence().associateWith { key ->
+            TerritoryPacks.parse(root.getJSONObject(key)).programmes
+        }
+        assertEquals(32,plans.getValue("ES").size)
+        assertEquals(5,plans.getValue("FR").size)
+        assertFalse(plans.getValue("ES").any { it.id.startsWith("mefd-") })
+        for(area in listOf("ES-CE","ES-ML")) {
+            assertEquals(79,plans.getValue(area).size)
+            assertTrue(plans.getValue(area).any { it.id.startsWith("mefd-") })
+        }
+    }
+
+    @Test fun restoreOnlyPersonalProgrammes() {
+        val raw=org.json.JSONObject("""{"ownSchema":1,"country":"ES","region":"ES-CT",
+            "programmes":[{"id":"own-test","name":"Test course","pathway":"eso","family":"Personal",
+            "subjects":[{"id":"own-0","name":"Test subject"}]}]}""")
+        assertEquals("own-test",RegionalCurriculumCatalogue.checkedPersonal(raw).programmes.single().id)
+        raw.getJSONArray("programmes").getJSONObject(0).put("id","archived")
+        assertThrows(IllegalArgumentException::class.java) { RegionalCurriculumCatalogue.checkedPersonal(raw) }
+    }
 }

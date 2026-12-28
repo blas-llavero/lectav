@@ -35,7 +35,6 @@ internal fun TerritoryCatalogueControls(
     }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
-    var confirm by remember { mutableStateOf(false) }
     var confirmPolicy by remember { mutableStateOf(false) }
     var confirmAuto by remember { mutableStateOf(false) }
     var autoRefresh by remember {
@@ -44,10 +43,6 @@ internal fun TerritoryCatalogueControls(
     var savingConfig by remember { mutableStateOf(false) }
     var loadingConfig by remember { mutableStateOf(false) }
 
-    var familyFocus by remember(settings.regionCode,pathway) {
-        mutableStateOf("")
-    }
-    var familyMenu by remember { mutableStateOf(false) }
     var startMonthExpanded by remember { mutableStateOf(false) }
     var endMonthExpanded by remember { mutableStateOf(false) }
     val policyRevision=TerritoryCurriculumPolicy.revision
@@ -58,16 +53,9 @@ internal fun TerritoryCatalogueControls(
     val activeAcademicYear=AcademicCurriculumRefresh.currentCycle(calendar)
     val shouldUpdatePolicy=TerritoryCurriculumPolicy.shouldRefresh(
         context,settings.countryCode,settings.regionCode)
-    val shouldUpdateCatalogue=pathway.isNotBlank() &&
-        TerritoryCurriculumPolicy.shouldRefresh(context,
-            settings.countryCode,settings.regionCode,pathway)
     val policy=remember(settings.countryCode,settings.regionCode,policyRevision) {
         TerritoryCurriculumPolicy.effective(context,
             settings.countryCode,settings.regionCode)
-    }
-    val version=RegionalCurriculumCatalogue.revision
-    val existing=remember(settings.countryCode,settings.regionCode,version) {
-        RegionalCurriculumCatalogue.load(context,settings.countryCode,settings.regionCode)
     }
     // Android's file picker opens Download/Lectav/Configuracions on request
     // and grants access only to the specific JSON selected by the user.
@@ -347,15 +335,15 @@ internal fun TerritoryCatalogueControls(
                 }
             })
         Text(AppLanguageSupport.status(context,
-            "Actualitza automàticament la normativa i les matèries en canviar de territori o itinerari",
-            "Auto-refresh laws, pathways and subjects when changing territory or stage",
-            "Actualizar automáticamente la normativa y asignaturas al cambiar territorio o etapa"),
+            "Actualitza automàticament la normativa en canviar de territori o itinerari",
+            "Auto-refresh laws and pathways when changing territory or stage",
+            "Actualizar automáticamente la normativa al cambiar territorio o etapa"),
             style=MaterialTheme.typography.bodySmall)
     }
     Text(AppLanguageSupport.status(context,
-        "La cerca web amb l'API de ChatGPT requereix autorització i pot tenir cost. Un cop completada, la normativa i la llista de matèries es reutilitzen tot el curs acadèmic i en reobrir l'app, sense tornar a consultar.",
-        "ChatGPT API web searches require opt-in and may incur costs. Once refreshed, rules, pathways and subjects are reused for the entire academic year, including after relaunch.",
-        "La búsqueda web con la API de ChatGPT requiere autorización y puede tener coste. Una vez actualizada, la normativa y las materias se conservan durante todo el curso, incluso al reabrir."),
+        "La cerca web amb l'API de ChatGPT requereix autorització i pot tenir cost. Un cop completada, la normativa es reutilitza tot el curs acadèmic i en reobrir l'app, sense tornar a consultar.",
+        "ChatGPT API web searches require opt-in and may incur costs. Once refreshed, rules and pathways are reused for the entire academic year, including after relaunch.",
+        "La búsqueda web con la API de ChatGPT requiere autorización y puede tener coste. Una vez actualizada, la normativa se conserva durante todo el curso, incluso al reabrir."),
         style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
         "Desa i recupera configuracions curriculars",

@@ -1,0 +1,13 @@
+# LECTAV 0.9.50 · original Android application
+
+The original application now builds from an isolated set of Android assets. The full archive remains excluded. No change to public packs/index.json, held revisions or validator rules. The paused global audit has not been completed. The release scope is limited to the following educational references, separate from application code, geography, language notices and user materials.
+
+* Spain: 32 national entries (5 baseline stage/cycle entries, 6 early years, 10 Bachillerato, 11 certificate plans) plus 6 RD 686/2011 certificate reference plans. These are national reference facts, not regional curricula or current provider offerings.
+* Ceuta and Melilla: the same shared 47 MEFD-scope plans (25 Bachillerato, 8 FP and 14 Grado C) added once per applicable selector. No propagation of ministry hours to other regions.
+* France: five Éduscol primary references, with indicative annual estimates on a 36-week basis.
+
+The 90 distinct plans draw on 11 registered URLs. Source metadata and attribution are in countries/ES and countries/FR. Source notices are generated into catalogue-notices.txt and accessible from the course selector. Official reuse notices checked on 2026-12-28: [BOE](https://www.boe.es/informacion/aviso_legal/) and [Éduscol](https://eduscol.education.gouv.fr/4656/mentions-legales). No rights conclusion for unrelated third-party content or unreviewed sources.
+
+Run node catalogue/check-data-rights.mjs and node catalogue/release-assets.mjs before packaging. Gradle also runs the latter on preBuild. Check the signed result with python3 catalogue/check-apk.py APK_PATH. The archive checks (check-held-rights, audit-unindexed, audit-import-inputs, audit-held-context) still apply to the historical catalogue and must pass before any full restoration. The Android workflow now checks the isolated distribution instead of approving or shipping that archive. Review exact source permissions and adaptations before changing release pins or expanding the selection.
+
+The original AI, material, planning, speech, avatar, study and export features remain in the application. No automatic catalogue downloads, generated course imports or restoration of legacy catalogue caches. User-created courses have a separate store. Full encrypted backups include personal programme definitions for bookmarked and selected territories. Partial exports do not include whole personal catalogues. Personal PDF source retrieval requires affirmative permission. Existing generated materials and saved identifiers are retained, but a withdrawn ID may have no catalogue label. A previous debug signing key may differ. Back up before switching builds.
