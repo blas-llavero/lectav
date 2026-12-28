@@ -471,25 +471,14 @@ private fun LectavApp(foreground:Boolean) {
                         }
                     }
                 )
-                // Wrap complete actions at their measured width, including large fonts.
+                CourseNavigation(
+                    onLibrary={screen="library"}, onAbout={screen="about"},
+                    onHelp={screen="help"}, onSettings={
+                        settingsReturnScreen=screen
+                        screen="settings"
+                    })
                 FlowRow(Modifier.fillMaxWidth().padding(horizontal=8.dp),
-                    horizontalArrangement=Arrangement.spacedBy(4.dp)) {
-                        TextButton(onClick={screen="library"}) {
-                            Text(stringResource(R.string.library_title))
-                        }
-                        TextButton(onClick={screen="about"}) {
-                            Text(stringResource(R.string.about))
-                        }
-                        TextButton(onClick={screen="help"}) {
-                            Text(stringResource(R.string.help))
-                        }
-                        TextButton(onClick={
-                            settingsReturnScreen=screen
-                            screen="settings"
-                        }) { Text(stringResource(R.string.settings)) }
-                }
-                FlowRow(Modifier.fillMaxWidth().padding(horizontal=8.dp),
-                    horizontalArrangement=Arrangement.End) {
+                    horizontalArrangement=Arrangement.Center) {
                     TextButton(onClick={
                         val hasSelection=saved?.activeRole=="teacher" &&
                             pathway.isNotBlank() && course.isNotBlank() &&
@@ -678,12 +667,6 @@ private fun LectavApp(foreground:Boolean) {
                         color=MaterialTheme.colorScheme.error,
                         style=MaterialTheme.typography.bodySmall)
                 }
-                Text(stringResource(R.string.label_saved_folder,
-                    if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
-                        stringResource(R.string.no_files_exported)
-                    else AutomaticRunControl.destinationPath),
-                    modifier=Modifier.padding(horizontal=16.dp,vertical=2.dp),
-                    style=MaterialTheme.typography.bodySmall)
                 recentFiles.forEachIndexed { index,item ->
                     Row(
                         modifier=Modifier.fillMaxWidth().padding(horizontal=16.dp),
@@ -1547,6 +1530,12 @@ private fun LectavApp(foreground:Boolean) {
                         }
                     }
                 }
+                Text(stringResource(R.string.label_saved_folder,
+                    if(AutomaticRunControl.destinationPath=="Encara no s’ha exportat cap fitxer.")
+                        stringResource(R.string.no_files_exported)
+                    else AutomaticRunControl.destinationPath),
+                    modifier=Modifier.padding(vertical=2.dp),
+                    style=MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -2465,4 +2454,45 @@ private fun CalibrationScreen(
         valueRange = 0f..1f
     )
     Text(stringResource(R.string.calibration_saved), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun CourseNavigation(
+    onLibrary:()->Unit, onAbout:()->Unit, onHelp:()->Unit, onSettings:()->Unit
+) {
+    val labels=listOf(stringResource(R.string.library_title), stringResource(R.string.about),
+        stringResource(R.string.help), stringResource(R.string.settings))
+    val icons=listOf(R.drawable.nav_courses, R.drawable.nav_about,
+        R.drawable.nav_help, R.drawable.nav_settings)
+    val actions=listOf(onLibrary,onAbout,onHelp,onSettings)
+    val measure=androidx.compose.ui.text.rememberTextMeasurer()
+    val style=MaterialTheme.typography.labelLarge
+    val density=androidx.compose.ui.platform.LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth().windowInsetsPadding(
+        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+        // Keep 48 dp targets and substitute icons only as needed for this locale/font.
+        val widths=labels.map { label ->
+            val px=measure.measure(label,style=style,softWrap=false,maxLines=1).size.width
+            with(density) { (px.toDp()+10.dp).coerceAtLeast(48.dp) }
+        }
+        val visible=(4 downTo 0).firstOrNull { count ->
+            widths.take(count).fold(48.dp*(4-count)) { total,w -> total+w } + 2.dp <= maxWidth
+        } ?: 0
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly,
+            verticalAlignment=Alignment.CenterVertically) {
+            labels.forEachIndexed { index,label ->
+                if(index<visible) {
+                    TextButton(onClick=actions[index],modifier=Modifier.width(widths[index]),
+                        contentPadding=PaddingValues(0.dp)) {
+                        Text(label,style=style,maxLines=1,softWrap=false)
+                    }
+                } else {
+                    IconButton(onClick=actions[index],modifier=Modifier.width(minOf(48.dp,this@BoxWithConstraints.maxWidth/4))) {
+                        Icon(painterResource(icons[index]),contentDescription=label,
+                            tint=MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+        }
+    }
 }
