@@ -583,7 +583,8 @@
       "review_attempt": "2026-12-27",
       "gap": "Official DOCM 80/2022 excerpt found at Infantil_0.pdf. Registered Infantil.pdf equivalence unproven.",
       "support": [
-        "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Infantil_0.pdf#page=1"
+        "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2080-2022%20ordenaci%C3%B3n%20y%20curr%C3%ADculo%20Educaci%C3%B3n%20Infantil_0.pdf#page=1",
+        "https://educacion.castillalamancha.es/biblioteca-normativa/educacion-infantil/educacion-infantil/curriculo/decreto-802022-de-12-de-julio"
       ]
     },
     {
@@ -1025,49 +1026,56 @@
     },
     {
       "source_url": "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853",
-      "status": "pending",
-      "license": null,
-      "license_url": null,
-      "rights_holder": null,
-      "jurisdiction": null,
-      "scope": null,
-      "legal_basis": null,
-      "access_terms": null,
-      "database_rights": null,
-      "redistribution_allowed": null,
-      "adaptation_allowed": null,
-      "commercial_use_allowed": null,
-      "attribution": null,
-      "evidence_url": null,
-      "last_verified": null,
-      "review_attempt": "2026-12-28",
-      "gap": "CARM key 189853 and filename match but RASTRO differs.",
+      "status": "verified",
+      "license": "TRLPI art. 13 · statutory exclusion",
+      "license_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "rights_holder": "Región de Murcia · issuing authority, separate contributions excluded",
+      "jurisdiction": "ES / EU",
+      "scope": "Decreto 196/2022 · BORM 5585 · art. 9 · isolated enacted facts independently matched to BORM, murcia-escuela v1",
+      "legal_basis": "Art. 13 covers the regulation. Only the three common areas in both cycles. Excludes weekly hours, optional provision and any copied narrative. Alternate CARM Blob and descarga references identify the same archive number and filename.",
+      "access_terms": "Individual indexed excerpts only. Registered route not independently retrieved. No byte identity, portal rights or automated access inferred.",
+      "database_rights": "TRLPI art. 133. No substantial or equivalent repeated systematic database extraction cleared.",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true,
+      "attribution": "Región de Murcia · Decreto 196/2022 · BORM 5585 · art. 9 · elaboración LECTAV, indicar modificaciones.",
+      "evidence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "last_verified": "2026-12-28",
       "support": [
-        "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c299%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853#page=1"
-      ]
+        "https://www.borm.es/services/boletin/ano/2022/numero/255/pdf#page=8",
+        "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c299%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853#page=1",
+        "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=2022-5585.pdf&IDCONTENIDO=189853&IDTIPO=60&RASTRO=c1655%24m3993%2C21258#page=5",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a133"
+      ],
+      "reviewed_on": "2026-12-28",
+      "release_hold": "No release. Recheck effective amendments, original routes, supplementary fields and attribution."
     },
     {
       "source_url": "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
-      "status": "pending",
-      "license": null,
-      "license_url": null,
-      "rights_holder": null,
-      "jurisdiction": null,
-      "scope": null,
-      "legal_basis": null,
-      "access_terms": null,
-      "database_rights": null,
-      "redistribution_allowed": null,
-      "adaptation_allowed": null,
-      "commercial_use_allowed": null,
-      "attribution": null,
-      "evidence_url": null,
-      "last_verified": null,
-      "review_attempt": "2026-12-28",
-      "gap": "CARM reference 180807 and filename match but the indexed Blob route differs from descarga.",
+      "status": "verified",
+      "license": "TRLPI art. 13 · statutory exclusion",
+      "license_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "rights_holder": "Región de Murcia · issuing authority, separate contributions excluded",
+      "jurisdiction": "ES / EU",
+      "scope": "Decreto 209/2022 · BORM 5907 · Annex I p. 39922 · isolated enacted facts independently matched to BORM, murcia-escuela v1",
+      "legal_basis": "Art. 13 covers the regulation. Isolated weekly subject-hour facts only. Matched populated allocations for all six years. No clearance for table reproduction, sign language substitution, optional programme claims or other annotations. CARM Blob key matches descarga content ID and filename.",
+      "access_terms": "Individual indexed excerpts only. Registered route not independently retrieved. No byte identity, portal rights or automated access inferred.",
+      "database_rights": "TRLPI art. 133. No substantial or equivalent repeated systematic database extraction cleared.",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true,
+      "attribution": "Región de Murcia · Decreto 209/2022 · BORM 5907 · Annex I p. 39922 · elaboración LECTAV, indicar modificaciones.",
+      "evidence_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "last_verified": "2026-12-28",
       "support": [
-        "https://www.carm.es/web/Blob?ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21259&TABLA=ARCHIVOS&VALORCLAVE=180807#page=1"
-      ]
+        "https://www.borm.es/eli/es-mc/d/2022/11/17/209/dof/spa/pdf#page=27",
+        "https://www.carm.es/web/Blob?ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21259&TABLA=ARCHIVOS&VALORCLAVE=180807#page=1",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a133"
+      ],
+      "reviewed_on": "2026-12-28",
+      "release_hold": "No release. Recheck effective amendments, original routes, supplementary fields and attribution."
     },
     {
       "source_url": "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
@@ -7393,7 +7401,9 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null,
-      "origin": "coverage.json.inventories.ES-VC.infantil.source"
+      "origin": "coverage.json.inventories.ES-VC.infantil.source",
+      "review_attempt": "2026-12-28",
+      "gap": "Exact DOGV document not independently available. Third-party links do not establish contents or permission. Confirm the official publication and version before classification."
     },
     {
       "source_url": "https://dogv.gva.es/datos/2026/06/18/pdf/2026_20810_es.pdf",
@@ -7412,7 +7422,9 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null,
-      "origin": "coverage.json.inventories.ES-VC.infantil.calendarSource"
+      "origin": "coverage.json.inventories.ES-VC.infantil.calendarSource",
+      "review_attempt": "2026-12-28",
+      "gap": "Exact DOGV document not independently available. Third-party links do not establish contents or permission. Confirm the official publication and version before classification."
     },
     {
       "source_url": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2026_20810_calendarioescolar_26-27_t1781767874_4_2.pdf",
@@ -7452,7 +7464,9 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null,
-      "origin": "coverage.json.inventories.ES-VC.primaria.source"
+      "origin": "coverage.json.inventories.ES-VC.primaria.source",
+      "review_attempt": "2026-12-28",
+      "gap": "Exact DOGV document not independently available. Third-party links do not establish contents or permission. Confirm the official publication and version before classification."
     },
     {
       "source_url": "https://www.boe.es/eli/es/rd/2022/04/05/243/con",

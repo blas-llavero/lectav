@@ -287,3 +287,23 @@ Seven decisions using individual official indexed excerpts after direct access f
 Compared every indexed tuple and Git blob SHA at [81c0415](https://github.com/blas-llavero/lectav/commit/81c0415b04564c6f76929741fde0f236744c3d24) (50/50) and [bb458fa](https://github.com/blas-llavero/lectav/commit/bb458faf0c16f790521ac8d9cb37673e7dc45349) (51/51) to held registers. Overlapping snapshots. [51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) still list unexpired artifacts. No binary inspected or removed. No push runs for 67a27fc. Cached index merge and saved bodies still require separate review. UPC and Galicia source mapping inspected without executing importers.
 
 Active gate passed on empty index. Integrity passed for 57 held revisions and 1,575 rows. Held check failed with 177 issues. Unindexed review failed (515 URLs, 209 scoped verified, 227 link_only, 72 blocked, seven pending). Import check still held across 398 overlapping rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved secondary references. No release. Continue with the seven ES originals and outstanding rights, cache and distribution work.
+
+## 2026-12-28 · Retroactive audit 15 · HOLD
+
+[ES register](countries/ES/sources.json). Two scoped decisions, 523 distinct references across 249 registers. 215 scoped verified, 230 link_only, 73 blocked and five pending.
+
+### Murcia · held revision 1
+
+Individual official indexed excerpts identified the instruments independently. CARM archive 189853 matches both Blob and descarga references by filename and key despite different RASTRO. For 180807 the Blob key matches the registered descarga ID and filename. Original route bytes remain unconfirmed. The [art. 13 exclusion](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13) is limited to the regulatory facts checked below. No clearance for PDF copies, entire tables, editorial additions or repeated database extraction ([art. 133](https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a133)).
+
+- [BORM 255, art. 9](https://www.borm.es/services/boletin/ano/2022/numero/255/pdf#page=8). Three common areas across both cycles. Leave hours and optional provisions on hold.
+- [BORM 267, Annex I](https://www.borm.es/eli/es-mc/d/2022/11/17/209/dof/spa/pdf#page=27). Matched populated area and hour cells across six primary grades. Each has 22.5 weekly teaching hours plus 2.5 recess, consistent with 25. Check programme exceptions, sign language substitution and later amendments separately.
+- Pending: Castilla-La Mancha original vs different suffix, Galicia curriculum landing path, three DOGV originals. Third-party citations and alternate filenames alone cannot resolve them.
+
+### Offline renderer assets · separate from educational data
+
+The preparation script at 879804a and both historical build revisions ef6d62e and d088e92 has Git blob 71fde95ae98ae174f236a3bf79039edbad481d73. It copies the minified renderers, CSS, fonts and first matching top-level licence per dependency. Checked upstream package versions and MIT grants for [KaTeX 0.16.47](https://github.com/KaTeX/KaTeX/blob/v0.16.47/LICENSE) (Khan Academy and contributors, licence blob 37c6433e3bedca7a97e08fe35d98582a5f7bac0c) and [markdown-it 14.3.0](https://github.com/markdown-it/markdown-it/blob/14.3.0/LICENSE) (Vitaly Puzrin and Alex Kocharin, 7ffa058cb78f8fb9beb974d9fd429004d2d2e585). Modification and commercial redistribution of covered software require retaining copyright and permission notices. Check actual bundles, transitive notices and font provenance independently. [Font project notice](https://github.com/KaTeX/katex-fonts/blob/master/LICENSE) is a lead only. No package install or build.
+
+[51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) still list unexpired artifacts. No binary inspected or removed. Manifest disables backup but cannot establish deletion of installed caches. Manual build path remains a risk. No push runs returned for 879804a.
+
+Active gate passed on empty index. Integrity passed for 57 held revisions and 1,575 rows. Held check failed with 175 issues. Unindexed review failed (515 URLs, 211 scoped verified, 227 link_only, 72 blocked, five pending). UPC and Galicia input review remains held across 398 overlapping rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved secondary references. No release. Continue with the five originals, ancillary rights and distribution safeguards.

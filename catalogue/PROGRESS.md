@@ -377,3 +377,7 @@ Quatre resolucions de calendari verificades amb límits a Múrcia, Astúries i e
 ### 2026-12-28 · Auditoria 14 · Distribució suspesa
 
 Set decisions a Alemanya, Espanya, Djibouti i Itàlia. De 523 fonts, 213 verificades amb límits, 230 només amb enllaç, 73 bloquejades i set pendents. Els cinc cursos del Friül queden bloquejats. Les 57 revisions retingudes encara presenten 177 incidències. Continuar amb Castella-la Manxa, Múrcia, Galícia i la Comunitat Valenciana i les còpies antigues. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-28 · Auditoria 15 · Distribució suspesa
+
+Múrcia, verificació limitada de les àrees d’infantil i hores de primària. De 523 fonts, 215 verificades amb límits, 230 només amb enllaç, 73 bloquejades i cinc pendents. Queden 175 incidències als 57 paquets. Revisats els avisos dels dos motors de renderització per separat. Continuar amb Castella-la Manxa, Galícia, la Comunitat Valenciana i les distribucions antigues. [Auditoria](legal-audit.md). Sense altes ni APK.
