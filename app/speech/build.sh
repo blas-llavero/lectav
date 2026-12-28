@@ -47,15 +47,25 @@ public class BuiltinSpeech {
   public static void main(String[] args) {
     System.loadLibrary("lectavvoice");
     BuiltinSpeech engine = new BuiltinSpeech();
-    for(String lang : args) for(String voice : new String[]{"+f3","+m3"}) {
-      byte[] pcm = engine.render(System.getProperty("user.dir"),lang+voice,("123. "+(char)0).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    String[] examples = {"Hello class", "Bon dia, com estàs?", "Hola clase", "Bonjour", "Bom dia", "Guten Tag", "مَرْحَبًا", "नमस्ते", "你好", "こんにちは", "Buongiorno", "Goedemorgen", "Dzień dobry", "Добрый день", "Merhaba", "Bună ziua", "God morgon", "Καλημέρα", "Добрий день", "안녕하세요"};
+    if(args.length!=examples.length) throw new AssertionError();
+    for(int i=0;i<args.length;i++) {
+      String lang=args[i];
+      byte[] previous=null;
+      for(String voice : new String[]{"+f3","+m3"}) {
+      byte[] pcm = engine.render(System.getProperty("user.dir"),lang+voice,(examples[i]+(char)0).getBytes(java.nio.charset.StandardCharsets.UTF_8));
       if(pcm==null || pcm.length<1000 || pcm.length%2!=0) throw new AssertionError(lang+voice);
+      int peak=0;
+      for(int k=0;k<pcm.length;k+=2) peak=Math.max(peak,Math.abs((pcm[k]&255)+(pcm[k+1]<<8)));
+      if(peak<100 || java.util.Arrays.equals(previous,pcm)) throw new AssertionError(lang+voice);
+      previous=pcm;
       System.out.println("JNI audio OK: "+lang+voice+" "+pcm.length);
+      }
     }
   }
 }
 JAVA
-javac -d . BuiltinSpeech.java
+javac -encoding UTF-8 -d . BuiltinSpeech.java
 java -Djava.library.path=. com.blasllavero.lectav.BuiltinSpeech en ca es fr pt de ar hi cmn ja it nl pl ru tr ro sv el uk ko
 rm -f "$out/assets/lectav-voices.zip"
 zip -qr "$out/assets/lectav-voices.zip" espeak-ng-data

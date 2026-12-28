@@ -1986,14 +1986,12 @@ private fun SettingsScreen(
     // installation immediately, independently of automatic course generation.
     // Previously installed and verified ONNX files are reused on future runs.
     Text(AppLanguageSupport.status(context,
-        "Paquets de veu locals (català, castellà i anglès)",
-        "Offline voice packs (Catalan, Spanish and English)",
-        "Paquetes de voz locales (catalán, castellano e inglés)"),
+        "Veus locals", "Offline voices", "Voces locales"),
         style=MaterialTheme.typography.titleSmall)
     Text(AppLanguageSupport.status(context,
-        "Selecciona un paquet per descarregar-lo ara. Quedarà instal·lat al dispositiu i LECTAV no el tornarà a descarregar quan generi àudio o podcasts.",
-        "Select a pack to download it now. It stays installed on this device and will be reused when generating audio or podcasts.",
-        "Selecciona un paquete para descargarlo ahora. Quedará instalado en el dispositivo y se reutilizará para generar audio o pódcasts."),
+        "L’APK inclou dues variants de veu per idioma compatible. Els paquets neuronals són opcionals i només es descarreguen una vegada.",
+        "The APK includes two voice variants per supported language. Optional neural packs download only once.",
+        "El APK incluye dos variantes de voz por idioma compatible. Los paquetes neuronales son opcionales y solo se descargan una vez."),
         style=MaterialTheme.typography.bodySmall)
     Box(modifier=Modifier.fillMaxWidth()) {
         OutlinedButton(

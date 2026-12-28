@@ -52,7 +52,9 @@ internal fun SessionSpeechScreen(
     var aExpanded by remember { mutableStateOf(false) }
     var bExpanded by remember { mutableStateOf(false) }
 
-    LaunchedEffect(sessionKey) {
+    var showLegacy by remember { mutableStateOf(false) }
+    LaunchedEffect(sessionKey,showLegacy) {
+        if(!showLegacy) return@LaunchedEffect
         runCatching { OnDeviceSpeech.voices(context) }
             .onSuccess { choices ->
                 voiceList=choices
@@ -65,12 +67,11 @@ internal fun SessionSpeechScreen(
 
     Text("Genera àudio i podcast sense PC",style=MaterialTheme.typography.titleLarge)
     Text(sessionTitle,style=MaterialTheme.typography.titleMedium)
-    Text(
-        "La teoria s'extreu al dispositiu. Piper Android produeix l'àudio " +
-            "sense enviar el guió a Internet ni utilitzar cap PC. " +
-            "Instal·la primer Piper Android i les veus lliures compatibles.",
-        style=MaterialTheme.typography.bodySmall
-    )
+    Text(AppLanguageSupport.status(context,
+        "La veu segueix l’idioma del curs. No cal instal·lar cap aplicació.",
+        "Speech follows the course language. No extra app is required.",
+        "La voz sigue el idioma del curso. No hace falta instalar otra aplicación."),
+        style=MaterialTheme.typography.bodySmall)
     if(theory!=null) {
         Text("Pàgines que vols convertir en àudio",style=MaterialTheme.typography.titleSmall)
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
@@ -209,7 +210,7 @@ internal fun SessionSpeechScreen(
         color=MaterialTheme.colorScheme.error
     )
     val isInstalled=downloadedVoices.any { it.id==offlineVoice }
-    if(!isInstalled) {
+    if(!isInstalled && offlineVoice.isNotBlank()) {
         OutlinedButton(enabled=!busy && !downloadingVoice,
             onClick={
                 downloadingVoice=true
@@ -226,7 +227,7 @@ internal fun SessionSpeechScreen(
                     downloadingVoice=false
                 }
             },modifier=Modifier.fillMaxWidth()) { Text("Descarrega aquesta veu a LECTAV") }
-    } else Text("Veu disponible sense connexió.",
+    } else if(isInstalled) Text("Veu disponible sense connexió.",
         style=MaterialTheme.typography.bodySmall)
     if(downloadingVoice) LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
     if(isInstalled && mode=="audio") {
@@ -322,6 +323,10 @@ internal fun SessionSpeechScreen(
             style=MaterialTheme.typography.bodySmall)
     }
     HorizontalDivider()
+    TextButton(onClick={ showLegacy=!showLegacy },enabled=!busy) {
+        Text(if(showLegacy) "− Piper Android" else "+ Piper Android")
+    }
+    if(showLegacy) {
     Text("Motor Piper d'Android (alternativa antiga)",
         style=MaterialTheme.typography.titleMedium)
     if(voiceList.isEmpty()) {
@@ -384,6 +389,7 @@ internal fun SessionSpeechScreen(
             }
         }
     ) { Text(if(busy) "Generant WAV localment…" else "Genera i desa àudio WAV") }
+    }
     if(busy) LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
     OutlinedButton(
         enabled=!busy && script.trim().isNotEmpty(),

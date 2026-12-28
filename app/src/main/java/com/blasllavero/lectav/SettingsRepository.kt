@@ -38,7 +38,8 @@ internal data class SavedCourse(
     val subject: String,
     val lastOpenedAt: Long,
     val countryCode: String = "ES",
-    val regionCode: String = "ES-CT"
+    val regionCode: String = "ES-CT",
+    val materialLanguage: String = ""
 )
 
 private fun bookmarkId(role: String, region: String, pathway: String,
@@ -68,7 +69,8 @@ private fun readSavedCourses(serialized: String): List<SavedCourse> = runCatchin
                     subject = subject,
                     lastOpenedAt = item.optLong("lastOpenedAt", 0L),
                     countryCode=item.optString("countryCode","ES"),
-                    regionCode=item.optString("regionCode","ES-CT")
+                    regionCode=item.optString("regionCode","ES-CT"),
+                    materialLanguage=item.optString("materialLanguage","")
                 )
             )
         }
@@ -85,6 +87,7 @@ private fun writeSavedCourses(items: List<SavedCourse>): String {
             put("subject", entry.subject)
             put("countryCode",entry.countryCode)
             put("regionCode",entry.regionCode)
+            put("materialLanguage",entry.materialLanguage)
             put("lastOpenedAt", entry.lastOpenedAt)
         })
     }
@@ -289,7 +292,8 @@ internal class SettingsRepository(context: Context) {
             val updated = SavedCourse(
                 id = id, role = role, pathway = pathway, course = course,
                 subject = subject, lastOpenedAt = System.currentTimeMillis(),
-                countryCode=country,regionCode=region
+                countryCode=country,regionCode=region,
+                materialLanguage=AppLanguageSupport.contentLanguageCode(appContext)
             )
             prefs[Keys.bookmarks] = writeSavedCourses(
                 if(saved.any { it.id==id }) saved.map { if(it.id==id)updated else it } else saved + updated
@@ -301,7 +305,9 @@ internal class SettingsRepository(context: Context) {
         store.edit { prefs ->
             val saved = readSavedCourses(prefs[Keys.bookmarks] ?: "[]")
             val selected = saved.firstOrNull { it.id == id } ?: return@edit
-            CountryLanguage.change(prefs[Keys.country] ?: "ES",selected.countryCode)?.let {
+            val language = selected.materialLanguage.takeIf { it in AppLanguageSupport.contentNames }
+                ?: CountryLanguage.change(prefs[Keys.country] ?: "ES",selected.countryCode)
+            language?.let {
                 AppLanguageSupport.setContentLanguage(appContext,it)
             }
             prefs[Keys.country] = selected.countryCode
