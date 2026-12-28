@@ -491,21 +491,27 @@
     },
     {
       "source_url": "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf",
-      "status": "pending",
+      "status": "link_only",
       "license": null,
       "license_url": null,
-      "rights_holder": null,
-      "jurisdiction": null,
-      "scope": null,
-      "legal_basis": null,
-      "access_terms": null,
-      "database_rights": null,
+      "rights_holder": "Junta de Comunidades de Castilla-La Mancha · publisher or issuer, independent contributions excluded",
+      "jurisdiction": "ES / EU",
+      "scope": "ASIR virtual · Itinerarios formativos · held pack",
+      "legal_basis": "Official guidance describes virtual pathways. No open licence or proof the presentation is itself an enacted provision. Do not infer permission from related CFGS decrees.",
+      "access_terms": "Individual indexed excerpts reviewed only. No automated acquisition or copying of files cleared.",
+      "database_rights": "No substantial or repeated systematic database extraction cleared.",
       "redistribution_allowed": null,
       "adaptation_allowed": null,
       "commercial_use_allowed": null,
-      "attribution": null,
-      "evidence_url": null,
-      "last_verified": null
+      "attribution": "Junta de Comunidades de Castilla-La Mancha · ASIR virtual · Itinerarios formativos · cite original URL. Credit alone does not clear reuse.",
+      "evidence_url": "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf#page=1",
+      "last_verified": null,
+      "reviewed_on": "2026-12-28",
+      "support": [
+        "https://educacion.castillalamancha.es/sites/default/files/2026-05/Itinerarios%20formativos%20ASIR-virtual.pdf#page=1",
+        "https://educacion.castillalamancha.es/fp/que-estudiar/tecnico-superior-en-administracion-de-sistemas-informaticos-en-red-virtual"
+      ],
+      "release_hold": "Resolve all source versions, field mapping, permissions and attribution before any distribution."
     },
     {
       "source_url": "https://educacion.castillalamancha.es/sites/default/files/normativas/2025-09/DECRETO%2019-20024%20modificaci%C3%B3n%20Decreto%2083-2022.pdf",
@@ -1033,7 +1039,12 @@
       "commercial_use_allowed": null,
       "attribution": null,
       "evidence_url": null,
-      "last_verified": null
+      "last_verified": null,
+      "review_attempt": "2026-12-28",
+      "gap": "CARM key 189853 and filename match but RASTRO differs.",
+      "support": [
+        "https://www.carm.es/web/Blob?ARCHIVO=2022-5585.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c299%24m3993%2C21258&TABLA=ARCHIVOS&VALORCLAVE=189853#page=1"
+      ]
     },
     {
       "source_url": "https://www.carm.es/web/descarga?ALIAS=ARCH&ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&IDCONTENIDO=180807&IDTIPO=60&RASTRO=c77%24m22725%2C22740%2C17798%2C3993%2C21259",
@@ -1051,7 +1062,12 @@
       "commercial_use_allowed": null,
       "attribution": null,
       "evidence_url": null,
-      "last_verified": null
+      "last_verified": null,
+      "review_attempt": "2026-12-28",
+      "gap": "CARM reference 180807 and filename match but the indexed Blob route differs from descarga.",
+      "support": [
+        "https://www.carm.es/web/Blob?ARCHIVO=Decreto+209-2022+Educacion+Primaria.pdf&CAMPOCLAVE=IDARCHIVO&CAMPOIMAGEN=ARCHIVO&IDTIPO=60&RASTRO=c792%24m3993%2C21259&TABLA=ARCHIVOS&VALORCLAVE=180807#page=1"
+      ]
     },
     {
       "source_url": "https://www.comunidad.madrid/educacion/educacion-secundaria-obligatoria-comunidad-madrid",
@@ -6912,7 +6928,12 @@
       "attribution": null,
       "evidence_url": null,
       "last_verified": null,
-      "origin": "coverage.json.subdivisionPolicy.evidence.ES-GA.sources.0"
+      "origin": "coverage.json.subdivisionPolicy.evidence.ES-GA.sources.0",
+      "review_attempt": "2026-12-28",
+      "gap": "Different curriculum landing path. Original scope and equivalence unconfirmed.",
+      "support": [
+        "https://www.edu.xunta.gal/fp/curriculos"
+      ]
     },
     {
       "source_url": "https://www.edu.xunta.gal/fp/webfm_send/12021",

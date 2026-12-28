@@ -373,3 +373,7 @@ Aragó, Castella-la Manxa, Madrid i Navarra. De 523 fonts, 203 verificades amb a
 ### 2026-12-28 · Auditoria 13 · Distribució suspesa
 
 Quatre resolucions de calendari verificades amb límits a Múrcia, Astúries i el País Basc. UEx, TodoFP, SOC i FP només com a referències. De 523 fonts, 210 verificades amb límits, 227 només amb enllaç, 72 bloquejades i 14 pendents. Els 57 fitxers de 1166fb6 coincideixen amb els retinguts. Queden 179 incidències. Continuar amb originals espanyols i alemanys, versions i memòries cau. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-28 · Auditoria 14 · Distribució suspesa
+
+Set decisions a Alemanya, Espanya, Djibouti i Itàlia. De 523 fonts, 213 verificades amb límits, 230 només amb enllaç, 73 bloquejades i set pendents. Els cinc cursos del Friül queden bloquejats. Les 57 revisions retingudes encara presenten 177 incidències. Continuar amb Castella-la Manxa, Múrcia, Galícia i la Comunitat Valenciana i les còpies antigues. [Auditoria](legal-audit.md). Sense altes ni APK.
