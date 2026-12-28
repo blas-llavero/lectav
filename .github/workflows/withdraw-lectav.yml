@@ -1,33 +1,20 @@
-name: Withdraw historical LECTAV debug APK artifacts
+name: Check remaining LECTAV artifacts
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/withdraw-lectav.yml']
-permissions: {}
+permissions:
+  actions: read
+  contents: read
 jobs:
-  withdraw:
-    if: github.repository == 'blas-llavero/lectav' && github.event.before == '36c03819bd75f773062202e7faac3e3acdfd97fb'
+  verify:
     runs-on: ubuntu-latest
-    permissions:
-      actions: write
-      contents: read
     steps:
-      - name: Remove only LECTAV debug artifacts built from GPLv3 sources
+      - name: Verify remaining artifacts and tracked binaries
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           api="repos/blas-llavero/lectav"
-          list() {
-            gh api --paginate "$api/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired==false) | [.id,.name,.workflow_run.head_sha] | @tsv'
-          }
-          list > before.tsv
-          while IFS=$'\t' read -r id name sha; do
-            [[ "$name" == lectav-debug-apk && "$id" =~ ^[0-9]+$ && "$sha" =~ ^[0-9a-f]{40}$ ]] || continue
-            gh api "$api/contents/LICENSE?ref=$sha" --jq '.content' | base64 -d > license.txt
-            grep -q 'GNU GENERAL PUBLIC LICENSE' license.txt && grep -q 'Version 3, 29 June 2007' license.txt || continue
-            gh api -X DELETE "$api/actions/artifacts/$id"
-            echo "Withdrew $id ($sha)"
-          done < before.tsv
-          list > remaining.tsv
-          echo "Remaining artifact count: $(wc -l < remaining.tsv)"
+          gh api --paginate "$api/actions/artifacts?per_page=100" --jq '.artifacts[] | select(.expired==false) | [.id,.name,.workflow_run.head_sha,.workflow_run.id] | @tsv'
+          gh api "$api/git/trees/$GITHUB_SHA?recursive=1" --jq '.tree[].path | select(test("\\.(apk|aab)$|^\\.github/workflows/"; "i"))'
