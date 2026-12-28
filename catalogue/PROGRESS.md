@@ -397,3 +397,7 @@ Identificat el fitxer geogràfic original i corregida l’atribució. L’identi
 ### 2026-12-28 · Auditoria 19 · Distribució suspesa
 
 Contrastades 247 assignacions lingüístiques amb CLDR 49. Queden set empats, els noms visibles, els drets de base de dades i les còpies distribuïdes per revisar. Continuen les quatre fonts pendents de Galícia i la Comunitat Valenciana i les 174 incidències dels paquets retirats. Cues congelades, sense altes ni APK. [Proves i següents passos](legal-audit.md).
+
+### 2026-12-28 · Auditoria 20 · Distribució suspesa
+
+Dels 102 noms de llengües, 98 coincideixen amb CLDR, dos combinen llengua i escriptura i dos queden sense correspondència. Cal rastrejar apc i mey i comprovar l’ús de la memòria cau anual catalana en mode fora de línia. Quatre fonts educatives pendents i 174 incidències. Sense canvis de cobertura ni APK. [Auditoria](legal-audit.md).
