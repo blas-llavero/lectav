@@ -385,3 +385,7 @@ Múrcia, verificació limitada de les àrees d’infantil i hores de primària. 
 ### 2026-12-28 · Auditoria 16 · Distribució suspesa
 
 Castella-la Manxa, verificació limitada de les àrees d’infantil i els mínims de llengua estrangera. De 523 fonts, 216 verificades amb límits, 230 només amb enllaç, 73 bloquejades i quatre pendents. El nou pas de control previ a l’APK s’ha aturat localment amb 174 incidències. Continuar amb Galícia, els tres originals del DOGV i les vies antigues de distribució. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-28 · Auditoria 17 · Distribució suspesa
+
+L’avís Unicode coincideix amb CLDR 49.0.0. GitHub no resol la revisió declarada del fitxer geogràfic. Control independent dels avisos i de 247 correspondències lingüístiques. De 523 fonts educatives, 216 verificades amb límits, 230 només amb enllaç, 73 bloquejades i quatre pendents. Continuen les 174 incidències. Cal recuperar la procedència geogràfica i contrastar els originals de Galícia i del DOGV. [Auditoria](legal-audit.md). Sense altes ni APK.

@@ -321,3 +321,17 @@ The workflows at afa2dd9 and the two earlier builds [51947877126](https://github
 Added a mandatory step before assembleDebug and artifact upload in android-debug.yml. Parsed the YAML and executed its check block locally. Active gate passed on empty index, then held gate stopped the shell with exit 1 and 174 issues. No validator changed. This protects future runs of the updated workflow only. Historical reruns, other build routes, Git objects and installed caches remain open.
 
 Separately, 57 held revisions and 1,575 rows passed integrity. Unindexed review failed (515 URLs, 212 scoped verified, 227 link_only, 72 blocked, four pending). UPC and Galicia import checks still held across 398 overlapping rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved secondary references. No primary rows remain pending, but 713 link_only and 222 blocked primary rows still require exclusion or permission. Next examine the four remaining references and release paths. No APK or catalogue release.
+
+## 2026-12-28 · Retroactive audit 17 · HOLD
+
+[Cross-country reference assets](ATTRIBUTIONS.md#offline-reference-assets--2026-12-28) reviewed separately from the 523 educational URLs. No status changes. Direct retrieval of the three DOGV originals and Galicia landing page failed. Official searches returned other publications or the different Galicia curriculum path. Keep all four pending. Counts remain 216 scoped verified, 230 link_only, 73 blocked and four pending.
+
+### Provenance outside the pack index
+
+The [geography file](https://github.com/blas-llavero/lectav/commit/2847a09d0b73e2cf120614b54cef0e61f1e689a2) and [accompanying notice](https://github.com/blas-llavero/lectav/commit/781f41d013027260e09853c003ad42f5b67c232f) entered separately. GitHub returned 422 for the stated upstream commit fef8434c1d8b41a0f2fe298712afb6bea13bdce1 and 404 for LICENSE.txt at that ref. This does not establish that it never existed. The MIT notice text matches comparison blob 09c3a5aeaec08fa1076683317affc61a2a20d81f. Locate the original snapshot or reliable revision mapping before clearance. The [language mapping change](https://github.com/blas-llavero/lectav/commit/257e8da68587b3fb09d2a86e4d5f12335dad0f51) includes Unicode notice blob f56d93a38302cbedd632a983d2d2eaa8ac34970a, matching upstream 49.0.0. Verify derivation separately.
+
+New standalone audit `node catalogue/audit-reference-assets.mjs` checks four source fingerprints, 249 codes, 4,219 region rows and 247 distinct language suggestions. AQ and HM have no mapping. An altered temporary notice was rejected. The restored baseline passes identity checks but returns 1 for the documented provenance hold. No automatic release on matching hashes.
+
+[51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) still list unexpired artifacts. All four reference files matched 25e87bd at the first build source. All four paths returned 404 at the second. No binaries downloaded or removed. No push runs for 25e87bd. Cached pack bodies and annual snapshots remain separate concerns.
+
+Active gate passed on empty index. Integrity passed for 57 held revisions and 1,575 rows. Held check failed with 174 issues. Unindexed review failed across 515 URLs. Import check still held across 398 overlapping UPC and Galicia rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved additional references. No new data, builds or releases.

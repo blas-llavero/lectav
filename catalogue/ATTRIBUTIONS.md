@@ -87,3 +87,12 @@ No clearance for accompanying educational publications, databases, artwork or po
 - MSB Nordrhein-Westfalen · RdErl. 19.05.2022, 221-2022-0002901 · Bearbeitung: LECTAV. [Document](https://bass.schul-welt.de/pdf/19662.pdf) · [Basis](https://www.gesetze-im-internet.de/urhg/__5.html)
 
 No reproduction of original tables, third-party content or portal presentation. Check amendments and credit in the client before any distribution.
+
+## Offline reference assets · 2026-12-28
+
+These are cross-country dependencies, counted separately from educational URLs. Preserve notices in the assets and in any separate redistribution. The application code licence does not replace them.
+
+- **Geography · pending.** Benjamin Keen, 2022, [country-region-data](https://github.com/country-regions/country-region-data). The bundled [notice](../app/src/main/assets/geo/LICENSE_country-region-data.txt) contains the [MIT text observed at 1f21157](https://github.com/country-regions/country-region-data/blob/1f21157a8d4e184fcfe0e85b3e9cd773d8a08053/LICENSE.txt). It records a 2026-12-23 snapshot with Spanish and UK adaptations. The declared original commit could not be resolved. Do not substitute the comparison revision. MIT permits modification, commercial use and redistribution of covered material with copyright and permission notices. Separate database rights, provenance of the adaptations and exact original version remain open.
+- **Language suggestions · notice matched, release pending.** Unicode, Inc., 2015–2024. [CLDR JSON 49.0.0](https://github.com/unicode-org/cldr-json/tree/49.0.0), supplemental territory language population, transformed in CountryLanguage.kt. The [bundled notice](../app/src/main/assets/UNICODE-LICENSE.txt) matches the [Unicode-3.0 licence](https://github.com/unicode-org/cldr-json/blob/49.0.0/LICENSE). Covered data can be modified, sold and distributed with the copyright and permission notice in copies or accompanying documentation. Do not use the holder's name for promotion without written authorization. This notice comparison does not verify derivation, individual exceptions or separate database rights.
+
+Individual upstream notice and metadata checks only. No automated extraction clearance or jurisdictional conclusion. Keep both out of new distributions pending provenance and packaging review.
