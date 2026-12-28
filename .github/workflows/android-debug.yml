@@ -30,8 +30,6 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Install Android SDK API 36
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
-      - name: Compile offline voices and test speech in all interface languages
-        run: bash app/speech/build.sh
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -63,4 +61,9 @@ jobs:
           test -s "$apk"
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk"
           python3 catalogue/check-apk.py "$apk"
+          unzip -p "$apk" assets/lectav-voices.zip > "$RUNNER_TEMP/voices.zip"
+          unzip -tq "$RUNNER_TEMP/voices.zip"
+          for abi in arm64-v8a armeabi-v7a x86_64 x86; do
+            unzip -tq "$apk" "lib/$abi/liblectavvoice.so"
+          done
           sha256sum "$apk"

@@ -31,7 +31,7 @@ opts=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SPEE
 cmake -S "$src" -B "$work/host" "${opts[@]}"
 cmake --build "$work/host" --target data -j4 > "$work/data.log" 2>&1 || { tail -60 "$work/data.log"; exit 1; }
 cd "$work/host"
-for lang in en ca es fr pt de ar hi cmn ja it; do
+for lang in en ca es fr pt de ar hi cmn ja it nl pl ru tr ro sv el uk ko; do
   for variant in f3 m3; do
     ESPEAK_DATA_PATH=$PWD src/espeak-ng -v "$lang+$variant" -w sample.wav "123"
     test "$(stat -c%s sample.wav)" -gt 1000
@@ -56,7 +56,7 @@ public class BuiltinSpeech {
 }
 JAVA
 javac -d . BuiltinSpeech.java
-java -Djava.library.path=. com.blasllavero.lectav.BuiltinSpeech en ca es fr pt de ar hi cmn ja it
+java -Djava.library.path=. com.blasllavero.lectav.BuiltinSpeech en ca es fr pt de ar hi cmn ja it nl pl ru tr ro sv el uk ko
 rm -f "$out/assets/lectav-voices.zip"
 zip -qr "$out/assets/lectav-voices.zip" espeak-ng-data
 cp "$src/COPYING" "$out/assets/lectav-espeak-license.txt"

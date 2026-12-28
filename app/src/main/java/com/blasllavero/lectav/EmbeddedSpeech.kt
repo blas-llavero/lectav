@@ -25,7 +25,7 @@ internal object EmbeddedSpeech {
     // same time. Serialize the installation and re-check the verified files.
     private val installMutex=Mutex()
     data class Voice(val id:String,val label:String,val file:String)
-    val catalog=listOf(
+    private val neural=listOf(
         Voice("ca-ona","Català · Ona (INT8)","vits-piper-ca_ES-upc_ona-x_low-int8.tar.bz2"),
         Voice("ca-pau","Català · Pau (INT8)","vits-piper-ca_ES-upc_pau-x_low-int8.tar.bz2"),
         Voice("es-miro","Castellà · Miro (INT8)","vits-piper-es_ES-miro-high-int8.tar.bz2"),
@@ -33,6 +33,36 @@ internal object EmbeddedSpeech {
         Voice("en-amy","English · Amy","vits-piper-en_US-amy-low.tar.bz2"),
         Voice("en-lessac","English · Lessac","vits-piper-en_US-lessac-medium.tar.bz2")
     )
+    val catalog = neural + BuiltinSpeech.languages.flatMap { code ->
+        BuiltinSpeech.pair(code).map { id ->
+            Voice(id, (AppLanguageSupport.contentNames[code] ?: code) + " · eSpeak NG " + id.last(), "")
+        }
+    }
+
+    private class LocalEngine(val context:Context, val id:String) {
+        private var neuralEngine:VoiceEngine? = null
+        val sampleRate:Int
+        init {
+            if(BuiltinSpeech.supports(id)) {
+                BuiltinSpeech.prepare(context)
+                sampleRate=22050
+            } else {
+                val files=model(voiceDir(context,id))?:error("Veu no instal·lada.")
+                val engine=VoiceEngine()
+                try {
+                    val status=engine.loadModel(context,files.first.absolutePath,files.second.absolutePath)
+                    require(status=="Success") { "Error motor de veu: "+status }
+                    sampleRate=engine.sampleRate
+                    neuralEngine=engine
+                } catch(e:Throwable) { engine.destroy();throw e }
+            }
+        }
+        fun generate(part:String):ByteArray? =
+            if(BuiltinSpeech.supports(id)) BuiltinSpeech.pcm(context,id,part)
+            else neuralEngine?.generateAudioPCM(part,1.0f,1.0f)
+        fun destroy() { neuralEngine?.destroy() }
+    }
+
     private fun voiceDir(ctx:Context,id:String)=File(ctx.filesDir,"embedded-tts/voice-"+id)
     private fun espeak(ctx:Context)=File(ctx.filesDir,"espeak-ng-data")
     fun languageVoices(ctx:Context):List<Voice> {
@@ -41,14 +71,17 @@ internal object EmbeddedSpeech {
     }
     fun installedForLanguage(ctx:Context):List<Voice> {
         val ids=languageVoices(ctx).map { it.id }.toSet()
-        return installed(ctx).filter { it.id in ids }
+        val available=installed(ctx).filter { it.id in ids }
+        val neuralCount=available.count { !BuiltinSpeech.supports(it.id) }
+        return if(neuralCount==1) available.sortedByDescending { BuiltinSpeech.supports(it.id) } else available
     }
     fun preferredVoiceId(ctx:Context):String {
-        val localeVoices=languageVoices(ctx)
+        val localeVoices=installedForLanguage(ctx)
         val selected=ctx.getSharedPreferences("lectav_generator",Context.MODE_PRIVATE)
             .getString("preferredSpeechVoice",null)
         return if(localeVoices.any { it.id==selected }) selected!!
-            else localeVoices.firstOrNull()?.id.orEmpty()
+            else localeVoices.firstOrNull { !BuiltinSpeech.supports(it.id) }?.id
+                ?: localeVoices.firstOrNull()?.id.orEmpty()
     }
     fun setPreferredVoiceId(ctx:Context,id:String) {
         require(catalog.any{it.id==id})
@@ -63,7 +96,7 @@ internal object EmbeddedSpeech {
         return onnx to tok
     }
     fun installed(ctx:Context)=catalog.filter{
-        model(voiceDir(ctx,it.id))!=null && espeak(ctx).resolve("phontab").isFile
+        BuiltinSpeech.supports(it.id) || (model(voiceDir(ctx,it.id))!=null && espeak(ctx).resolve("phontab").isFile)
     }
 
     private suspend fun download(url:String,dest:File)=withContext(Dispatchers.IO){
@@ -180,15 +213,11 @@ internal object EmbeddedSpeech {
             require(languageVoices(ctx).any { it.id==id }) {
                 "Voice does not match the selected course content language."
             }
-            require(espeak(ctx).resolve("phontab").isFile){"Descarrega una veu a LECTAV."}
-            val files=model(voiceDir(ctx,id))?:error("Veu no instal·lada.")
-            val engine=VoiceEngine()
             val output=File(ctx.filesDir,"generated").apply{
                 check(isDirectory || mkdirs())
             }.resolve("tts_"+UUID.randomUUID()+".wav")
+            val engine=LocalEngine(ctx,id)
             try{
-                val status=engine.loadModel(ctx,files.first.absolutePath,files.second.absolutePath)
-                require(status=="Success"){"Error motor de veu: "+status}
                 val sampleRate=engine.sampleRate
                 require(sampleRate in 8000..48000) { "Freqüència de veu no vàlida." }
                 RandomAccessFile(output,"rw").use{wav->
@@ -196,7 +225,7 @@ internal object EmbeddedSpeech {
                     var count=0L
                     for(part in chunks(script,AppLanguageSupport.contentLanguageCode(ctx))){
                         coroutineContext.ensureActive()
-                        val pcm=engine.generateAudioPCM(part,1.0f,1.0f)
+                        val pcm=engine.generate(part)
                             ?:error("No s'ha generat un fragment de veu.")
                         require(pcm.isNotEmpty() && pcm.size%2==0)
                         count+=pcm.size
@@ -236,7 +265,7 @@ internal object EmbeddedSpeech {
             val output=File(ctx.filesDir,"generated").apply {
                 check(isDirectory || mkdirs())
             }.resolve("podcast_"+UUID.randomUUID()+".wav")
-            var engine:VoiceEngine?=null
+            var engine:LocalEngine?=null
             var currentVoice=""
             var sampleRate=0
             try {
@@ -250,11 +279,8 @@ internal object EmbeddedSpeech {
                             val previous=engine
                             engine=null
                             previous?.destroy()
-                            val files=model(voiceDir(ctx,id))?:error("Veu no instal·lada.")
-                            val next=VoiceEngine()
+                            val next=LocalEngine(ctx,id)
                             engine=next
-                            val status=next.loadModel(ctx,files.first.absolutePath,files.second.absolutePath)
-                            require(status=="Success") { "Error motor de veu: "+status }
                             val rate=next.sampleRate
                             require(rate in 8000..48000)
                             if(sampleRate==0) sampleRate=rate
@@ -264,7 +290,7 @@ internal object EmbeddedSpeech {
                         val current=checkNotNull(engine)
                         for(part in chunks(line.substring(2).trim(),AppLanguageSupport.contentLanguageCode(ctx),1)) {
                             coroutineContext.ensureActive()
-                            val pcm=current.generateAudioPCM(part,1.0f,1.0f)
+                            val pcm=current.generate(part)
                                 ?:error("No s'ha generat un fragment de veu.")
                             require(pcm.isNotEmpty() && pcm.size%2==0)
                             count+=pcm.size

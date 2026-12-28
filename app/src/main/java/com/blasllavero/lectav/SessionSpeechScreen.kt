@@ -46,7 +46,7 @@ internal fun SessionSpeechScreen(
     var downloadingVoice by remember { mutableStateOf(false) }
     var voicePickerOpen by remember { mutableStateOf(false) }
     var secondVoice by remember(voiceLanguage,sessionKey) { mutableStateOf(
-        availableLocalVoices.firstOrNull { it.id!=offlineVoice }?.id.orEmpty()
+        EmbeddedSpeech.installedForLanguage(context).firstOrNull { it.id!=offlineVoice && BuiltinSpeech.supports(it.id)==BuiltinSpeech.supports(offlineVoice) }?.id.orEmpty()
     ) }
     var secondVoicePicker by remember { mutableStateOf(false) }
     var aExpanded by remember { mutableStateOf(false) }
@@ -178,9 +178,10 @@ internal fun SessionSpeechScreen(
     HorizontalDivider()
     Text("Generació integrada a LECTAV (sense Piper extern)",
         style=MaterialTheme.typography.titleMedium)
-    Text("Instal·la una veu lliure directament a LECTAV. " +
-        "Després de la descàrrega, el guió es transforma en WAV " +
-        "sense PC, serveis en línia ni una altra app.",
+    Text(AppLanguageSupport.status(context,
+        "Les veus eSpeak NG ja estan incloses. Les veus neuronals són opcionals.",
+        "eSpeak NG voices are included. Neural voices are optional.",
+        "Las voces eSpeak NG ya están incluidas. Las voces neuronales son opcionales."),
         style=MaterialTheme.typography.bodySmall)
     Box {
         OutlinedButton(onClick={voicePickerOpen=true},enabled=!busy && !downloadingVoice,
@@ -192,6 +193,9 @@ internal fun SessionSpeechScreen(
             availableLocalVoices.forEach { item ->
                 DropdownMenuItem(text={Text(item.label)},onClick={
                     offlineVoice=item.id
+                    secondVoice=availableLocalVoices.firstOrNull {
+                        it.id!=item.id && BuiltinSpeech.supports(it.id)==BuiltinSpeech.supports(item.id)
+                    }?.id.orEmpty()
                     EmbeddedSpeech.setPreferredVoiceId(context,item.id)
                     voicePickerOpen=false
                 })
@@ -277,7 +281,7 @@ internal fun SessionSpeechScreen(
                 Text(EmbeddedSpeech.catalog.firstOrNull { it.id==secondVoice }?.label ?: "Selecciona una segona veu")
             }
             DropdownMenu(expanded=secondVoicePicker,onDismissRequest={secondVoicePicker=false}) {
-                availableLocalVoices.filter { it.id!=offlineVoice }.forEach { voice ->
+                availableLocalVoices.filter { it.id!=offlineVoice && BuiltinSpeech.supports(it.id)==BuiltinSpeech.supports(offlineVoice) }.forEach { voice ->
                     DropdownMenuItem(text={Text(voice.label)},onClick={
                         secondVoice=voice.id;secondVoicePicker=false
                     })

@@ -18,7 +18,9 @@ Subtitle and PDF synchronization is still **approximate** because the encoder do
 
 ## Language-safe narration and avatar lessons
 
-LECTAV chooses narration voices from the language selected in **Settings → App language**, falling back to the Android device language. The on-device voice catalogue currently includes two Catalan voices, two Spanish voices, and two English voices (Piper models distributed by the sherpa-onnx project). The application never silently narrates English text with a Catalan or Spanish voice. Unsupported languages require a compatible local voice model before audio, podcast, or avatar generation; an explicit error is shown instead. Downloaded models are installed on demand. The mathematical narration normalizer has Catalan, English, and Spanish speech variants; other languages require further validated rules.
+LECTAV includes [eSpeak NG 1.52.0](https://github.com/espeak-ng/espeak-ng/tree/1.52.0) (GPLv3 or later). On first launch the APK unpacks the dictionaries locally. No voice service, extra app or network connection is required. Narration follows the device/app language initially and the course content language when selected. The two built-in variants are synthetic. Japanese needs kana and Arabic works best with full diacritics. Unsupported languages are never silently substituted. Optional neural voices have separate terms.
+
+For local builds use Linux with bash, git, zip, a C compiler, CMake, JDK 17 and the Android NDK (ANDROID_NDK_HOME). The first build fetches pinned upstream source. See app/speech/build.sh for the reproducible build steps.
 
 Opening an avatar MP4 from the course's materials can now show the related theory PDF alongside the video on a wide-screen tablet, with subtitles below the video. The viewer estimates subtitle progression and advances PDF pages according to playback progress, with a manual page-navigation override. **The alignment is only approximate**: accurate paragraph-by-paragraph synchronization requires word/paragraph timestamps tied to narrated text. The current media renderer is an animated 2D face with amplitude-driven mouth motion, **not a photorealistic human or phoneme-accurate lip-sync**. A realistic human avatar would require an audited openly licensed model, device hardware feasibility tests, appropriate source assets and permission to use a real person's likeness.
 
@@ -36,8 +38,8 @@ On the document preview, **Anterior** and **Següent** navigate PDF pages. Gener
 
 ### Audio, avatar and podcast prerequisites
 
-- **Automatic mode:** when audio, avatar or podcast are selected globally in Settings, LECTAV checks local speech voices. It attempts to download an appropriate supported voice when none is installed; podcasts require two installed local voices. The voice download requires network connectivity and sufficient storage. Voice installation errors must be shown rather than silently treating media as finished.
-- **Manual mode:** open the relevant session from the index. Use **Àudio → Genera** to create its narration with a downloaded local voice, then **Avatar → Genera** to turn that session's WAV into a 2D talking-avatar MP4. Use **Podcast → Genera** to open the two-speaker local audio generator; install two local voices if requested.
+- **Automatic mode:** the local pair is ready offline for narration, avatars and podcast dialogue in supported languages. Previously installed compatible neural pairs remain available.
+- **Manual mode:** open the relevant session from the index. Use **Àudio → Genera** to create its narration with a built-in or downloaded local voice, then **Avatar → Genera** to turn that session's WAV into a 2D talking-avatar MP4. Use **Podcast → Genera** to open the two-speaker local audio generator; install two local voices if requested.
 - All successful output must be indexed, readable and saved before it is marked complete. Android hardware video codec compatibility and TTS voice model availability still require on-device testing. MP4 files use the local Android H.264/AAC encoder and podcasts use a two-voice WAV format.
 - Switching between manual and automatic modes does not delete already generated material. Do not uninstall LECTAV without exporting or backing up important material.
 

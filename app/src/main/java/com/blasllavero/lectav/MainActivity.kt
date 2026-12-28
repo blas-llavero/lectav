@@ -111,6 +111,14 @@ private fun ButtonTextActive(label:String) {
 @Composable
 private fun LectavApp(foreground:Boolean) {
     val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            // Retry lazily on synthesis if the device was short of storage at startup.
+            try { BuiltinSpeech.prepare(context.applicationContext) }
+            catch(e: Exception) { android.util.Log.w("LectavVoice","Voice preparation deferred",e) }
+            catch(e: UnsatisfiedLinkError) { android.util.Log.e("LectavVoice","Voice ABI unavailable",e) }
+        }
+    }
     val connectivity = remember(context.applicationContext) {
         context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
     }
@@ -2007,7 +2015,7 @@ private fun SettingsScreen(
             expanded=voicePackExpanded,
             onDismissRequest={voicePackExpanded=false}
         ) {
-            EmbeddedSpeech.catalog.forEach { pack ->
+            EmbeddedSpeech.catalog.filter { !BuiltinSpeech.supports(it.id) || it in EmbeddedSpeech.languageVoices(context) }.forEach { pack ->
                 DropdownMenuItem(
                     text={
                         Text(pack.label + if(pack.id in installedVoiceIds)
@@ -2019,7 +2027,7 @@ private fun SettingsScreen(
                         voicePackExpanded=false
                         if(pack.id in installedVoiceIds) {
                             if(pack.id.substringBefore('-')==
-                                AppLanguageSupport.languageCode(context)) {
+                                AppLanguageSupport.contentLanguageCode(context)) {
                                 EmbeddedSpeech.setPreferredVoiceId(context,pack.id)
                             }
                             voiceDownloadMessage=AppLanguageSupport.status(context,
@@ -2035,7 +2043,7 @@ private fun SettingsScreen(
                                 try {
                                     EmbeddedSpeech.install(context.applicationContext,pack.id)
                                     if(pack.id.substringBefore('-')==
-                                        AppLanguageSupport.languageCode(context)) {
+                                        AppLanguageSupport.contentLanguageCode(context)) {
                                         EmbeddedSpeech.setPreferredVoiceId(context,pack.id)
                                     }
                                     voiceInstalledRevision++

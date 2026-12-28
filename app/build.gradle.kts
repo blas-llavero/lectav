@@ -10,12 +10,14 @@ android {
     // Never pass the archival pack directory to the Android resource merger.
     sourceSets.getByName("main").assets.setSrcDirs(listOf(layout.buildDirectory.dir("reviewedAssets")))
 
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("builtinSpeech/assets"))
+    sourceSets.getByName("main").jniLibs.srcDir(layout.buildDirectory.dir("builtinSpeech/libs"))
     defaultConfig {
         applicationId = "com.blasllavero.lectav"
         minSdk = 26
         targetSdk = 36
-        versionCode = 71
-        versionName = "0.9.53"
+        versionCode = 72
+        versionName = "0.9.54"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -69,3 +71,11 @@ val prepareReviewedAssets = tasks.register<Exec>("prepareReviewedAssets") {
     outputs.upToDateWhen { false }
 }
 tasks.named("preBuild").configure { dependsOn(prepareReviewedAssets) }
+
+val buildSpeech = tasks.register<Exec>("buildSpeech") {
+    workingDir(rootProject.projectDir)
+    commandLine("bash","app/speech/build.sh")
+    inputs.dir("speech")
+    outputs.dir(layout.buildDirectory.dir("builtinSpeech"))
+}
+tasks.named("preBuild").configure { dependsOn(buildSpeech) }
