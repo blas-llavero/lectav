@@ -335,3 +335,17 @@ New standalone audit `node catalogue/audit-reference-assets.mjs` checks four sou
 [51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) and [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) still list unexpired artifacts. All four reference files matched 25e87bd at the first build source. All four paths returned 404 at the second. No binaries downloaded or removed. No push runs for 25e87bd. Cached pack bodies and annual snapshots remain separate concerns.
 
 Active gate passed on empty index. Integrity passed for 57 held revisions and 1,575 rows. Held check failed with 174 issues. Unindexed review failed across 515 URLs. Import check still held across 398 overlapping UPC and Galicia rows. Context review failed with 48 unmatched and 364 primary-verified rows carrying unresolved additional references. No new data, builds or releases.
+
+## 2026-12-28 · Retroactive audit 18 · HOLD
+
+### Geographic provenance correction
+
+Audit 17 queried a file object as a commit. The [upstream commit](https://github.com/country-regions/country-region-data/commit/1f21157a8d4e184fcfe0e85b3e9cd773d8a08053) contains data.json with exactly the recorded Git blob ID fef8434c1d8b41a0f2fe298712afb6bea13bdce1. Independently computed the same ID from file bytes. The [README](https://github.com/country-regions/country-region-data/blob/1f21157a8d4e184fcfe0e85b3e9cd773d8a08053/README.md) identifies data.json as the source. Reviewed the MIT notice and package declaration before comparison. The bundled notice retains the upstream copyright and permission text. Corrected the two identifier labels without changing geography, adding source data or asserting a unique download revision.
+
+Run `node catalogue/audit-reference-assets.mjs /path/to/reviewed-checkout` with that local upstream revision. The offline comparison matched every country name and code and all retained region pairs. Of 4,429 original region rows, 178 lacked codes across 31 countries. Spain's 55 were replaced with 19, and four UK entries precede the original 217. Result: 4,219. The test rejected independent byte changes to the source file and licence. A successful match still exits 1 on the separate distribution hold. Verify the local additions, database rights, language derivation and actual packaged notices before release.
+
+### Outstanding reviews
+
+[51947877126](https://github.com/blas-llavero/lectav/actions/runs/51947877126) used the earlier notice at source level. [50900381639](https://github.com/blas-llavero/lectav/actions/runs/50900381639) returned 404 for that path. Both artifacts remained unexpired. No binary inspected or removed. No push runs returned for abb1414. Saved pack bodies and independent annual feeds remain open.
+
+The Galicia path and three DOGV URLs were unavailable directly. Search returned a different Xunta landing path and no matching DOGV originals. No status change. Across 249 registers and 523 URLs, 216 scoped verified, 230 link_only, 73 blocked and four pending. Active check passed on empty index. Integrity passed on 57 held revisions and 1,575 rows. Held check failed with 174 issues, unindexed review failed across 515 URLs, UPC and Galicia input review remained held across 398 overlapping rows and context review failed with 48 unmatched and 364 primary-verified rows with unresolved secondary references. Continue with the four originals and remaining release conditions. No APK or catalogue release.

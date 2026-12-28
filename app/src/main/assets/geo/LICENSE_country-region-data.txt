@@ -1,7 +1,8 @@
 Dataset: https://github.com/country-regions/country-region-data
 Original project: country-regions/country-region-data
-Original commit: fef8434c1d8b41a0f2fe298712afb6bea13bdce1
-Data snapshot: 2026-12-23. Original list of Spain's provinces replaced by the 17 autonomous communities plus Ceuta and Melilla. GB major constituent nations inserted into region list for legacy compatibility.
+Verified upstream commit: 1f21157a8d4e184fcfe0e85b3e9cd773d8a08053
+Original data.json blob: fef8434c1d8b41a0f2fe298712afb6bea13bdce1
+Data snapshot: 2026-12-23. Rows without region short codes omitted. Original list of Spain's provinces replaced by the 17 autonomous communities plus Ceuta and Melilla. GB major constituent nations inserted into region list for legacy compatibility.
 SPDX-License-Identifier: MIT
 
 The MIT License (MIT)

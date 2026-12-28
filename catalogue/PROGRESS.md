@@ -389,3 +389,7 @@ Castella-la Manxa, verificació limitada de les àrees d’infantil i els mínim
 ### 2026-12-28 · Auditoria 17 · Distribució suspesa
 
 L’avís Unicode coincideix amb CLDR 49.0.0. GitHub no resol la revisió declarada del fitxer geogràfic. Control independent dels avisos i de 247 correspondències lingüístiques. De 523 fonts educatives, 216 verificades amb límits, 230 només amb enllaç, 73 bloquejades i quatre pendents. Continuen les 174 incidències. Cal recuperar la procedència geogràfica i contrastar els originals de Galícia i del DOGV. [Auditoria](legal-audit.md). Sense altes ni APK.
+
+### 2026-12-28 · Auditoria 18 · Distribució suspesa
+
+Identificat el fitxer geogràfic original i corregida l’atribució. L’identificador anterior era del fitxer, no del commit. Contrastats els 249 codis i les files conservades sense modificar dades. Queden pendents les adaptacions locals i els drets de base de dades. De 523 fonts educatives, 216 verificades amb límits, 230 només amb enllaç, 73 bloquejades i quatre pendents. Continuen les 174 incidències. Següent revisió a Galícia i la Comunitat Valenciana. [Auditoria](legal-audit.md). Sense altes ni APK.
