@@ -401,3 +401,11 @@ Contrastades 247 assignacions lingüístiques amb CLDR 49. Queden set empats, el
 ### 2026-12-28 · Auditoria 20 · Distribució suspesa
 
 Dels 102 noms de llengües, 98 coincideixen amb CLDR, dos combinen llengua i escriptura i dos queden sense correspondència. Cal rastrejar apc i mey i comprovar l’ús de la memòria cau anual catalana en mode fora de línia. Quatre fonts educatives pendents i 174 incidències. Sense canvis de cobertura ni APK. [Auditoria](legal-audit.md).
+
+### 2026-12-28 · Proximitat 01 · Tarragona i Reus
+
+Radi inicial de 15 km des de Tarragona, cobertura parcial. El cursor `proximity` té prioritat sobre les cues alfabètiques antigues. Només se separaran variants regionals si hi ha diferències curriculars documentades.
+
+- URV · [Enginyeria Informàtica](https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/) i [Medicina](https://catalegestudis.urv.cat/grau/grau-de-medicina/) · ca · només referències. Pendent acreditar llicència oberta per als plans.
+- [Tria educativa · FP superior](https://triaeducativa.gencat.cat/ca/ods/fp-gs/) · ca · exclosa per [restriccions d’ús i transformació](https://triaeducativa.gencat.cat/ca/ajuda/avis-legal/).
+- Cap alta distribuïble. Cap canvi als recursos de l’aplicació. Següent pas: Tarragona / Reus · FP i ensenyaments escolars · dades obertes del Departament. Continuar amb centres del Camp de Tarragona per distància. No repetir les tres consultes sense noves evidències.

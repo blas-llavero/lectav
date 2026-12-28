@@ -1,4 +1,5 @@
 {
+ "proximity": {"origin":"Tarragona","radiusKm":15,"complete":false,"reviewedOn":"2026-12-28","references":["https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/","https://catalegestudis.urv.cat/grau/grau-de-medicina/","https://triaeducativa.gencat.cat/ca/ods/fp-gs/"],"added":0,"next":"Tarragona / Reus · FP i ensenyaments escolars · dades obertes del Departament. Continuar amb centres del Camp de Tarragona per distància. No repetir les tres consultes sense noves evidències."},
  "stages": ["infantil","primaria","eso","batx","cfgm","cfgs","cert","grau","master"],
  "default": "pending",
  "next": {"ES":"ES-IB","world":"DK"},

@@ -8831,6 +8831,46 @@
         "https://triaeducativa.gencat.cat/ca/fp/grau-mitja/families-professionals/"
       ],
       "release_hold": "No release. Confirm version, content, access, attribution and client handling separately."
+    },
+    {
+      "jurisdiction": "ES / EU",
+      "last_verified": null,
+      "reviewed_on": "2026-12-28",
+      "release_hold": "Do not package or import. Require an explicit compatible open licence covering the precise data and database rights.",
+      "source_url": "https://catalegestudis.urv.cat/grau/grau-de-medicina/",
+      "status": "link_only",
+      "rights_holder": "Universitat Rovira i Virgili (publisher)",
+      "scope": "Grau en Medicina · Reus · catalogue page only",
+      "license": null,
+      "license_url": null,
+      "legal_basis": "No explicit open licence for the study plan established from the programme page.",
+      "access_terms": "Individual reference only. No extraction authorised for this batch.",
+      "database_rights": "No explicit licence verified for reuse of the compiled plan.",
+      "attribution": "URV · Grau en Medicina",
+      "evidence_url": "https://catalegestudis.urv.cat/grau/grau-de-medicina/",
+      "redistribution_allowed": null,
+      "adaptation_allowed": null,
+      "commercial_use_allowed": null
+    },
+    {
+      "jurisdiction": "ES / EU",
+      "last_verified": null,
+      "reviewed_on": "2026-12-28",
+      "release_hold": "Do not package or import. Require an explicit compatible open licence covering the precise data and database rights.",
+      "source_url": "https://triaeducativa.gencat.cat/ca/ods/fp-gs/",
+      "status": "blocked",
+      "rights_holder": "Generalitat de Catalunya and respective contributors",
+      "scope": "Tria educativa · FP de grau superior",
+      "license": "Personal non-commercial use only, no modifications",
+      "license_url": "https://triaeducativa.gencat.cat/ca/ajuda/avis-legal/",
+      "legal_basis": "Site-specific notice restricts reuse and modification.",
+      "access_terms": "No catalogue import or republication.",
+      "database_rights": "No separate open database grant verified.",
+      "attribution": "Generalitat de Catalunya · Tria educativa",
+      "evidence_url": "https://triaeducativa.gencat.cat/ca/ajuda/avis-legal/",
+      "redistribution_allowed": false,
+      "adaptation_allowed": false,
+      "commercial_use_allowed": false
     }
   ]
 }
