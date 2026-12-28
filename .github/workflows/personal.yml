@@ -1,0 +1,50 @@
+name: LECTAV Personal
+on:
+  push:
+    branches: [main]
+    paths: ['personal/**', 'catalogue/check-personal.mjs', '.github/workflows/personal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  personal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node catalogue/check-data-rights.mjs && node catalogue/check-personal.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - run: gradle --no-daemon -p personal assembleDebug
+      - name: Verify signature, identity, permissions and payload
+        run: |
+          set -euo pipefail
+          apk=LECTAV-0.9.49-personal.apk
+          cp personal/build/outputs/apk/debug/*-debug.apk "$apk"
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt" dump badging "$apk" > badging
+          grep -F "package: name='com.blasllavero.lectav.personal'" badging
+          if grep -q '^uses-permission' badging; then exit 1; fi
+          unzip -Z1 "$apk" > entries
+          if grep -Ei '^(assets/|res/raw|lib/)|\.(json|tsv|csv|pdf)$' entries; then exit 1; fi
+          unzip -p "$apk" classes.dex > code.dex
+          if grep -aE 'lectav_pack_files|AnnualCatalogue|CataloguePacks|transparenciacatalunya|raw.githubusercontent.com' code.dex; then exit 1; fi
+          node catalogue/check-data-rights.mjs
+          sha256sum "$apk"
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: lectav-personal
+          path: LECTAV-0.9.49-personal.apk
+          retention-days: 7
+          if-no-files-found: error
