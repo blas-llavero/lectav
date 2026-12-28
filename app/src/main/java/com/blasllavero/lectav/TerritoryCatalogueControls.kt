@@ -23,7 +23,9 @@ internal fun TerritoryCatalogueControls(
     settings:SavedSettings, pathway:String,
     repository:SettingsRepository,usageGuard:ChatGPTUsageGuard,
     planningRepository:CoursePlanningRepository,
-    authorised:Boolean
+    authorised:Boolean,
+    courseControls:@Composable ()->Unit,
+    features:@Composable ()->Unit
 ) {
     val context=LocalContext.current
     val scope=rememberCoroutineScope()
@@ -36,7 +38,9 @@ internal fun TerritoryCatalogueControls(
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var confirmPolicy by remember { mutableStateOf(false) }
-    var confirmAuto by remember { mutableStateOf(false) }
+    val reviewed=remember(settings.countryCode,settings.regionCode,pathway,TerritoryPacks.revision) {
+        TerritoryCurriculumPolicy.curated(settings.countryCode,settings.regionCode)
+    }
     var autoRefresh by remember {
         mutableStateOf(TerritoryCurriculumPolicy.autoEnabled(context))
     }
@@ -54,7 +58,7 @@ internal fun TerritoryCatalogueControls(
     val shouldUpdatePolicy=TerritoryCurriculumPolicy.shouldRefresh(
         context,settings.countryCode,settings.regionCode)
     val policy=remember(settings.countryCode,settings.regionCode,policyRevision) {
-        TerritoryCurriculumPolicy.effective(context,
+        TerritoryCurriculumPolicy.cached(context,
             settings.countryCode,settings.regionCode)
     }
     // Android's file picker opens Download/Lectav/Configuracions on request
@@ -80,31 +84,11 @@ internal fun TerritoryCatalogueControls(
             }
         }
     }
-    // Paid web search only runs automatically after explicit, persistent
-    // opt-in. Cached national/region references display immediately.
-    LaunchedEffect(settings.countryCode,settings.regionCode,
-        autoRefresh,authorised,policyRevision) {
-        if(autoRefresh && authorised &&
-            !AutomaticRunControl.running && !AutomaticRunControl.planning &&
-            TerritoryCurriculumPolicy.shouldRefresh(context,
-                settings.countryCode,settings.regionCode)) {
-            busy=true
-            try {
-                RegionCurriculumSync.refreshTerritory(context.applicationContext,
-                    settings.countryCode,settings.regionCode,usageGuard)
-                TerritoryCurriculumPolicy.markRefreshed(context,
-                    settings.countryCode,settings.regionCode)
-                message=AppLanguageSupport.status(context,
-                    "Normativa i itineraris actualitzats. Escull una etapa.",
-                    "Regional laws and pathways updated. Choose a pathway.",
-                    "Normativa e itinerarios actualizados. Selecciona una etapa.")
-            } catch(e:CancellationException) {
-                throw e
-            } catch(e:Exception) {
-                message=e.localizedMessage.orEmpty()
-            } finally { busy=false }
-        }
-    }
+    // Automatic updates only use bundled references. Network lookups stay manual.
+    val localRules=if(autoRefresh) reviewed else null
+    val localStages=if(autoRefresh) TerritoryPacks.lookup(settings.countryCode,settings.regionCode)?.stages.orEmpty() else emptyList()
+    val shownLaws=(localRules?.laws.orEmpty()+policy?.laws.orEmpty()).distinctBy { it.url }
+    val shownStages=(localStages+localRules?.pathways.orEmpty()+policy?.pathways.orEmpty()).distinctBy { it.id }
     Text(AppLanguageSupport.status(context,
         "País i comunitat autònoma / regió",
         "Country and state / region",
@@ -117,6 +101,7 @@ internal fun TerritoryCatalogueControls(
         onSelected={ selectedCountry,selectedRegion ->
             // The picker commits both codes together. Existing saved
             // programmes remain stored in their original territory.
+            if(selectedCountry==settings.countryCode && selectedRegion==settings.regionCode) return@WorldTerritoryPicker
             country=selectedCountry
             region=selectedRegion
             message=""
@@ -127,6 +112,18 @@ internal fun TerritoryCatalogueControls(
             }
         }
     )
+    fun commitCodes() {
+        val c=country
+        val r=region
+        if(c==settings.countryCode && r==settings.regionCode) return
+        if(!WorldTerritoryCatalogue.isCountry(context,c) ||
+            !RegionalCurriculumCatalogue.validTerritory(c,r)) {
+            country=settings.countryCode
+            region=settings.regionCode
+            return
+        }
+        scope.launch { repository.chooseTerritory(c,r) }
+    }
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedTextField(
             value=country,
@@ -142,7 +139,10 @@ internal fun TerritoryCatalogueControls(
             enabled=!busy && !AutomaticRunControl.running &&
                 !AutomaticRunControl.planning,
             label={Text("País (ISO 2)")},
-            modifier=Modifier.weight(1f),singleLine=true
+            modifier=Modifier.weight(1f),singleLine=true,
+            keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(
+                imeAction=androidx.compose.ui.text.input.ImeAction.Done),
+            keyboardActions=androidx.compose.foundation.text.KeyboardActions(onDone={ commitCodes() })
         )
         OutlinedTextField(
             value=region,
@@ -157,40 +157,40 @@ internal fun TerritoryCatalogueControls(
                 !AutomaticRunControl.planning,
             label={Text(AppLanguageSupport.status(context,
                 "Regió (codi)","Region code","Región (código)"))},
-            modifier=Modifier.weight(2f),singleLine=true
+            modifier=Modifier.weight(2f),singleLine=true,
+            keyboardOptions=androidx.compose.foundation.text.KeyboardOptions(
+                imeAction=androidx.compose.ui.text.input.ImeAction.Done),
+            keyboardActions=androidx.compose.foundation.text.KeyboardActions(onDone={ commitCodes() })
         )
-    }
-    Text(AppLanguageSupport.status(context,
-        "Selecciona un territori a la llista o escriu-ne els codis. Per exemple, ES-CT mostra Espanya — Catalunya. Els codis manuals s'apliquen amb el botó inferior.",
-        "Select a country and area, or enter codes manually. For example, ES-CT displays Spain — Catalonia. Apply manual codes using the button below.",
-        "Selecciona un país y región o escribe los códigos. Por ejemplo, ES-CT muestra España — Cataluña. Aplica los códigos manuales con el botón inferior."),
-        style=MaterialTheme.typography.bodySmall)
-    Button(onClick={
-        message=""
-        scope.launch {
-            try { repository.chooseTerritory(country,region) }
-            catch(e:Exception) {
-                message=e.localizedMessage.orEmpty()
-            }
-        }
-    },enabled=!busy && !AutomaticRunControl.running &&
-        !AutomaticRunControl.planning &&
-        RegionalCurriculumCatalogue.validTerritory(country,region) &&
-        WorldTerritoryCatalogue.isCountry(context,country) &&
-        (country!=settings.countryCode || region!=settings.regionCode),
-        modifier=Modifier.fillMaxWidth()) {
-        Text(AppLanguageSupport.status(context,
-            "Aplica el territori","Apply territory","Aplicar territorio"))
     }
     Text(AppLanguageSupport.status(context,
         "Territori actiu: ","Active territory: ","Territorio activo: ")+
         settings.countryCode+" / "+settings.regionCode,
         style=MaterialTheme.typography.bodySmall)
+    courseControls()
     Text(AppLanguageSupport.status(context,
         "Actualització curricular anual",
         "Annual curriculum update",
         "Actualización curricular anual"),
         style=MaterialTheme.typography.titleMedium)
+    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
+        Checkbox(checked=autoRefresh && reviewed!=null,
+            enabled=reviewed!=null && !AutomaticRunControl.running && !AutomaticRunControl.planning,
+            onCheckedChange={ selected ->
+                TerritoryCurriculumPolicy.setAutoEnabled(context,selected)
+                autoRefresh=selected
+            })
+        Text(AppLanguageSupport.status(context,
+            "Actualitza automàticament la normativa en canviar de territori o itinerari",
+            "Auto-refresh laws and pathways when changing territory or stage",
+            "Actualizar automáticamente la normativa al cambiar territorio o etapa"),
+            style=MaterialTheme.typography.bodySmall)
+    }
+    Text(AppLanguageSupport.status(context,
+        "Només s’apliquen automàticament referències i itineraris locals revisats. Les consultes web requereixen confirmació i poden tenir cost.",
+        "Only reviewed local references and pathways update automatically. Web searches require confirmation and may incur costs.",
+        "Solo se actualizan automáticamente referencias e itinerarios locales revisados. Las búsquedas web requieren confirmación y pueden tener coste."),
+        style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
         "Mesos aproximats d'inici i final de curs. Adapta'ls al calendari de l'autoritat educativa d'aquest territori.",
         "Approximate start and end of the academic year. Adjust to the local education authority's calendar.",
@@ -276,14 +276,14 @@ internal fun TerritoryCatalogueControls(
                 "ya consultada este curso o fuera del periodo"))+
         " · "+AppLanguageSupport.status(context,
             "Itinerari: ","Pathway: ","Itinerario: ")+
-        "LECTAV · local",
+        pathway.ifBlank { "—" },
         style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
         "Normativa aplicable al territori",
         "Applicable education regulations",
         "Normativa aplicable al territorio"),
         style=MaterialTheme.typography.titleMedium)
-    if(policy==null) Text(AppLanguageSupport.status(context,
+    if(shownLaws.isEmpty()) Text(AppLanguageSupport.status(context,
         "No hi ha normativa desada d'aquest territori. Consulta el portal educatiu oficial i actualitza la configuració abans de generar materials.",
         "No regulations have been saved for this territory. Check official education sources and refresh before generating.",
         "No hay normativa guardada para este territorio. Consulta fuentes oficiales y actualiza antes de generar."),
@@ -294,7 +294,7 @@ internal fun TerritoryCatalogueControls(
             "Reference links, not automatic certification of current law. Verify consolidated regulations.",
             "Enlaces de referencia, no certificación automática de vigencia. Verifica la normativa consolidada."),
             style=MaterialTheme.typography.bodySmall)
-        policy.laws.take(18).forEach { law ->
+        shownLaws.take(18).forEach { law ->
             Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
                 Text((if(law.scope=="national")"Estatal"
                     else if(law.scope=="regional")"Regional" else law.scope)+": "+
@@ -309,7 +309,7 @@ internal fun TerritoryCatalogueControls(
         Text(AppLanguageSupport.status(context,
             "Itineraris carregats: ",
             "Available mapped pathways: ",
-            "Itinerarios cargados: ")+policy.pathways.joinToString(" · ") { it.name },
+            "Itinerarios cargados: ")+shownStages.joinToString(" · ") { it.name },
             style=MaterialTheme.typography.bodySmall)
     }
     Button(
@@ -323,28 +323,7 @@ internal fun TerritoryCatalogueControls(
             "Refresh legislation and educational pathways",
             "Actualizar normativa e itinerarios educativos"))
     }
-    Row(verticalAlignment=androidx.compose.ui.Alignment.CenterVertically) {
-        Checkbox(checked=autoRefresh,
-            enabled=authorised && !AutomaticRunControl.running &&
-                !AutomaticRunControl.planning,
-            onCheckedChange={ selected ->
-                if(selected)confirmAuto=true
-                else {
-                    TerritoryCurriculumPolicy.setAutoEnabled(context,false)
-                    autoRefresh=false
-                }
-            })
-        Text(AppLanguageSupport.status(context,
-            "Actualitza automàticament la normativa en canviar de territori o itinerari",
-            "Auto-refresh laws and pathways when changing territory or stage",
-            "Actualizar automáticamente la normativa al cambiar territorio o etapa"),
-            style=MaterialTheme.typography.bodySmall)
-    }
-    Text(AppLanguageSupport.status(context,
-        "La cerca web amb l'API de ChatGPT requereix autorització i pot tenir cost. Un cop completada, la normativa es reutilitza tot el curs acadèmic i en reobrir l'app, sense tornar a consultar.",
-        "ChatGPT API web searches require opt-in and may incur costs. Once refreshed, rules and pathways are reused for the entire academic year, including after relaunch.",
-        "La búsqueda web con la API de ChatGPT requiere autorización y puede tener coste. Una vez actualizada, la normativa se conserva durante todo el curso, incluso al reabrir."),
-        style=MaterialTheme.typography.bodySmall)
+    features()
     Text(AppLanguageSupport.status(context,
         "Desa i recupera configuracions curriculars",
         "Save and restore curriculum configurations",
@@ -352,7 +331,7 @@ internal fun TerritoryCatalogueControls(
         style=MaterialTheme.typography.titleMedium)
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
-            enabled=policy!=null && !savingConfig && !loadingConfig,
+            enabled=(policy!=null || reviewed!=null) && !savingConfig && !loadingConfig,
             onClick={
                 savingConfig=true
                 scope.launch {
@@ -401,11 +380,4 @@ internal fun TerritoryCatalogueControls(
                 } finally {busy=false}
             }
         },onDismiss={confirmPolicy=false})
-    if(confirmAuto) ChatGPTUsageConfirmDialog(
-        guard=usageGuard,
-        onConfirm={
-            confirmAuto=false
-            TerritoryCurriculumPolicy.setAutoEnabled(context,true)
-            autoRefresh=true
-        },onDismiss={confirmAuto=false})
 }

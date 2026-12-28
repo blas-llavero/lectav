@@ -107,7 +107,7 @@ private fun ButtonTextActive(label:String) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 private fun LectavApp(foreground:Boolean) {
     val context = LocalContext.current
@@ -471,17 +471,9 @@ private fun LectavApp(foreground:Boolean) {
                         }
                     }
                 )
-                // The menu scrolls within its own area; transport controls
-                // keep their reserved space on the far right of the header.
-                Row(
-                    modifier=Modifier.fillMaxWidth().padding(start=8.dp, end=0.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
-                    Row(
-                        modifier=Modifier.weight(1f)
-                            .horizontalScroll(rememberScrollState()),
-                        verticalAlignment=Alignment.CenterVertically
-                    ) {
+                // Wrap complete actions at their measured width, including large fonts.
+                FlowRow(Modifier.fillMaxWidth().padding(horizontal=8.dp),
+                    horizontalArrangement=Arrangement.spacedBy(4.dp)) {
                         TextButton(onClick={screen="library"}) {
                             Text(stringResource(R.string.library_title))
                         }
@@ -495,15 +487,9 @@ private fun LectavApp(foreground:Boolean) {
                             settingsReturnScreen=screen
                             screen="settings"
                         }) { Text(stringResource(R.string.settings)) }
-                    }
-                // Visible separation prevents long translated menu labels
-                // from appearing underneath Play, Pause and Stop.
-                Spacer(modifier=Modifier.width(20.dp))
-                Row(
-                    modifier=Modifier.padding(end=0.dp),
-                    horizontalArrangement=Arrangement.spacedBy(2.dp),
-                    verticalAlignment=Alignment.CenterVertically
-                ) {
+                }
+                FlowRow(Modifier.fillMaxWidth().padding(horizontal=8.dp),
+                    horizontalArrangement=Arrangement.End) {
                     TextButton(onClick={
                         val hasSelection=saved?.activeRole=="teacher" &&
                             pathway.isNotBlank() && course.isNotBlank() &&
@@ -565,7 +551,6 @@ private fun LectavApp(foreground:Boolean) {
                             ButtonTextActive(stringResource(R.string.stop_action))
                         else Text(stringResource(R.string.stop_action))
                     }
-                }
                 }
                 val operation=if(AutomaticRunControl.currentStage=="Preparat per generar continguts.")
                     stringResource(R.string.process_ready)
@@ -1231,9 +1216,8 @@ private fun LectavApp(foreground:Boolean) {
                             settings=saved!!,pathway=pathway,
                             repository=repository,usageGuard=chatGPTGuard,
                             planningRepository=planningRepository,
-                            authorised=chatGPTStatus.inferenceAllowed
-                        )
-
+                            authorised=chatGPTStatus.inferenceAllowed,
+                        courseControls={
                         CatalogueCredits()
                         val stageRevision=TerritoryCurriculumPolicy.revision
                         val territorialStages=remember(saved?.countryCode,
@@ -1292,14 +1276,6 @@ private fun LectavApp(foreground:Boolean) {
                         } else {
                             var regionalCourseMenu by remember(pathway,saved?.regionCode) { mutableStateOf(false) }
                             var search by remember(pathway,regionalCourseMenu) { mutableStateOf("") }
-                            if(pathway.isNotBlank() && saved!=null) {
-                                OwnProgrammeEditor(saved!!.countryCode,saved!!.regionCode,pathway) { p ->
-                                    scope.launch {
-                                        repository.chooseCourse(p.id)
-                                        repository.chooseSubject(p.subjects.first().id)
-                                    }
-                                }
-                            }
                             val vocational=pathway in setOf("cert","cfgs","cfgm","grau","master")
                             var wholeProgramme by remember(pathway,saved?.regionCode,homeMode) { mutableStateOf(pathway !in setOf("grau","master")) }
                             if(vocational && homeMode=="automatic" && saved?.activeRole=="teacher") {
@@ -1373,6 +1349,14 @@ private fun LectavApp(foreground:Boolean) {
                             enabled = subjects.isNotEmpty(),
                             onChoose = { value -> scope.launch { repository.chooseSubject(value) } }
                         )
+                        if(pathway.isNotBlank() && saved!=null) {
+                            OwnProgrammeEditor(saved!!.countryCode,saved!!.regionCode,pathway) { p ->
+                                scope.launch {
+                                    repository.chooseCourse(p.id)
+                                    repository.chooseSubject(p.subjects.first().id)
+                                }
+                            }
+                        }
                         if(subject.isNotBlank() && subjects.any { it.id==subject }) {
                             val state=saved!!
                             val selected=SavedCourse("${state.regionCode}|$pathway|$course|$subject",
@@ -1422,6 +1406,15 @@ private fun LectavApp(foreground:Boolean) {
                                 )
                             }
 
+                        }
+                        OutlinedButton(
+                            onClick={
+                                settingsReturnScreen="home"
+                                screen="settings"
+                            },
+                            modifier=Modifier.fillMaxWidth()
+                        ) {
+                            Text(stringResource(R.string.settings))
                         }
                         if (!isCatalanGeneral && pathway.isNotBlank() && (course.isNotBlank() || regionalProgrammes.isEmpty()) && subjects.isEmpty()) {
                             Text(AppLanguageSupport.status(context,
@@ -1494,15 +1487,8 @@ private fun LectavApp(foreground:Boolean) {
                             }
                         }
                         HorizontalDivider()
-                        OutlinedButton(
-                            onClick={
-                                settingsReturnScreen="home"
-                                screen="settings"
-                            },
-                            modifier=Modifier.fillMaxWidth()
-                        ) {
-                            Text(stringResource(R.string.settings))
-                        }
+                        },
+                        features={
                         Text(stringResource(R.string.future_features), fontWeight = FontWeight.SemiBold)
                         Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
                             Text(stringResource(R.string.generate_lesson_pdf))
@@ -1515,6 +1501,7 @@ private fun LectavApp(foreground:Boolean) {
                         }
                         Text(stringResource(R.string.not_yet_available), style = MaterialTheme.typography.bodySmall)
                         Text(stringResource(R.string.saved_selection_message), style = MaterialTheme.typography.bodySmall)
+                        })
                         }
                     }
                 }

@@ -32,12 +32,12 @@ internal object TerritoryCurriculumPolicy {
         private set
     private fun prefs(context:Context)=context.applicationContext
         .getSharedPreferences(PREFS,Context.MODE_PRIVATE)
-    /** Opt-in matters: every automatic source refresh may incur API/web-search charges. */
+    /** This setting applies only to reviewed local references, never network access. */
     fun autoEnabled(context:Context):Boolean =
-        prefs(context).getBoolean("auto_refresh_opt_in",false)
+        prefs(context).getBoolean("auto_refresh_local",true)
     fun setAutoEnabled(context:Context,enabled:Boolean) {
         check(prefs(context).edit().putBoolean(
-            "auto_refresh_opt_in",enabled).commit())
+            "auto_refresh_local",enabled).commit())
         revision++
     }
     private fun territoryKey(country:String,region:String,stage:String):String {
@@ -125,7 +125,7 @@ internal object TerritoryCurriculumPolicy {
     fun resetOptions(context:Context) {
         val original=prefs(context)
         Timing.clear(context)
-        val editor=original.edit().remove("auto_refresh_opt_in")
+        val editor=original.edit().remove("auto_refresh_opt_in").remove("auto_refresh_local")
         original.all.keys.filter {
             it.startsWith("end_date_") || it.startsWith("school_start_") || it.startsWith("school_end_")
         }.forEach { editor.remove(it) }
