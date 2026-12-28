@@ -1,3 +1,5 @@
+> **0.9.55 · 2026-12-29** — Personal courses only while curriculum source checks are pending. The 57 archived packs and supplemental tables have been withdrawn from the current tree. The offline eSpeak NG voices remain available. No neural model downloads. Earlier release descriptions below are historical. See [the review](docs/catalogue-proposals/2026-12-29-release-0.9.55.md).
+
 ## PDF preview dismissal and shared run progress
 
 PDF document viewers include a **Hide** control beside the document title. Hiding the preview returns to the screen that opened it without deleting or modifying the saved PDF. The always-visible top **Status** line shows the latest processing stage on the left and **Completed in this run: completed / total** on the right, with counts taken from the shared automatic run controller. It remains visible after navigation, pause and stop; the duplicate count in the automatic-generation body has been removed. The count resets when a new batch starts.

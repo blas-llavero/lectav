@@ -19,46 +19,8 @@ internal fun SavedCourse.teachingLevel(context:Context):String {
 }
 
 internal object StageCatalogue {
-    private const val boe="https://www.boe.es/buscar/doc.php?id=BOE-A-2011-10055"
-    private fun certificate(code:String,title:String,vararg modules:String)=
-        RegionalProgramme(code.lowercase(),"$code · $title","cert","BOE · RD 686/2011 · referència estatal",
-            modules.map { RegionalSubject(it.substringBefore(' ').lowercase(),it,"","",boe) },boe,false)
-
-    // RD 686/2011, annexes I–VI. Reference plans, not a list of active providers.
-    private const val os="MF0219_2 Instal·lació i configuració de sistemes operatius"
-    private const val services="MF0490_3 Gestió de serveis en el sistema informàtic"
-    private val certificates=listOf(
-        certificate("IFCT0109","Seguretat informàtica",
-            "MF0486_3 Seguretat en equips informàtics","MF0487_3 Auditoria de seguretat informàtica",
-            "MF0488_3 Gestió d'incidents de seguretat informàtica",
-            "MF0489_3 Sistemes segurs d'accés i transmissió de dades",services,
-            "MP0175 Pràctiques de seguretat informàtica"),
-        certificate("IFCT0209","Sistemes microinformàtics",os,
-            "MF0220_2 Implantació dels elements de la xarxa local",
-            "MF0221_2 Instal·lació i configuració d'aplicacions informàtiques",
-            "MF0222_2 Aplicacions microinformàtiques","MP0177 Pràctiques de sistemes microinformàtics"),
-        certificate("IFCT0309","Muntatge i reparació de sistemes microinformàtics",
-            "MF0953_2 Muntatge d'equips microinformàtics",os,
-            "MF0954_2 Reparació d'equipament microinformàtic","MP0179 Pràctiques de muntatge i reparació"),
-        certificate("IFCT0409","Domòtica, immòtica, control d'accessos i videovigilància",
-            services,"MF1219_3 Implantació i manteniment de sistemes domòtics i immòtics",
-            "MF1220_3 Implantació i manteniment de sistemes de control d'accessos, presència i videovigilància",
-            "MP0236 Pràctiques de domòtica, control d'accessos i videovigilància"),
-        certificate("IFCT0509","Administració de serveis d'Internet",
-            "MF0495_3 Administració de serveis web","MF0496_3 Administració de serveis de missatgeria electrònica",
-            "MF0497_3 Administració de serveis de transferència de fitxers i continguts multimèdia",
-            services,"MP0267 Pràctiques d'administració de serveis d'Internet"),
-        certificate("IFCT0609","Programació de sistemes informàtics",services,
-            "MF0964_3 Desenvolupament de programari per a la gestió de sistemes",
-            "MF0965_3 Desenvolupament de programari orientat a components",
-            "MP0274 Pràctiques de programació de sistemes informàtics")
-    )
-
-    fun local(country:String,region:String,stage:String):List<RegionalProgramme> {
-        if(country!="ES")return emptyList()
-        if(stage=="cert")return certificates
-        return emptyList()
-    }
+    // Only personal programmes until a version has cleared the rights gate.
+    fun local(country:String,region:String,stage:String):List<RegionalProgramme> = emptyList()
 
     fun combine(local:List<RegionalProgramme>,remote:List<RegionalProgramme>):List<RegionalProgramme> {
         val byId=local.associateBy { it.id }.toMutableMap()

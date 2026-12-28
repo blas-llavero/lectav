@@ -8,6 +8,8 @@ const read = p => JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const geo=read('app/src/main/assets/geo/country-regions.json');
 const index=read('app/src/main/assets/packs/index.json');
 const errors=[];
+const held=read('catalogue/distribution-hold.json').held;
+for(const id of Object.keys(index)) if(Object.hasOwn(held,id)) errors.push('Held pack: '+id);
 const records=new Map();
 const required=['license','license_url','rights_holder','jurisdiction','scope','legal_basis','access_terms','database_rights','attribution','evidence_url','last_verified'];
 const url = s => {try{return new URL(s).protocol==='https:'}catch{return false}};
@@ -24,7 +26,7 @@ for(const {c} of geo.countries){
     records.set(c,map);
   }catch(e){errors.push(c+': '+e.message)}
 }
-const valid=s=>s?.status==='verified' && required.every(k=>typeof s[k]==='string'&&s[k].trim()&&!/^(unknown|pending|n\/a|tbd)$/i.test(s[k].trim())) && url(s.license_url)&&url(s.evidence_url)&&/^\d{4}-\d{2}-\d{2}$/.test(s.last_verified)&&s.redistribution_allowed===true&&s.adaptation_allowed===true&&s.commercial_use_allowed===true&&!/\b(?:NC|ND)\b/i.test(s.license);
+const valid=s=>s?.status==='verified' && !s.release_hold && required.every(k=>typeof s[k]==='string'&&s[k].trim()&&!/^(unknown|pending|n\/a|tbd)$/i.test(s[k].trim())) && url(s.license_url)&&url(s.evidence_url)&&/^\d{4}-\d{2}-\d{2}$/.test(s.last_verified)&&s.redistribution_allowed===true&&s.adaptation_allowed===true&&s.commercial_use_allowed===true&&!/\b(?:NC|ND)\b/i.test(s.license);
 for(const [id,[scope,version]] of Object.entries(index)){
   try{
     const pack=read('app/src/main/assets/packs/'+id+'-'+version+'.json');

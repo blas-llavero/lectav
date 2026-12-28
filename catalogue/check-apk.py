@@ -1,4 +1,6 @@
 """Compare every packaged catalogue asset with its reviewed build input."""
+import io
+import json
 from pathlib import Path
 from sys import argv
 from zipfile import ZipFile
@@ -9,6 +11,15 @@ with ZipFile(argv[1]) as apk:
                 for p in root.rglob("*") if p.is_file()}
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
+    if json.loads(apk.read("assets/territories.json")) != {}:
+        raise ValueError("Unexpected preloaded course")
+    with ZipFile(io.BytesIO(apk.read("assets/lectav-voices.zip"))) as voices:
+        if any(n.endswith("/yue_dict") for n in voices.namelist()):
+            raise ValueError("Unexpected Cantonese dictionary")
+    for notice in ("lectav-ucd-license.txt", "licenses/PDFBox-LICENSE.txt", "licenses/PDFBox-NOTICE.txt",
+                   "licenses/OFL.txt", "licenses/Markdown-dependencies.txt"):
+        if not apk.read("assets/"+notice).strip():
+            raise ValueError(notice)
     names = apk.namelist()
     if len(set(names)) != len(names):
         raise ValueError("Duplicate APK entry")
@@ -17,9 +28,10 @@ with ZipFile(argv[1]) as apk:
             # AndroidX and other runtime libraries can supply non-catalogue assets.
             if name.startswith(("assets/packs/", "assets/geo/")) or name.lower().endswith((".json", ".tsv", ".csv")):
                 raise ValueError(name)
+        if name.lower().endswith((".onnx", ".tar.bz2")): raise ValueError(name)
         if name.endswith(".dex"):
             code = apk.read(name)
-            for marker in (b"lectav_pack_files", b"lectav_country_packs", b"lectav_regional_catalogues",
+            for marker in (b"vits-piper-", b"lectav_pack_files", b"lectav_country_packs", b"lectav_regional_catalogues",
                            b"catalogue-ES-CT-", b"raw.githubusercontent.com/blas-llavero/lectav/main/catalogue"):
                 if marker in code:
                     raise ValueError(marker)

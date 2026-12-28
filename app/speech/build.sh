@@ -27,10 +27,15 @@ if(ANDROID)
   target_link_options(lectavvoice PRIVATE "-Wl,-z,max-page-size=16384" "-Wl,--exclude-libs,ALL")
 endif()
 END
-opts=(-DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SPEECHPLAYER=OFF -DBUILD_SHARED_LIBS=OFF)
+opts=(-DEXTRA_cmn=OFF -DEXTRA_yue=OFF -DCMAKE_BUILD_TYPE=Release -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DUSE_SPEECHPLAYER=OFF -DBUILD_SHARED_LIBS=OFF)
 cmake -S "$src" -B "$work/host" "${opts[@]}"
 cmake --build "$work/host" --target data -j4 > "$work/data.log" 2>&1 || { tail -60 "$work/data.log"; exit 1; }
 cd "$work/host"
+# Exclude both untraced extra word lists, also after incremental builds.
+rm -f espeak-ng-data/yue_dict
+grep -qx 'EXTRA_cmn:BOOL=OFF' CMakeCache.txt
+grep -qx 'EXTRA_yue:BOOL=OFF' CMakeCache.txt
+cp "$src/src/ucd-tools/COPYING.UCD" "$out/assets/lectav-ucd-license.txt"
 for lang in en ca es fr pt de ar hi cmn ja it nl pl ru tr ro sv el uk ko; do
   for variant in f3 m3; do
     ESPEAK_DATA_PATH=$PWD src/espeak-ng -v "$lang+$variant" -w sample.wav "123"

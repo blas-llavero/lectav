@@ -8,29 +8,23 @@ import java.io.File
 class CataloguePacksTest {
     private val dir=File("src/main/assets/packs")
     private val entries=CataloguePacks.entries(JSONObject(File("../catalogue/distribution-hold.json").readText()).getJSONObject("held"))
-    private fun load(e:CataloguePacks.Entry)=TerritoryPacks.parse(JSONObject(File(dir,e.file).readText()))
+    private fun sample(stage:String)=TerritoryPacks.parse(JSONObject("""
+        {"scope":"test","stages":{"$stage":"Test"},"courses":[["$stage","test-$stage","Demo","https://example.org/",
+        [["Demo A",10,{"kind":"bloc","hours":10,"count":1,"courseHours":30}],
+         ["Demo B",20,{"kind":"bloc","hours":20,"count":1,"courseHours":30}]]]]}
+    """))
 
     @Test fun emptyPublicIndex() { assertEquals(0,JSONObject(File(dir,"index.json").readText()).length()) }
 
-    @Test fun allPacksHaveValidTerritoriesAndSubjects() {
-        val geo=WorldTerritoryCatalogue.loadFromJson(File(dir.parentFile,"geo/country-regions.json").readText())
-        val valid=geo.keys+geo.values.flatMap { it.second.map { area -> area.code } }
-        val ids=mutableSetOf<String>()
-        for(e in entries) {
-            assertTrue(e.territory,e.territory in valid)
-            val pack=load(e)
-            assertEquals(pack.stages.map { it.id }.toSet(),pack.programmes.map { it.pathway }.toSet())
-            for(p in pack.programmes) {
-                assertTrue(ids.add(e.territory+"|"+p.pathway+"|"+p.id))
-                assertTrue(p.name.isNotBlank() && p.subjects.all { it.name.isNotBlank() })
-            }
-        }
-        assertTrue(ids.size>=53)
+    @Test fun heldPacksAreAbsent() {
+        assertTrue(entries.isNotEmpty())
+        for(e in entries) assertFalse(e.file,File(dir,e.file).exists())
+        assertEquals(setOf("index.json"),dir.list()!!.toSet())
     }
 
     @Test fun regionRetainsNationalAndLocalCourses() {
-        val national=load(entries.first { it.id=="es-bach" })
-        val madrid=load(entries.first { it.id=="madrid-primaria" })
+        val national=sample("batx")
+        val madrid=sample("primaria")
         val both=CataloguePacks.combine(national,madrid)
         assertTrue(both.programmes.any { it.pathway=="batx" })
         assertTrue(both.programmes.any { it.pathway=="primaria" })
@@ -54,13 +48,12 @@ class CataloguePacksTest {
     }
 
     @Test fun certifiedHoursMatchModuleTotals() {
-        val courses=load(entries.first { it.id=="es-cert-ifc" }).programmes
-        assertTrue(courses.size>=11)
+        val courses=sample("cert").programmes
+        assertEquals(1,courses.size)
         for(course in courses) {
             val total=course.subjects.sumOf { it.schedule!!.hours }
             assertTrue(total>0 && course.subjects.all { it.schedule!!.courseHours==total })
         }
-        assertEquals(560,courses.single { it.id=="ifcd0110" }.subjects.sumOf { it.schedule!!.hours })
-        assertEquals(590,courses.single { it.id=="ifcd0210" }.subjects.sumOf { it.schedule!!.hours })
+        assertEquals(30,courses.single().subjects.sumOf { it.schedule!!.hours })
     }
 }

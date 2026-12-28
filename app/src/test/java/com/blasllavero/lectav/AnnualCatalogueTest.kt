@@ -30,8 +30,13 @@ class AnnualCatalogueTest {
         assertEquals(2027,AnnualCatalogue.cycle(LocalDate.parse("2027-07-01"),6))
     }
     @Test fun schoolCatalogue() {
-        val file=java.io.File("../catalogue/ES-CT.json")
-        val courses=AnnualCatalogue.parse(AnnualCatalogue.SCHOOL,file.readText())
+        assertFalse(java.io.File("../catalogue/ES-CT.json").exists())
+        val rows=JSONArray()
+        for(stage in listOf("primaria","infantil","eso","batx"))
+            rows.put(JSONObject().put("id","own-$stage").put("name","Test $stage").put("pathway",stage)
+                .put("subjects",JSONArray().put(JSONObject().put("id","own-0").put("name","Demo"))))
+        val data=JSONObject().put("country","ES").put("region","ES-CT").put("programmes",rows)
+        val courses=AnnualCatalogue.parse(AnnualCatalogue.SCHOOL,data.toString())
         assertEquals(setOf("primaria","infantil","eso","batx"),courses.map { it.pathway }.toSet())
     }
 

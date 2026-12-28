@@ -1989,9 +1989,9 @@ private fun SettingsScreen(
         "Veus locals", "Offline voices", "Voces locales"),
         style=MaterialTheme.typography.titleSmall)
     Text(AppLanguageSupport.status(context,
-        "L’APK inclou dues variants de veu per idioma compatible. Els paquets neuronals són opcionals i només es descarreguen una vegada.",
-        "The APK includes two voice variants per supported language. Optional neural packs download only once.",
-        "El APK incluye dos variantes de voz por idioma compatible. Los paquetes neuronales son opcionales y solo se descargan una vez."),
+        "L’APK inclou dues variants de veu per idioma compatible.",
+        "The APK includes two voice variants per supported language.",
+        "El APK incluye dos variantes de voz por idioma compatible."),
         style=MaterialTheme.typography.bodySmall)
     Box(modifier=Modifier.fillMaxWidth()) {
         OutlinedButton(

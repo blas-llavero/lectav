@@ -19,7 +19,7 @@ internal object BuiltinSpeech {
     @Synchronized fun prepare(context: Context): File {
         ready?.let { return it }
         val parent = context.noBackupFilesDir
-        val root = File(parent, "lectav-voice-1.52.0-v1")
+        val root = File(parent, "lectav-voice-1.52.0-v2")
         if (!File(root, "espeak-ng-data/phontab").isFile) {
             val tmp = File(parent, root.name + ".tmp")
             tmp.deleteRecursively()
