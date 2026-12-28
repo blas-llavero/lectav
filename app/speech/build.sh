@@ -6,7 +6,7 @@ work="$PWD/app/build/speech"
 out="$PWD/app/build/builtinSpeech"
 src="$work/source"
 mkdir -p "$work" "$out/assets" "$out/libs"
-rev=c4870adfa25b1a32b4361592f1be8a40337c58d6c
+rev=4870adfa25b1a32b4361592f1be8a40337c58d6c
 if ! test -f "$src/$rev"; then
   rm -rf "$src"
   git clone --quiet --depth 1 --branch 1.52.0 https://github.com/espeak-ng/espeak-ng.git "$src"
@@ -38,6 +38,25 @@ for lang in en ca es fr pt de ar hi cmn ja it; do
   done
   echo "PCM verified $lang"
 done
+# Exercise the exact JNI bridge, not just the command-line synthesizer.
+cc -shared -fPIC -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" -I"$src/src/include" "$src/voice.c" src/libespeak-ng/libespeak-ng.a src/ucd-tools/libucd.a -lm -o liblectavvoice.so
+cat > BuiltinSpeech.java <<'JAVA'
+package com.blasllavero.lectav;
+public class BuiltinSpeech {
+  native byte[] render(String root, String voice, byte[] text);
+  public static void main(String[] args) {
+    System.loadLibrary("lectavvoice");
+    BuiltinSpeech engine = new BuiltinSpeech();
+    for(String lang : args) for(String voice : new String[]{"+f3","+m3"}) {
+      byte[] pcm = engine.render(System.getProperty("user.dir"),lang+voice,("123. "+(char)0).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+      if(pcm==null || pcm.length<1000 || pcm.length%2!=0) throw new AssertionError(lang+voice);
+      System.out.println("JNI audio OK: "+lang+voice+" "+pcm.length);
+    }
+  }
+}
+JAVA
+javac -d . BuiltinSpeech.java
+java -Djava.library.path=. com.blasllavero.lectav.BuiltinSpeech en ca es fr pt de ar hi cmn ja it
 rm -f "$out/assets/lectav-voices.zip"
 zip -qr "$out/assets/lectav-voices.zip" espeak-ng-data
 cp "$src/COPYING" "$out/assets/lectav-espeak-license.txt"
