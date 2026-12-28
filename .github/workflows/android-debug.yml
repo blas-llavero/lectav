@@ -30,6 +30,8 @@ jobs:
       - uses: android-actions/setup-android@v4
       - name: Install Android SDK API 36
         run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Compile offline voices and test speech in all interface languages
+        run: bash app/speech/build.sh
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
