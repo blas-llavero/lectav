@@ -1201,7 +1201,6 @@ private fun LectavApp(foreground:Boolean) {
                             planningRepository=planningRepository,
                             authorised=chatGPTStatus.inferenceAllowed,
                         courseControls={
-                        CatalogueCredits()
                         val stageRevision=TerritoryCurriculumPolicy.revision
                         val territorialStages=remember(saved?.countryCode,
                             saved?.regionCode,stageRevision,packRevision) {

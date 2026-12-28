@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">Educació sense barreres</string>
-    <string name="introduction">Selecciona un itinerari formatiu, un curs i una matèria. Aquesta primera versió és un prototip de navegació i accessibilitat.</string>
+    <string name="introduction">Selecciona un itinerari formatiu, un curs i una matèria.</string>
     <string name="about">Descripció</string>
     <string name="help">Ajuda</string>
     <string name="back">Torna</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">تعليم بلا حواجز</string>
-    <string name="introduction">اختر المسار التعليمي والسنة والمادة. هذا الإصدار الأول نموذج تجريبي للتنقل وإمكانية الوصول.</string>
+    <string name="introduction">اختر المسار التعليمي والسنة والمادة.</string>
     <string name="about">حول التطبيق</string>
     <string name="help">مساعدة</string>
     <string name="back">رجوع</string>

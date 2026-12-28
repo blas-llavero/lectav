@@ -187,11 +187,6 @@ internal fun TerritoryCatalogueControls(
             style=MaterialTheme.typography.bodySmall)
     }
     Text(AppLanguageSupport.status(context,
-        "Només s’apliquen automàticament referències i itineraris locals revisats. Les consultes web requereixen confirmació i poden tenir cost.",
-        "Only reviewed local references and pathways update automatically. Web searches require confirmation and may incur costs.",
-        "Solo se actualizan automáticamente referencias e itinerarios locales revisados. Las búsquedas web requieren confirmación y pueden tener coste."),
-        style=MaterialTheme.typography.bodySmall)
-    Text(AppLanguageSupport.status(context,
         "Mesos aproximats d'inici i final de curs. Adapta'ls al calendari de l'autoritat educativa d'aquest territori.",
         "Approximate start and end of the academic year. Adjust to the local education authority's calendar.",
         "Meses aproximados de inicio y final del curso. Ajústalos al calendario de la autoridad educativa."),
@@ -264,6 +259,46 @@ internal fun TerritoryCatalogueControls(
         Text(AppLanguageSupport.status(context,"Desa la data (en blanc per usar el mes)",
             "Save date (leave blank to use month)","Guardar fecha (en blanco para usar el mes)"))
     }
+    features()
+    Text(AppLanguageSupport.status(context,
+        "Desa i recupera configuracions curriculars",
+        "Save and restore curriculum configurations",
+        "Guardar y recuperar configuraciones curriculares"),
+        style=MaterialTheme.typography.titleMedium)
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(
+            enabled=(policy!=null || reviewed!=null) && !savingConfig && !loadingConfig,
+            onClick={
+                savingConfig=true
+                scope.launch {
+                    try {
+                        message=CurriculumConfigurationArchive.export(
+                            context.applicationContext,settings,planningRepository)
+                    } catch(e:CancellationException) {throw e}
+                    catch(e:Exception) {
+                        message=e.localizedMessage.orEmpty()
+                    } finally { savingConfig=false }
+                }
+            },modifier=Modifier.weight(1f)
+        ) {Text(AppLanguageSupport.status(context,
+            "Desa configuració","Save configuration","Guardar configuración"))}
+        OutlinedButton(enabled=!savingConfig && !loadingConfig &&
+            !AutomaticRunControl.running && !AutomaticRunControl.planning,
+            onClick={
+                configPicker.launch(arrayOf("application/json","text/plain"))
+            },modifier=Modifier.weight(1f)) {
+            Text(AppLanguageSupport.status(context,
+                "Carrega configuració","Load configuration",
+                "Cargar configuración"))
+        }
+    }
+    Text("Download/Lectav/Configuracions/PAIS/REGIO/"+
+        "Lectav_config_REGIO_DATA.json",
+        style=MaterialTheme.typography.bodySmall)
+    if(busy) CircularProgressIndicator()
+    if(message.isNotBlank()) Text(message,style=MaterialTheme.typography.bodySmall)
+    HorizontalDivider()
+    CatalogueCredits()
     Text(AppLanguageSupport.status(context,
         "Normativa: ","Legislation: ","Normativa: ")+
         (if(shouldUpdatePolicy)
@@ -323,44 +358,11 @@ internal fun TerritoryCatalogueControls(
             "Refresh legislation and educational pathways",
             "Actualizar normativa e itinerarios educativos"))
     }
-    features()
     Text(AppLanguageSupport.status(context,
-        "Desa i recupera configuracions curriculars",
-        "Save and restore curriculum configurations",
-        "Guardar y recuperar configuraciones curriculares"),
-        style=MaterialTheme.typography.titleMedium)
-    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-        OutlinedButton(
-            enabled=(policy!=null || reviewed!=null) && !savingConfig && !loadingConfig,
-            onClick={
-                savingConfig=true
-                scope.launch {
-                    try {
-                        message=CurriculumConfigurationArchive.export(
-                            context.applicationContext,settings,planningRepository)
-                    } catch(e:CancellationException) {throw e}
-                    catch(e:Exception) {
-                        message=e.localizedMessage.orEmpty()
-                    } finally { savingConfig=false }
-                }
-            },modifier=Modifier.weight(1f)
-        ) {Text(AppLanguageSupport.status(context,
-            "Desa configuració","Save configuration","Guardar configuración"))}
-        OutlinedButton(enabled=!savingConfig && !loadingConfig &&
-            !AutomaticRunControl.running && !AutomaticRunControl.planning,
-            onClick={
-                configPicker.launch(arrayOf("application/json","text/plain"))
-            },modifier=Modifier.weight(1f)) {
-            Text(AppLanguageSupport.status(context,
-                "Carrega configuració","Load configuration",
-                "Cargar configuración"))
-        }
-    }
-    Text("Download/Lectav/Configuracions/PAIS/REGIO/"+
-        "Lectav_config_REGIO_DATA.json",
+        "Només s’apliquen automàticament referències i itineraris locals revisats. Les consultes web requereixen confirmació i poden tenir cost.",
+        "Only reviewed local references and pathways update automatically. Web searches require confirmation and may incur costs.",
+        "Solo se actualizan automáticamente referencias e itinerarios locales revisados. Las búsquedas web requieren confirmación y pueden tener coste."),
         style=MaterialTheme.typography.bodySmall)
-    if(busy) CircularProgressIndicator()
-    if(message.isNotBlank()) Text(message,style=MaterialTheme.typography.bodySmall)
     if(confirmPolicy) ChatGPTUsageConfirmDialog(
         guard=usageGuard,
         onConfirm={

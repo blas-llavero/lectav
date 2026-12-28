@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">让教育无障碍</string>
-    <string name="introduction">请选择学习路径、年级和科目。首个版本是导航与无障碍功能的原型。</string>
+    <string name="introduction">请选择学习路径、年级和科目。</string>
     <string name="about">关于</string>
     <string name="help">帮助</string>
     <string name="back">返回</string>

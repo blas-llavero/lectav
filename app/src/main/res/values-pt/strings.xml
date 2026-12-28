@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">Educação sem barreiras</string>
-    <string name="introduction">Selecione um percurso, ano e disciplina. Esta primeira versão é um protótipo de navegação e acessibilidade.</string>
+    <string name="introduction">Selecione um percurso, ano e disciplina.</string>
     <string name="about">Sobre</string>
     <string name="help">Ajuda</string>
     <string name="back">Voltar</string>

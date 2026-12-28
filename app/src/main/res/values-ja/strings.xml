@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">すべての人に開かれた教育</string>
-    <string name="introduction">学習課程、学年、科目を選択してください。この初期版は操作とアクセシビリティの試作品です。</string>
+    <string name="introduction">学習課程、学年、科目を選択してください。</string>
     <string name="about">アプリについて</string>
     <string name="help">ヘルプ</string>
     <string name="back">戻る</string>

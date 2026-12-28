@@ -7,6 +7,11 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
@@ -22,10 +27,20 @@ internal fun CatalogueCredits() {
     TextButton(onClick={open=true}) { Text("Fonts · Fuentes · Sources") }
     if(open) {
         val text=remember { context.assets.open("catalogue-notices.txt").bufferedReader().use { it.readText() } }
+        val linkColor=MaterialTheme.colorScheme.primary
+        val linkedText=remember(text,linkColor) {
+            buildAnnotatedString {
+                append(text)
+                val style=TextLinkStyles(style=SpanStyle(color=linkColor,textDecoration=TextDecoration.Underline))
+                Regex("https://[^\\s]+").findAll(text).forEach { match ->
+                    addLink(LinkAnnotation.Url(match.value,style),match.range.first,match.range.last+1)
+                }
+            }
+        }
         AlertDialog(onDismissRequest={open=false},confirmButton={
             TextButton(onClick={open=false}) { Text("OK") }
         },text={ androidx.compose.foundation.text.selection.SelectionContainer {
-            Text(text,Modifier.verticalScroll(rememberScrollState()))
+            Text(linkedText,Modifier.verticalScroll(rememberScrollState()))
         }})
     }
 }

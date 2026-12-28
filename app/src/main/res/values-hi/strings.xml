@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">LECTAV</string>
     <string name="tagline">बिना बाधाओं के शिक्षा</string>
-    <string name="introduction">शिक्षा मार्ग, कक्षा और विषय चुनें। यह पहला संस्करण नेविगेशन और सुगम्यता का प्रोटोटाइप है।</string>
+    <string name="introduction">शिक्षा मार्ग, कक्षा और विषय चुनें।</string>
     <string name="about">परिचय</string>
     <string name="help">सहायता</string>
     <string name="back">वापस</string>
