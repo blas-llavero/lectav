@@ -39,12 +39,7 @@ internal object CurriculumDocumentLoader {
 
     // These are only pointers to official PDFs, not bundled curricular
     // content. Teachers fetch/check the source on demand.
-    fun initialUrl(course: SavedCourse): String =
-        if (course.pathway != "eso") "" else when (course.subject) {
-            "matematiques" -> CATALAN_MATHS_URL
-            "biologia-geologia" -> CATALAN_BIOLOGY_URL
-            else -> ""
-        }
+    fun initialUrl(course: SavedCourse): String = ""
 
     private fun sourceIsOfficial(host: String): Boolean {
         val h = host.lowercase(Locale.ROOT)
@@ -166,12 +161,12 @@ internal object CurriculumDocumentLoader {
      */
     fun clearCachedSources(context:Context) {
         check(context.applicationContext.getSharedPreferences(
-            "lectav_official_curriculum",Context.MODE_PRIVATE)
+            "lectav_source_with_permission_v2",Context.MODE_PRIVATE)
             .edit().clear().commit())
     }
 
     fun cached(context: Context, course: SavedCourse): OfficialCurriculum? {
-        val prefs = context.getSharedPreferences("lectav_official_curriculum", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("lectav_source_with_permission_v2", Context.MODE_PRIVATE)
         val obj = runCatching {
             JSONObject(prefs.getString(courseKey(course), "") ?: "")
         }.getOrNull() ?: return null
@@ -188,7 +183,7 @@ internal object CurriculumDocumentLoader {
     }
 
     fun save(context: Context, course: SavedCourse, source: OfficialCurriculum): Boolean {
-        val prefs = context.getSharedPreferences("lectav_official_curriculum", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences("lectav_source_with_permission_v2", Context.MODE_PRIVATE)
         val json = JSONObject()
             .put("url", source.sourceUrl)
             .put("text", source.extractedText)

@@ -4,13 +4,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class TeacherExamAndRegionalCatalogueTest {
-    @Test fun catalanFpSeedIncludesConfirmedMiddleAndHigherGradeCycles() {
-        assertTrue(FpCatalunyaCatalogue.cycles("cfgm").any { it.id=="ic10" })
-        assertTrue(FpCatalunyaCatalogue.cycles("cfgs").any { it.id=="ica0" })
-        assertTrue(FpCatalunyaCatalogue.families.contains("Sanitat"))
-        assertTrue(FpCatalunyaCatalogue.cycles("cfgm").all {
-            it.officialUrl.startsWith("https://xtec.gencat.cat/")
-        })
+    @Test fun noUnlicensedStarterCycles() {
+        assertTrue(FpCatalunyaCatalogue.cycles("cfgm").isEmpty())
+        assertTrue(FpCatalunyaCatalogue.cycles("cfgs").isEmpty())
+        assertTrue(FpCatalunyaCatalogue.families.isEmpty())
+        assertTrue(catalogueSubjectsFor("eso3").isEmpty())
+        assertTrue(catalogueSubjectsFor("batx1").isEmpty())
     }
 
     @Test fun internationalCatalogueCannotReplaceTerritoryOrFabricateRawLearningOutcomes() {

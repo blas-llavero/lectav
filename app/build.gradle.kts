@@ -7,13 +7,15 @@ plugins {
 android {
     namespace = "com.blasllavero.lectav"
     compileSdk = 36
+    // Never pass the archival pack directory to the Android resource merger.
+    sourceSets.getByName("main").assets.setSrcDirs(listOf(layout.buildDirectory.dir("reviewedAssets")))
 
     defaultConfig {
         applicationId = "com.blasllavero.lectav"
         minSdk = 26
         targetSdk = 36
-        versionCode = 66
-        versionName = "0.9.48"
+        versionCode = 68
+        versionName = "0.9.50"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -59,3 +61,11 @@ tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
         if (event.message.startsWith("LECTAV catalogue ")) logger.lifecycle(event.message.trim())
     })
 }
+
+val prepareReviewedAssets = tasks.register<Exec>("prepareReviewedAssets") {
+    workingDir(rootProject.projectDir)
+    commandLine("node", "catalogue/release-assets.mjs")
+    outputs.dir(layout.buildDirectory.dir("reviewedAssets"))
+    outputs.upToDateWhen { false }
+}
+tasks.named("preBuild").configure { dependsOn(prepareReviewedAssets) }

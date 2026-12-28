@@ -117,35 +117,6 @@ internal fun TerritoryCatalogueControls(
             } finally { busy=false }
         }
     }
-    LaunchedEffect(settings.countryCode,settings.regionCode,pathway,
-        autoRefresh,authorised,policyRevision) {
-        if(!(settings.countryCode=="ES" && settings.regionCode=="ES-CT") &&
-            pathway.isNotBlank() && autoRefresh && authorised &&
-            !TerritoryCurriculumPolicy.shouldRefresh(context,
-                settings.countryCode,settings.regionCode) &&
-            TerritoryCurriculumPolicy.allowedPathways(context,
-                settings.countryCode,settings.regionCode).any {
-                    it.id==pathway
-                } &&
-            TerritoryCurriculumPolicy.shouldRefresh(context,
-                settings.countryCode,settings.regionCode,pathway) &&
-            !AutomaticRunControl.running && !AutomaticRunControl.planning) {
-            busy=true
-            try {
-                RegionCurriculumSync.refresh(context.applicationContext,
-                    settings.countryCode,settings.regionCode,pathway,
-                    usageGuard,familyFocus)
-                TerritoryCurriculumPolicy.markRefreshed(context,
-                    settings.countryCode,settings.regionCode,pathway)
-                message=AppLanguageSupport.status(context,
-                    "Cursos i matèries carregats per al territori.",
-                    "Programmes and subjects loaded for this region.",
-                    "Cursos y materias cargados para esta región.")
-            } catch(e:CancellationException) { throw e }
-            catch(e:Exception) { message=e.localizedMessage.orEmpty() }
-            finally {busy=false}
-        }
-    }
     Text(AppLanguageSupport.status(context,
         "País i comunitat autònoma / regió",
         "Country and state / region",
@@ -317,7 +288,7 @@ internal fun TerritoryCatalogueControls(
                 "ya consultada este curso o fuera del periodo"))+
         " · "+AppLanguageSupport.status(context,
             "Itinerari: ","Pathway: ","Itinerario: ")+
-        (if(shouldUpdateCatalogue)"pendent" else "—"),
+        "LECTAV · local",
         style=MaterialTheme.typography.bodySmall)
     Text(AppLanguageSupport.status(context,
         "Normativa aplicable al territori",
@@ -421,87 +392,8 @@ internal fun TerritoryCatalogueControls(
     Text("Download/Lectav/Configuracions/PAIS/REGIO/"+
         "Lectav_config_REGIO_DATA.json",
         style=MaterialTheme.typography.bodySmall)
-    if(settings.countryCode=="ES" && settings.regionCode=="ES-CT") {
-        Text(AppLanguageSupport.status(context,
-            "ESO/Batxillerat: catàleg local revisat. FP: famílies i primers cicles verificats a XTEC; completa els mòduls i RA amb fonts oficials.",
-            "ESO/Baccalaureate: curated local list. FP: families and initial verified XTEC cycles; expand modules and learning outcomes with official sources.",
-            "ESO/Bachillerato: catálogo local revisado. FP: familias y primeros ciclos confirmados en XTEC; amplía módulos y RA con fuentes oficiales."),
-            style=MaterialTheme.typography.bodySmall)
-    }
-    val available=existing?.programmes?.count { it.pathway==pathway } ?:0
-    Text(AppLanguageSupport.status(context,
-        "Propostes del catàleg territorial desades: ",
-        "Saved regional catalogue suggestions: ",
-        "Propuestas del catálogo territorial guardadas: ")+available,
-        style=MaterialTheme.typography.bodySmall)
-    if(pathway in setOf("cfgm","cfgs","cert")) {
-        OutlinedTextField(
-            value=familyFocus,onValueChange={familyFocus=it.take(120)},
-            label={Text(AppLanguageSupport.status(context,
-                "Família professional per completar el catàleg (opcional)",
-                "Professional family to expand (optional)",
-                "Familia profesional para ampliar el catálogo (opcional)"))},
-            modifier=Modifier.fillMaxWidth(),singleLine=true)
-        if(settings.countryCode=="ES" && settings.regionCode=="ES-CT") {
-            Box(modifier=Modifier.fillMaxWidth()) {
-                OutlinedButton(onClick={familyMenu=true},
-                    modifier=Modifier.fillMaxWidth()) {
-                    Text("Tria una de les 24 famílies professionals de Catalunya")
-                }
-                DropdownMenu(expanded=familyMenu,
-                    onDismissRequest={familyMenu=false}) {
-                    FpCatalunyaCatalogue.families.forEach { name ->
-                        DropdownMenuItem(text={Text(name)},onClick={
-                            familyFocus=name;familyMenu=false
-                        })
-                    }
-                }
-            }
-        }
-        TextButton(onClick={
-            context.startActivity(Intent(Intent.ACTION_VIEW,
-                Uri.parse(FpCatalunyaCatalogue.FP_SOURCE)))
-        }) {Text("Catàleg oficial complet d'FP a la XTEC")}
-    }
-    if(pathway.isNotBlank()) {
-        Button(
-            enabled=!busy && !AutomaticRunControl.running &&
-                !AutomaticRunControl.planning && authorised &&
-                shouldUpdateCatalogue &&
-                RegionalCurriculumCatalogue.validTerritory(
-                settings.countryCode,settings.regionCode),
-            onClick={confirm=true},modifier=Modifier.fillMaxWidth()
-        ) {Text(AppLanguageSupport.status(context,
-            "Consulta i actualitza currículum amb ChatGPT i fonts web",
-            "Find and update curriculum with ChatGPT and web sources",
-            "Consultar y actualizar currículo con ChatGPT y fuentes web"))}
-        Text(AppLanguageSupport.status(context,
-            "La consulta pot consumir crèdits d'API (inclosa la cerca web). Els resultats són provisionals: comprova cada cicle, mòdul, RA i criteri amb el document oficial abans d'elaborar materials.",
-            "The API lookup (including web search) may incur charges. Results are provisional; verify every course, learning outcome and assessment criterion against official documents.",
-            "La consulta de API (incluida la búsqueda web) puede tener coste. Los resultados son provisionales: comprueba los RA y criterios en la fuente oficial."),
-            style=MaterialTheme.typography.bodySmall)
-    }
-    if(!authorised)Text(AppLanguageSupport.status(context,
-        "Connecta i autoritza ChatGPT a Configuració per actualitzar el catàleg.",
-        "Connect and authorise ChatGPT in Settings to refresh the catalogue.",
-        "Conecta y autoriza ChatGPT en Configuración para actualizar el catálogo."),
-        style=MaterialTheme.typography.bodySmall)
     if(busy) CircularProgressIndicator()
     if(message.isNotBlank()) Text(message,style=MaterialTheme.typography.bodySmall)
-    if(existing!=null && available>0) {
-        Text(AppLanguageSupport.status(context,
-            "Dades suggerides per IA; font i vigència pendents de revisió docent.",
-            "AI suggestions; sources and current validity require teacher review.",
-            "Datos sugeridos por IA; fuentes y vigencia pendientes de revisión."),
-            style=MaterialTheme.typography.bodySmall)
-        existing.programmes.filter { it.pathway==pathway }.take(12).forEach { p ->
-            Text(p.name,style=MaterialTheme.typography.labelMedium)
-            if(p.sourceUrl.startsWith("https://"))TextButton(onClick={
-                context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(p.sourceUrl)))
-            }) {Text(AppLanguageSupport.status(context,
-                "Obre la font proposada","Open proposed source","Abrir fuente propuesta"))}
-        }
-    }
     if(confirmPolicy) ChatGPTUsageConfirmDialog(
         guard=usageGuard,
         onConfirm={
@@ -528,25 +420,4 @@ internal fun TerritoryCatalogueControls(
             TerritoryCurriculumPolicy.setAutoEnabled(context,true)
             autoRefresh=true
         },onDismiss={confirmAuto=false})
-    if(confirm) ChatGPTUsageConfirmDialog(
-        guard=usageGuard,
-        onConfirm={
-            confirm=false
-            busy=true;message=""
-            val c=settings.countryCode
-            val r=settings.regionCode
-            scope.launch {
-                try {
-                    val result=RegionCurriculumSync.refresh(
-                        context.applicationContext,c,r,pathway,usageGuard,
-                        familyFocus)
-                    message=AppLanguageSupport.status(context,
-                        "Propostes carregades: ","Suggestions loaded: ",
-                        "Propuestas cargadas: ")+result.programmes.size
-                } catch(e:Exception) {
-                    message=e.localizedMessage ?: "No s'ha pogut actualitzar el catàleg."
-                } finally {busy=false}
-            }
-        },
-        onDismiss={confirm=false})
 }

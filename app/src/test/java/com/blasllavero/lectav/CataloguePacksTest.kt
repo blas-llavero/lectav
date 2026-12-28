@@ -7,8 +7,10 @@ import java.io.File
 
 class CataloguePacksTest {
     private val dir=File("src/main/assets/packs")
-    private val entries=CataloguePacks.entries(JSONObject(File(dir,"index.json").readText()))
+    private val entries=CataloguePacks.entries(JSONObject(File("../catalogue/distribution-hold.json").readText()).getJSONObject("held"))
     private fun load(e:CataloguePacks.Entry)=TerritoryPacks.parse(JSONObject(File(dir,e.file).readText()))
+
+    @Test fun emptyPublicIndex() { assertEquals(0,JSONObject(File(dir,"index.json").readText()).length()) }
 
     @Test fun allPacksHaveValidTerritoriesAndSubjects() {
         val geo=WorldTerritoryCatalogue.loadFromJson(File(dir.parentFile,"geo/country-regions.json").readText())

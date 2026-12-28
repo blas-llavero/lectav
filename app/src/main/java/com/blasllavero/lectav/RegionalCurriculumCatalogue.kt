@@ -32,7 +32,7 @@ internal object RegionalCurriculumCatalogue {
     var revision by mutableIntStateOf(0)
         private set
     private fun prefs(context:Context)=context.applicationContext
-        .getSharedPreferences("lectav_regional_catalogues",Context.MODE_PRIVATE)
+        .getSharedPreferences("lectav_user_courses_v1",Context.MODE_PRIVATE)
     private fun key(country:String,region:String):String {
         val raw=(country.uppercase()+"|"+region.uppercase())
         return "reg_"+MessageDigest.getInstance("SHA-256")
@@ -123,7 +123,21 @@ internal object RegionalCurriculumCatalogue {
     fun mergePortable(context:Context,country:String,region:String,raw:String) {
         require(raw.length in 60..350_000)
         val value=parse(JSONObject(raw),country,region,false)
-        save(context,value,preserveFetchedAt=true)
+        if(value.programmes.all { it.id.startsWith("own-") && it.sourceUrl.isBlank() &&
+            it.subjects.all { m -> m.reference.isBlank() && m.id.startsWith("own-") } })
+            save(context,value,preserveFetchedAt=true)
+    }
+
+    fun createOwn(context:Context,country:String,region:String,stage:String,
+                  title:String,names:List<String>):RegionalProgramme {
+        require(stage in supportedStages && title.trim().length in 4..140)
+        require(names.size in 1..40 && names.all { it.length in 3..150 })
+        val current=load(context,country,region)?.programmes.orEmpty()
+        require(current.size < 250)
+        val p=RegionalProgramme("own-"+java.util.UUID.randomUUID(),title.trim(),stage,
+            "Personal",names.mapIndexed { i,name -> RegionalSubject("own-$i",name,"","","") },"",false)
+        save(context,RegionalCatalogue(country,region,System.currentTimeMillis(),listOf(p),"personal"))
+        return p
     }
 
     fun clearCached(context:Context) {
@@ -189,37 +203,14 @@ internal object RegionalCurriculumCatalogue {
         pathway:String):List<RegionalProgramme> {
         val regional=load(context,country,region)?.programmes.orEmpty()
             .filter { it.pathway==pathway }
-        val national=TerritoryPacks.lookup(country,region)?.programmes.orEmpty().filter {
-            it.pathway==pathway && !(region=="ES-CT" && it.id.startsWith("boe-"))
+        val reviewed=TerritoryPacks.lookup(country,region)?.programmes.orEmpty().filter {
+            it.pathway==pathway
         }
-        if(country=="ES" && region=="ES-CT") {
-            val feed=AnnualCatalogue.get(pathway)
-            if(feed.isNotEmpty()) {
-                val additions=regional.associateBy { it.id }
-                return (feed.map { p ->
-                    if(p.subjects.isEmpty())additions[p.id] ?:p else p
-                }+regional+national).distinctBy { it.id }
-            }
-        }
-        val local=if(country=="ES" && region=="ES-CT" &&
-            pathway in setOf("cfgm","cfgs")) {
-            FpCatalunyaCatalogue.cycles(pathway).map {
-                RegionalProgramme(it.id,it.title,it.grade,it.family,
-                    it.moduleHints.mapIndexed { i,name ->
-                        RegionalSubject("example_"+(i+1),name,"","",it.officialUrl)
-                    },it.officialUrl,false)
-            }
-        } else emptyList()
-        return StageCatalogue.combine(local+StageCatalogue.local(country,region,pathway)+national,regional)
+        return regional+StageCatalogue.local(country,region,pathway)+reviewed
     }
     fun getSubject(context:Context,country:String,region:String,
         pathway:String,course:String,subject:String):RegionalSubject? =
         programmes(context,country,region,pathway).firstOrNull {
             it.id==course
         }?.subjects?.firstOrNull { it.id==subject }
-        ?: if(country=="ES" && region=="ES-CT" && subject.startsWith("example_"))
-            FpCatalunyaCatalogue.cycles(pathway).firstOrNull { it.id==course }?.let { p ->
-                p.moduleHints.getOrNull((subject.removePrefix("example_").toIntOrNull() ?:0)-1)
-                    ?.let { RegionalSubject(subject,it,"","",p.officialUrl) }
-            } else null
 }

@@ -1,0 +1,20 @@
+{
+  "app/src/main/assets/geo/country-regions.json": "1545521fa7e0622452bac3b9fee8afae96d3603acae188a2e4cb84409deb08d0",
+  "app/src/main/assets/geo/LICENSE_country-region-data.txt": "77e2bc5e3611278ac22cc9aa638fcb2c7446be8be68718945b17bd10bbd05e8c",
+  "app/src/main/assets/UNICODE-LICENSE.txt": "220ba0e1c43b99530d2d5bdb892a99dca0989414f51ab695ecd90163eaa1ec3b",
+  "app/src/main/assets/territories.json": "5de83ae9e0213b5d5f69946f73fa4c664e69bc79fbfcc30b4cfea28ebc245211",
+  "app/src/main/assets/packs/es-bach-1.json": "af82ba858a04da5a51612b0e04491e62f8c9456a6cf946793550754d0c285bd7",
+  "app/src/main/assets/packs/es-cert-ifc-1.json": "1ab02fbcb82a18d0bf25d18087576ec014679234234a915b7addc51aab176541",
+  "app/src/main/assets/packs/es-grado-c-ifc-1.json": "dff0f2a3976b9af784b3268a183579b4c79888f52f7ec816f6097cbb2ac052d0",
+  "app/src/main/assets/packs/es-infantil-1.json": "d5f4a4b1c412cca0eafba15e909a40ca14896e7d3f793207e476da7adbd4e56c",
+  "app/src/main/assets/packs/es-mefd-bach-1.json": "93cdf80f9a2d939feb752687534de7ac26a2d70603806ca8fcbe6a6f9c352fe0",
+  "app/src/main/assets/packs/es-mefd-fp-ifc-1.json": "b2ec404c7c4e84a976737d6e132e6b343fc7eba9a8d614d8e7b42401c59aba3b",
+  "app/src/main/java/com/blasllavero/lectav/StageCatalogue.kt": "7331396b99e9e4f17399d3d1b50b9f494dcfe7ae3ddce377ee18b56c390125cb",
+  "app/src/main/java/com/blasllavero/lectav/CurriculumCatalogue.kt": "f5dc56d9f4d6dc5e68e2268458eb3632f88cf9db881c77b6d9ae9881a648c5f4",
+  "app/src/main/java/com/blasllavero/lectav/FpCatalunyaCatalogue.kt": "6c391208e257f16a4f16a3f46024624946784e68a012dce388752e0eb93b0755",
+  "app/src/main/java/com/blasllavero/lectav/TerritoryPacks.kt": "b9342ccc6d9afe50f102ea4e2b082880bdc8c253155d43cf7469fe6e6bea8eb5",
+  "app/src/main/java/com/blasllavero/lectav/AnnualCatalogue.kt": "e515a04405fd7008f7973c2d194692ba831edfad3472b558b110d53f695a95fe",
+  "app/src/main/java/com/blasllavero/lectav/CataloguePacks.kt": "14675f4154c2ef910320abbb786e34a8bb1920b26b520bcefb62418c1da2a354",
+  "app/src/main/java/com/blasllavero/lectav/RegionalCurriculumCatalogue.kt": "6b2022c8faf47b96318f5e07c221852957abe30a6d06316f7ae1f600a88d593a",
+  "app/src/main/java/com/blasllavero/lectav/RegionCurriculumSync.kt": "8b3f605e9b587042cdd546f86511e544b1e5129a7df15f4df2f859b8abb5c998"
+}

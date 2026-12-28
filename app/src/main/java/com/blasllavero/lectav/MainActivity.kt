@@ -337,53 +337,12 @@ private fun LectavApp(foreground:Boolean) {
     val pathway = saved?.pathway ?: ""
     val course = saved?.course ?: ""
     val subject = saved?.subject ?: ""
-    // The local ESO/Batx selection is reviewed. FP and other territories
-    // are retrieved from a separate provenance-labelled curriculum catalogue.
-    val catalonia=saved?.countryCode=="ES" && saved?.regionCode=="ES-CT"
-    val needCatalogue=saved!=null
-    val statuses=remember { mutableStateMapOf<String,String>() }
-    var retry by remember { mutableIntStateOf(0) }
-    val policyVersion=TerritoryCurriculumPolicy.revision
     val packRevision=TerritoryPacks.revision
-    LaunchedEffect(policyVersion) {
-        try { TerritoryPacks.start(context.applicationContext,false) }
-        catch(e:kotlinx.coroutines.CancellationException) { throw e }
-        catch(e:Exception) { statuses["directory"]="pending" }
-    }
-    LaunchedEffect(foreground,internetAvailable,policyVersion) {
-        if(!foreground || !internetAvailable)return@LaunchedEffect
-        while(true) {
-            try {
-                TerritoryPacks.start(context.applicationContext,true)
-            } catch(e:kotlinx.coroutines.CancellationException) { throw e }
-            catch(e:Exception) { statuses["directory"]="pending" }
-            kotlinx.coroutines.delay(CataloguePacks.INTERVAL)
-        }
-    }
-    LaunchedEffect(needCatalogue,internetAvailable,retry,policyVersion) {
-        if(needCatalogue) {
-            val end=TerritoryCurriculumPolicy.academicCalendar(context,"ES","ES-CT").end
-            val cycle=AnnualCatalogue.cycle(java.time.LocalDate.now(),end,
-                TerritoryCurriculumPolicy.exactEnd(context,"ES","ES-CT"))
-            coroutineScope {
-                listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL).forEach { feed ->
-                    launch {
-                        statuses[feed]="loading"
-                        val ok=try { AnnualCatalogue.refresh(context.applicationContext,feed,cycle,internetAvailable) }
-                            catch(e:kotlinx.coroutines.CancellationException) { throw e }
-                            catch(e:Exception) { false }
-                        statuses[feed]=if(ok)"ready" else "pending"
-                    }
-                }
-            }
-        }
-    }
-    val downloaded=if(catalonia)AnnualCatalogue.get(pathway) else emptyList()
+    LaunchedEffect(Unit) { TerritoryPacks.start(context.applicationContext,false) }
     val catalogueRevision=RegionalCurriculumCatalogue.revision
-    val isCatalanGeneral=saved?.countryCode=="ES" &&
-        saved?.regionCode=="ES-CT" && pathway in setOf("eso","batx") && downloaded.isEmpty()
+    val isCatalanGeneral=false
     val regionalProgrammes=remember(saved?.countryCode,saved?.regionCode,
-        pathway,catalogueRevision,downloaded,packRevision) {
+        pathway,catalogueRevision,packRevision) {
         RegionalCurriculumCatalogue.programmes(
             context,saved?.countryCode ?: "ES",saved?.regionCode ?: "ES-CT",pathway)
     }
@@ -1203,7 +1162,7 @@ private fun LectavApp(foreground:Boolean) {
                         SettingsScreen(
                             settings = it,
                             chatGPTStatus=chatGPTStatus,
-                            startupModelReady=startupModelReady && (!needCatalogue || (statuses.size>=3 && statuses.values.none { it=="loading" })),
+                            startupModelReady=startupModelReady,
                             onClear = { scope.launch { repository.clearSelection() } },
                             onCalibration = { screen = "calibration" },
                             onChatGPT = {
@@ -1275,14 +1234,7 @@ private fun LectavApp(foreground:Boolean) {
                             authorised=chatGPTStatus.inferenceAllowed
                         )
 
-                        if(!catalonia) {
-                            val pack=TerritoryPacks.lookup(saved!!.countryCode,saved!!.regionCode)
-                            Text(pack?.scope ?: AppLanguageSupport.status(context,
-                                "Sense catàleg automàtic verificat. Es conserven les dades territorials disponibles.",
-                                "No verified automatic catalogue. Available local data is retained.",
-                                "Sin catálogo automático verificado. Se conservan los datos disponibles."),
-                                style=MaterialTheme.typography.bodySmall)
-                        }
+                        CatalogueCredits()
                         val stageRevision=TerritoryCurriculumPolicy.revision
                         val territorialStages=remember(saved?.countryCode,
                             saved?.regionCode,stageRevision,packRevision) {
@@ -1340,21 +1292,12 @@ private fun LectavApp(foreground:Boolean) {
                         } else {
                             var regionalCourseMenu by remember(pathway,saved?.regionCode) { mutableStateOf(false) }
                             var search by remember(pathway,regionalCourseMenu) { mutableStateOf("") }
-                            if(catalonia && pathway.isNotEmpty() && pathway !in setOf("grau","master")) {
-                                val feed=AnnualCatalogue.key(pathway)
-                                val source=when(feed) {
-                                    AnnualCatalogue.SOC -> "SOC"
-                                    AnnualCatalogue.FP -> "FP · Generalitat"
-                                    else -> "LECTAV · XTEC"
-                                }
-                                when(statuses[feed]) {
-                                    "ready" -> Text("$source · ${downloaded.size} · "+
-                                        AppLanguageSupport.status(context,"Desat al dispositiu","Saved on device","Guardado en el dispositivo"))
-                                    "pending" -> TextButton(onClick={retry++},enabled=internetAvailable) {
-                                        Text("$source · "+AppLanguageSupport.status(context,
-                                            "Actualització pendent · Torna-ho a provar","Update pending · Retry","Actualización pendiente · Reintentar"))
+                            if(pathway.isNotBlank() && saved!=null) {
+                                OwnProgrammeEditor(saved!!.countryCode,saved!!.regionCode,pathway) { p ->
+                                    scope.launch {
+                                        repository.chooseCourse(p.id)
+                                        repository.chooseSubject(p.subjects.first().id)
                                     }
-                                    else -> LinearProgressIndicator(modifier=Modifier.fillMaxWidth())
                                 }
                             }
                             val vocational=pathway in setOf("cert","cfgs","cfgm","grau","master")
@@ -1482,15 +1425,10 @@ private fun LectavApp(foreground:Boolean) {
                         }
                         if (!isCatalanGeneral && pathway.isNotBlank() && (course.isNotBlank() || regionalProgrammes.isEmpty()) && subjects.isEmpty()) {
                             Text(AppLanguageSupport.status(context,
-                                "El catàleg no indica els mòduls d’aquest programa. Consulta la fitxa oficial.",
+                                "Pots afegir el teu curs amb les matèries o els mòduls propis.",
                                 "The catalogue lists no modules for this programme. Check the official record.",
                                 "El catálogo no indica los módulos de este programa. Consulta la ficha oficial."),
                                 style=MaterialTheme.typography.bodySmall)
-                            downloaded.firstOrNull { it.id==course }?.let { record ->
-                                TextButton(onClick={
-                                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW,Uri.parse(record.sourceUrl))) }
-                                }) { Text(stringResource(R.string.catalogue_source_button)) }
-                            }
                         } else {
                             Text(
                                 if(isCatalanGeneral)
@@ -1516,7 +1454,7 @@ private fun LectavApp(foreground:Boolean) {
                                           "Provisional / verificar RA oficiales")),
                                     style = MaterialTheme.typography.bodyMedium
                                 )
-                                TextButton(onClick = {
+                                if(chosen.sourceUrl.isNotBlank()) TextButton(onClick = {
                                     runCatching {
                                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(chosen.sourceUrl)))
                                     }
@@ -1605,7 +1543,7 @@ private fun LectavApp(foreground:Boolean) {
                                 connected=chatGPTStatus.connected,
                                 accountEmail=chatGPTStatus.email,
                                 inferenceAllowed=chatGPTStatus.inferenceAllowed,
-                                startupModelReady=startupModelReady && (!needCatalogue || (statuses.size>=3 && statuses.values.none { it=="loading" })),
+                                startupModelReady=startupModelReady,
                                 onSettings={
                                     settingsReturnScreen="automatic"
                                     authReturnScreen="automatic"

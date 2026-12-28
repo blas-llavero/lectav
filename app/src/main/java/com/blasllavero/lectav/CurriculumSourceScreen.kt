@@ -141,9 +141,14 @@ internal fun CurriculumSourceScreen(
         "ni se'n garanteix la vigència.",
         style=MaterialTheme.typography.bodySmall
     )
+    var permitted by remember(officialUrl) { mutableStateOf(false) }
+    androidx.compose.foundation.layout.Row {
+        androidx.compose.material3.Checkbox(checked=permitted,onCheckedChange={permitted=it})
+        Text("Tinc permís per descarregar i utilitzar aquest document.")
+    }
     Button(
         modifier=Modifier.fillMaxWidth(),
-        enabled=!loading && !aiBusy && officialUrl.isNotBlank(),
+        enabled=permitted && !loading && !aiBusy && officialUrl.isNotBlank(),
         onClick={
             loading=true; error=""
             scope.launch {

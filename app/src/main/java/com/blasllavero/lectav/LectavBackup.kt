@@ -118,7 +118,7 @@ internal object LectavBackup {
     private fun curricularSources(context: Context): JSONObject {
         val result = JSONObject()
         context.getSharedPreferences(
-            "lectav_official_curriculum",Context.MODE_PRIVATE
+            "lectav_source_with_permission_v2",Context.MODE_PRIVATE
         ).all.forEach { (name,value) ->
             if (name.length <= 200 && value is String && value.length <= 100_000)
                 result.put(name,value)
@@ -129,7 +129,7 @@ internal object LectavBackup {
     private fun restoreSources(context: Context, value: JSONObject) {
         require(value.length() <= MAX_ITEMS)
         val changes = context.getSharedPreferences(
-            "lectav_official_curriculum",Context.MODE_PRIVATE
+            "lectav_source_with_permission_v2",Context.MODE_PRIVATE
         ).edit().clear()
         value.keys().forEach { name ->
             val v = value.getString(name)
@@ -354,6 +354,7 @@ internal object LectavBackup {
             .put("plans",subsetPlans)
             .put("locale",if(selection==null)language.take(80) else "")
             .put("generator",if(selection==null)generatorPrefs(context) else JSONObject())
+            .put("userConfirmedSourceSchema",2)
             .put("curriculum",if(selection==null)curricularSources(context) else JSONObject())
             .put("chatgptHint",ChatGPTAuth.state.value.email.take(254))
             .put("materials",infos)
@@ -638,7 +639,7 @@ internal object LectavBackup {
                     plansRepo.restoreBackup(plans)
                     settingsRepo.restoreBackup(restoredSettings)
                     library.restoreBackup(restored)
-                    restoreSources(context,curriculum)
+                    if(manifest.optInt("userConfirmedSourceSchema")==2) restoreSources(context,curriculum)
                     restoreGeneratorPrefs(context,manifest.optJSONObject("generator") ?: JSONObject())
                 }
                 // The persistence layer must contain every restored

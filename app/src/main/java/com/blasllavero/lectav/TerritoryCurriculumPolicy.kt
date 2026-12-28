@@ -272,7 +272,8 @@ internal object TerritoryCurriculumPolicy {
         return ai.copy(laws=laws,pathways=(ai.pathways+curated?.pathways.orEmpty()).distinctBy { it.id })
     }
     fun allowedPathways(context:Context,country:String,region:String):List<TerritoryStage> =
-        (effective(context,country,region)?.pathways.orEmpty()+TerritoryPacks.lookup(country,region)?.stages.orEmpty()).distinctBy { it.id }
+        (effective(context,country,region)?.pathways.orEmpty()+TerritoryPacks.lookup(country,region)?.stages.orEmpty() +
+            supportedStages.map { TerritoryStage(it,it.uppercase()) }).distinctBy { it.id }
 
     fun guidance(context:Context,course:SavedCourse):String {
         val policy=effective(context,course.countryCode,course.regionCode)

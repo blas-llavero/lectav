@@ -5,7 +5,9 @@ import org.junit.Test
 
 class StageCatalogueTest {
     @Test fun allLocalStagesHaveSubjects() {
-        for(stage in listOf("infantil","primaria","cert")) {
+        for(stage in listOf("infantil","primaria"))
+            assertTrue(StageCatalogue.local("ES","ES-CT",stage).isEmpty())
+        for(stage in listOf("cert")) {
             val courses=StageCatalogue.local("ES","ES-CT",stage)
             assertEquals(6,courses.distinctBy { it.id }.size)
             courses.forEach { p ->

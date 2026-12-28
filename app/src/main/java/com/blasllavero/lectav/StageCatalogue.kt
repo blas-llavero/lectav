@@ -20,10 +20,8 @@ internal fun SavedCourse.teachingLevel(context:Context):String {
 
 internal object StageCatalogue {
     private const val boe="https://www.boe.es/buscar/doc.php?id=BOE-A-2011-10055"
-    private const val early="https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023"
-    private const val primary="https://xtec.gencat.cat/ca/curriculum/primaria/"
     private fun certificate(code:String,title:String,vararg modules:String)=
-        RegionalProgramme(code.lowercase(),"$code · $title","cert","Informàtica i comunicacions",
+        RegionalProgramme(code.lowercase(),"$code · $title","cert","BOE · RD 686/2011 · referència estatal",
             modules.map { RegionalSubject(it.substringBefore(' ').lowercase(),it,"","",boe) },boe,false)
 
     // RD 686/2011, annexes I–VI. Reference plans, not a list of active providers.
@@ -59,30 +57,7 @@ internal object StageCatalogue {
     fun local(country:String,region:String,stage:String):List<RegionalProgramme> {
         if(country!="ES")return emptyList()
         if(stage=="cert")return certificates
-        val cat=region=="ES-CT"
-        val infant=stage=="infantil"
-        if(!infant && stage!="primaria")return emptyList()
-        val url=if(cat) { if(infant)early else primary }
-            else if(infant)"https://www.boe.es/eli/es/rd/2022/02/01/95"
-            else "https://www.boe.es/eli/es/rd/2022/03/01/157"
-        val family=if(infant)"Educació infantil" else "Educació primària"
-        val areas=when {
-            infant && cat -> listOf("Autonomia i confiança","Comunicació amb diferents llenguatges",
-                "Descoberta de l'entorn amb curiositat","Participació en la diversitat del món")
-            infant -> listOf("Crecimiento en armonía","Descubrimiento y exploración del entorno",
-                "Comunicación y representación de la realidad")
-            cat -> listOf("Matemàtiques","Llengua catalana i literatura","Llengua castellana i literatura",
-                "Llengua estrangera","Coneixement del medi natural, social i cultural","Educació artística","Educació física")
-            else -> listOf("Matemáticas","Lengua castellana y literatura","Lengua extranjera",
-                "Conocimiento del medio natural, social y cultural","Educación artística","Educación física")
-        }
-        return (0..5).map { i ->
-            val year=if(infant)i else i+1
-            val label=if(infant)"I$i ($i–${i+1} anys)" else listOf("1r","2n","3r","4t","5è","6è")[i]
-            val names=if(!infant && year>=5)areas+if(cat)"Educació en valors cívics i ètics" else "Educación en valores cívicos y éticos" else areas
-            RegionalProgramme(stage+year,"$family · $label",stage,family,
-                names.mapIndexed { j,n -> RegionalSubject(stage+"_area_"+j,n,"","",url) },url,false)
-        }
+        return emptyList()
     }
 
     fun combine(local:List<RegionalProgramme>,remote:List<RegionalProgramme>):List<RegionalProgramme> {

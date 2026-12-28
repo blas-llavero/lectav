@@ -38,47 +38,8 @@ internal object AnnualCatalogue {
         return if(date.monthValue>end)date.year else date.year-1
     }
 
-    fun read(url:String):String {
-        val conn=URL(url).openConnection() as javax.net.ssl.HttpsURLConnection
-        conn.connectTimeout=15000
-        conn.readTimeout=35000
-        conn.setRequestProperty("User-Agent","LECTAV/0.9 Android educational catalogue")
-        try {
-            check(conn.responseCode==200)
-            return conn.inputStream.bufferedReader().use { it.readText() }
-        } finally { conn.disconnect() }
-    }
-
-    // Only public columns. No account, search terms or student data are sent.
-    fun download(feed:String,year:Int):String {
-        if(feed==SCHOOL)return read("https://raw.githubusercontent.com/blas-llavero/lectav/main/catalogue/ES-CT.json")
-        val columns=if(feed==SOC)
-            "codiespecialitat,desccat,desccas,famprofdesccat,certprof,modulformcodi,modulformdesccat,modulformdesccas,hores,modulformdurada,unitformcodi,unitformdesccat,unitformdurada"
-        else "codi_cicle_formatiu,nom_cicle_formatiu,nom_familia_professional,codi_modul,nom_modul,hores_modul,codi_ra_em,nom_ra_em"
-        val where=if(feed==SOC)"certprof is not null AND certprof != 'undefined'"
-            else "curs='$year/${year+1}'"
-        fun query(q:String):JSONArray {
-            val encoded=URLEncoder.encode(q,"UTF-8").replace("+","%20")
-            return JSONArray(read("$portal/resource/$feed.json?%24query=$encoded"))
-        }
-        fun count()=query("select count(*) as total where $where").getJSONObject(0).getInt("total")
-        val expected=count()
-        require(expected>0)
-        val rows=JSONArray()
-        var received=0
-        do {
-            val page=query("select $columns, count(*) as n where $where group by $columns order by $columns limit 2000 offset ${rows.length()}")
-            require(page.length()>0)
-            for(i in 0 until page.length()) {
-                val row=page.getJSONObject(i)
-                received+=row.getInt("n")
-                rows.put(row)
-            }
-        } while(received<expected)
-        check(received==expected && count()==expected)
-        return rows.toString()
-    }
-
+    fun download(feed:String,year:Int):String =
+        error("No approved external feeds")
     private fun String.id()=lowercase().replace(Regex("[^a-z0-9_-]+"),"-").trim('-')
     fun parse(feed:String,raw:String):List<RegionalProgramme> {
         if(feed==SCHOOL)return RegionalCurriculumCatalogue.parseResponse(raw,"ES","ES-CT").programmes
@@ -124,35 +85,6 @@ internal object AnnualCatalogue {
         }
         return programmes.map { (k,p) -> p.copy(subjects=modules[k]?.values.orEmpty().toList()) }
             .sortedBy { it.name }
-    }
-
-    suspend fun refresh(context:Context,feed:String,year:Int,online:Boolean):Boolean=locks.getValue(feed).withLock {
-        val file=AtomicFile(File(context.filesDir,"catalogue-ES-CT-$feed.json"))
-        if(cache[feed]==null) {
-            val old=withContext(Dispatchers.IO) {
-                runCatching {
-                    val json=JSONObject(file.readFully().toString(Charsets.UTF_8))
-                    Snapshot(if(json.optInt("schema")==2)json.getInt("cycle") else -1,parse(feed,json.getString("data")))
-                }.getOrNull()
-            }
-            if(old!=null) { cache[feed]=old;version++ }
-        }
-        if(cache[feed]?.cycle==year)return@withLock true
-        if(!online)return@withLock false
-        val fresh=withContext(Dispatchers.IO) {
-            val raw=download(feed,year)
-            val courses=parse(feed,raw)
-            check(courses.isNotEmpty())
-            if(feed==SOC)check(courses.map { it.family }.distinct().size>1)
-            if(feed==FP)check(courses.map { it.pathway }.toSet()==setOf("cfgm","cfgs"))
-            val bytes=JSONObject().put("schema",2).put("cycle",year).put("data",raw).toString().toByteArray()
-            val stream=file.startWrite()
-            try { stream.write(bytes);file.finishWrite(stream) }
-            catch(t:Throwable) { file.failWrite(stream);throw t }
-            Snapshot(year,courses)
-        }
-        cache[feed]=fresh;version++
-        true
     }
 
     private fun fold(s:String)=Normalizer.normalize(s.lowercase(),Normalizer.Form.NFD)

@@ -35,17 +35,10 @@ class AnnualCatalogueTest {
         assertEquals(setOf("primaria","infantil","eso","batx"),courses.map { it.pathway }.toSet())
     }
 
-    // Public endpoints can be unavailable. Report live coverage separately from deterministic tests.
-    @Test fun publicDataSmokeCheck() {
-        if(System.getenv("CI")!="true")return
-        for(feed in listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL)) {
-            val result=runCatching {
-                val data=AnnualCatalogue.download(feed,AnnualCatalogue.cycle(LocalDate.now(),6))
-                val list=AnnualCatalogue.parse(feed,data)
-                "programmes=${list.size} families=${list.map { it.family }.distinct().size} "+
-                    "noHours=${list.sumOf { p -> p.subjects.count { it.schedule==null } }} empty=${list.filter { it.subjects.isEmpty() }.map { it.name }.take(5)} web=${list.find { it.id=="ifcd0110" }?.subjects?.map { it.id+"="+it.schedule?.hours }}"
-            }.getOrElse { it.toString().take(180) }
-            println("LECTAV catalogue $feed $result")
-        }
+    @Test fun unapprovedFeedsCannotDownload() {
+        for(feed in listOf(AnnualCatalogue.SOC,AnnualCatalogue.FP,AnnualCatalogue.SCHOOL))
+            org.junit.Assert.assertThrows(IllegalStateException::class.java) {
+                AnnualCatalogue.download(feed,2026)
+            }
     }
 }
