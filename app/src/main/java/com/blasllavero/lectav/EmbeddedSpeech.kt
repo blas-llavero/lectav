@@ -85,7 +85,6 @@ internal object EmbeddedSpeech {
                     for(part in chunks(script,AppLanguageSupport.contentLanguageCode(ctx))){
                         coroutineContext.ensureActive()
                         val pcm=engine.generate(part)
-                            ?:error("No s'ha generat un fragment de veu.")
                         require(pcm.isNotEmpty() && pcm.size%2==0)
                         count+=pcm.size
                         require(count<=350L*1024*1024)
@@ -150,7 +149,6 @@ internal object EmbeddedSpeech {
                         for(part in chunks(line.substring(2).trim(),AppLanguageSupport.contentLanguageCode(ctx),1)) {
                             coroutineContext.ensureActive()
                             val pcm=current.generate(part)
-                                ?:error("No s'ha generat un fragment de veu.")
                             require(pcm.isNotEmpty() && pcm.size%2==0)
                             count+=pcm.size
                             require(count<=350L*1024*1024)

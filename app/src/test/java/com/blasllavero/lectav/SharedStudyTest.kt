@@ -28,11 +28,21 @@ class SharedStudyTest {
         assertEquals(3,StudyPdfTools.search(pages,"integral").single().page)
     }
     @Test fun nationalDataKeptSeparate() {
-        val data=JSONObject(java.io.File("src/main/assets/territories.json").readText())
+        assertFalse(java.io.File("src/main/assets/territories.json").exists())
+        fun fixture(key:String, count:Int,hours:Int):JSONObject {
+            val courses=org.json.JSONArray()
+            repeat(count) { i ->
+                courses.put(org.json.JSONArray().put("primaria").put("test-$key-$i").put("Demo")
+                    .put("https://example.org/$key/$i")
+                    .put(org.json.JSONArray().put(org.json.JSONArray().put("Example").put(hours))))
+            }
+            return JSONObject().put("scope",key).put("stages",JSONObject().put("primaria","Demo")).put("courses",courses)
+        }
+        val data=JSONObject().put("FR",fixture("fr",2,864)).put("ES",fixture("es",5,130))
         val fr=TerritoryPacks.parse(data.getJSONObject("FR"))
         assertTrue(fr.programmes.all { it.subjects.sumOf { m -> m.schedule!!.hours }==864 })
         val es=TerritoryPacks.parse(data.getJSONObject("ES"))
         assertEquals(5,es.programmes.size)
-        assertTrue(es.programmes.all { it.sourceUrl.startsWith("https://www.boe.es/") })
+        assertTrue(es.programmes.all { it.sourceUrl.startsWith("https://example.org/es/") })
     }
 }
