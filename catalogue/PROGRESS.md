@@ -454,3 +454,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.69 · Certificats professionals d’Administració i Gestió
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-2125-certificats-adg-069.md). 12 referències estatals de grau C sense hores, 55 relacions i 30 codis de mòdul diferents. ES-CT sense canvis. APK verificat al segon intent. Certificat diferent de la 0.9.68. Contrast dels dos components JVM de Kotlinx amb Maven Central i revisió del paquet històric ministerial. Tram 120–125 km parcial. Reprendre els buits ES-CT, la URV i l’annex I.2 del RD 207/2025.
+
+## 2026-12-29 · LECTAV 0.9.70 · Certificats professionals agraris
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-2225-certificats-aga-070.md). 25 referències estatals de grau C sense hores, 113 relacions i 67 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.69. Revisió de Kotlinx Android i del batxillerat ministerial històric. Tram 125–130 km parcial. Reprendre ES-CT, URV, annex I.4 del RD 207/2025 i metadades Kotlinx.
