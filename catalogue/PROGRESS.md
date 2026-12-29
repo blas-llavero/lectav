@@ -430,3 +430,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.63 · FP informàtica
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-1323-fp-estatal-063.md). SMR, ASIR, DAM i DAW a la base estatal, 61 relacions i 42 codis de mòdul diferents. ES-CT sense altes, pendent de les variants locals. APK i tipografies verificats. Certificat diferent de la 0.9.62. Continuar amb IFCM0310, URV i tram de 95 a 100 km després dels buits catalans.
+
+## 2026-12-29 · LECTAV 0.9.64 · Preparació per accedir a CFGS
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-1423-acces-cfgs-064.md). Alta ES-CT de ct-prep-gs als CFA, 15 entrades amb alternatives i tutoria. APK verificat. Certificat diferent de la 0.9.63. Revisió parcial del tram 95–100 km. Reprendre FP catalana, grau mitjà, IFCD0210, màsters URV i Lliçà de Vall.
