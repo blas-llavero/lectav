@@ -18,14 +18,23 @@ with ZipFile(argv[1]) as apk:
                                 ("kotlinx-serialization-core-jvm", "1.7.3")):
             folder = cache / "caches/modules-2/files-2.1/org.jetbrains.kotlinx" / module / version
             jar, = folder.glob(f"*/{module}-{version}.jar")
-            if hashlib.sha1(jar.read_bytes()).hexdigest() != jar.parent.name:
-                raise ValueError("Cache checksum mismatch for " + module)
+            # Gradle's content-store directory can omit leading zeroes in SHA-1.
+            # Compare the resolved bytes with the original Maven Central artifact too.
+            def verify_maven_file(path):
+                data = path.read_bytes()
+                if int(hashlib.sha1(data).hexdigest(), 16) != int(path.parent.name, 16):
+                    raise ValueError("Cache checksum mismatch for " + module)
+                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                       f"{module}/{version}/{path.name}")
+                with urllib.request.urlopen(uri, timeout=30) as response:
+                    if response.read(len(data)+1) != data:
+                        raise ValueError("Maven Central byte mismatch for " + module)
+            verify_maven_file(jar)
             poms = list(folder.glob(f"*/{module}-{version}.pom"))
             if poms:
                 pom, = poms
                 xml = pom.read_bytes()
-                if hashlib.sha1(xml).hexdigest() != pom.parent.name:
-                    raise ValueError("POM checksum mismatch for " + module)
+                verify_maven_file(pom)
             else:
                 uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
                        f"{module}/{version}/{module}-{version}.pom")

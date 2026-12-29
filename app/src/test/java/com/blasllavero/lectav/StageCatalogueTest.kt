@@ -38,6 +38,7 @@ class StageCatalogueTest {
         assertTrue(admin.all { it.name.startsWith("ADG_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
         val adgModules=admin.flatMap { it.subjects }
         assertEquals(55,adgModules.size)
+        assertEquals(12,admin.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
         assertEquals(30,adgModules.map { it.id }.distinct().size)
         assertTrue(adgModules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
         assertEquals(5,adgModules.count { it.id=="0649" && it.name.endsWith("Ofimática y proceso de la información") })
