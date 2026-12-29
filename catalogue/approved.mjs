@@ -43,9 +43,18 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam') {
+      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com') {
         assert.equal(stage,'cert')
         if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        else if (id==='es-referencias-com') {
+          assert.match(code,/^es-com-c-(?:00[1-3]-3|00[1-6]-4|0(?:0[1-9]|1[0-3])-5)b$/)
+          assert.equal(courses.length,22)
+          assert.equal(sources.length,2)
+          const amended = /^es-com-c-00[1-4]-4b$/.test(code)
+          assert.equal(url,amended?'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869':'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193')
+          assert(!modules.some(m=>m[3]==='1233'))
+          assert.equal(modules.some(m=>m[3]==='1614'),/^es-com-c-00[56]-4b$/.test(code))
+        }
         else if (id==='es-referencias-mam') assert.match(code,/^es-mam-c-00(?:[12]-[35]|[1-6]-4)b$/)
         else if (id==='es-referencias-aga') assert.match(code,/^es-aga-c-00(?:[1-7]-3|[1-9]-[45])b$/)
         else assert.match(code,/^es-adg-c-00(?:[1-4]-3|[1-3]-4|[1-5]-5)b$/)

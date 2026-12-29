@@ -16,9 +16,13 @@ with ZipFile(argv[1]) as apk:
         cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
         for module, version in (("kotlinx-coroutines-android", "1.8.1"),
                                 ("kotlinx-coroutines-core-jvm", "1.8.1"),
-                                ("kotlinx-serialization-core-jvm", "1.7.3")):
+                                ("kotlinx-serialization-core-jvm", "1.7.3"),
+                                ("kotlinx-coroutines-bom", "1.8.1"),
+                                ("kotlinx-serialization-bom", "1.7.3"),
+                                ("kotlinx-coroutines-core", "1.8.1"),
+                                ("kotlinx-serialization-core", "1.7.3")):
             folder = cache / "caches/modules-2/files-2.1/org.jetbrains.kotlinx" / module / version
-            jar, = folder.glob(f"*/{module}-{version}.jar")
+            metadata_only = module.endswith(("-bom", "-core"))
             # Gradle's content-store directory can omit leading zeroes in SHA-1.
             # Compare the resolved bytes with the original Maven Central artifact too.
             def verify_maven_file(path):
@@ -30,7 +34,9 @@ with ZipFile(argv[1]) as apk:
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     if response.read(len(data)+1) != data:
                         raise ValueError("Maven Central byte mismatch for " + module)
-            verify_maven_file(jar)
+            if not metadata_only:
+                jar, = folder.glob(f"*/{module}-{version}.jar")
+                verify_maven_file(jar)
             for descriptor in folder.glob(f"*/{module}-{version}.module"):
                 verify_maven_file(descriptor)
                 component = json.loads(descriptor.read_bytes())["component"]
@@ -57,6 +63,9 @@ with ZipFile(argv[1]) as apk:
                     f"{scheme}://www.apache.org/licenses/LICENSE-2.0{suffix}"
                     for scheme in ("http", "https") for suffix in ("", ".txt")}:
                 raise ValueError("Expected Apache 2.0 for " + module)
+            if metadata_only:
+                print(module, version, "POM SHA256", hashlib.sha256(xml).hexdigest())
+                continue
             print(module, version, "POM SHA256", hashlib.sha256(xml).hexdigest(),
                   "JAR SHA256", hashlib.sha256(jar.read_bytes()).hexdigest())
         core = cache / "caches/modules-2/files-2.1/androidx.arch.core/core-runtime/2.2.0"

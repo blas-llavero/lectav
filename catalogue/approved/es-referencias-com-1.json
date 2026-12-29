@@ -1,0 +1,1337 @@
+{
+  "id": "es-referencias-com",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 212/2025, arts. 5–11 y 22, anexo I.2, letras a–u incluida la ñ. Nombres y códigos de certificados de grado C y módulos de Comercio y Marketing. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193 · RD 183/2026, BOE-A-2026-5869, 13/03/2026 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada. Se aplican las supresiones de la disposición final tercera desde el 02/04/2026.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 183/2026, disposición final tercera, apartados uno y dos. Sobre la base del RD 212/2025, anexo I.2, exclusión de 1233 en d, e y f y de 1614 solamente en g. Sin horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193 · RD 183/2026, BOE-A-2026-5869, 13/03/2026 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada. Se aplican las supresiones de la disposición final tercera desde el 02/04/2026.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-com-c-001-3b",
+      "COM_C_001_3B · Actividades auxiliares de almacenaje · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "3001 · Tratamiento informático de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3001"
+        ],
+        [
+          "3002 · Aplicaciones básicas de ofimática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3002"
+        ],
+        [
+          "3070 · Operaciones auxiliares de almacenaje",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3070"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-002-3b",
+      "COM_C_002_3B · Actividades auxiliares de venta y atención al cliente · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "3001 · Tratamiento informático de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3001"
+        ],
+        [
+          "3002 · Aplicaciones básicas de ofimática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3002"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3006 · Preparación de pedidos y venta de productos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3006"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-003-3b",
+      "COM_C_003_3B · Actividades auxiliares de promoción en el punto de venta · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "3001 · Tratamiento informático de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3001"
+        ],
+        [
+          "3002 · Aplicaciones básicas de ofimática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3002"
+        ],
+        [
+          "3069 · Técnicas básicas de merchandising",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3069"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-001-4b",
+      "COM_C_001_4B · Actividades de planificación, gestión y logística de un pequeño comercio físico u online · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      [
+        [
+          "1227 · Gestión de un pequeño comercio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1227"
+        ],
+        [
+          "1229 · Gestión de compras",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1229"
+        ],
+        [
+          "1228 · Técnicas de almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1228"
+        ],
+        [
+          "1235 · Comercio electrónico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1235"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-002-4b",
+      "COM_C_002_4B · Actividades de comercialización y venta en un comercio físico u online · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      [
+        [
+          "1230 · Venta técnica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1230"
+        ],
+        [
+          "1231 · Dinamización del punto de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1231"
+        ],
+        [
+          "1232 · Procesos de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1232"
+        ],
+        [
+          "1235 · Comercio electrónico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1235"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-003-4b",
+      "COM_C_003_4B · Servicio de atención al cliente en un comercio físico u online · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      [
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1234 · Servicios de atención comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1234"
+        ],
+        [
+          "1235 · Comercio electrónico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1235"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-004-4b",
+      "COM_C_004_4B · Actividades de planificación y gestión de un pequeño comercio alimentario físico u online · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      [
+        [
+          "1606 · Constitución de pequeños negocios alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1606"
+        ],
+        [
+          "1613 · Comercio electrónico en negocios alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1613"
+        ],
+        [
+          "1615 · Gestión de un comercio alimentario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1615"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-005-4b",
+      "COM_C_005_4B · Operaciones de logística, control y supervisión de productos en un comercio alimentario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "1610 · Seguridad y calidad alimentaria en el comercio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1610"
+        ],
+        [
+          "1611 · Preparación y acondicionamiento de productos frescos y transformados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1611"
+        ],
+        [
+          "1612 · Logística de productos alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1612"
+        ],
+        [
+          "1614 · Ofimática aplicada al comercio alimentario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1614"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-006-4b",
+      "COM_C_006_4B · Actividades de servicio al cliente en un comercio alimentario físico u online · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1608 · Dinamización del punto de venta en comercios de alimentación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1608"
+        ],
+        [
+          "1609 · Atención comercial en negocios alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1609"
+        ],
+        [
+          "1613 · Comercio electrónico en negocios alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1613"
+        ],
+        [
+          "1614 · Ofimática aplicada al comercio alimentario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1614"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-001-5b",
+      "COM_C_001_5B · Investigación de mercados y estudios de opinión · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "1010 · Investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1010"
+        ],
+        [
+          "1011 · Trabajo de campo en la investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1011"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-002-5b",
+      "COM_C_002_5B · Publicidad, relaciones públicas y organización de eventos de marketing · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "1007 · Diseño y elaboración de material de comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1007"
+        ],
+        [
+          "1008 · Medios y soportes de comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1008"
+        ],
+        [
+          "1009 · Relaciones públicas y organización de eventos de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1009"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-003-5b",
+      "COM_C_003_5B · Lanzamiento del producto, gestión de la empresa y de la atención al cliente · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "1109 · Lanzamiento de productos y servicios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1109"
+        ],
+        [
+          "1110 · Atención al cliente, consumidor y usuario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1110"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-004-5b",
+      "COM_C_004_5B · Gestión comercial del transporte de mercancías · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0621 · Gestión administrativa del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0621"
+        ],
+        [
+          "0624 · Comercialización del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0624"
+        ],
+        [
+          "0629 · Organización del transporte de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0629"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-005-5b",
+      "COM_C_005_5B · Gestión administrativa del transporte internacional · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0622 · Transporte internacional de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0622"
+        ],
+        [
+          "0627 · Gestión administrativa del comercio internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0627"
+        ],
+        [
+          "0629 · Organización del transporte de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0629"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-006-5b",
+      "COM_C_006_5B · Organización y gestión del transporte de viajeros · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0621 · Gestión administrativa del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0621"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0624 · Comercialización del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0624"
+        ],
+        [
+          "0628 · Organización del transporte de viajeros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0628"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-007-5b",
+      "COM_C_007_5B · Logística y gestión de almacén · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0621 · Gestión administrativa del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0621"
+        ],
+        [
+          "0622 · Transporte internacional de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0622"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0626 · Logística de aprovisionamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0626"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-008-5b",
+      "COM_C_008_5B · Diseño e implantación de espacios comerciales · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0926 · Escaparatismo y diseño de espacios comerciales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0926"
+        ],
+        [
+          "0927 · Gestión de productos y promociones en el punto de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0927"
+        ],
+        [
+          "0929 · Técnicas de venta y negociación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0929"
+        ],
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-009-5b",
+      "COM_C_009_5B · Gestión logística y comercial en la pequeña empresa · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0626 · Logística del aprovisionamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0626"
+        ],
+        [
+          "0927 · Gestión de productos y promociones en el punto de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0927"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-010-5b",
+      "COM_C_010_5B · Gestión de marketing y equipos de venta · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0928 · Organización de equipos de ventas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0928"
+        ],
+        [
+          "0929 · Técnicas de venta y negociación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0929"
+        ],
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "1010 · Investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1010"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-011-5b",
+      "COM_C_011_5B · Gestión de la empresa para el comercio internacional · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0627 · Gestión administrativa del comercio internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0627"
+        ],
+        [
+          "0825 · Financiación internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0825"
+        ],
+        [
+          "0826 · Medios de pago internacionales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0826"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-012-5b",
+      "COM_C_012_5B · Logística y comercio internacional · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0622 · Transporte internacional de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0622"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0827 · Comercio digital internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0827"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-com-c-013-5b",
+      "COM_C_013_5B · Marketing y comercio internacional · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      [
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0822 · Sistema de información de mercados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0822"
+        ],
+        [
+          "0823 · Marketing internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0823"
+        ],
+        [
+          "0824 · Negociación internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0824"
+        ],
+        [
+          "0827 · Comercio digital internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0827"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

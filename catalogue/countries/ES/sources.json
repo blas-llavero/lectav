@@ -9177,6 +9177,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 212/2025, arts. 5–11 y 22, anexo I.2, letras a–u incluida la ñ. Nombres y códigos de certificados de grado C y módulos de Comercio y Marketing. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193 · RD 183/2026, BOE-A-2026-5869, 13/03/2026 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada. Se aplican las supresiones de la disposición final tercera desde el 02/04/2026.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 183/2026, disposición final tercera, apartados uno y dos. Sobre la base del RD 212/2025, anexo I.2, exclusión de 1233 en d, e y f y de 1614 solamente en g. Sin horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193 · RD 183/2026, BOE-A-2026-5869, 13/03/2026 · https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada. Se aplican las supresiones de la disposición final tercera desde el 02/04/2026.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5869",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }
