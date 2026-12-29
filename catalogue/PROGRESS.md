@@ -417,3 +417,8 @@ ES-CT, àmbit general fora de l’Aran. [Inventari i fonts](approved/es-ct-escol
 Dos cicles d’infantil, sis cursos de primària i quatre d’ESO. Les hores de primària i del tram 1r–3r d’ESO figuren com a totals al nom. Zero al camp numèric indica absència de distribució anual verificada. A 4t cal triar tres optatives de 70 h entre les que ofereix el centre. La gestió autònoma del centre suma 140 h. Es mantenen els identificadors estatals i personals.
 
 Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions pròpies dels centres, batxillerat per modalitat, FP i certificats amb mòduls i RA, graus i màsters. Proper pas regional, contrastar batxillerat i FP informàtica. No es mou la cua geogràfica.
+
+
+## 2026-12-29 · Catalunya · LECTAV 0.9.61
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-1131-batx-061-sabadell.md). Deu combinacions de curs i via de batxillerat a ES-CT, 116 entrades seleccionables, hores setmanals sense extrapolació anual. Cobertura parcial de comunes i modalitat. Pendent la tria de centre, la discrepància de Matemàtiques II i les fonts obertes per a FP. Radi explorat fins a 90 km amb buits.
