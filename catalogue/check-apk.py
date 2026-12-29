@@ -14,7 +14,8 @@ root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
     if os.environ.get("GITHUB_ACTIONS") == "true":
         cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
-        for module, version in (("kotlinx-coroutines-core-jvm", "1.8.1"),
+        for module, version in (("kotlinx-coroutines-android", "1.8.1"),
+                                ("kotlinx-coroutines-core-jvm", "1.8.1"),
                                 ("kotlinx-serialization-core-jvm", "1.7.3")):
             folder = cache / "caches/modules-2/files-2.1/org.jetbrains.kotlinx" / module / version
             jar, = folder.glob(f"*/{module}-{version}.jar")

@@ -1,0 +1,1363 @@
+{
+  "id": "es-referencias-aga",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 207/2025, arts. 7–15 y 28–29, anexo I.2, letras a–x incluida la ñ. Solo nombres y códigos de los certificados agrarios de grado C y sus módulos. Sin horas, resultados, equivalencias ni oferta territorial.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 207/2025, BOE-A-2025-6797 · 04/04/2025. LECTAV, síntesis no oficial de la familia Agraria. Selección de datos normativos, identificadores internos y normalización de espacios y puntuación. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-aga-c-001-3b",
+      "AGA_C_001_3B · Operaciones básicas en viveros y centros de jardinería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3050 · Actividades de riego, abonado y tratamientos en cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3050"
+        ],
+        [
+          "3051 · Operaciones auxiliares de preparación del terreno, plantación y siembra de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3051"
+        ],
+        [
+          "3053 · Operaciones básicas de producción y mantenimiento de plantas en viveros y centros de jardinería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3053"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-002-3b",
+      "AGA_C_002_3B · Operaciones básicas en instalación y mantenimiento de jardines y zonas verdes · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3050 · Actividades de riego, abonado y tratamientos en cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3050"
+        ],
+        [
+          "3051 · Operaciones auxiliares de preparación del terreno, plantación y siembra de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3051"
+        ],
+        [
+          "3055 · Operaciones básicas en instalación de jardines, parques y zonas verdes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3055"
+        ],
+        [
+          "3056 · Operaciones básicas para el mantenimiento de jardines, parques y zonas verdes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3056"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-003-3b",
+      "AGA_C_003_3B · Operaciones básicas de floristería y composiciones florales · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3054 · Operaciones auxiliares en la elaboración de composiciones con flores y plantas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3054"
+        ],
+        [
+          "3057 · Materiales de floristería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3057"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-004-3b",
+      "AGA_C_004_3B · Operaciones básicas en actividades agrícolas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3051 · Operaciones auxiliares de preparación del terreno, plantación y siembra de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3051"
+        ],
+        [
+          "3052 · Operaciones auxiliares de obtención y recolección de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3052"
+        ],
+        [
+          "3111 · Envasado y distribución de materias primas agroalimentarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3111"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-005-3b",
+      "AGA_C_005_3B · Operaciones básicas en actividades ganaderas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3113 · Operaciones auxiliares de cría y alimentación del ganado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3113"
+        ],
+        [
+          "3114 · Operaciones básicas de manejo de la producción ganadera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3114"
+        ],
+        [
+          "3115 · Operaciones auxiliares de mantenimiento e higiene en instalaciones ganaderas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3115"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-006-3b",
+      "AGA_C_006_3B · Operaciones básicas en aprovechamientos forestales · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3119 · Trabajos de aprovechamientos forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3119"
+        ],
+        [
+          "3121 · Recolección de productos forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3121"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-007-3b",
+      "AGA_C_007_3B · Operaciones básicas en conservación y mejora forestal · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "3118 · Repoblación e infraestructuras forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3118"
+        ],
+        [
+          "3120 · Selvicultura y plagas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3120"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-001-4b",
+      "AGA_C_001_4B · Agricultura ecológica · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0404 · Fundamentos agronómicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0404"
+        ],
+        [
+          "0406 · Implantación de cultivos ecológicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0406"
+        ],
+        [
+          "0407 · Taller y equipos de tracción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0407"
+        ],
+        [
+          "0408 · Infraestructuras e instalaciones agrícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0408"
+        ],
+        [
+          "0409 · Principios de sanidad vegetal",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0409"
+        ],
+        [
+          "0410 · Producción vegetal ecológica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0410"
+        ],
+        [
+          "0412 · Manejo sanitario del agrosistema",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0412"
+        ],
+        [
+          "0413 · Comercialización de productos agroecológicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0413"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-002-4b",
+      "AGA_C_002_4B · Ganadería ecológica · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0405 · Fundamentos zootécnicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0405"
+        ],
+        [
+          "0407 · Taller y equipos de tracción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0407"
+        ],
+        [
+          "0408 · Infraestructuras e instalaciones agrícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0408"
+        ],
+        [
+          "0411 · Producción ganadera ecológica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0411"
+        ],
+        [
+          "0413 · Comercialización de productos agroecológicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0413"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-003-4b",
+      "AGA_C_003_4B · Técnicas de viverismo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0404 · Fundamentos agronómicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0404"
+        ],
+        [
+          "0408 · Infraestructuras e instalaciones agrícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0408"
+        ],
+        [
+          "0578 · Producción de plantas y tepes en vivero",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0578"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-004-4b",
+      "AGA_C_004_4B · Implantación y mantenimiento de zonas verdes · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0404 · Fundamentos agronómicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0404"
+        ],
+        [
+          "0408 · Infraestructuras e instalaciones agrícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0408"
+        ],
+        [
+          "0407 · Taller y equipos de tracción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0407"
+        ],
+        [
+          "0576 · Implantación de jardines y zonas verdes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0576"
+        ],
+        [
+          "0577 · Mantenimiento y mejora de jardines y zonas verdes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0577"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-005-4b",
+      "AGA_C_005_4B · Elaboración de composiciones florales y técnicas de venta en establecimientos de floristería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0579 · Composiciones florales y con plantas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0579"
+        ],
+        [
+          "0580 · Establecimientos de floristería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0580"
+        ],
+        [
+          "0581 · Técnicas de venta en jardinería y floristería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0581"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-006-4b",
+      "AGA_C_006_4B · Aprovechamiento del medio natural, repoblaciones forestales y tratamientos selvícolas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0832 · Repoblaciones forestales y tratamientos selvícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0832"
+        ],
+        [
+          "0833 · Aprovechamiento del medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0833"
+        ],
+        [
+          "0836 · Prevención de incendios forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0836"
+        ],
+        [
+          "0837 · Maquinaria e instalaciones forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0837"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-007-4b",
+      "AGA_C_007_4B · Producción de planta forestal en vivero · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0404 · Fundamentos agronómicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0404"
+        ],
+        [
+          "0835 · Producción de planta forestal en vivero",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0835"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-008-4b",
+      "AGA_C_008_4B · Sanidad vegetal y control fitosanitario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0409 · Principios de sanidad vegetal",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0409"
+        ],
+        [
+          "0479 · Control fitosanitario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0479"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-009-4b",
+      "AGA_C_009_4B · Uso público y conservación de especies piscícolas y cinegéticas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0834 · Conservación de las especies cinegéticas y piscícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0834"
+        ],
+        [
+          "0838 · Uso público en espacios naturales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0838"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-001-5b",
+      "AGA_C_001_5B · Gestión de zonas verdes · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0690 · Botánica agronómica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0690"
+        ],
+        [
+          "0697 · Diseño de jardines y restauración del paisaje",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0697"
+        ],
+        [
+          "0693 · Topografía agraria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0693"
+        ],
+        [
+          "0698 · Conservación de jardines y céspedes deportivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0698"
+        ],
+        [
+          "0694 · Maquinaria e instalaciones agroforestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0694"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-002-5b",
+      "AGA_C_002_5B · Gestión de viveros · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0690 · Botánica agronómica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0690"
+        ],
+        [
+          "0691 · Gestión y organización del vivero",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0691"
+        ],
+        [
+          "0692 · Fitopatología",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0692"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-003-5b",
+      "AGA_C_003_5B · Gestión de explotaciones agrarias · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0692 · Fitopatología",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0692"
+        ],
+        [
+          "0693 · Topografía agraria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0693"
+        ],
+        [
+          "0694 · Maquinaria e instalaciones agroforestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0694"
+        ],
+        [
+          "0695 · Planificación de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0695"
+        ],
+        [
+          "0696 · Gestión de cultivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0696"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-004-5b",
+      "AGA_C_004_5B · Gestión forestal · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0693 · Topografía agraria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0693"
+        ],
+        [
+          "0694 · Maquinaria e instalaciones agroforestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0694"
+        ],
+        [
+          "0810 · Gestión de los aprovechamientos del medio forestal",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0810"
+        ],
+        [
+          "0814 · Gestión de montes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0814"
+        ],
+        [
+          "0816 · Defensa contra incendios forestales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0816"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-005-5b",
+      "AGA_C_005_5B · Gestión del vivero forestal · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0811 · Gestión y organización del vivero forestal",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0811"
+        ],
+        [
+          "0690 · Botánica agronómica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0690"
+        ],
+        [
+          "0692 · Fitopatología",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0692"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-006-5b",
+      "AGA_C_006_5B · Gestión de la conservación y mejora ambiental del medio natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "0812 · Gestión cinegética",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0812"
+        ],
+        [
+          "0813 · Gestión de la pesca continental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0813"
+        ],
+        [
+          "0815 · Gestión de la conservación del medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0815"
+        ],
+        [
+          "0790 · Técnicas de educación ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0790"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-007-5b",
+      "AGA_C_007_5B · Gestión de la producción ganadera · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "1274 · Organización y control de la reproducción y cría",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1274"
+        ],
+        [
+          "1275 · Gestión de la producción animal",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1275"
+        ],
+        [
+          "1278 · Maquinaria e instalaciones ganaderas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1278"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-008-5b",
+      "AGA_C_008_5B · Gestión de la cría y manejo equino · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "1276 · Gestión de la recría de caballos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1276"
+        ],
+        [
+          "1277 · Organización y supervisión de la doma y manejo de équidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1277"
+        ],
+        [
+          "1278 · Maquinaria e instalaciones ganaderas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1278"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-009-5b",
+      "AGA_C_009_5B · Sanidad animal y asistencia veterinaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a7",
+      [
+        [
+          "1279 · Saneamiento ganadero",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1279"
+        ],
+        [
+          "1280 · Asistencia a la atención veterinaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1280"
+        ],
+        [
+          "1281 · Bioseguridad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1281"
+        ],
+        [
+          "1282 · Gestión de centros veterinarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1282"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

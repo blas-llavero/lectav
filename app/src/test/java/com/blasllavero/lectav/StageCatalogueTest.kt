@@ -22,10 +22,18 @@ class StageCatalogueTest {
             "es-ifc-c-005-5b","es-ifc-c-006-5b","es-ifc-c-007-5b","es-ifc-c-008-5b",
             "es-adg-c-001-3b","es-adg-c-002-3b","es-adg-c-003-3b","es-adg-c-004-3b",
             "es-adg-c-001-4b","es-adg-c-002-4b","es-adg-c-003-4b","es-adg-c-001-5b",
-            "es-adg-c-002-5b","es-adg-c-003-5b","es-adg-c-004-5b","es-adg-c-005-5b"),courses.map { it.id })
+            "es-adg-c-002-5b","es-adg-c-003-5b","es-adg-c-004-5b","es-adg-c-005-5b",
+            "es-aga-c-001-3b","es-aga-c-002-3b","es-aga-c-003-3b","es-aga-c-004-3b",
+            "es-aga-c-005-3b","es-aga-c-006-3b","es-aga-c-007-3b","es-aga-c-001-4b",
+            "es-aga-c-002-4b","es-aga-c-003-4b","es-aga-c-004-4b","es-aga-c-005-4b",
+            "es-aga-c-006-4b","es-aga-c-007-4b","es-aga-c-008-4b","es-aga-c-009-4b",
+            "es-aga-c-001-5b","es-aga-c-002-5b","es-aga-c-003-5b","es-aga-c-004-5b",
+            "es-aga-c-005-5b","es-aga-c-006-5b","es-aga-c-007-5b","es-aga-c-008-5b",
+            "es-aga-c-009-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
-            4,4,4,3,5,5,3,6,6,5,5,5),courses.map { it.subjects.size })
+            4,4,4,3,5,5,3,6,6,5,5,5,
+            4,5,3,4,4,3,3,9,6,4,6,4,5,3,3,3,6,4,6,6,4,5,4,4,5),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -33,7 +41,40 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (admin,certificates)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-adg-c-") }
+        val (agrarian,otherCerts)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-aga-c-") }
+        assertEquals(25,agrarian.size)
+        assertTrue(agrarian.all { it.name.startsWith("AGA_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
+        val agaModules=agrarian.flatMap { it.subjects }
+        assertEquals(113,agaModules.size)
+        assertEquals(67,agaModules.map { it.id }.distinct().size)
+        assertTrue(agaModules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        assertEquals(listOf(
+            "3050 3051 3053 1782",
+            "3050 3051 3055 3056 1782",
+            "3054 3057 1782",
+            "3051 3052 3111 1782",
+            "3113 3114 3115 1782",
+            "3119 3121 1782",
+            "3118 3120 1782",
+            "0404 0406 0407 0408 0409 0410 0412 0413 1782",
+            "0405 0407 0408 0411 0413 1782",
+            "0404 0408 0578 1782",
+            "0404 0408 0407 0576 0577 1782",
+            "0579 0580 0581 1782",
+            "0832 0833 0836 0837 1782",
+            "0404 0835 1782",
+            "0409 0479 1782",
+            "0834 0838 1782",
+            "0690 0697 0693 0698 0694 1782",
+            "0690 0691 0692 1782",
+            "0692 0693 0694 0695 0696 1782",
+            "0693 0694 0810 0814 0816 1782",
+            "0811 0690 0692 1782",
+            "0812 0813 0815 0790 1782",
+            "1274 1275 1278 1782",
+            "1276 1277 1278 1782",
+            "1279 1280 1281 1282 1782"),agrarian.map { it.subjects.joinToString(" ") { m -> m.id } })
+        val (admin,certificates)=otherCerts.partition { it.id.startsWith("es-adg-c-") }
         assertEquals(12,admin.size)
         assertTrue(admin.all { it.name.startsWith("ADG_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
         val adgModules=admin.flatMap { it.subjects }
@@ -121,7 +162,8 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(26,certs.size)
+        assertEquals(51,certs.size)
+        assertEquals(25,certs.count { it.id.startsWith("es-aga-c-") })
         assertEquals(12,certs.count { it.id.startsWith("es-adg-c-") })
         assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })
         assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })
