@@ -1,0 +1,347 @@
+{
+  "id": "es-eso-base",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "eso": "Educación Secundaria Obligatoria"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4975",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 217/2022, arts. 8–10, DA 1 y anexo IV. Horas estatales acumuladas de 1.º a 3.º, una materia de etapa y oferta de 4.º. Sin horarios autonómicos.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2022-4975 · 30/03/2022. Adaptación no oficial de LECTAV. Identificadores, agrupaciones y notas de elección propios. Religión opcional. En 4.º elegir Matemáticas A o B y tres materias de las diez señaladas.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4975",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "eso",
+      "es-eso-1-3",
+      "1.º a 3.º · horas conjuntas de los tres cursos",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4975",
+      [
+        [
+          "Biología y Geología",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-1"
+        ],
+        [
+          "Educación Física",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-2"
+        ],
+        [
+          "Educación Plástica, Visual y Audiovisual",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-3"
+        ],
+        [
+          "Física y Química",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-4"
+        ],
+        [
+          "Geografía e Historia",
+          195,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 195
+          },
+          "eso-5"
+        ],
+        [
+          "Lengua Castellana y Literatura",
+          325,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 325
+          },
+          "eso-6"
+        ],
+        [
+          "Lengua Extranjera",
+          290,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 290
+          },
+          "eso-7"
+        ],
+        [
+          "Matemáticas",
+          260,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 260
+          },
+          "eso-8"
+        ],
+        [
+          "Música",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-9"
+        ],
+        [
+          "Religión (opcional)",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "eso-10"
+        ],
+        [
+          "Tecnología y Digitalización",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "eso-11"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "es-eso-4",
+      "4.º · oferta estatal y opciones",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4975",
+      [
+        [
+          "Biología y Geología (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-1"
+        ],
+        [
+          "Digitalización (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-13"
+        ],
+        [
+          "Economía y Emprendimiento (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-14"
+        ],
+        [
+          "Educación Física",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "eso-2"
+        ],
+        [
+          "Expresión Artística (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-15"
+        ],
+        [
+          "Física y Química (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-4"
+        ],
+        [
+          "Formación y Orientación Personal y Profesional (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-16"
+        ],
+        [
+          "Geografía e Historia",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-5"
+        ],
+        [
+          "Latín (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-17"
+        ],
+        [
+          "Lengua Castellana y Literatura",
+          115,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 115
+          },
+          "eso-6"
+        ],
+        [
+          "Lengua Extranjera",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "eso-7"
+        ],
+        [
+          "Matemáticas A (elegir A o B)",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "eso-mat-a"
+        ],
+        [
+          "Matemáticas B (elegir A o B)",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "eso-mat-b"
+        ],
+        [
+          "Música (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-9"
+        ],
+        [
+          "Religión (opcional)",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "eso-10"
+        ],
+        [
+          "Segunda Lengua Extranjera (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-19"
+        ],
+        [
+          "Tecnología (elegir 3 de 10)",
+          65,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 65
+          },
+          "eso-20"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "es-eso-etapa",
+      "Toda la etapa · una sola vez en un curso de 1.º a 4.º",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-4975",
+      [
+        [
+          "Educación en Valores Cívicos y Éticos",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "eso-12"
+        ]
+      ]
+    ]
+  ]
+}

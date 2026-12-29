@@ -1,3 +1,5 @@
+> **0.9.59 · 2026-12-29** — Spain's national ESO reference adds combined hours for years 1–3, year 4 choices and a single stage-wide allocation for civic and ethical values. Choose one subject at a time. Year 4 alternatives are labelled, and the full menu is not an individual timetable. [Sources and notices](catalogue/approved/es-eso-base-1.json).
+
 > **0.9.58 · 2026-12-29** — Spain's national reference now includes two early childhood cycles and three primary cycles. Primary hours are per cycle. The first early childhood cycle is indicative. Local timetables may differ. Only individually reviewed, hash-pinned data enters the build. See [sources and notices](catalogue/approved/es-ciclos-base-1.json). Personal courses remain separate.
 
 > **0.9.57 · 2026-12-29** — ChatGPT sign-in, model selection and generation remain available as optional external services under the provider’s terms. LECTAV includes its own client. No hosted model weights or service credentials are bundled. Manual Ollama users select an independently licensed local model. Personal courses and offline speech remain available.
