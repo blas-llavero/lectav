@@ -1,0 +1,714 @@
+{
+  "id": "es-fp-ventas-logistica",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cfgm": "Formación Profesional de Grado Medio",
+    "cfgs": "Formación Profesional de Grado Superior"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 499/2024, anexo LXI. RD 1688/2011. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10684 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 500/2024, anexos LXXX, LXXXI y LXXXII. RD 1571/2011, 1572/2011 y 1573/2011. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10685 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cfgm",
+      "es-fp-ac",
+      "Actividades Comerciales · módulos estatales sin optativas",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+      [
+        [
+          "0156 · Inglés profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1226 · Marketing en la actividad comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1226"
+        ],
+        [
+          "1227 · Gestión de un pequeño comercio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1227"
+        ],
+        [
+          "1228 · Técnicas de almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1228"
+        ],
+        [
+          "1229 · Gestión de compras",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1229"
+        ],
+        [
+          "1230 · Venta técnica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1230"
+        ],
+        [
+          "1231 · Dinamización del punto de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1231"
+        ],
+        [
+          "1232 · Procesos de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1232"
+        ],
+        [
+          "1233 · Aplicaciones informáticas para el comercio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1233"
+        ],
+        [
+          "1234 · Servicios de atención comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1234"
+        ],
+        [
+          "1235 · Comercio electrónico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1235"
+        ],
+        [
+          "1664 · Digitalización aplicada a los sectores productivos (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1664"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ],
+        [
+          "1713 · Proyecto intermodular",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1713"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-mp",
+      "Marketing y Publicidad · módulos estatales sin optativas",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "1007 · Diseño y elaboración de material de comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1007"
+        ],
+        [
+          "1008 · Medios y soportes de comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1008"
+        ],
+        [
+          "1009 · Relaciones públicas y organización de eventos de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1009"
+        ],
+        [
+          "1010 · Investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1010"
+        ],
+        [
+          "1011 · Trabajo de campo en la investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1011"
+        ],
+        [
+          "1012 · Proyecto intermodular de marketing y publicidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1012"
+        ],
+        [
+          "1109 · Lanzamiento de productos y servicios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1109"
+        ],
+        [
+          "1110 · Atención al cliente, consumidor y usuario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1110"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-tl",
+      "Transporte y Logística · módulos estatales sin optativas",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0621 · Gestión administrativa del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0621"
+        ],
+        [
+          "0622 · Transporte internacional de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0622"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0624 · Comercialización del transporte y la logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0624"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0626 · Logística de aprovisionamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0626"
+        ],
+        [
+          "0627 · Gestión administrativa del comercio internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0627"
+        ],
+        [
+          "0628 · Organización del transporte de viajeros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0628"
+        ],
+        [
+          "0629 · Organización del transporte de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0629"
+        ],
+        [
+          "0630 · Proyecto intermodular de transporte y logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0630"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-gvec",
+      "Gestión de Ventas y Espacios Comerciales · módulos estatales sin optativas",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0626 · Logística de aprovisionamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0626"
+        ],
+        [
+          "0926 · Escaparatismo y diseño de espacios comerciales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0926"
+        ],
+        [
+          "0927 · Gestión de productos y promociones en el punto de venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0927"
+        ],
+        [
+          "0928 · Organización de equipos de ventas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0928"
+        ],
+        [
+          "0929 · Técnicas de venta y negociación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0929"
+        ],
+        [
+          "0930 · Políticas de marketing",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0930"
+        ],
+        [
+          "0931 · Marketing digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0931"
+        ],
+        [
+          "0932 · Proyecto intermodular de gestión de ventas y espacios comerciales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0932"
+        ],
+        [
+          "1010 · Investigación comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1010"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ]
+  ]
+}

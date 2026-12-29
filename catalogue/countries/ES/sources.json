@@ -9069,6 +9069,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 499/2024, anexo LXI. RD 1688/2011. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10684 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10684",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 500/2024, anexos LXXX, LXXXI y LXXXII. RD 1571/2011, 1572/2011 y 1573/2011. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10685 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-10685",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }
