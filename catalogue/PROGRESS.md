@@ -442,3 +442,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.66 · Nocturn ES-CT
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-1826-nocturn-066.md). Tres blocs de comunes fixes i nou assignacions. Contrast de core-runtime amb AAR resolt. Compilació i APK comprovats al segon intent. Certificat diferent del de 0.9.65. Revisió parcial del tram 105–110 km, certificats històrics i URV. Reprendre els buits ES-CT i la revisió del grau C.
+
+## 2026-12-29 · LECTAV 0.9.67 · Vendes i logística
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-1923-vendes-logistica-067.md). Quatre cicles estatals, 63 relacions i 31 codis nous. ES-CT sense canvis. APK verificat. Certificat diferent de la 0.9.66. Revisió parcial del tram 110–115 km, grau C, JSpecify i JetBrains Annotations. Reprendre els buits ES-CT i la revisió d’Okio.
