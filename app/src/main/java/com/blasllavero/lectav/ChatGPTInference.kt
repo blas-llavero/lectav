@@ -1,5 +1,5 @@
 /*
- * LECTAV — Local Ollama text-only generation.
+ * LECTAV — ChatGPT OAuth-authorized Responses API text-only generation.
  * Copyright (C) 2026 Blas Llavero. SPDX-License-Identifier: GPL-3.0-or-later
  */
 package com.blasllavero.lectav
@@ -8,42 +8,37 @@ import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.ensureActive
+import org.json.JSONArray
 import org.json.JSONObject
 
 internal object ChatGPTInference {
-    private fun connection(url: URL) =
-        (url.openConnection(java.net.Proxy.NO_PROXY) as HttpURLConnection).apply {
-            instanceFollowRedirects=false
-            connectTimeout=8000
-            readTimeout=180000
-        }
-
-    private fun models(address:String):List<ChatGPTModel> {
-        val c=connection(URL(OnDemandGenerator.localEndpoint(address),"/api/tags"))
-        try {
-            c.readTimeout=10000
-            check(c.responseCode==200) { "Ollama HTTP ${c.responseCode}" }
-            val list=c.inputStream.bufferedReader().use { JSONObject(it.readText()).getJSONArray("models") }
-            return buildList<ChatGPTModel> {
-                for(i in 0 until list.length()) {
-                    val entry=list.getJSONObject(i)
-                    val name=entry.optString("name")
-                    if(entry.optString("remote_model").isNotBlank() ||
-                       entry.optString("remote_host").isNotBlank() ||
-                       !isLocalCandidate(name)) continue
-                    add(ChatGPTModel(name,name))
-                }
-            }.distinctBy { it.slug }
-        } finally { c.disconnect() }
-    }
-
-    internal fun isLocalCandidate(name:String) =
-        name.matches(Regex("[a-zA-Z0-9][a-zA-Z0-9_./:-]{0,99}")) &&
-        !name.contains("cloud",true) && !name.contains("embed",true)
-
     suspend fun availableModels(): List<ChatGPTModel> = withContext(Dispatchers.IO) {
-        models(ChatGPTAuth.address())
+        val token = ChatGPTAuth.bearerToken()
+        val connection = URL("https://api.openai.com/v1/models")
+            .openConnection() as HttpURLConnection
+        try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = 12_000
+            connection.readTimeout = 30_000
+            connection.instanceFollowRedirects = false
+            connection.setRequestProperty("Authorization", "Bearer $token")
+            require(connection.responseCode == 200) {
+                "No s'ha pogut consultar els models (HTTP ${connection.responseCode})."
+            }
+            val root = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+            val entries = root.optJSONArray("models") ?: JSONArray()
+            buildList {
+                for (i in 0 until entries.length()) {
+                    val entry = entries.optJSONObject(i) ?: continue
+                    if (entry.optString("visibility") != "list") continue
+                    val slug = entry.optString("slug")
+                    if (slug.isBlank()) continue
+                    add(ChatGPTModel(slug, entry.optString("display_name", slug)))
+                }
+            }
+        } finally {
+            connection.disconnect()
+        }
     }
 
     suspend fun generate(
@@ -57,10 +52,10 @@ internal object ChatGPTInference {
         territorialContext: String = ""
     ): String =
         withContext(Dispatchers.IO) {
-            check(!useWebSearch) { "Web search unavailable" }
-            val address=ChatGPTAuth.address()
-            ChatGPTAuth.requireConsent(address)
-            check(models(address).any { it.slug==model.slug }) { "Model local no disponible" }
+            val token = ChatGPTAuth.bearerToken()
+            // Specialized structured educational workflows may supply their
+            // own bounded prompt; the same OAuth, usage limit and consent
+            // controls still apply to every request.
             require(customPrompt == null || customPrompt.length in 50..20_000)
             val originalPrompt = customPrompt ?: """
                 Actua com a assistent educatiu i escriu en ${request.language}.
@@ -109,30 +104,108 @@ internal object ChatGPTInference {
                 "\nNever fabricate learning outcome numbers, local legal "+
                 "requirements, course hours, or official statuses. "+
                 "Label any unverified interpretation as a draft.").take(22_000)
-            val body=JSONObject().put("model",model.slug).put("prompt",prompt)
-                .put("stream",true).toString().toByteArray()
-            val c=connection(OnDemandGenerator.localEndpoint(address))
+            val body = JSONObject()
+                .put("model", model.slug)
+                .put("input", JSONArray().put(
+                    JSONObject().put("role", "user").put("content", prompt)
+                ))
+                .put("store", false)
+                .put("stream", true)
+                .apply {
+                    // Optional, explicit curriculum refresh. Web search may
+                    // incur extra API/tool charges. Never enable on ordinary
+                    // theory/exercise generation or silently at app startup.
+                    if(useWebSearch) put("tools",JSONArray().put(
+                        JSONObject().put("type","web_search")
+                    ))
+                }
+                .toString()
+            // No artificial per-installation weekly limit in LECTAV.
+            // OpenAI enforces the real quota; its quota/usage errors still
+            // stop generation. Never fall back to a paid API key.
+            val connection = URL("https://api.openai.com/v1/responses")
+                .openConnection() as HttpURLConnection
             try {
-                c.requestMethod="POST"
-                c.doOutput=true
-                c.setRequestProperty("Content-Type","application/json")
-                c.setFixedLengthStreamingMode(body.size)
-                ChatGPTAuth.requireConsent(address)
-                c.outputStream.use { it.write(body) }
-                check(c.responseCode==200) { "Ollama HTTP ${c.responseCode}" }
-                val result=StringBuilder()
-                c.inputStream.bufferedReader().use { reader ->
-                    while(true) {
-                        ensureActive()
-                        val frame=JSONObject(reader.readLine() ?: error("Resposta incompleta"))
-                        check(!frame.has("error")) { "Error d’Ollama" }
-                        result.append(frame.optString("response"))
-                        check(result.length<=200000)
-                        onTextProgress(result.length)
-                        if(frame.optBoolean("done")) break
+                connection.requestMethod = "POST"
+                connection.instanceFollowRedirects = false
+                connection.connectTimeout = 12_000
+                connection.readTimeout = 120_000
+                connection.setRequestProperty("Authorization", "Bearer $token")
+                connection.setRequestProperty("Content-Type", "application/json")
+                connection.setRequestProperty("Accept", "text/event-stream")
+                connection.doOutput = true
+                connection.outputStream.use {
+                    it.write(body.toByteArray(Charsets.UTF_8))
+                }
+                if (connection.responseCode != 200) {
+                    val status = connection.responseCode
+                    val raw = runCatching {
+                        connection.errorStream?.bufferedReader()
+                            ?.use { it.readText().take(4000) }.orEmpty()
+                    }.getOrDefault("")
+                    val failureCode = runCatching {
+                        JSONObject(raw).optJSONObject("error")?.optString("code")
+                    }.getOrNull().orEmpty()
+                    if (failureCode == "subscription_sharing_usage_limit_exceeded") {
+                        error("S'ha esgotat el límit de ChatGPT. Consulta Configuració → Ús.")
+                    }
+                    if (failureCode == "subscription_sharing_usage_unavailable") {
+                        error("No es pot comprovar la quota de ChatGPT. Petició aturada.")
+                    }
+                    error("Error HTTP $status. Comprova la quota de ChatGPT.")
+                }
+                val output = StringBuilder()
+                var lastReportedChars=0
+                var completed = false
+                connection.inputStream.bufferedReader(Charsets.UTF_8).use { input ->
+                    while (true) {
+                        val line = input.readLine() ?: break
+                        if (!line.startsWith("data: ")) continue
+                        val data = line.removePrefix("data: ").trim()
+                        if (data == "[DONE]" || data.isBlank()) continue
+                        val event = runCatching { JSONObject(data) }.getOrNull() ?: continue
+                        when (event.optString("type")) {
+                            "response.output_text.delta" -> {
+                                val delta = event.optString("delta")
+                                if (output.length + delta.length <= 100_000) {
+                                    output.append(delta)
+                                    if(output.length-lastReportedChars>=1_000) {
+                                        lastReportedChars=output.length
+                                        onTextProgress(output.length)
+                                    }
+                                }
+                            }
+                            "response.completed" -> {
+                                completed = true
+                                break
+                            }
+                            "response.failed" -> {
+                                val err = event.optJSONObject("response")
+                                    ?.optJSONObject("error")
+                                val code = err?.optString("code").orEmpty()
+                                if (code == "subscription_sharing_usage_limit_exceeded") {
+                                    error("Has arribat al límit de ChatGPT. " +
+                                        "Consulta Configuració → Ús.")
+                                }
+                                if (code == "subscription_sharing_usage_unavailable") {
+                                    error("La consulta de quota no està disponible. Petició aturada.")
+                                }
+                                throw IllegalStateException(
+                                    "La generació s'ha interromput: " +
+                                    if (code.isNotBlank()) code else "error del model."
+                                )
+                            }
+                            "response.incomplete" -> error("El model no ha acabat la resposta.")
+                            "error" -> error("Error del servei durant la generació.")
+                        }
                     }
                 }
-                result.toString().trim().also { check(it.isNotBlank()) { "Resposta buida" } }
-            } finally { c.disconnect() }
+                require(completed) { "La connexió s'ha interromput abans de completar la resposta." }
+                output.toString().trim().also {
+                    require(it.isNotEmpty()) { "El model ha retornat una resposta buida." }
+                }
+            } finally {
+                connection.disconnect()
+            }
         }
 }

@@ -140,7 +140,7 @@ internal fun TeacherExamPreparationScreen(course:SavedCourse,
     Button(enabled=!busy && !exporting && topic.length>=3 &&
         auth.inferenceAllowed,onClick={consent=true},
         modifier=Modifier.fillMaxWidth()) {
-        Text("Genera material de preparació amb Ollama")
+        Text("Genera material de preparació amb ChatGPT")
     }
     if(busy||exporting)CircularProgressIndicator()
     if(draft.isNotBlank()) {
@@ -181,7 +181,7 @@ internal fun TeacherExamPreparationScreen(course:SavedCourse,
                 try {
                     val models=ChatGPTInference.availableModels()
                     val chosen=AutoGenerationConfig.strongestAvailableModel(models)
-                        ?:error("No hi ha cap model Ollama disponible.")
+                        ?:error("No hi ha cap model ChatGPT disponible.")
                     val language=AppLanguageSupport.contentLanguage(context)
                     val prompt=TeacherExamReferences.prompt(
                         course,subject,targetMode,targetPart,targetTopic,language,textSource)

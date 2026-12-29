@@ -173,9 +173,9 @@ internal fun StudentStudyScreen(
         title={Text(AppLanguageSupport.status(context,
             "Tornar a generar el test?","Generate a new quiz?","¿Generar otro test?"))},
         text={Text(AppLanguageSupport.status(context,
-            "Se substituirà el qüestionari desat i es reiniciaran les respostes. Es farà una nova consulta a Ollama.",
-            "Saved questions and answers will be reset. A new Ollama request is required.",
-            "Se sustituirán las preguntas y respuestas guardadas. Se hará otra consulta a Ollama."))},
+            "Se substituirà el qüestionari desat i es reiniciaran les respostes. Es farà una nova consulta a ChatGPT.",
+            "Saved questions and answers will be reset. A new ChatGPT request is required.",
+            "Se sustituirán las preguntas y respuestas guardadas. Se hará otra consulta a ChatGPT."))},
         confirmButton={TextButton(onClick={
             confirmRegenerate=false
             generateQuiz()
@@ -207,9 +207,9 @@ private fun StudyQuizPanel(
                 "No se ha podido extraer texto. Los PDF antiguos solo con imágenes necesitan un documento con texto."),
                 style=MaterialTheme.typography.bodySmall)
             if(!authorized)Text(AppLanguageSupport.status(context,
-                "Connecta Ollama des de Configuració per generar el test. Un cop desat, el podràs respondre sense Internet.",
-                "Connect Ollama in Settings to create the quiz. Saved quizzes work offline.",
-                "Conecta Ollama en Configuración para crear el cuestionario. Los test guardados funcionan sin Internet."),
+                "Connecta ChatGPT des de Configuració per generar el test. Un cop desat, el podràs respondre sense Internet.",
+                "Connect ChatGPT in Settings to create the quiz. Saved quizzes work offline.",
+                "Conecta ChatGPT en Configuración para crear el cuestionario. Los test guardados funcionan sin Internet."),
                 style=MaterialTheme.typography.bodySmall)
         }
         Button(onClick=onGenerate,

@@ -155,7 +155,7 @@ internal fun CoursePlanScreen(
     )
     if (course.role == "teacher" && !automaticMode) {
         Button(onClick = onAiProgramme, modifier = Modifier.fillMaxWidth()) {
-            Text("Genera una programació per períodes amb Ollama")
+            Text("Genera una programació per períodes amb ChatGPT")
         }
     }
     OutlinedButton(onClick = onCurriculum, modifier = Modifier.fillMaxWidth()) {
@@ -165,7 +165,7 @@ internal fun CoursePlanScreen(
         Text(
             if (course.role == "teacher")
                 "Encara no hi ha cap programació. Selecciona un període i " +
-                "demana a Ollama que proposi les unitats i les sessions, " +
+                "demana a ChatGPT que proposi les unitats i les sessions, " +
                 "sense continguts precarregats."
             else "Aquest curs encara no té cap programació desada en " +
                 "aquest dispositiu.",

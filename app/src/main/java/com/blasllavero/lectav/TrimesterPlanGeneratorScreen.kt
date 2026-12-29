@@ -57,7 +57,7 @@ internal fun TrimesterPlanGeneratorScreen(
     var sourceError by remember { mutableStateOf("") }
 
     // Download the known official curriculum document on demand. This is
-    // local text extraction and does not consume any Ollama plan usage.
+    // local text extraction and does not consume any ChatGPT plan usage.
     LaunchedEffect(course.id) {
         if(official == null) {
             val url = CurriculumDocumentLoader.initialUrl(course)
@@ -128,7 +128,7 @@ internal fun TrimesterPlanGeneratorScreen(
         if(automaticError.isNotBlank()) Text(automaticError,
             color=MaterialTheme.colorScheme.error)
         if(!chatGPTStatus.inferenceAllowed) OutlinedButton(onClick=onConnect) {
-            Text("Connecta Ollama")
+            Text("Connecta ChatGPT")
         }
         Text("Els temes i les sessions es generen i es desen automàticament " +
             "sense haver de prémer Genera ni Revisa i desa. " +
@@ -151,7 +151,7 @@ internal fun TrimesterPlanGeneratorScreen(
         }
     }
 
-    Text("Programació didàctica amb Ollama",
+    Text("Programació didàctica amb ChatGPT",
         style = MaterialTheme.typography.titleLarge)
     Text("$courseTitle · $subjectTitle", style = MaterialTheme.typography.titleMedium)
     Text(
@@ -204,7 +204,7 @@ internal fun TrimesterPlanGeneratorScreen(
             "Font curricular descarregada disponible: ${official?.sourceUrl.orEmpty()}. " +
             "S'emprarà un extracte local. Verifica'n la vigència i el curs concret."
         else "No hi ha cap currículum oficial adjunt a aquest curs. " +
-            "Ollama elaborarà una proposta orientativa i no normativa. " +
+            "ChatGPT elaborarà una proposta orientativa i no normativa. " +
             "Pots consultar i importar una font oficial a l'apartat Currículum.",
         style = MaterialTheme.typography.bodySmall
     )
@@ -216,11 +216,12 @@ internal fun TrimesterPlanGeneratorScreen(
     )
     if (!chatGPTStatus.inferenceAllowed) {
         OutlinedButton(onClick = onConnect, modifier = Modifier.fillMaxWidth()) {
-            Text("Connecta o autoritza el teu servidor Ollama")
+            Text("Connecta o autoritza el teu compte ChatGPT")
         }
     } else {
         Text(
-            "Ollama · Revisa els resultats.",
+            "LECTAV no limita els intents locals. La quota real i " +
+            "els crèdits del teu compte es gestionen des de ChatGPT.",
             style = MaterialTheme.typography.bodySmall
         )
         if (modelBusy) CircularProgressIndicator()
@@ -277,15 +278,15 @@ internal fun TrimesterPlanGeneratorScreen(
             }
         ) {
             Text(if (loading) "Generant programació…" else
-                "Genera els temes i les sessions del període amb Ollama")
+                "Genera els temes i les sessions del període amb ChatGPT")
         }
         if(!authorized) Text(
-            "Activa l'autorització persistent de Ollama a Configuració.",
+            "Activa l'autorització persistent de ChatGPT a Configuració.",
             color=MaterialTheme.colorScheme.error)
     }
     if (loading) {
         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-        Text("Ollama està preparant les unitats i els títols de les sessions…")
+        Text("ChatGPT està preparant les unitats i els títols de les sessions…")
     }
     if (error.isNotBlank()) Text(error, color = MaterialTheme.colorScheme.error)
     if (message.isNotBlank()) Text(message, style = MaterialTheme.typography.bodyMedium)

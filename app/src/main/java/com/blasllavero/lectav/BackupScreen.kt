@@ -125,7 +125,7 @@ internal fun BackupScreen(
         style = MaterialTheme.typography.bodyMedium
     )
     Text(
-        "Important: la sessió i els tokens de Ollama NO es poden copiar " +
+        "Important: la sessió i els tokens de ChatGPT NO es poden copiar " +
         "de manera segura entre instal·lacions. Es conserva la pista del " +
         "compte i les preferències del generador, però després de restaurar " +
         "hauràs d'iniciar sessió de nou.",
@@ -299,7 +299,7 @@ internal fun BackupScreen(
                     Text(
                         "Es verificaran la contrasenya i els documents abans de " +
                         "substituir la configuració i la biblioteca actuals. " +
-                        "Torna a iniciar sessió amb Ollama després."
+                        "Torna a iniciar sessió amb ChatGPT després."
                     )
                     OutlinedTextField(
                         value = restorePassword,
@@ -347,8 +347,8 @@ internal fun BackupScreen(
                         color=MaterialTheme.colorScheme.error)
                     if (chatGPTStatus.connected) {
                         Text(
-                            "Abans de restaurar, desconnecta el servidor Ollama " +
-                                "des de Configuració → Ollama. " +
+                            "Abans de restaurar, desconnecta el compte ChatGPT " +
+                                "des de Configuració → Compte ChatGPT. " +
                                 "Això evita substituir dades mentre hi ha una sessió activa.",
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodySmall
@@ -383,7 +383,7 @@ internal fun BackupScreen(
                             message = context.getString(R.string.backup_audit_restore_verified,
                                 it.courses,it.files) + " " + (if (it.accountHint.isNotBlank())
                                     "Compte anterior: " + it.accountHint + ". "
-                                else "") + "Connecta Ollama de nou."
+                                else "") + "Connecta ChatGPT de nou."
                             if(it.languageTag.isNotBlank()) {
                                 AppCompatDelegate.setApplicationLocales(
                                     LocaleListCompat.forLanguageTags(it.languageTag)

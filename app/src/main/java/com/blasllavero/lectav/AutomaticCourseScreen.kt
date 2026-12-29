@@ -161,9 +161,9 @@ internal fun AutomaticCourseScreen(
                 val discovered=ChatGPTInference.availableModels()
                 if(discovered.isEmpty()) {
                     error=AppLanguageSupport.status(context,
-                        "El catàleg de models està buit. Comprova l'accés a Ollama.",
-                        "The model catalog is empty. Check Ollama access.",
-                        "El catálogo de modelos está vacío. Comprueba el acceso a Ollama.")
+                        "El catàleg de models està buit. Comprova l'accés a ChatGPT.",
+                        "The model catalog is empty. Check ChatGPT access.",
+                        "El catálogo de modelos está vacío. Comprueba el acceso a ChatGPT.")
                     break
                 }
                 if(discovered.none { model ->
@@ -187,9 +187,9 @@ internal fun AutomaticCourseScreen(
                 error=""
                 AutomaticRunControl.serviceConnectionWarning=
                     AppLanguageSupport.status(context,
-                        "No es pot contactar amb Ollama (DNS o xarxa). Es reintentarà automàticament; els documents desats es conserven.",
-                        "Cannot contact Ollama (DNS or network). Retrying automatically; saved documents are preserved.",
-                        "No se puede contactar con Ollama (DNS o red). Se reintentará automáticamente; se conservan los documentos.")
+                        "No es pot contactar amb ChatGPT (DNS o xarxa). Es reintentarà automàticament; els documents desats es conserven.",
+                        "Cannot contact ChatGPT (DNS or network). Retrying automatically; saved documents are preserved.",
+                        "No se puede contactar con ChatGPT (DNS o red). Se reintentará automáticamente; se conservan los documentos.")
                 loading=false
                 delay(backoff)
                 backoff=(backoff*2).coerceAtMost(60_000L)
@@ -372,12 +372,12 @@ internal fun AutomaticCourseScreen(
         syllabusReady=false
         syllabusError=""
         // Existing plans and saved session materials can be resumed locally,
-        // even while the Ollama model catalogue is offline or still loading.
+        // even while the ChatGPT model catalogue is offline or still loading.
         if(stage==null || stageHasIndex) {
             syllabusReady=true
             return@LaunchedEffect
         }
-        // Only generating a NEW index needs Ollama and network access.
+        // Only generating a NEW index needs ChatGPT and network access.
         if (!connected || !inferenceAllowed || !startupModelReady ||
             !internetAvailable || AutomaticRunControl.stoppedByUser ||
             models.isEmpty() || !AutoGenerationConfig.isChatGPTAuthorized(
@@ -665,7 +665,7 @@ internal fun AutomaticCourseScreen(
             if(task.kind=="podcast" && !podcastAvailable) continue
             if(task.kind in setOf("audio","video") && !voiceAvailable) continue
             // Local audio and MP4 conversion must resume from saved text even
-            // if Ollama is temporarily unreachable after process recreation.
+            // if OpenAI is temporarily unreachable after process recreation.
             if(task.kind !in localKinds && !onlineGenerationReady) continue
             if(task.kind !in localKinds && chatgptCalls>=cap) continue
             add(task)
@@ -696,7 +696,7 @@ internal fun AutomaticCourseScreen(
     var batchEpoch by remember { mutableIntStateOf(0) }
     LaunchedEffect(onlineGenerationReady) {
         // An offline-only batch may have exhausted its local work. Reset the
-        // one-shot guard when Ollama connectivity/models return, so pending
+        // one-shot guard when ChatGPT connectivity/models return, so pending
         // theory and exercises resume without another tap on Play.
         if(onlineGenerationReady && AutomaticRunControl.resumeOnOpen &&
             !AutomaticRunControl.running && !AutomaticRunControl.planning) {
@@ -1159,13 +1159,13 @@ internal fun AutomaticCourseScreen(
                             } else null
                             AutomaticRunControl.currentTaskProgress=0.05f
                             AutomaticRunControl.report(AppLanguageSupport.status(context,
-                                "Consultant Ollama: ","Calling Ollama: ",
-                                "Consultando Ollama: ")+stepPrefix)
+                                "Consultant ChatGPT: ","Calling ChatGPT: ",
+                                "Consultando ChatGPT: ")+stepPrefix)
                             // A remote stream may close after part of a response
                             // (e.g. "Socket closed"). Retry only transport failures,
                             // preserving already indexed PDFs and respecting Pause/Stop.
                             // The server might have processed a failed request, so
-                            // retries can consume additional Ollama usage.
+                            // retries can consume additional ChatGPT usage.
                             var networkAttempt=0
                             val textProgressHandler=Handler(Looper.getMainLooper())
                             var generatedText:String
@@ -1185,9 +1185,9 @@ internal fun AutomaticCourseScreen(
                                                     AutomaticRunControl.currentStage.contains(stepPrefix) &&
                                                     AutomaticRunControl.currentStage.contains(
                                                         AppLanguageSupport.status(context,
-                                                            "Consultant Ollama",
-                                                            "Calling Ollama",
-                                                            "Consultando Ollama"))) {
+                                                            "Consultant ChatGPT",
+                                                            "Calling ChatGPT",
+                                                            "Consultando ChatGPT"))) {
                                                     // Byte/character reception is REAL
                                                     // partial work, not a fictional
                                                     // completed PDF. Cap at 19% until
@@ -1198,9 +1198,9 @@ internal fun AutomaticCourseScreen(
                                                             .coerceIn(0f,1f)
                                                     AutomaticRunControl.report(
                                                         AppLanguageSupport.status(context,
-                                                            "Consultant Ollama: ",
-                                                            "Calling Ollama: ",
-                                                            "Consultando Ollama: ")+
+                                                            "Consultant ChatGPT: ",
+                                                            "Calling ChatGPT: ",
+                                                            "Consultando ChatGPT: ")+
                                                             stepPrefix+" · "+
                                                             "$received "+
                                                             AppLanguageSupport.status(context,
@@ -1241,14 +1241,14 @@ internal fun AutomaticCourseScreen(
                                         // consuming additional API requests.
                                         AutomaticRunControl.serviceConnectionWarning=
                                             AppLanguageSupport.status(context,
-                                                "No es pot resoldre Ollama. Reintentant la connexió; el curs es conserva.",
-                                                "Cannot resolve Ollama. Retrying; course progress is preserved.",
-                                                "No se puede resolver Ollama. Reintentando; el curso se conserva.")
+                                                "No es pot resoldre api.openai.com. Reintentant la connexió; el curs es conserva.",
+                                                "Cannot resolve api.openai.com. Retrying; course progress is preserved.",
+                                                "No se puede resolver api.openai.com. Reintentando; el curso se conserva.")
                                         AutomaticRunControl.report(
                                             AppLanguageSupport.status(context,
-                                                "Esperant Ollama per continuar: ",
-                                                "Waiting for Ollama to continue: ",
-                                                "Esperando Ollama para continuar: ")+stepPrefix)
+                                                "Esperant ChatGPT per continuar: ",
+                                                "Waiting for ChatGPT to continue: ",
+                                                "Esperando ChatGPT para continuar: ")+stepPrefix)
                                         delay(if(networkAttempt<3) 10_000L else 60_000L)
                                         networkAttempt=(networkAttempt+1).coerceAtMost(3)
                                         while(AutomaticRunControl.paused ||
@@ -1262,9 +1262,9 @@ internal fun AutomaticCourseScreen(
                                     networkAttempt++
                                     val waitMs=listOf(2_000L,5_000L,10_000L)[networkAttempt-1]
                                     AutomaticRunControl.report(AppLanguageSupport.status(context,
-                                        "Connexió interrompuda. Reintentant Ollama (",
-                                        "Connection interrupted. Retrying Ollama (",
-                                        "Conexión interrumpida. Reintentando Ollama (")+
+                                        "Connexió interrompuda. Reintentant ChatGPT (",
+                                        "Connection interrupted. Retrying ChatGPT (",
+                                        "Conexión interrumpida. Reintentando ChatGPT (")+
                                         "$networkAttempt/3): "+stepPrefix)
                                     delay(waitMs)
                                     while(AutomaticRunControl.paused) {

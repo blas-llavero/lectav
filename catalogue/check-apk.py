@@ -22,6 +22,12 @@ with ZipFile(argv[1]) as apk:
         if not apk.read("assets/"+notice).strip():
             raise ValueError(notice)
     names = apk.namelist()
+    dex = [apk.read(n) for n in names if n.endswith(".dex")]
+    for endpoint in (b"https://auth.openai.com/api/accounts/authorize",
+                     b"https://api.openai.com/v1/models", b"https://api.openai.com/v1/responses"):
+        if not any(endpoint in code for code in dex):
+            raise ValueError("Missing optional ChatGPT integration")
+    del dex
     if len(set(names)) != len(names):
         raise ValueError("Duplicate APK entry")
     for name in names:
@@ -32,7 +38,7 @@ with ZipFile(argv[1]) as apk:
         if name.lower().endswith((".onnx", ".tar.bz2")): raise ValueError(name)
         if name.endswith(".dex"):
             code = apk.read(name)
-            for marker in (b"api.openai.com", b"auth.openai.com", b"chatgpt.com", b"Lcom/google/firebase/", b"Lcom/google/android/gms/ads/",
+            for marker in (b"Lcom/google/firebase/", b"Lcom/google/android/gms/ads/",
                            b"vits-piper-", b"lectav_pack_files", b"lectav_country_packs", b"lectav_regional_catalogues",
                            b"catalogue-ES-CT-", b"raw.githubusercontent.com/blas-llavero/lectav/main/catalogue"):
                 if marker in code:

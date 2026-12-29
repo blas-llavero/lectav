@@ -74,7 +74,7 @@ internal object AutomaticRunControl {
     var completedInRun by mutableStateOf(0)
     var totalInRun by mutableStateOf(0)
     // Progress within the current material, advanced only after a real stage
-    // completes (Ollama response, rendered PDF page, saved file). Its maximum
+    // completes (ChatGPT response, rendered PDF page, saved file). Its maximum
     // is below 1 until the material has been verified and counted as completed.
     var currentTaskProgress by mutableStateOf(0f)
 

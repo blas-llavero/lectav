@@ -47,7 +47,9 @@ internal fun GenerateScreen(
         mutableStateOf(if (sessionKey.isNotBlank()) preferredKind
             else generatorPrefs.getString("kind","lesson") ?: "lesson")
     }
-    var mode by rememberSaveable { mutableStateOf(if(generatorPrefs.getString("mode","")=="demo") "demo" else "chatgpt") }
+    var mode by rememberSaveable { mutableStateOf(generatorPrefs.getString("mode","chatgpt") ?: "chatgpt") }
+    var endpoint by rememberSaveable { mutableStateOf(generatorPrefs.getString("endpoint","http://192.168.1.10:11434") ?: "http://192.168.1.10:11434") }
+    var model by rememberSaveable { mutableStateOf(generatorPrefs.getString("ollamaModel","") ?: "") }
     var draft by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
@@ -58,11 +60,13 @@ internal fun GenerateScreen(
     var savedFileUri by remember { mutableStateOf("") }
     var availableModels by remember { mutableStateOf(emptyList<ChatGPTModel>()) }
     var selectedModel by remember { mutableStateOf(generatorPrefs.getString("chatgptModel","") ?: "") }
-    LaunchedEffect(language, kind, mode, selectedModel) {
+    LaunchedEffect(language, kind, mode, endpoint, model, selectedModel) {
         generatorPrefs.edit()
             .putString("language",language.take(40))
             .putString("kind",kind.take(20))
             .putString("mode",mode.take(20))
+            .putString("endpoint",endpoint.take(120))
+            .putString("ollamaModel",model.take(100))
             .putString("chatgptModel",selectedModel.take(100))
             .apply()
     }
@@ -109,11 +113,12 @@ internal fun GenerateScreen(
             scope.launch {
                 val result = runCatching {
                     when (mode) {
+                        "ollama" -> OnDemandGenerator.generateWithOllama(endpoint, model, request)
                         "chatgpt" -> {
                             AutoGenerationConfig.requireChatGPTAuthorized(
                                 context, chatGPTStatus.email)
                             val selected = availableModels.firstOrNull { it.slug == selectedModel }
-                                ?: error("No hi ha cap model Ollama seleccionat.")
+                                ?: error("No hi ha cap model ChatGPT seleccionat.")
                             ChatGPTInference.generate(selected, request, usageGuard,
                                 territorialContext=TerritoryCurriculumPolicy.guidance(
                                     context,course))
@@ -176,22 +181,54 @@ internal fun GenerateScreen(
             mode = "demo"; draft = ""; saved = false
         },
             label = { Text("Prova de PDF sense IA") })
+        FilterChip(selected = mode == "ollama", onClick = {
+            mode = "ollama"; draft = ""; saved = false
+        },
+            label = { Text("IA oberta autoallotjada (Ollama)") })
         FilterChip(selected = mode == "chatgpt", onClick = {
             mode = "chatgpt"; draft = ""; saved = false
-        }, label = { Text("Ollama") })
+        }, label = { Text("ChatGPT (compte propi)") })
     }
-    if (mode == "chatgpt") {
-        Text("Ollama · Revisa sempre els esborranys. No hi incloguis dades personals.",
-            style = MaterialTheme.typography.bodySmall)
+    if (mode == "ollama") {
+        Text(
+            "Opcional: el text de la petició s'enviarà NOMÉS al servidor " +
+            "local que indiquis. No incloguis dades personals d'alumnes. " +
+            "El servidor ha d'estar configurat prèviament a la teva xarxa privada.",
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodySmall
+        )
+        OutlinedTextField(
+            value = endpoint, onValueChange = { endpoint = it.take(120) },
+            label = { Text("Servidor LAN (IP privada)") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = model, onValueChange = { model = it.take(100) },
+            label = { Text("Model Ollama instal·lat") }, singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+    } else if (mode == "chatgpt") {
+        Text(
+            "LECTAV no imposa un nombre màxim d'intents. ChatGPT sí " +
+            "que pot aplicar límits del compte o consumir crèdits " +
+            "autoritzats; consulta Configuració → Ús.",
+            style = MaterialTheme.typography.bodySmall
+        )
+        Text(
+            "La petició educativa s'enviarà a OpenAI amb el teu compte. " +
+            "No incloguis noms, notes ni dades personals d'alumnes. " +
+            "El text generat és un esborrany que cal revisar.",
+            style = MaterialTheme.typography.bodySmall
+        )
         if (!chatGPTStatus.connected || !chatGPTStatus.inferenceAllowed) {
             Text(
                 if (chatGPTStatus.connected)
-                    "El servidor encara no ha autoritzat l'ús del pla per generar."
-                else "Cal connectar el teu servidor Ollama.",
+                    "Aquest compte encara no ha autoritzat l'ús del pla per generar."
+                else "Cal connectar el teu compte ChatGPT.",
                 color = MaterialTheme.colorScheme.error
             )
             OutlinedButton(onClick = onChatGPT, modifier = Modifier.fillMaxWidth()) {
-                Text("Configura la connexió amb Ollama")
+                Text("Configura la connexió amb ChatGPT")
             }
         } else {
             Text("Model disponible amb el teu compte", style = MaterialTheme.typography.labelLarge)
@@ -229,7 +266,7 @@ internal fun GenerateScreen(
                     }
                 }
             } else if (!modelBusy) {
-                Text("El servidor no ha retornat cap model compatible.")
+                Text("Aquest compte no ha retornat cap model compatible.")
             }
         }
     } else {
@@ -252,7 +289,7 @@ internal fun GenerateScreen(
     ) { Text(if (busy) "Generant…" else "Genera l'esborrany") }
     if(mode=="chatgpt" && chatGPTStatus.inferenceAllowed &&
         !AutoGenerationConfig.isChatGPTAuthorized(context,chatGPTStatus.email)) {
-        Text("Cal autoritzar la creació de contingut amb Ollama a Configuració.",
+        Text("Cal autoritzar la creació de contingut amb ChatGPT a Configuració.",
             color=MaterialTheme.colorScheme.error)
     }
     if (busy) CircularProgressIndicator()
