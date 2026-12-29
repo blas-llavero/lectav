@@ -434,3 +434,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.64 · Preparació per accedir a CFGS
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-1423-acces-cfgs-064.md). Alta ES-CT de ct-prep-gs als CFA, 15 entrades amb alternatives i tutoria. APK verificat. Certificat diferent de la 0.9.63. Revisió parcial del tram 95–100 km. Reprendre FP catalana, grau mitjà, IFCD0210, màsters URV i Lliçà de Vall.
+
+## 2026-12-29 · LECTAV 0.9.65 · Administració i comerç
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-1723-gestio-comerc-065.md). Comprovació completada del binari anterior. Quatre cicles estatals, 62 relacions i 44 codis diferents. Cap alta ES-CT. Certificat diferent de la 0.9.64. Pendent contrastar marcador de core-runtime amb l’AAR. Tram 100–105 km parcial i represa dels certificats i les variants catalanes.
