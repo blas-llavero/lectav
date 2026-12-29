@@ -446,3 +446,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.67 · Vendes i logística
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-1923-vendes-logistica-067.md). Quatre cicles estatals, 63 relacions i 31 codis nous. ES-CT sense canvis. APK verificat. Certificat diferent de la 0.9.66. Revisió parcial del tram 110–115 km, grau C, JSpecify i JetBrains Annotations. Reprendre els buits ES-CT i la revisió d’Okio.
+
+## 2026-12-29 · LECTAV 0.9.68 · Certificats professionals d’informàtica
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-2023-certificats-ifc-068.md). 14 referències estatals de grau C sense hores, 56 relacions i 34 codis de mòdul diferents. Paquet històric bloquejat. ES-CT sense canvis. APK verificat. Certificat diferent de la 0.9.67. Revisió parcial del tram 115–120 km i dels POM d’Okio. Reprendre els buits ES-CT, Kotlinx, la URV i l’annex I.1 del RD 207/2025.
