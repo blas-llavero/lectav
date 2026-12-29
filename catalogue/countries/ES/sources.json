@@ -9123,6 +9123,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 207/2025, arts. 2–6 y 28–29, anexo I.1 a–l y contraste del código 0649 con el anexo II.1.j. Solo nombres y códigos de grado C y módulos. Sin horas, resultados, equivalencias ni oferta territorial.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 207/2025, BOE-A-2025-6797 · 04/04/2025. LECTAV, síntesis no oficial de Administración y Gestión. Identificadores internos, formato adaptado y nombre del módulo 0649 normalizado según el anexo II. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

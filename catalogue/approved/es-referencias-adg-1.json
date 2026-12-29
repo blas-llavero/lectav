@@ -1,0 +1,679 @@
+{
+  "id": "es-referencias-adg",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 207/2025, arts. 2–6 y 28–29, anexo I.1 a–l y contraste del código 0649 con el anexo II.1.j. Solo nombres y códigos de grado C y módulos. Sin horas, resultados, equivalencias ni oferta territorial.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 207/2025, BOE-A-2025-6797 · 04/04/2025. LECTAV, síntesis no oficial de Administración y Gestión. Identificadores internos, formato adaptado y nombre del módulo 0649 normalizado según el anexo II. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-adg-c-001-3b",
+      "ADG_C_001_3B · Actividades de grabación, reproducción y tratamiento de datos y documentos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "3001 · Tratamiento informático de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3001"
+        ],
+        [
+          "3002 · Aplicaciones básicas de ofimática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3002"
+        ],
+        [
+          "3004 · Archivo y comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3004"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-002-3b",
+      "ADG_C_002_3B · Operaciones administrativas básicas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "3002 · Aplicaciones básicas de ofimática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3002"
+        ],
+        [
+          "3003 · Técnicas administrativas básicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3003"
+        ],
+        [
+          "3004 · Archivo y comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3004"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-003-3b",
+      "ADG_C_003_3B · Servicios comerciales de atención al cliente y preparación de pedidos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "3001 · Tratamiento informático de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3001"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3006 · Preparación de pedidos y venta de productos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3006"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-004-3b",
+      "ADG_C_004_3B · Operaciones auxiliares de ofimática, reprografía y configuración de equipos informáticos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "3030 · Operaciones auxiliares para la configuración y la explotación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3030"
+        ],
+        [
+          "3031 · Ofimática y archivo de documentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3031"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-001-4b",
+      "ADG_C_001_4B · Actividades administrativas de recepción y relación con el cliente · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0437 · Comunicación empresarial y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0437"
+        ],
+        [
+          "0438 · Operaciones administrativas de la compra-venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0438"
+        ],
+        [
+          "0440 · Tratamiento informático de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0440"
+        ],
+        [
+          "0156 · Inglés profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-002-4b",
+      "ADG_C_002_4B · Actividades de apoyo administrativo en el ámbito contable, financiero y fiscal · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0440 · Tratamiento informático de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0440"
+        ],
+        [
+          "0441 · Técnica contable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0441"
+        ],
+        [
+          "0443 · Tratamiento de la documentación contable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0443"
+        ],
+        [
+          "0448 · Operaciones auxiliares de gestión de tesorería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0448"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-003-4b",
+      "ADG_C_003_4B · Actividades de apoyo administrativo en el ámbito laboral · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0440 · Tratamiento informático de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0440"
+        ],
+        [
+          "0442 · Operaciones administrativas de recursos humanos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0442"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-001-5b",
+      "ADG_C_001_5B · Asistencia a la dirección en la gestión de la comunicación de la empresa · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0648 · Recursos humanos y responsabilidad social corporativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0648"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0651 · Comunicación y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0651"
+        ],
+        [
+          "0663 · Gestión avanzada de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0663"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-002-5b",
+      "ADG_C_002_5B · Protocolo y organización de eventos empresariales · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "0661 · Protocolo empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0661"
+        ],
+        [
+          "0662 · Organización de eventos empresariales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0662"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-003-5b",
+      "ADG_C_003_5B · Asistencia a la dirección en la gestión administrativa y comercial · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0647 · Gestión de la documentación jurídica y empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0647"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0650 · Proceso integral de la actividad comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0650"
+        ],
+        [
+          "0651 · Comunicación y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0651"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-004-5b",
+      "ADG_C_004_5B · Administración y gestión de recursos humanos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0647 · Gestión de la documentación jurídica y empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0647"
+        ],
+        [
+          "0648 · Recursos humanos y responsabilidad social corporativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0648"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0652 · Gestión de recursos humanos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0652"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-adg-c-005-5b",
+      "ADG_C_005_5B · Gestión contable, financiera y fiscal · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797",
+      [
+        [
+          "0647 · Gestión de la documentación jurídica y empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0647"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0653 · Gestión financiera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0653"
+        ],
+        [
+          "0654 · Contabilidad y fiscalidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0654"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

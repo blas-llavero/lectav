@@ -14,6 +14,34 @@ root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
     if os.environ.get("GITHUB_ACTIONS") == "true":
         cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
+        for module, version in (("kotlinx-coroutines-core-jvm", "1.8.1"),
+                                ("kotlinx-serialization-core-jvm", "1.7.3")):
+            folder = cache / "caches/modules-2/files-2.1/org.jetbrains.kotlinx" / module / version
+            jar, = folder.glob(f"*/{module}-{version}.jar")
+            if hashlib.sha1(jar.read_bytes()).hexdigest() != jar.parent.name:
+                raise ValueError("Cache checksum mismatch for " + module)
+            poms = list(folder.glob(f"*/{module}-{version}.pom"))
+            if poms:
+                pom, = poms
+                xml = pom.read_bytes()
+                if hashlib.sha1(xml).hexdigest() != pom.parent.name:
+                    raise ValueError("POM checksum mismatch for " + module)
+            else:
+                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                       f"{module}/{version}/{module}-{version}.pom")
+                with urllib.request.urlopen(uri, timeout=30) as response:
+                    xml = response.read(262144)
+            meta = ET.fromstring(xml)
+            if [meta.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [
+                    "org.jetbrains.kotlinx", module, version]:
+                raise ValueError("Unexpected coordinates for " + module)
+            licenses = meta.findall("./{*}licenses/{*}license/{*}url")
+            if len(licenses) != 1 or (licenses[0].text or "").strip() not in {
+                    f"{scheme}://www.apache.org/licenses/LICENSE-2.0{suffix}"
+                    for scheme in ("http", "https") for suffix in ("", ".txt")}:
+                raise ValueError("Expected Apache 2.0 for " + module)
+            print(module, version, "POM SHA256", hashlib.sha256(xml).hexdigest(),
+                  "JAR SHA256", hashlib.sha256(jar.read_bytes()).hexdigest())
         core = cache / "caches/modules-2/files-2.1/androidx.arch.core/core-runtime/2.2.0"
         aar, = core.glob("*/core-runtime-2.2.0.aar")
         # Gradle can resolve solely via .module metadata and leave the POM uncached.

@@ -19,9 +19,13 @@ class StageCatalogueTest {
             "es-fp-ac","es-fp-mp","es-fp-tl","es-fp-gvec",
             "es-ifc-c-001-3b","es-ifc-c-002-3b","es-ifc-c-003-3b","es-ifc-c-001-4b","es-ifc-c-002-4b","es-ifc-c-003-4b",
             "es-ifc-c-001-5b","es-ifc-c-002-5b","es-ifc-c-003-5b","es-ifc-c-004-5b",
-            "es-ifc-c-005-5b","es-ifc-c-006-5b","es-ifc-c-007-5b","es-ifc-c-008-5b"),courses.map { it.id })
+            "es-ifc-c-005-5b","es-ifc-c-006-5b","es-ifc-c-007-5b","es-ifc-c-008-5b",
+            "es-adg-c-001-3b","es-adg-c-002-3b","es-adg-c-003-3b","es-adg-c-004-3b",
+            "es-adg-c-001-4b","es-adg-c-002-4b","es-adg-c-003-4b","es-adg-c-001-5b",
+            "es-adg-c-002-5b","es-adg-c-003-5b","es-adg-c-004-5b","es-adg-c-005-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
-            3,3,3,3,5,3,3,4,5,5,4,4,6,5),courses.map { it.subjects.size })
+            3,3,3,3,5,3,3,4,5,5,4,4,6,5,
+            4,4,4,3,5,5,3,6,6,5,5,5),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -29,7 +33,27 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val certificates=courses.filter { it.pathway=="cert" }
+        val (admin,certificates)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-adg-c-") }
+        assertEquals(12,admin.size)
+        assertTrue(admin.all { it.name.startsWith("ADG_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
+        val adgModules=admin.flatMap { it.subjects }
+        assertEquals(55,adgModules.size)
+        assertEquals(30,adgModules.map { it.id }.distinct().size)
+        assertTrue(adgModules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        assertEquals(5,adgModules.count { it.id=="0649" && it.name.endsWith("Ofimática y proceso de la información") })
+        assertEquals(listOf(
+            "3001 3002 3004 1782",
+            "3002 3003 3004 1782",
+            "3001 3005 3006 1782",
+            "3030 3031 1782",
+            "0437 0438 0440 0156 1782",
+            "0440 0441 0443 0448 1782",
+            "0440 0442 1782",
+            "0648 0649 0651 0663 0179 1782",
+            "0649 0179 0180 0661 0662 1782",
+            "0647 0649 0650 0651 1782",
+            "0647 0648 0649 0652 1782",
+            "0647 0649 0653 0654 1782"),admin.map { it.subjects.joinToString(" ") { m -> m.id } })
         assertEquals(14,certificates.size)
         assertTrue(certificates.all { it.id.startsWith("es-ifc-c-") && it.name.startsWith("IFC_C_") })
         assertTrue(certificates.all { it.subjects.count { m -> m.id=="1782" }==1 })
@@ -96,7 +120,9 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(14,certs.size)
+        assertEquals(26,certs.size)
+        assertEquals(12,certs.count { it.id.startsWith("es-adg-c-") })
+        assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })
         assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })
         assertTrue(certs.none { it.id.startsWith("ifc_") })
         val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }

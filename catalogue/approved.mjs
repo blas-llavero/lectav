@@ -43,8 +43,10 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (stage==='cert' && id==='es-ifc-referencias') {
-        assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+      if (id==='es-ifc-referencias' || id==='es-referencias-adg') {
+        assert.equal(stage,'cert')
+        if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        else assert.match(code,/^es-adg-c-00(?:[1-4]-3|[1-3]-4|[1-5]-5)b$/)
         assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
         assert(modules.every(m=>m[1]===0 && /^\d{4}$/.test(m[3]) && m[0].startsWith(m[3]+' · ')))
         assert(modules.some(m=>m[3]==='1782'))
