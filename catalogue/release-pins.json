@@ -5,7 +5,7 @@
   "app/src/main/java/com/blasllavero/lectav/StageCatalogue.kt": "949b8adac85b67bf54cd21806f9d16294b8ee2ce57f7337eeed7cdafc0b24839",
   "app/src/main/java/com/blasllavero/lectav/CurriculumCatalogue.kt": "f5dc56d9f4d6dc5e68e2268458eb3632f88cf9db881c77b6d9ae9881a648c5f4",
   "app/src/main/java/com/blasllavero/lectav/FpCatalunyaCatalogue.kt": "6c391208e257f16a4f16a3f46024624946784e68a012dce388752e0eb93b0755",
-  "app/src/main/java/com/blasllavero/lectav/TerritoryPacks.kt": "b9342ccc6d9afe50f102ea4e2b082880bdc8c253155d43cf7469fe6e6bea8eb5",
+  "app/src/main/java/com/blasllavero/lectav/TerritoryPacks.kt": "60c1ca99d579589544364a41cc3fdb86d3b655831582d20793879782774041f5",
   "app/src/main/java/com/blasllavero/lectav/AnnualCatalogue.kt": "e515a04405fd7008f7973c2d194692ba831edfad3472b558b110d53f695a95fe",
   "app/src/main/java/com/blasllavero/lectav/CataloguePacks.kt": "14675f4154c2ef910320abbb786e34a8bb1920b26b520bcefb62418c1da2a354",
   "app/src/main/java/com/blasllavero/lectav/RegionalCurriculumCatalogue.kt": "076b9ae656b220d99b55848f67395338b830af409cec44daab4b706acadc5ba8",
@@ -19,5 +19,6 @@
   "app/src/main/assets/licenses/BouncyCastle.txt": "3e1a5fdedc7b9b26fadd781c3df2bb74b8153b23d1587032d2a58dde11515cb5",
   "app/src/main/assets/licenses/LECTAV-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
   "catalogue/approved/es-ciclos-base-1.json": "6c353b4cfc5a8c3d031d8f3273175ab99706f4783ef643fb8f3d7735963e2609",
-  "catalogue/approved/es-eso-base-1.json": "bf67cc597292c2d12651bdf00aa0ec957ac4f0a1dc0a82b86ea1b01a8dd3750e"
+  "catalogue/approved/es-eso-base-1.json": "bf67cc597292c2d12651bdf00aa0ec957ac4f0a1dc0a82b86ea1b01a8dd3750e",
+  "catalogue/approved/es-ct-escola-1.json": "67a3f91848e38085b55b4dcd4ff8bdade6e17e5fda0a2ba1f6fd03fa3602efb1"
 }

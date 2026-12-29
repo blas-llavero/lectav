@@ -1,0 +1,1598 @@
+{
+  "id": "es-ct-escola",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "infantil": "Educació infantil",
+    "primaria": "Educació primària",
+    "eso": "ESO"
+  },
+  "sources": [
+    {
+      "source_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21",
+      "status": "verified",
+      "license": "Disposició reglamentària · art. 13 TRLPI (text normatiu i fets únicament)",
+      "license_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "rights_holder": "Generalitat de Catalunya · Govern (òrgan emissor)",
+      "jurisdiction": "ES",
+      "scope": "Decret 21/2023 · DOGC 8851, 09/02/2023 · art. 1 i annex 2. Cicles i eixos globals, sense horari per eix.",
+      "legal_basis": "Art. 13 TRLPI, exclusió de les disposicions reglamentàries. Fets normatius en síntesi independent. Llei 37/2007 arts. 3, 4 i 8, reutilització comercial i no comercial. Cap dret sobre materials de tercers.",
+      "access_terms": "Consulta individual de la norma publicada. Font i data indicades, sense alterar el sentit ni suggerir aval. https://web.gencat.cat/ca/avis-legal",
+      "database_rights": "Sense extracció d’una base de dades. Només fets d’una disposició individual, sense versions editorials, taules originals, metadades del portal ni guies.",
+      "attribution": "Generalitat de Catalunya · Decret 21/2023 · DOGC 8851, 09/02/2023 · art. 1 i annex 2. Cicles i eixos globals, sense horari per eix. Síntesi no oficial de LECTAV amb noms abreujats i identificadors propis. Àmbit horari general fora de l’Aran.",
+      "evidence_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      "status": "verified",
+      "license": "Disposició reglamentària · art. 13 TRLPI (text normatiu i fets únicament)",
+      "license_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "rights_holder": "Generalitat de Catalunya · Govern (òrgan emissor)",
+      "jurisdiction": "ES",
+      "scope": "Decret 175/2022 · DOGC 8762, 29/09/2022 · arts. 8–10. Àrees, alternatives i oferta dels centres. Horaris segons el Decret 480/2024.",
+      "legal_basis": "Art. 13 TRLPI, exclusió de les disposicions reglamentàries. Fets normatius en síntesi independent. Llei 37/2007 arts. 3, 4 i 8, reutilització comercial i no comercial. Cap dret sobre materials de tercers.",
+      "access_terms": "Consulta individual de la norma publicada. Font i data indicades, sense alterar el sentit ni suggerir aval. https://web.gencat.cat/ca/avis-legal",
+      "database_rights": "Sense extracció d’una base de dades. Només fets d’una disposició individual, sense versions editorials, taules originals, metadades del portal ni guies.",
+      "attribution": "Generalitat de Catalunya · Decret 175/2022 · DOGC 8762, 29/09/2022 · arts. 8–10. Àrees, alternatives i oferta dels centres. Horaris segons el Decret 480/2024. Síntesi no oficial de LECTAV amb noms abreujats i identificadors propis. Àmbit horari general fora de l’Aran.",
+      "evidence_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2024/12/17/480",
+      "status": "verified",
+      "license": "Disposició reglamentària · art. 13 TRLPI (text normatiu i fets únicament)",
+      "license_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1996-8930#a13",
+      "rights_holder": "Generalitat de Catalunya · Govern (òrgan emissor)",
+      "jurisdiction": "ES",
+      "scope": "Decret 480/2024 · DOGC 9314, 19/12/2024 · annex 3, aplicat des de 2025-26. Hores per etapa o tram, anuals només a 4t. Optatives de 4t segons art. 10 del Decret 175/2022.",
+      "legal_basis": "Art. 13 TRLPI, exclusió de les disposicions reglamentàries. Fets normatius en síntesi independent. Llei 37/2007 arts. 3, 4 i 8, reutilització comercial i no comercial. Cap dret sobre materials de tercers.",
+      "access_terms": "Consulta individual de la norma publicada. Font i data indicades, sense alterar el sentit ni suggerir aval. https://web.gencat.cat/ca/avis-legal",
+      "database_rights": "Sense extracció d’una base de dades. Només fets d’una disposició individual, sense versions editorials, taules originals, metadades del portal ni guies.",
+      "attribution": "Generalitat de Catalunya · Decret 480/2024 · DOGC 9314, 19/12/2024 · annex 3, aplicat des de 2025-26. Hores per etapa o tram, anuals només a 4t. Optatives de 4t segons art. 10 del Decret 175/2022. Síntesi no oficial de LECTAV amb noms abreujats i identificadors propis. Àmbit horari general fora de l’Aran.",
+      "evidence_url": "https://portaljuridic.gencat.cat/eli/es-ct/d/2024/12/17/480",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "infantil",
+      "ct-ei-1",
+      "1r cicle d’infantil (0–3 anys) · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21",
+      [
+        [
+          "Autonomia i confiança",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-autonomia"
+        ],
+        [
+          "Comunicació i llenguatges",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-comunicacio"
+        ],
+        [
+          "Exploració de l’entorn",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-entorn"
+        ],
+        [
+          "Convivència i diversitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-diversitat"
+        ]
+      ]
+    ],
+    [
+      "infantil",
+      "ct-ei-2",
+      "2n cicle d’infantil (3–6 anys) · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21",
+      [
+        [
+          "Autonomia i confiança",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-autonomia"
+        ],
+        [
+          "Comunicació i llenguatges",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-comunicacio"
+        ],
+        [
+          "Exploració de l’entorn",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-entorn"
+        ],
+        [
+          "Convivència i diversitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-diversitat"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-1",
+      "1r de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-2",
+      "2n de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-3",
+      "3r de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-4",
+      "4t de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-5",
+      "5è de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Valors cívics i ètics · 35 h entre 5è i 6è segons el centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-val"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "ct-ep-6",
+      "6è de primària · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 588 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 420 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 695 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 385 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Medi natural, social i cultural · 485 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-medi"
+        ],
+        [
+          "Educació artística · 500 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-art"
+        ],
+        [
+          "Valors cívics i ètics · 35 h entre 5è i 6è segons el centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-val"
+        ],
+        [
+          "Religió · voluntària, 210 h a tota primària",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · si el centre l’ofereix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "ct-eso-1",
+      "1r d’ESO · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 315 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 210 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Geografia i història · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-geo"
+        ],
+        [
+          "Biologia i geologia (i/o física i química) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bio"
+        ],
+        [
+          "Física i química (i/o biologia i geologia) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-fq"
+        ],
+        [
+          "Música (i/o plàstica) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mus"
+        ],
+        [
+          "Educació plàstica, visual i audiovisual (i/o música) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-plast"
+        ],
+        [
+          "Tecnologia i digitalització (almenys un curs) · 175 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tec"
+        ],
+        [
+          "Tutoria · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tut"
+        ],
+        [
+          "Religió (voluntària) · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · optativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ],
+        [
+          "Cultura clàssica · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-class"
+        ],
+        [
+          "Emprenedoria · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-emp"
+        ],
+        [
+          "Robòtica i programació · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-rob"
+        ],
+        [
+          "Treball de síntesi · integrat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-sintesi"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "ct-eso-2",
+      "2n d’ESO · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 315 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 210 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Geografia i història · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-geo"
+        ],
+        [
+          "Biologia i geologia (i/o física i química) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bio"
+        ],
+        [
+          "Física i química (i/o biologia i geologia) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-fq"
+        ],
+        [
+          "Música (i/o plàstica) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mus"
+        ],
+        [
+          "Educació plàstica, visual i audiovisual (i/o música) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-plast"
+        ],
+        [
+          "Tecnologia i digitalització (almenys un curs) · 175 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tec"
+        ],
+        [
+          "Tutoria · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tut"
+        ],
+        [
+          "Religió (voluntària) · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · optativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ],
+        [
+          "Cultura clàssica · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-class"
+        ],
+        [
+          "Emprenedoria · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-emp"
+        ],
+        [
+          "Robòtica i programació · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-rob"
+        ],
+        [
+          "Treball de síntesi · integrat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-sintesi"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "ct-eso-3",
+      "3r d’ESO · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+      [
+        [
+          "Llengua catalana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura · 245 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques · 315 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física · 210 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ef"
+        ],
+        [
+          "Geografia i història · 280 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-geo"
+        ],
+        [
+          "Biologia i geologia (i/o física i química) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bio"
+        ],
+        [
+          "Física i química (i/o biologia i geologia) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-fq"
+        ],
+        [
+          "Música (i/o plàstica) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-mus"
+        ],
+        [
+          "Educació plàstica, visual i audiovisual (i/o música) · 140 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-plast"
+        ],
+        [
+          "Tecnologia i digitalització (almenys un curs) · 175 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tec"
+        ],
+        [
+          "Tutoria · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-tut"
+        ],
+        [
+          "Religió (voluntària) · 105 h entre 1r i 3r",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-religio"
+        ],
+        [
+          "Segona llengua estrangera · optativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-le2"
+        ],
+        [
+          "Cultura clàssica · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-class"
+        ],
+        [
+          "Emprenedoria · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-emp"
+        ],
+        [
+          "Robòtica i programació · optativa segons el curs del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-rob"
+        ],
+        [
+          "Treball de síntesi · integrat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-sintesi"
+        ]
+      ]
+    ],
+    [
+      "eso",
+      "ct-eso-4",
+      "4t d’ESO (tria tres optatives) · Catalunya",
+      "https://portaljuridic.gencat.cat/eli/es-ct/d/2024/12/17/480",
+      [
+        [
+          "Llengua catalana i literatura",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cat"
+        ],
+        [
+          "Llengua castellana i literatura",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cast"
+        ],
+        [
+          "Llengua estrangera",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-le"
+        ],
+        [
+          "Matemàtiques",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-mat"
+        ],
+        [
+          "Educació física",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-ef"
+        ],
+        [
+          "Geografia i història",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-geo"
+        ],
+        [
+          "Valors cívics i ètics",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "ct-val"
+        ],
+        [
+          "Tutoria",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "ct-tut"
+        ],
+        [
+          "Religió · voluntària",
+          35,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 35
+          },
+          "ct-religio"
+        ],
+        [
+          "Projecte de recerca · integrat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-rec"
+        ],
+        [
+          "Arts escèniques i dansa · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-dans"
+        ],
+        [
+          "Biologia i geologia · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-bio"
+        ],
+        [
+          "Cultura científica · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-cient"
+        ],
+        [
+          "Cultura clàssica · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-class"
+        ],
+        [
+          "Digitalització · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-dig"
+        ],
+        [
+          "Economia bàsica · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-eco"
+        ],
+        [
+          "Emprenedoria · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-emp"
+        ],
+        [
+          "Expressió artística · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-exp"
+        ],
+        [
+          "Filosofia · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-fil"
+        ],
+        [
+          "Física i química · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-fq"
+        ],
+        [
+          "Formació i orientació personal i professional · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-fopp"
+        ],
+        [
+          "Llatí, llengua i cultura · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-llati"
+        ],
+        [
+          "Música · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-mus"
+        ],
+        [
+          "Segona llengua estrangera · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-le2"
+        ],
+        [
+          "Tecnologia · optativa",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ct-tec"
+        ]
+      ]
+    ]
+  ]
+}

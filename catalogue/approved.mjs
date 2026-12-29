@@ -10,6 +10,8 @@ export function reviewed(root, valid, registers) {
   const territories = Object.create(null), notices = [], ids = new Set()
   const key = /^[a-z0-9_-]{2,40}$/
   const label = v => typeof v === 'string' && v.trim() && !/[\r\n]/.test(v)
+  const regions = new Set(JSON.parse(read('app/src/main/assets/geo/country-regions.json')).countries
+    .flatMap(({c,r})=>(r??[]).map(([code])=>c+'-'+code)))
   const files = Object.keys(pins).filter(p=>p.startsWith('catalogue/approved/')).sort()
   assert.deepEqual(fs.readdirSync(new URL('approved/',root)).sort(),files.map(p=>p.slice(19)))
   for (const p of files) {
@@ -22,11 +24,17 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    const entry = territories[country] ??= {scope,stages:Object.create(null),courses:[]}
+    const area = pack.region ?? country
+    if (Object.hasOwn(pack,'region')) {
+      assert(typeof pack.region==='string' && pack.region.startsWith(country+'-') && regions.has(pack.region))
+      assert(id.startsWith(area.toLowerCase()+'-'))
+    }
+    const entry = territories[area] ??= {scope,stages:Object.create(null),courses:[]}
     assert.equal(entry.scope,scope)
     const rights = new Map()
     for (const s of sources) {
       const prior = registers.get(country).get(s.source_url)
+      if (pack.region) assert.deepEqual(prior,s,'Regional rights register mismatch')
       assert(valid(s) && (!prior || valid(prior)) && s.last_verified===reviewDate && !rights.has(s.source_url))
       assert(s.source_url===s.evidence_url && s.jurisdiction===country)
       rights.set(s.source_url,s)
@@ -51,6 +59,12 @@ export function reviewed(root, valid, registers) {
       entry.courses.push(row)
     }
     assert.equal(new Set(courses.map(c=>c[3])).size,rights.size)
+  }
+  for (const [area,pack] of Object.entries(territories)) {
+    if (!area.includes('-')) continue
+    const base=territories[area.split('-')[0]]
+    const baseIds=new Set(base?.courses.map(row=>row[1]))
+    for (const row of pack.courses) assert(!baseIds.has(row[1]),'Duplicate country and regional ID')
   }
   return {territories,notices:notices.join('\n\n')+'\n'}
 }

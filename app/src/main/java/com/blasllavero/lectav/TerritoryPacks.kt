@@ -19,7 +19,19 @@ internal object TerritoryPacks {
     private var data by mutableStateOf<Map<String,TerritoryPack>>(emptyMap())
     var revision by mutableIntStateOf(0)
         private set
-    fun lookup(country:String,region:String)=data[region]?.takeIf { region.startsWith("$country-") } ?: data[country]
+    fun lookup(country:String,region:String)=select(data,country,region)
+
+    internal fun select(packs:Map<String,TerritoryPack>,country:String,region:String):TerritoryPack? {
+        val national=packs[country]
+        val regional=packs[region]?.takeIf { region.startsWith("$country-") } ?: return national
+        if(national==null) return regional
+        // Keep the original IDs and evidence available to existing saved courses.
+        return regional.copy(
+            stages=(regional.stages+national.stages).distinctBy { it.id },
+            programmes=regional.programmes+national.programmes.map {
+                it.copy(name=it.name+" · "+national.scope)
+            })
+    }
     fun parse(obj:JSONObject):TerritoryPack {
         val scope=obj.getString("scope")
         val labels=obj.getJSONObject("stages")

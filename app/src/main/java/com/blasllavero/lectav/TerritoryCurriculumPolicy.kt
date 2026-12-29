@@ -237,6 +237,15 @@ internal object TerritoryCurriculumPolicy {
         )
         val isCatalan=region=="ES-CT"
         val rules=if(isCatalan) national+listOf(
+            TerritoryRule("regional","Decret 21/2023 · educació infantil",
+                "https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21",
+                "Dos cicles i quatre eixos interrelacionats. Treball globalitzat."),
+            TerritoryRule("regional","Decret 175/2022 · educació bàsica",
+                "https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175",
+                "Articles 8 a 10. Les alternatives depenen de l’oferta de cada centre. A quart d’ESO es trien tres optatives."),
+            TerritoryRule("regional","Decret 480/2024 · horaris des de 2025-26",
+                "https://portaljuridic.gencat.cat/eli/es-ct/d/2024/12/17/480",
+                "Annex 3. No assignis les hores globals de primària o de 1r a 3r d’ESO a un sol curs. L’Aran té una distribució pròpia."),
             TerritoryRule("regional",
                 "Currículum d'FP de Catalunya — XTEC, títols LOE",
                 "https://xtec.gencat.cat/ca/curriculum/professionals/fp/titolsloe/",

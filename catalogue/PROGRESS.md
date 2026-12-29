@@ -409,3 +409,11 @@ Radi inicial de 15 km des de Tarragona, cobertura parcial. El cursor `proximity`
 - URV · [Enginyeria Informàtica](https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/) i [Medicina](https://catalegestudis.urv.cat/grau/grau-de-medicina/) · ca · només referències. Pendent acreditar llicència oberta per als plans.
 - [Tria educativa · FP superior](https://triaeducativa.gencat.cat/ca/ods/fp-gs/) · ca · exclosa per [restriccions d’ús i transformació](https://triaeducativa.gencat.cat/ca/ajuda/avis-legal/).
 - Cap alta distribuïble. Cap canvi als recursos de l’aplicació. Següent pas: Tarragona / Reus · FP i ensenyaments escolars · dades obertes del Departament. Continuar amb centres del Camp de Tarragona per distància. No repetir les tres consultes sense noves evidències.
+
+## 2026-12-29 · Catalunya · LECTAV 0.9.60
+
+ES-CT, àmbit general fora de l’Aran. [Inventari i fonts](approved/es-ct-escola-1.json). Síntesi pròpia dels decrets [21/2023](https://portaljuridic.gencat.cat/eli/es-ct/d/2023/02/07/21), [175/2022](https://portaljuridic.gencat.cat/eli/es-ct/d/2022/09/27/175) i [480/2024](https://portaljuridic.gencat.cat/eli/es-ct/d/2024/12/17/480). Sense continguts de Tria Educativa.
+
+Dos cicles d’infantil, sis cursos de primària i quatre d’ESO. Les hores de primària i del tram 1r–3r d’ESO figuren com a totals al nom. Zero al camp numèric indica absència de distribució anual verificada. A 4t cal triar tres optatives de 70 h entre les que ofereix el centre. La gestió autònoma del centre suma 140 h. Es mantenen els identificadors estatals i personals.
+
+Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions pròpies dels centres, batxillerat per modalitat, FP i certificats amb mòduls i RA, graus i màsters. Proper pas regional, contrastar batxillerat i FP informàtica. No es mou la cua geogràfica.

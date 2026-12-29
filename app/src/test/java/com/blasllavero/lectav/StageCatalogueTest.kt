@@ -9,7 +9,7 @@ class StageCatalogueTest {
             for(stage in supportedStages)
                 assertTrue(StageCatalogue.local(country,"",stage).isEmpty())
         val root=org.json.JSONObject(java.io.File("build/reviewedAssets/territories.json").readText())
-        assertEquals(setOf("ES"),root.keys().asSequence().toSet())
+        assertEquals(setOf("ES","ES-CT"),root.keys().asSequence().toSet())
         val pack=TerritoryPacks.parse(root.getJSONObject("ES"))
         val courses=pack.programmes
         assertEquals(listOf("es-ei-ciclo-1","es-ei-ciclo-2","es-ep-ciclo-1",
@@ -42,6 +42,26 @@ class StageCatalogueTest {
         assertEquals(values,eso.single { it.id=="es-eso-etapa" }.subjects.single())
         val notices=java.io.File("build/reviewedAssets/catalogue-notices.txt").readText()
         for(p in courses) assertTrue(notices.contains(p.sourceUrl))
+    }
+
+    @Test fun catalanSelectionAndFallback() {
+        val root=org.json.JSONObject(java.io.File("build/reviewedAssets/territories.json").readText())
+        val packs=root.keys().asSequence().associateWith { TerritoryPacks.parse(root.getJSONObject(it)) }
+        val national=packs.getValue("ES")
+        assertSame(national,TerritoryPacks.select(packs,"ES","ES-MD"))
+        assertNull(TerritoryPacks.select(packs,"FR","ES-CT"))
+        val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
+        val ct=packs.getValue("ES-CT").programmes
+        assertEquals(ct,all.take(12))
+        assertEquals(national.programmes.map { it.id },all.drop(12).map { it.id })
+        assertEquals(listOf(4,4,9,9,9,9,10,10,18,18,18,25),ct.map { it.subjects.size })
+        assertTrue(ct.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
+        assertTrue(ct.single { it.id=="ct-eso-3" }.subjects.any { it.id=="ct-tec" })
+        val fourth=ct.last().subjects
+        val (options,common)=fourth.partition { it.name.endsWith("· optativa") }
+        assertEquals(15,options.size)
+        assertTrue(options.all { it.schedule!!.hours==70 })
+        assertEquals(1050,common.sumOf { it.schedule!!.hours }+3*70+140)
     }
 
     @Test fun mergingPersonalSubjectsPreservesAdditionalModules() {
