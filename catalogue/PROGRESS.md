@@ -462,3 +462,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · LECTAV 0.9.71 · Fusta, moble i suro
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-2325-certificats-mam-071.md). 10 referències estatals de grau C sense hores, 49 relacions i 32 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.70. Revisió parcial de Kotlinx i de l’arxiu ministerial d’FP d’informàtica. Tram 130–135 km parcial. Reprendre ES-CT, URV, RD 212/2025, descriptors i BOM de Kotlinx i tram 135–140 km.
+
+## 2026-12-30 · LECTAV 0.9.72 · Comerç i màrqueting
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0025-certificats-com-072.md). 22 certificats estatals sense hores, 111 relacions i 54 codis de mòdul diferents després del RD 183/2026. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.71. Set POM Kotlinx i tres arxius històrics revisats. Tram 135–140 km parcial i buits d’Aragó i del País Valencià. Reprendre ES-CT, URV, annex I.1 i I.3 del RD 212/2025, descriptors Gradle i tram 140–145 km.
