@@ -8961,6 +8961,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10684",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 499/2024, anexo VIII, título del RD 1691/2007. Art. 10 de los títulos actualizado. Módulos con código estatal. Sin opción autonómica, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10684 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10684",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10685",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 500/2024, anexos XV, XVII y XIX, títulos de los RD 1629/2009, 450/2010 y 686/2010. Art. 10 de los títulos actualizado. Módulos con código estatal. Sin opción autonómica, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10685 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10685",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

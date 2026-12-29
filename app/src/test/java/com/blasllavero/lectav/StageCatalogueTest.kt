@@ -13,8 +13,9 @@ class StageCatalogueTest {
         val pack=TerritoryPacks.parse(root.getJSONObject("ES"))
         val courses=pack.programmes
         assertEquals(listOf("es-ei-ciclo-1","es-ei-ciclo-2","es-ep-ciclo-1",
-            "es-ep-ciclo-2","es-ep-ciclo-3","es-eso-1-3","es-eso-4","es-eso-etapa"),courses.map { it.id })
-        assertEquals(listOf(3,4,7,7,8,11,17,1),courses.map { it.subjects.size })
+            "es-ep-ciclo-2","es-ep-ciclo-3","es-eso-1-3","es-eso-4","es-eso-etapa",
+            "es-fp-smr","es-fp-asir","es-fp-dam","es-fp-daw"),courses.map { it.id })
+        assertEquals(listOf(3,4,7,7,8,11,17,1,14,16,16,15),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -52,6 +53,21 @@ class StageCatalogueTest {
         assertNull(TerritoryPacks.select(packs,"FR","ES-CT"))
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
+        val fp=all.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }
+        assertEquals(listOf("cfgm","cfgs","cfgs","cfgs"),fp.map { it.pathway })
+        assertTrue(fp.all { it.name.endsWith(national.scope) && it !in regional })
+        assertTrue(fp.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        val byCode=fp.flatMap { it.subjects }.groupBy { it.id }
+        assertEquals(42,byCode.size)
+        assertTrue(byCode.values.all { group -> group.map { it.name }.distinct().size==1 })
+        assertEquals(2,byCode.getValue("0485").size)
+        assertEquals(3,byCode.getValue("0373").size)
+        assertEquals(4,byCode.getValue("1709").size)
+        for ((i,project) in listOf("1713","0379","0492","0616").withIndex()) {
+            assertTrue(fp[i].subjects.single { it.id==project }.name.contains("Proyecto intermodular"))
+        }
+        assertTrue(fp.first().subjects.single { it.id=="0225" }.name.endsWith("Redes locales"))
+        assertTrue(fp.last().subjects.single { it.id=="0613" }.name.endsWith("entorno servidor"))
         val ct=regional.take(12)
         assertEquals(ct,all.take(12))
         assertEquals(national.programmes.map { it.id },all.drop(regional.size).map { it.id })
