@@ -426,3 +426,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · Catalunya · LECTAV 0.9.62
 
 [Informe, controls i represa](../docs/catalogue-proposals/2026-12-29-1226-optatives-062-badalona.md). Dos blocs compartits de batxillerat amb 27 optatives de primer i 4 de segon. APK verificat. Signatura de prova diferent de 0.9.61. Mantenir exclusions FP i certificats. Tram 90–95 km iniciat a Badalona, 91,3 km.
+
+## 2026-12-29 · LECTAV 0.9.63 · FP informàtica
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-29-1323-fp-estatal-063.md). SMR, ASIR, DAM i DAW a la base estatal, 61 relacions i 42 codis de mòdul diferents. ES-CT sense altes, pendent de les variants locals. APK i tipografies verificats. Certificat diferent de la 0.9.62. Continuar amb IFCM0310, URV i tram de 95 a 100 km després dels buits catalans.
