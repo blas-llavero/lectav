@@ -117,6 +117,9 @@ class StageCatalogueTest {
         assertTrue(night.flatMap { it.subjects }.all { m ->
             m.schedule!!.hours==0 && day.any { d -> d.subjects.any { it.id==m.id && it.name==m.name } }
         })
+        assertEquals(9,night.flatMap { it.subjects }.map { it.id }.distinct().size)
+        assertTrue(night.all { it.name.contains("comunes fixes") && it.name.contains("2026–27") })
+        assertTrue(night.none { n -> n.subjects.any { it.id=="ct-bat-4" || it.id=="ct-bat-17" } })
         val (electives,batx)=day.partition { it.id.startsWith("ct-bat-opt-") }
         assertEquals(listOf("ct-bat-opt-1","ct-bat-opt-2"),electives.map { it.id })
         assertEquals(listOf(27,4),electives.map { it.subjects.size })
