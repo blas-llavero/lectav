@@ -31,6 +31,13 @@ with ZipFile(argv[1]) as apk:
                     if response.read(len(data)+1) != data:
                         raise ValueError("Maven Central byte mismatch for " + module)
             verify_maven_file(jar)
+            for descriptor in folder.glob(f"*/{module}-{version}.module"):
+                verify_maven_file(descriptor)
+                component = json.loads(descriptor.read_bytes())["component"]
+                if (component["group"] != "org.jetbrains.kotlinx" or component["version"] != version
+                        or component["module"] not in (module, module.removesuffix("-jvm"))):
+                    raise ValueError("Unexpected Gradle coordinates for " + module)
+                print(module, version, "metadata SHA256", hashlib.sha256(descriptor.read_bytes()).hexdigest())
             poms = list(folder.glob(f"*/{module}-{version}.pom"))
             if poms:
                 pom, = poms

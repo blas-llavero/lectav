@@ -29,11 +29,22 @@ class StageCatalogueTest {
             "es-aga-c-006-4b","es-aga-c-007-4b","es-aga-c-008-4b","es-aga-c-009-4b",
             "es-aga-c-001-5b","es-aga-c-002-5b","es-aga-c-003-5b","es-aga-c-004-5b",
             "es-aga-c-005-5b","es-aga-c-006-5b","es-aga-c-007-5b","es-aga-c-008-5b",
-            "es-aga-c-009-5b"),courses.map { it.id })
+            "es-aga-c-009-5b",
+            "es-mam-c-001-3b",
+            "es-mam-c-002-3b",
+            "es-mam-c-001-4b",
+            "es-mam-c-002-4b",
+            "es-mam-c-003-4b",
+            "es-mam-c-004-4b",
+            "es-mam-c-005-4b",
+            "es-mam-c-006-4b",
+            "es-mam-c-001-5b",
+            "es-mam-c-002-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
-            4,5,3,4,4,3,3,9,6,4,6,4,5,3,3,3,6,4,6,6,4,5,4,4,5),courses.map { it.subjects.size })
+            4,5,3,4,4,3,3,9,6,4,6,4,5,3,3,3,6,4,6,6,4,5,4,4,5,
+            4,4,5,5,6,5,5,5,5,5),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -41,7 +52,20 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (agrarian,otherCerts)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-aga-c-") }
+        val (wood,remaining)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-mam-c-") }
+        val woodModules=wood.flatMap { it.subjects }
+        assertEquals(49,woodModules.size)
+        assertEquals(32,woodModules.map { it.id }.distinct().size)
+        assertTrue(woodModules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        assertTrue(wood.all { it.name.startsWith("MAM_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
+        assertEquals(listOf(
+            "3074 3075 3076 1782", "3077 3078 3005 1782",
+            "0540 0541 0544 0545 1782", "0538 0542 0546 0547 1782",
+            "0540 0542 0778 0780 0781 1782", "0541 0542 0778 0779 1782",
+            "0538 1637 1638 1639 1782", "0538 1640 1641 1643 1782",
+            "0984 0986 0989 0990 1782", "0985 0987 0988 0990 1782"),
+            wood.map { it.subjects.joinToString(" ") { m -> m.id } })
+        val (agrarian,otherCerts)=remaining.partition { it.id.startsWith("es-aga-c-") }
         assertEquals(25,agrarian.size)
         assertTrue(agrarian.all { it.name.startsWith("AGA_C_") && it.subjects.count { m -> m.id=="1782" }==1 })
         val agaModules=agrarian.flatMap { it.subjects }
@@ -162,7 +186,8 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(51,certs.size)
+        assertEquals(61,certs.size)
+        assertEquals(10,certs.count { it.id.startsWith("es-mam-c-") })
         assertEquals(25,certs.count { it.id.startsWith("es-aga-c-") })
         assertEquals(12,certs.count { it.id.startsWith("es-adg-c-") })
         assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })

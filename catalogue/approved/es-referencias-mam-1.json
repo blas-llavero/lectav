@@ -1,0 +1,603 @@
+{
+  "id": "es-referencias-mam",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 207/2025, arts. 22–26 y 28–29, anexo I.4, letras a–j. Solo nombres y códigos de los certificados de Madera, Mueble y Corcho de grado C y sus módulos. Sin horas, resultados, equivalencias ni oferta territorial.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 207/2025, BOE-A-2025-6797 · 04/04/2025. LECTAV, síntesis no oficial de la familia Madera, Mueble y Corcho. Selección de datos normativos, identificadores internos y normalización de espacios y puntuación. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-mam-c-001-3b",
+      "MAM_C_001_3B · Operaciones auxiliares en trabajos de carpintería y mueble · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "3074 · Operaciones básicas de mecanizado de madera y derivados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3074"
+        ],
+        [
+          "3075 · Instalación de elementos de carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3075"
+        ],
+        [
+          "3076 · Acabados básicos de la madera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3076"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-002-3b",
+      "MAM_C_002_3B · Operaciones auxiliares en trabajos de tapicería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3078 · Tapizado de muebles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3078"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-001-4b",
+      "MAM_C_001_4B · Mecanizado de madera y derivados de carpintería y mueble con equipos manuales y semiautomáticos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0540 · Operaciones básicas de carpintería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0540"
+        ],
+        [
+          "0541 · Operaciones básicas de mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0541"
+        ],
+        [
+          "0544 · Mecanizado de madera y derivados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0544"
+        ],
+        [
+          "0545 · Mecanizado por control numérico en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0545"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-002-4b",
+      "MAM_C_002_4B · Montaje de carpintería y mueble · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0538 · Materiales en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0538"
+        ],
+        [
+          "0542 · Control de almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0542"
+        ],
+        [
+          "0546 · Montaje de carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0546"
+        ],
+        [
+          "0547 · Acabados en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0547"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-003-4b",
+      "MAM_C_003_4B · Instalación de estructuras de madera y elementos de carpintería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0540 · Operaciones básicas de carpintería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0540"
+        ],
+        [
+          "0542 · Control de almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0542"
+        ],
+        [
+          "0778 · Planificación de la instalación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0778"
+        ],
+        [
+          "0780 · Instalación de carpintería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0780"
+        ],
+        [
+          "0781 · Instalación de estructuras de madera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0781"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-004-4b",
+      "MAM_C_004_4B · Instalación de mobiliario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0541 · Operaciones básicas de mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0541"
+        ],
+        [
+          "0542 · Control de almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0542"
+        ],
+        [
+          "0778 · Planificación de la instalación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0778"
+        ],
+        [
+          "0779 · Instalación de mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0779"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-005-4b",
+      "MAM_C_005_4B · Procesado de la madera en rollo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0538 · Materiales en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0538"
+        ],
+        [
+          "1637 · Recepción y almacén",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1637"
+        ],
+        [
+          "1638 · Aserrado y despiece de la madera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1638"
+        ],
+        [
+          "1639 · Tratamientos de la madera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1639"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-006-4b",
+      "MAM_C_006_4B · Elaboración de tableros y automatización del mecanizado de madera · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0538 · Materiales en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0538"
+        ],
+        [
+          "1640 · Fabricación de tableros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1640"
+        ],
+        [
+          "1641 · Acabados de tableros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1641"
+        ],
+        [
+          "1643 · Automatización del mecanizado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1643"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-001-5b",
+      "MAM_C_001_5B · Diseño y desarrollo de productos en carpintería y mueble · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0984 · Representación en carpintería y mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0984"
+        ],
+        [
+          "0986 · Desarrollo de producto en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0986"
+        ],
+        [
+          "0989 · Diseño de carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0989"
+        ],
+        [
+          "0990 · Gestión de la producción en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0990"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-mam-c-002-5b",
+      "MAM_C_002_5B · Prototipos, automatización e instalación en carpintería y mobiliario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-6797#a22",
+      [
+        [
+          "0985 · Prototipos en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0985"
+        ],
+        [
+          "0987 · Automatización en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0987"
+        ],
+        [
+          "0988 · Instalaciones de carpintería y mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0988"
+        ],
+        [
+          "0990 · Gestión de la producción en carpintería y mueble",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0990"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}
