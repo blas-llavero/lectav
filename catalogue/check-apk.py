@@ -1,5 +1,6 @@
 """Compare every packaged catalogue asset with its reviewed build input."""
 import io
+import subprocess
 import json
 from pathlib import Path
 from sys import argv
@@ -11,8 +12,11 @@ with ZipFile(argv[1]) as apk:
                 for p in root.rglob("*") if p.is_file()}
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
-    if json.loads(apk.read("assets/territories.json")) != {}:
-        raise ValueError("Unexpected preloaded course")
+    approved = json.loads(subprocess.check_output(["node", "catalogue/check-data-rights.mjs", "--export"]))
+    if json.loads(apk.read("assets/territories.json")) != approved["territories"]:
+        raise ValueError("Missing or unexpected course")
+    if apk.read("assets/catalogue-notices.txt").decode() != approved["notices"]:
+        raise ValueError("Incorrect catalogue attribution")
     with ZipFile(io.BytesIO(apk.read("assets/lectav-voices.zip"))) as voices:
         if any(n.endswith("/yue_dict") for n in voices.namelist()):
             raise ValueError("Unexpected Cantonese dictionary")

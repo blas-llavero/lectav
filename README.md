@@ -1,3 +1,5 @@
+> **0.9.58 · 2026-12-29** — Spain's national reference now includes two early childhood cycles and three primary cycles. Primary hours are per cycle. The first early childhood cycle is indicative. Local timetables may differ. Only individually reviewed, hash-pinned data enters the build. See [sources and notices](catalogue/approved/es-ciclos-base-1.json). Personal courses remain separate.
+
 > **0.9.57 · 2026-12-29** — ChatGPT sign-in, model selection and generation remain available as optional external services under the provider’s terms. LECTAV includes its own client. No hosted model weights or service credentials are bundled. Manual Ollama users select an independently licensed local model. Personal courses and offline speech remain available.
 >
 > Source under GPL-3.0-or-later. See [runtime inventory](app/src/main/assets/licenses/Runtime.txt) and accompanying notices. Build with the [Android workflow](.github/workflows/android-debug.yml). The dependency check covers Android runtime coordinates, excluding development tools, the device OS, user files and external servers. Earlier descriptions below are historical.

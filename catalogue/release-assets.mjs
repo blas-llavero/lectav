@@ -16,10 +16,10 @@ const checked=p=>{
   assert.equal(hash,pins[p],'Unreviewed change: '+p)
   return read(p)
 }
-execFileSync(process.execPath,['catalogue/check-data-rights.mjs'],{stdio:'inherit'})
+const approved=JSON.parse(execFileSync(process.execPath,['catalogue/check-data-rights.mjs','--export'],{encoding:'utf8',maxBuffer:32*1024*1024}))
 assert.deepEqual(json(root+'packs/index.json'),{})
 for(const p of Object.keys(pins))checked(p)
-// No reviewed release is currently authorised. Never copy the archival tree.
+// Never copy the archival tree.
 assert.deepEqual(fs.readdirSync(root+'packs'),['index.json'])
 assert(!fs.existsSync(root+'territories.json'))
 fs.rmSync(dest,{recursive:true,force:true})
@@ -30,5 +30,5 @@ for(const p of ['geo/country-regions.json','geo/LICENSE_country-region-data.txt'
 }
 fs.cpSync(root+'math',dest+'math',{recursive:true})
 fs.cpSync(root+'licenses',dest+'licenses',{recursive:true})
-fs.writeFileSync(dest+'territories.json','{}')
-fs.writeFileSync(dest+'catalogue-notices.txt','LECTAV · No preloaded curricula. Personal courses only.\n')
+fs.writeFileSync(dest+'territories.json',JSON.stringify(approved.territories))
+fs.writeFileSync(dest+'catalogue-notices.txt',approved.notices)

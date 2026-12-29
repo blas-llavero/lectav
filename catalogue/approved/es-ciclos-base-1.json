@@ -1,0 +1,382 @@
+{
+  "id": "es-ciclos-base",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "infantil": "Educación Infantil",
+    "primaria": "Educación Primaria"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1654",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 95/2022, arts. 3, 8, 9 y 11 y DA 1. Ciclos y áreas sin horario numérico. Primer ciclo orientativo.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2022-1654 · 02/02/2022. Adaptación no oficial de LECTAV. Identificadores, agrupación y notas propios. Religión de elección voluntaria.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1654",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-3296",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 157/2022, art. 3 y anexo IV. Áreas y horas mínimas por ciclo. Sin distribución autonómica ni anual.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2022-3296 · 02/03/2022. Adaptación no oficial de LECTAV. Identificadores, agrupación y notas propios. Religión de elección voluntaria.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-3296",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "infantil",
+      "es-ei-ciclo-1",
+      "Primer ciclo · 0–3 años · orientativo · base estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1654",
+      [
+        [
+          "Crecimiento en Armonía",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-1"
+        ],
+        [
+          "Descubrimiento y Exploración del Entorno",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-2"
+        ],
+        [
+          "Comunicación y Representación de la Realidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-3"
+        ]
+      ]
+    ],
+    [
+      "infantil",
+      "es-ei-ciclo-2",
+      "Segundo ciclo · 3–6 años · base estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-1654",
+      [
+        [
+          "Crecimiento en Armonía",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-1"
+        ],
+        [
+          "Descubrimiento y Exploración del Entorno",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-2"
+        ],
+        [
+          "Comunicación y Representación de la Realidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-3"
+        ],
+        [
+          "Religión (opcional)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ei-4"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "es-ep-ciclo-1",
+      "Primer ciclo · 1.º y 2.º · base estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-3296",
+      [
+        [
+          "Conocimiento del Medio Natural, Social y Cultural",
+          160,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 160
+          },
+          "ep-1"
+        ],
+        [
+          "Educación Artística",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "ep-2"
+        ],
+        [
+          "Educación Física",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "ep-3"
+        ],
+        [
+          "Lengua Castellana y Literatura",
+          280,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 280
+          },
+          "ep-5"
+        ],
+        [
+          "Lengua Extranjera",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "ep-6"
+        ],
+        [
+          "Matemáticas",
+          180,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 180
+          },
+          "ep-7"
+        ],
+        [
+          "Religión (opcional)",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ep-8"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "es-ep-ciclo-2",
+      "Segundo ciclo · 3.º y 4.º · base estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-3296",
+      [
+        [
+          "Conocimiento del Medio Natural, Social y Cultural",
+          160,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 160
+          },
+          "ep-1"
+        ],
+        [
+          "Educación Artística",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "ep-2"
+        ],
+        [
+          "Educación Física",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "ep-3"
+        ],
+        [
+          "Lengua Castellana y Literatura",
+          280,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 280
+          },
+          "ep-5"
+        ],
+        [
+          "Lengua Extranjera",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "ep-6"
+        ],
+        [
+          "Matemáticas",
+          185,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 185
+          },
+          "ep-7"
+        ],
+        [
+          "Religión (opcional)",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ep-8"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "es-ep-ciclo-3",
+      "Tercer ciclo · 5.º y 6.º · base estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2022-3296",
+      [
+        [
+          "Conocimiento del Medio Natural, Social y Cultural",
+          160,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 160
+          },
+          "ep-1"
+        ],
+        [
+          "Educación Artística",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "ep-2"
+        ],
+        [
+          "Educación Física",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "ep-3"
+        ],
+        [
+          "Educación en Valores Cívicos y Éticos",
+          50,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 50
+          },
+          "ep-4"
+        ],
+        [
+          "Lengua Castellana y Literatura",
+          280,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 280
+          },
+          "ep-5"
+        ],
+        [
+          "Lengua Extranjera",
+          125,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 125
+          },
+          "ep-6"
+        ],
+        [
+          "Matemáticas",
+          180,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 180
+          },
+          "ep-7"
+        ],
+        [
+          "Religión (opcional)",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "ep-8"
+        ]
+      ]
+    ]
+  ]
+}

@@ -34,5 +34,8 @@ for(const [id,[scope,version]] of Object.entries(index)){
     for(const source of sources) if(!valid(records.get(scope.split('-')[0])?.get(source))) errors.push(id+' '+scope+': unverified rights for '+source);
   }catch(e){errors.push(id+': '+e.message)}
 }
-if(errors.length){console.error(errors.join('\n'));console.error('BLOCKED: '+errors.length+' rights or register errors.');process.exitCode=1}
+import { reviewed } from './approved.mjs';
+const approved = reviewed(import.meta.url,valid,records);
+if(process.argv.includes('--export') && !errors.length) process.stdout.write(JSON.stringify(approved));
+else if(errors.length){console.error(errors.join('\n'));console.error('BLOCKED: '+errors.length+' rights or register errors.');process.exitCode=1}
 else console.log('Indexed pack rights metadata verified structurally; independently review evidence and non-indexed data.');
