@@ -20,5 +20,6 @@
   "app/src/main/assets/licenses/LECTAV-GPL-3.0.txt": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
   "catalogue/approved/es-ciclos-base-1.json": "6c353b4cfc5a8c3d031d8f3273175ab99706f4783ef643fb8f3d7735963e2609",
   "catalogue/approved/es-eso-base-1.json": "bf67cc597292c2d12651bdf00aa0ec957ac4f0a1dc0a82b86ea1b01a8dd3750e",
-  "catalogue/approved/es-ct-escola-1.json": "67a3f91848e38085b55b4dcd4ff8bdade6e17e5fda0a2ba1f6fd03fa3602efb1"
+  "catalogue/approved/es-ct-escola-1.json": "67a3f91848e38085b55b4dcd4ff8bdade6e17e5fda0a2ba1f6fd03fa3602efb1",
+  "catalogue/approved/es-ct-itineraris-batx-1.json": "2ee2d4152f06c2449c56fe5287af7ad6900a695b488058837215deb3ff1798b0"
 }

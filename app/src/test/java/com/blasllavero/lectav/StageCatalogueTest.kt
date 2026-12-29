@@ -51,12 +51,28 @@ class StageCatalogueTest {
         assertSame(national,TerritoryPacks.select(packs,"ES","ES-MD"))
         assertNull(TerritoryPacks.select(packs,"FR","ES-CT"))
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
-        val ct=packs.getValue("ES-CT").programmes
+        val regional=packs.getValue("ES-CT").programmes
+        val ct=regional.take(12)
         assertEquals(ct,all.take(12))
-        assertEquals(national.programmes.map { it.id },all.drop(12).map { it.id })
+        assertEquals(national.programmes.map { it.id },all.drop(regional.size).map { it.id })
         assertEquals(listOf(4,4,9,9,9,9,10,10,18,18,18,25),ct.map { it.subjects.size })
         assertTrue(ct.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
         assertTrue(ct.single { it.id=="ct-eso-3" }.subjects.any { it.id=="ct-tec" })
+        assertEquals(regional,all.take(regional.size))
+        val batx=regional.filter { it.pathway=="batx" }
+        assertEquals(10,batx.size)
+        assertEquals(listOf(11,15,12,15,11,12,11,12,8,9),batx.map { it.subjects.size })
+        assertTrue(batx.flatMap { it.subjects }.all { it.schedule!!.hours==0 })
+        assertTrue(national.programmes.none { it.id.startsWith("ct-bat-") })
+        for (track in listOf("ct","hs","ap","mu","ge")) for (year in 1..2) {
+            val course=batx.single { it.id=="ct-bat-$track-$year" }
+            assertEquals(year==2,course.subjects.any { it.name.startsWith("Treball de Recerca") })
+            assertTrue(course.subjects.any { it.name.startsWith("Llengua Catalana i Literatura") })
+        }
+        val science=batx.single { it.id=="ct-bat-ct-1" }
+        assertTrue(science.subjects.any { it.name.startsWith("Física i Química · 4 h/setm.") })
+        val second=batx.single { it.id=="ct-bat-ct-2" }
+        assertTrue(second.subjects.any { it.name.startsWith("Física II · 4 h/setm.") })
         val fourth=ct.last().subjects
         val (options,common)=fourth.partition { it.name.endsWith("· optativa") }
         assertEquals(15,options.size)

@@ -1,0 +1,1274 @@
+{
+  "id": "es-ct-itineraris-batx",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "batx": "Batxillerat"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Curs 2026–2027. Apartats 1.2, 1.3.1 i 1.3.2. Matèries comunes i de modalitat, hores setmanals i treball de recerca. Oferta parcial, sense optatives pròpies de centre.",
+      "legal_basis": "CC BY 4.0 expressa, pàgina 2. Reproducció, distribució, adaptació i ús comercial amb atribució. Decrets 171/2022 i 103/2026, DOGC 9704, 09/07/2026.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Concreció i desenvolupament del currículum del batxillerat, 06/07/2026. CC BY 4.0. Adaptació de LECTAV amb identificadors, agrupacions, abreviacions i indicacions de tria pròpies. Hores per setmana, sense extrapolació anual. Cal completar amb l’oferta del centre.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "batx",
+      "ct-bat-ct-1",
+      "1r · Ciències i tecnologia · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Educació Física · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-4"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Matemàtiques I · 4 h/setm. · obligatòria de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-7"
+        ],
+        [
+          "Biologia, Geologia i Ciències Ambientals · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-8"
+        ],
+        [
+          "Dibuix Tècnic I · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-9"
+        ],
+        [
+          "Física i Química · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-10"
+        ],
+        [
+          "Tecnologia i Enginyeria I · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-11"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-ct-2",
+      "2n · Ciències i tecnologia · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Treball de Recerca · presentació a 2n, sense horari fix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-17"
+        ],
+        [
+          "Matemàtiques II · 4 h/setm. · tria’n una",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-18"
+        ],
+        [
+          "Matemàtiques Aplicades a les Ciències Socials II · 4 h/setm. · tria’n una",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-19"
+        ],
+        [
+          "Biologia II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-20"
+        ],
+        [
+          "Dibuix Tècnic II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-21"
+        ],
+        [
+          "Física II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-22"
+        ],
+        [
+          "Geologia i Ciències Ambientals II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-23"
+        ],
+        [
+          "Química II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-24"
+        ],
+        [
+          "Tecnologia i Enginyeria II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-25"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-hs-1",
+      "1r · Humanitats i ciències socials · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Educació Física · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-4"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Llatí I · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-26"
+        ],
+        [
+          "Matemàtiques Aplicades a les Ciències Socials I · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-27"
+        ],
+        [
+          "Economia · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-28"
+        ],
+        [
+          "Grec I · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-29"
+        ],
+        [
+          "Història del Món Contemporani · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-30"
+        ],
+        [
+          "Literatura Universal · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-31"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-hs-2",
+      "2n · Humanitats i ciències socials · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Treball de Recerca · presentació a 2n, sense horari fix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-17"
+        ],
+        [
+          "Llengua i Cultura Llatines II · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-32"
+        ],
+        [
+          "Matemàtiques Aplicades a les Ciències Socials II · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-19"
+        ],
+        [
+          "Llengua i Cultura Gregues II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-33"
+        ],
+        [
+          "Funcionament de l’Empresa i Disseny de Models de Negoci · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-34"
+        ],
+        [
+          "Geografia · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-35"
+        ],
+        [
+          "Història de l’Art · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-36"
+        ],
+        [
+          "Literatura Catalana · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-37"
+        ],
+        [
+          "Literatura Castellana · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-38"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-ap-1",
+      "1r · Arts · Arts plàstiques, imatge i disseny · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Educació Física · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-4"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Dibuix Artístic I · 4 h/setm. · obligatòria de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-39"
+        ],
+        [
+          "Cultura Audiovisual · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-40"
+        ],
+        [
+          "Dibuix Tècnic Aplicat a les Arts Plàstiques i el Disseny I · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-41"
+        ],
+        [
+          "Projectes Artístics · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-42"
+        ],
+        [
+          "Volum · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-43"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-ap-2",
+      "2n · Arts · Arts plàstiques, imatge i disseny · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Treball de Recerca · presentació a 2n, sense horari fix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-17"
+        ],
+        [
+          "Dibuix Artístic II · 4 h/setm. · obligatòria de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-44"
+        ],
+        [
+          "Dibuix Tècnic Aplicat a les Arts Plàstiques i el Disseny II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-45"
+        ],
+        [
+          "Disseny · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-46"
+        ],
+        [
+          "Fonaments Artístics · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-47"
+        ],
+        [
+          "Tècniques d’Expressió Graficoplàstica · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-48"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-mu-1",
+      "1r · Arts · Música i arts escèniques · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Educació Física · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-4"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Anàlisi Musical I · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-49"
+        ],
+        [
+          "Arts Escèniques I · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-50"
+        ],
+        [
+          "Cultura Audiovisual · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-40"
+        ],
+        [
+          "Llenguatge i Pràctica Musical · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-51"
+        ],
+        [
+          "Cor i Tècnica Vocal I · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-52"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-mu-2",
+      "2n · Arts · Música i arts escèniques · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Treball de Recerca · presentació a 2n, sense horari fix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-17"
+        ],
+        [
+          "Anàlisi Musical II · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-53"
+        ],
+        [
+          "Arts Escèniques II · 4 h/setm. · tria’n una, l’altra pot ser de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-54"
+        ],
+        [
+          "Cor i Tècnica Vocal II · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-55"
+        ],
+        [
+          "Història de la Música i de la Dansa · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-56"
+        ],
+        [
+          "Literatura Dramàtica · 4 h/setm. · de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-57"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-ge-1",
+      "1r · General · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Educació Física · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-4"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Matemàtiques Generals · 4 h/setm. · obligatòria de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-58"
+        ],
+        [
+          "Economia, Emprenedoria i Activitat Empresarial · 4 h/setm. · específica, completa amb l’oferta del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-59"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-ge-2",
+      "2n · General · 2026–27 · comunes i modalitat",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ],
+        [
+          "Tutoria · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-6"
+        ],
+        [
+          "Treball de Recerca · presentació a 2n, sense horari fix",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-17"
+        ],
+        [
+          "Ciències Generals · 4 h/setm. · obligatòria de modalitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-60"
+        ],
+        [
+          "Moviments Culturals i Artístics · 4 h/setm. · específica, completa amb l’oferta del centre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-61"
+        ]
+      ]
+    ]
+  ]
+}
