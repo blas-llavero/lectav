@@ -1,0 +1,705 @@
+{
+  "id": "es-ifc-referencias",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 207/2025, arts. 16–21 y 28–29, anexo I.3 a–n. Solo identificadores y nombres de certificados de grado C y módulos. Sin horas, resultados, equivalencias ni oferta territorial. La supresión del RD 184/2026 afecta al anexo III.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 207/2025, BOE-A-2025-6797 · 04/04/2025. LECTAV, síntesis no oficial. Selección de la estructura estatal de grado C, identificadores internos y formato adaptados. Comprobar la duración y la oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-ifc-c-001-3b",
+      "IFC_C_001_3B · Operaciones auxiliares de montaje y mantenimiento de componentes informáticos, eléctricos y electrónicos · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "3015 · Equipos eléctricos y electrónicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3015"
+        ],
+        [
+          "3029 · Montaje y mantenimiento de sistemas y componentes informáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3029"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-002-3b",
+      "IFC_C_002_3B · Operaciones auxiliares de configuración y explotación de sistemas microinformáticos y redes · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "3016 · Instalación y mantenimiento de redes para transmisión de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3016"
+        ],
+        [
+          "3030 · Operaciones auxiliares para la configuración y la explotación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3030"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-003-3b",
+      "IFC_C_003_3B · Operaciones auxiliares de montaje y mantenimiento de equipos informáticos y redes · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "3016 · Instalación y mantenimiento de redes para transmisión de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3016"
+        ],
+        [
+          "3029 · Montaje y mantenimiento de sistemas y componentes informáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3029"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-001-4b",
+      "IFC_C_001_4B · Montaje y mantenimiento de equipos informáticos · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0221 · Montaje y mantenimiento de equipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0221"
+        ],
+        [
+          "0222 · Sistemas operativos monopuesto",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0222"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-002-4b",
+      "IFC_C_002_4B · Montaje y mantenimiento de redes informáticas · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0224 · Sistemas operativos en red",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0224"
+        ],
+        [
+          "0225 · Redes locales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0225"
+        ],
+        [
+          "0226 · Seguridad informática",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0226"
+        ],
+        [
+          "0227 · Servicios en red",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0227"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-003-4b",
+      "IFC_C_003_4B · Instalación y uso de aplicaciones ofimáticas · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0223 · Aplicaciones ofimáticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0223"
+        ],
+        [
+          "0228 · Aplicaciones web",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0228"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-001-5b",
+      "IFC_C_001_5B · Gestión de bases de datos · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0372 · Gestión de bases de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0372"
+        ],
+        [
+          "0377 · Administración de sistemas gestores de bases de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0377"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-002-5b",
+      "IFC_C_002_5B · Administración de servicios de internet · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0370 · Planificación y administración de redes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0370"
+        ],
+        [
+          "0375 · Servicios de red e Internet",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0375"
+        ],
+        [
+          "0378 · Seguridad y alta disponibilidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0378"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-003-5b",
+      "IFC_C_003_5B · Gestión de sistemas de información · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0369 · Implantación de sistemas operativos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0369"
+        ],
+        [
+          "0371 · Fundamentos de hardware",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0371"
+        ],
+        [
+          "0374 · Administración de sistemas operativos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0374"
+        ],
+        [
+          "0376 · Implantación de aplicaciones web",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0376"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-004-5b",
+      "IFC_C_004_5B · Programación de sistemas de gestión · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0484 · Bases de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0484"
+        ],
+        [
+          "0485 · Programación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0485"
+        ],
+        [
+          "0486 · Acceso a datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0486"
+        ],
+        [
+          "0491 · Sistemas de gestión empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0491"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-005-5b",
+      "IFC_C_005_5B · Programación de aplicaciones multiplataforma · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0484 · Bases de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0484"
+        ],
+        [
+          "0485 · Programación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0485"
+        ],
+        [
+          "0488 · Desarrollo de interfaces",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0488"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-006-5b",
+      "IFC_C_006_5B · Programación de software de sistemas · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0483 · Sistemas informáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0483"
+        ],
+        [
+          "0485 · Programación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0485"
+        ],
+        [
+          "0490 · Programación de servicios y procesos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0490"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-007-5b",
+      "IFC_C_007_5B · Desarrollo de aplicaciones web front-end · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0373 · Lenguajes de marcas y sistemas de gestión de información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0373"
+        ],
+        [
+          "0485 · Programación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0485"
+        ],
+        [
+          "0612 · Desarrollo web en entorno cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0612"
+        ],
+        [
+          "0614 · Despliegue de aplicaciones web",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0614"
+        ],
+        [
+          "0615 · Diseño de interfaces web",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0615"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ifc-c-008-5b",
+      "IFC_C_008_5B · Desarrollo de aplicaciones web back-end · grado C estatal",
+      "https://www.boe.es/eli/es/rd/2025/03/18/207",
+      [
+        [
+          "0483 · Sistemas informáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0483"
+        ],
+        [
+          "0484 · Bases de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0484"
+        ],
+        [
+          "0485 · Programación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0485"
+        ],
+        [
+          "0613 · Desarrollo web en entorno servidor",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0613"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

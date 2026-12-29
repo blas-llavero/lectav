@@ -34,7 +34,7 @@ export function reviewed(root, valid, registers) {
     const rights = new Map()
     for (const s of sources) {
       const prior = registers.get(country).get(s.source_url)
-      if (pack.region || courses.some(c=>['cfgm','cfgs'].includes(c[0]))) assert.deepEqual(prior,s,'Regional or FP rights register mismatch')
+      if (pack.region || courses.some(c=>['cfgm','cfgs','cert'].includes(c[0]))) assert.deepEqual(prior,s,'Regional or FP rights register mismatch')
       assert(valid(s) && (!prior || valid(prior)) && s.last_verified===reviewDate && !rights.has(s.source_url))
       assert(s.source_url===s.evidence_url && s.jurisdiction===country)
       rights.set(s.source_url,s)
@@ -43,6 +43,12 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
+      if (stage==='cert' && id==='es-ifc-referencias') {
+        assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
+        assert(modules.every(m=>m[1]===0 && /^\d{4}$/.test(m[3]) && m[0].startsWith(m[3]+' · ')))
+        assert(modules.some(m=>m[3]==='1782'))
+      }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))
       assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master'].includes(stage))
       assert(label(stages[stage]) && !entry.courses.some(x=>x[1]===code || (x[0]===stage && x[2]===name)))

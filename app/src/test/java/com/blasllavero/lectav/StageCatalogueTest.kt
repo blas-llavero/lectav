@@ -16,8 +16,12 @@ class StageCatalogueTest {
             "es-ep-ciclo-2","es-ep-ciclo-3","es-eso-1-3","es-eso-4","es-eso-etapa",
             "es-fp-ga","es-fp-ci","es-fp-ad","es-fp-af",
             "es-fp-smr","es-fp-asir","es-fp-dam","es-fp-daw",
-            "es-fp-ac","es-fp-mp","es-fp-tl","es-fp-gvec"),courses.map { it.id })
-        assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16),courses.map { it.subjects.size })
+            "es-fp-ac","es-fp-mp","es-fp-tl","es-fp-gvec",
+            "es-ifc-c-001-3b","es-ifc-c-002-3b","es-ifc-c-003-3b","es-ifc-c-001-4b","es-ifc-c-002-4b","es-ifc-c-003-4b",
+            "es-ifc-c-001-5b","es-ifc-c-002-5b","es-ifc-c-003-5b","es-ifc-c-004-5b",
+            "es-ifc-c-005-5b","es-ifc-c-006-5b","es-ifc-c-007-5b","es-ifc-c-008-5b"),courses.map { it.id })
+        assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
+            3,3,3,3,5,3,3,4,5,5,4,4,6,5),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -25,7 +29,30 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        assertTrue(courses.none { it.pathway=="cert" })
+        val certificates=courses.filter { it.pathway=="cert" }
+        assertEquals(14,certificates.size)
+        assertTrue(certificates.all { it.id.startsWith("es-ifc-c-") && it.name.startsWith("IFC_C_") })
+        assertTrue(certificates.all { it.subjects.count { m -> m.id=="1782" }==1 })
+        val modules=certificates.flatMap { it.subjects }
+        assertEquals(56,modules.size)
+        assertEquals(34,modules.map { it.id }.distinct().size)
+        assertTrue(modules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        val expected=listOf(
+            "3015 3029 1782",
+            "3016 3030 1782",
+            "3016 3029 1782",
+            "0221 0222 1782",
+            "0224 0225 0226 0227 1782",
+            "0223 0228 1782",
+            "0372 0377 1782",
+            "0370 0375 0378 1782",
+            "0369 0371 0374 0376 1782",
+            "0484 0485 0486 0491 1782",
+            "0484 0485 0488 1782",
+            "0483 0485 0490 1782",
+            "0373 0485 0612 0614 0615 1782",
+            "0483 0484 0485 0613 1782")
+        assertEquals(expected,certificates.map { it.subjects.joinToString(" ") { m -> m.id } })
         val eso=courses.filter { it.pathway=="eso" }
         val first=eso.single { it.id=="es-eso-1-3" }.subjects
         assertEquals(1840,first.sumOf { it.schedule!!.hours })
@@ -68,6 +95,10 @@ class StageCatalogueTest {
             assertEquals(count,prep.subjects.count { it.id.startsWith("ct-ps-$key-") })
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
+        val certs=all.filter { it.pathway=="cert" }
+        assertEquals(14,certs.size)
+        assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })
+        assertTrue(certs.none { it.id.startsWith("ifc_") })
         val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }
         assertEquals(12,nationalFp.size)
         assertTrue(nationalFp.all { it.name.endsWith(national.scope) && it !in regional })
