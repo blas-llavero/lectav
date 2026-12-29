@@ -1,5 +1,8 @@
 """Compare every packaged catalogue asset with its reviewed build input."""
 import io
+import os
+import hashlib
+import xml.etree.ElementTree as ET
 import subprocess
 import json
 from pathlib import Path
@@ -8,6 +11,26 @@ from zipfile import ZipFile
 
 root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
+        core = cache / "caches/modules-2/files-2.1/androidx.arch.core/core-runtime/2.2.0"
+        aar, = core.glob("*/core-runtime-2.2.0.aar")
+        pom, = core.glob("*/core-runtime-2.2.0.pom")
+        for artifact in (aar, pom):
+            if hashlib.sha1(artifact.read_bytes()).hexdigest() != artifact.parent.name:
+                raise ValueError("Gradle cache checksum mismatch for " + artifact.name)
+        metadata = ET.parse(pom).getroot()
+        if [metadata.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [
+                "androidx.arch.core", "core-runtime", "2.2.0"]:
+            raise ValueError("Unexpected core-runtime coordinates")
+        if not any("apache.org/licenses/LICENSE-2.0" in (url.text or "")
+                   for url in metadata.findall("./{*}licenses/{*}license/{*}url")):
+            raise ValueError("Missing core-runtime Apache 2.0 license")
+        marker = "META-INF/androidx.arch.core_core-runtime.version"
+        with ZipFile(aar) as source, ZipFile(io.BytesIO(source.read("classes.jar"))) as classes:
+            if classes.read(marker) != apk.read(marker):
+                raise ValueError("AndroidX core-runtime marker mismatch")
+        print("core-runtime 2.2.0 AAR SHA256", hashlib.sha256(aar.read_bytes()).hexdigest())
     expected = {"assets/" + p.relative_to(root).as_posix(): p
                 for p in root.rglob("*") if p.is_file()}
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():

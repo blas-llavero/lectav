@@ -106,7 +106,18 @@ class StageCatalogueTest {
         assertTrue(ct.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
         assertTrue(ct.single { it.id=="ct-eso-3" }.subjects.any { it.id=="ct-tec" })
         assertEquals(regional,all.take(regional.size))
-        val (electives,batx)=regional.filter { it.pathway=="batx" }.partition { it.id.startsWith("ct-bat-opt-") }
+        val (night,day)=regional.filter { it.pathway=="batx" }.partition { it.id.startsWith("ct-bat-noc-") }
+        assertEquals(listOf("ct-bat-noc-1","ct-bat-noc-2","ct-bat-noc-3"),night.map { it.id })
+        assertEquals(listOf(listOf(2,3,5),listOf(1,14,16),listOf(12,13,15)),night.map { c ->
+            c.subjects.map { it.id.removePrefix("ct-bat-").toInt() }
+        })
+        assertEquals(listOf(7,8,7),night.map { c ->
+            c.subjects.sumOf { it.name.substringAfter(" · ").substringBefore(" h/setm.").toInt() }
+        })
+        assertTrue(night.flatMap { it.subjects }.all { m ->
+            m.schedule!!.hours==0 && day.any { d -> d.subjects.any { it.id==m.id && it.name==m.name } }
+        })
+        val (electives,batx)=day.partition { it.id.startsWith("ct-bat-opt-") }
         assertEquals(listOf("ct-bat-opt-1","ct-bat-opt-2"),electives.map { it.id })
         assertEquals(listOf(27,4),electives.map { it.subjects.size })
         assertEquals(31,electives.flatMap { it.subjects }.map { it.id }.distinct().size)

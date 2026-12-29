@@ -1,0 +1,148 @@
+{
+  "id": "es-ct-nocturn",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "batx": "Batxillerat"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "2026–27, apartat 1.12, pàgines 18–19. Nocturn presencial estàndard en tres blocs. Només comunes amb ubicació fixa. Treball de recerca al bloc I o II. Modalitat i optatives segons el centre. No inclou l’organització en dos anys.",
+      "legal_basis": "CC BY 4.0 expressa, pàgina 2. Reproducció, distribució, adaptació i ús comercial amb atribució. Decrets 171/2022 i 103/2026, DOGC 9704, 09/07/2026.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Concreció i desenvolupament del currículum del batxillerat, 06/07/2026. CC BY 4.0. Adaptació de LECTAV amb identificadors, agrupacions, abreviacions i indicacions de tria pròpies. Hores per setmana, sense extrapolació anual. Cal completar amb l’oferta del centre.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "batx",
+      "ct-bat-noc-1",
+      "Nocturn · bloc I de tres · comunes fixes · 7 h/setm. · 2026–27",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18",
+      [
+        [
+          "Llengua Castellana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-2"
+        ],
+        [
+          "Llengua Estrangera I · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-3"
+        ],
+        [
+          "Filosofia · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-5"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-noc-2",
+      "Nocturn · bloc II de tres · comunes fixes · 8 h/setm. · 2026–27",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18",
+      [
+        [
+          "Llengua Catalana i Literatura I · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-1"
+        ],
+        [
+          "Llengua Estrangera II · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-14"
+        ],
+        [
+          "Història de la Filosofia · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-16"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "ct-bat-noc-3",
+      "Nocturn · bloc III de tres · comunes fixes · 7 h/setm. · 2026–27",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18",
+      [
+        [
+          "Llengua Catalana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-12"
+        ],
+        [
+          "Llengua Castellana i Literatura II · 2 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-13"
+        ],
+        [
+          "Història · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-bat-15"
+        ]
+      ]
+    ]
+  ]
+}
