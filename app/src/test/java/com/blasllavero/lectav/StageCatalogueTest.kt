@@ -59,7 +59,15 @@ class StageCatalogueTest {
         assertTrue(ct.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
         assertTrue(ct.single { it.id=="ct-eso-3" }.subjects.any { it.id=="ct-tec" })
         assertEquals(regional,all.take(regional.size))
-        val batx=regional.filter { it.pathway=="batx" }
+        val (electives,batx)=regional.filter { it.pathway=="batx" }.partition { it.id.startsWith("ct-bat-opt-") }
+        assertEquals(listOf("ct-bat-opt-1","ct-bat-opt-2"),electives.map { it.id })
+        assertEquals(listOf(27,4),electives.map { it.subjects.size })
+        assertEquals(31,electives.flatMap { it.subjects }.map { it.id }.distinct().size)
+        assertTrue(electives.flatMap { it.subjects }.all { it.schedule!!.hours==0 })
+        assertTrue(electives.first().subjects.any { it.name=="Programació · anual" })
+        assertTrue(electives.first().subjects.any { it.name=="Robòtica · trimestral" })
+        assertEquals(3,electives.last().subjects.count { it.name.endsWith("trimestral · 4 h/setm.") })
+        assertTrue(electives.last().subjects.all { it.name.endsWith("4 h/setm.") })
         assertEquals(10,batx.size)
         assertEquals(listOf(11,15,12,15,11,12,11,12,8,9),batx.map { it.subjects.size })
         assertTrue(batx.flatMap { it.subjects }.all { it.schedule!!.hours==0 })
