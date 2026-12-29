@@ -422,3 +422,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-29 · Catalunya · LECTAV 0.9.61
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-29-1131-batx-061-sabadell.md). Deu combinacions de curs i via de batxillerat a ES-CT, 116 entrades seleccionables, hores setmanals sense extrapolació anual. Cobertura parcial de comunes i modalitat. Pendent la tria de centre, la discrepància de Matemàtiques II i les fonts obertes per a FP. Radi explorat fins a 90 km amb buits.
+
+## 2026-12-29 · Catalunya · LECTAV 0.9.62
+
+[Informe, controls i represa](../docs/catalogue-proposals/2026-12-29-1226-optatives-062-badalona.md). Dos blocs compartits de batxillerat amb 27 optatives de primer i 4 de segon. APK verificat. Signatura de prova diferent de 0.9.61. Mantenir exclusions FP i certificats. Tram 90–95 km iniciat a Badalona, 91,3 km.
