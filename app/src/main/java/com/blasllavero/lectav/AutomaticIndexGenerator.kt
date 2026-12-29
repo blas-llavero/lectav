@@ -29,7 +29,7 @@ internal object AutomaticIndexGenerator {
         val model = models.firstOrNull {
             it.slug == AutoGenerationConfig.globalModel(context)
         } ?: AutoGenerationConfig.strongestAvailableModel(models)
-            ?: error("No hi ha cap model ChatGPT disponible.")
+            ?: error("No hi ha cap model Ollama disponible.")
         val subjectOption=RegionalCurriculumCatalogue.getSubject(context,
             course.countryCode,course.regionCode,course.pathway,
             course.course,course.subject)

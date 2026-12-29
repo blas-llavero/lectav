@@ -16,8 +16,8 @@ android {
         applicationId = "com.blasllavero.lectav"
         minSdk = 26
         targetSdk = 36
-        versionCode = 73
-        versionName = "0.9.55"
+        versionCode = 74
+        versionName = "0.9.56"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -36,8 +36,6 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2025.09.00"))
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
-    // Apache-2.0: temporary browser surface for OAuth (avoids permanent Chrome tabs).
-    implementation("androidx.browser:browser:1.10.0")
     implementation("androidx.documentfile:documentfile:1.1.0")
     implementation("androidx.datastore:datastore-preferences:1.1.7")
     implementation("androidx.compose.ui:ui")
@@ -73,3 +71,26 @@ val buildSpeech = tasks.register<Exec>("buildSpeech") {
     outputs.dir(layout.buildDirectory.dir("builtinSpeech"))
 }
 tasks.named("preBuild").configure { dependsOn(buildSpeech) }
+
+// Review new coordinates before they can be packaged. Includes transitive artifacts.
+val verifyOpenRuntime = tasks.register("verifyOpenRuntime") {
+    doLast {
+        val approved = file("src/main/assets/licenses/Runtime.txt").readLines().map {
+            val (module,license) = it.split(" ")
+            check(license in setOf("Apache-2.0","MIT"))
+            module
+        }.toSet()
+        for (variant in listOf("debug","release")) {
+            val artifacts = configurations.getByName(variant+"RuntimeClasspath").incoming.artifacts.artifacts
+            check(artifacts.isNotEmpty())
+            for (artifact in artifacts) {
+                val id = artifact.id.componentIdentifier
+                check(id is org.gradle.api.artifacts.component.ModuleComponentIdentifier)
+                val coordinate = listOf(id.group,id.module,id.version).joinToString(":")
+                check(coordinate in approved) { "Unreviewed dependency: $coordinate" }
+            }
+            println("LECTAV $variant runtime verified: ${artifacts.size} artifacts")
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(verifyOpenRuntime) }

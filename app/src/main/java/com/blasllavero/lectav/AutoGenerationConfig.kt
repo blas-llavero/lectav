@@ -12,7 +12,7 @@ import java.util.Locale
 
 /**
  * Config values contain no OAuth access/refresh token. The encrypted backup
- * stores these user preferences, but never a valid ChatGPT login session.
+ * stores these user preferences, but never a valid Ollama login session.
  */
 internal object AutoGenerationConfig {
     private const val PREFS = "lectav_generator"
@@ -107,36 +107,7 @@ internal object AutoGenerationConfig {
         check(prefs(context).edit().putString("homeMode",value).commit())
     }
 
-    /**
-     * Prefer the strongest general-purpose model among models actually exposed
-     * by the authenticated account. Never invent inaccessible model IDs.
-     * Unknown models rank below known general-purpose ones.
-     */
-    fun strongestAvailableModel(models: List<ChatGPTModel>): ChatGPTModel? {
-        fun score(m: ChatGPTModel): Int {
-            val id = m.slug.lowercase(Locale.ROOT)
-            val name = m.name.lowercase(Locale.ROOT)
-            val label = "$id $name"
-            if (listOf("embedding", "audio", "realtime", "transcribe", "whisper",
-                    "tts", "image", "moderation", "search", "mini", "nano")
-                    .any { it in label }) return -100
-            val match = Regex("""gpt[-_ ]?(\d+)(?:[.\-_ ](\d+))?""")
-                .find(id) ?: Regex("""gpt[-_ ]?(\d+)(?:[.\-_ ](\d+))?""")
-                .find(name)
-            if (match != null) {
-                val major=match.groupValues[1].toIntOrNull() ?: 0
-                val minor=match.groupValues[2].toIntOrNull() ?: 0
-                return major*1000+minor*100 +
-                    (if("pro" in label) 90 else 0) +
-                    (if("thinking" in label || "reasoning" in label) 40 else 0)
-            }
-            return if("pro" in label) 100 else 0
-        }
-        return models.withIndex().maxWithOrNull(
-            compareBy<IndexedValue<ChatGPTModel>> { score(it.value) }
-                .thenBy { -it.index }
-        )?.value
-    }
+    fun strongestAvailableModel(models: List<ChatGPTModel>): ChatGPTModel? = models.firstOrNull()
 
     fun globalModel(context: Context): String =
         prefs(context).getString("autoGlobalModel","").orEmpty()
@@ -193,7 +164,7 @@ internal object AutoGenerationConfig {
 
     /**
      * Persistent, revocable and account-scoped approval for content creation
-     * with the signed-in ChatGPT account. Do not export or restore consent:
+     * with the signed-in Ollama account. Do not export or restore consent:
      * an installed account must explicitly authorize its own device.
      *
      * The opaque SHA-256 digest avoids storing an email address a second time.
@@ -217,7 +188,7 @@ internal object AutoGenerationConfig {
     fun setChatGPTAuthorized(context: Context, email: String, authorized: Boolean) {
         val account=accountFingerprint(email)
         require(!authorized || account.isNotBlank()) {
-            "Connecta un compte ChatGPT abans d'autoritzar-ne l'ús."
+            "Connecta un servidor Ollama abans d'autoritzar-ne l'ús."
         }
         val editor=prefs(context).edit()
         if(authorized) {
@@ -227,15 +198,12 @@ internal object AutoGenerationConfig {
             editor.remove("chatgptConsentAccount")
                 .remove("chatgptConsentGranted")
         }
-        check(editor.commit()) { "No s'ha desat l'autorització de ChatGPT." }
+        check(editor.commit()) { "No s'ha desat l'autorització de Ollama." }
     }
 
     fun requireChatGPTAuthorized(context: Context, email: String) {
         check(isChatGPTAuthorized(context,email)) {
-            "L'autorització persistent de ChatGPT està pendent. " +
-                "Pots activar-la a Configuració i desactivar-la quan vulguis. " +
-                "Revisa els crèdits disponibles al teu compte de ChatGPT; " +
-                "LECTAV no en pot consultar directament el saldo."
+            "Autoritza Ollama a Configuració."
         }
     }
 

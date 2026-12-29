@@ -447,7 +447,7 @@ internal object LectavBackup {
         library: MaterialLibrary, usage: ChatGPTUsageGuard
     ): RestoredBackup = withContext(Dispatchers.IO) {
         require(!ChatGPTAuth.state.value.connected) {
-            "Desconnecta ChatGPT abans de restaurar un altre perfil."
+            "Desconnecta Ollama abans de restaurar un altre perfil."
         }
         val folder = File(context.cacheDir,"lectav_import")
             .apply { if(!isDirectory) check(mkdirs()) }
@@ -669,7 +669,7 @@ internal object LectavBackup {
                 }
                 // Backups from <= 0.9.0 may contain the deprecated local
                 // usage counter. Ignore it; never restore a local block.
-                // Actual account quotas are controlled exclusively by OpenAI.
+                // Actual account quotas are controlled exclusively by Ollama.
                 val hint=manifest.optString("chatgptHint").take(254)
                 context.getSharedPreferences(
                     "lectav_restored_chatgpt",Context.MODE_PRIVATE

@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * LECTAV 0.9.1 no tracks or enforces an arbitrary number of local requests.
- * Only OpenAI controls the account's actual plan usage and access.
+ * Only Ollama controls the account's actual plan usage and access.
  * Kept for compatibility with previously exported encrypted .lectavbak files.
  */
 internal data class LocalUsageSnapshot(

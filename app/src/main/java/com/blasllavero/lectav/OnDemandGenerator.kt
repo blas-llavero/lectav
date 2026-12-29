@@ -42,7 +42,7 @@ internal object OnDemandGenerator {
 
     // Only literal numeric LAN hosts may be selected: no arbitrary domains,
     // redirects, user credentials or internet addresses. Explicit opt-in UI.
-    private fun localEndpoint(text: String): URL {
+    internal fun localEndpoint(text: String): URL {
         val uri = Uri.parse(text.trim())
         require(uri.scheme == "http" && uri.userInfo == null && uri.query == null &&
             uri.fragment == null && uri.path.orEmpty().trim('/') .isEmpty()) {
@@ -58,57 +58,6 @@ internal object OnDemandGenerator {
         val port = if (uri.port == -1) 11434 else uri.port
         require(port in 1..65535) { "Invalid port" }
         return URL("http://$host:$port/api/generate")
-    }
-
-    suspend fun generateWithOllama(
-        endpoint: String,
-        model: String,
-        request: DraftRequest
-    ): String = withContext(Dispatchers.IO) {
-        require(model.matches(Regex("""[A-Za-z0-9_.:/-]{1,100}"""))) {
-            "Provide a valid installed model identifier"
-        }
-        require(request.topic.trim().length in 3..200) { "Provide a topic (3–200 chars)" }
-        val prompt = """
-            You are an educational content draft assistant. Write in ${request.language}.
-            Education level: ${request.level}. Subject: ${request.subject}.
-            Topic: ${request.topic}. Content kind: ${request.kind}.
-            Create an ORIGINAL age-appropriate teaching draft with clear explanations,
-            structured activities, and examples. For exercise sheets, include tasks;
-            for answer keys, show transparent worked steps.
-            Never claim a syllabus is official unless verified. Do not invent sources,
-            curriculum citations, exam grades or accreditation.
-            Do not request personal data. Output concise plain text, no Markdown tables.
-            End with a reminder to review the draft before teaching or sharing.
-        """.trimIndent()
-        val payload = JSONObject()
-            .put("model", model)
-            .put("prompt", prompt)
-            .put("stream", false)
-            .put("options", JSONObject().put("num_predict", 1400))
-            .toString()
-        val connection = localEndpoint(endpoint).openConnection() as HttpURLConnection
-        try {
-            connection.requestMethod = "POST"
-            connection.connectTimeout = 10000
-            connection.readTimeout = 120000
-            connection.instanceFollowRedirects = false
-            connection.doOutput = true
-            connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
-            connection.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-            require(connection.responseCode == 200) {
-                "Local model returned HTTP ${connection.responseCode}"
-            }
-            val json = connection.inputStream.bufferedReader().use { reader ->
-                // Bound the returned text to avoid pathological memory usage.
-                reader.readText().take(160_000)
-            }
-            JSONObject(json).optString("response").trim().also {
-                require(it.isNotBlank()) { "The model returned no draft" }
-            }
-        } finally {
-            connection.disconnect()
-        }
     }
 
 }

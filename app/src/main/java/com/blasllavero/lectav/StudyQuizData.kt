@@ -159,7 +159,7 @@ internal object StudyQuizGenerator {
             "Aquest document encara no conté prou text recuperable per crear un qüestionari."
         }
         require(ChatGPTAuth.state.value.inferenceAllowed) {
-            "Cal autoritzar ChatGPT a Configuració per generar el qüestionari."
+            "Cal autoritzar Ollama a Configuració per generar el qüestionari."
         }
         val models=ChatGPTInference.availableModels()
         val model=AutoGenerationConfig.strongestAvailableModel(models)

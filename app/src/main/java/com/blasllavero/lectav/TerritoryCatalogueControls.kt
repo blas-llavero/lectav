@@ -37,7 +37,7 @@ internal fun TerritoryCatalogueControls(
     }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
-    var confirmPolicy by remember { mutableStateOf(false) }
+
     val reviewed=remember(settings.countryCode,settings.regionCode,pathway,TerritoryPacks.revision) {
         TerritoryCurriculumPolicy.curated(settings.countryCode,settings.regionCode)
     }
@@ -347,39 +347,9 @@ internal fun TerritoryCatalogueControls(
             "Itinerarios cargados: ")+shownStages.joinToString(" · ") { it.name },
             style=MaterialTheme.typography.bodySmall)
     }
-    Button(
-        enabled=authorised && !busy && shouldUpdatePolicy &&
-            !AutomaticRunControl.running &&
-            !AutomaticRunControl.planning,
-        onClick={confirmPolicy=true},modifier=Modifier.fillMaxWidth()
-    ) {
-        Text(AppLanguageSupport.status(context,
-            "Consulta normativa i itineraris actualitzats",
-            "Refresh legislation and educational pathways",
-            "Actualizar normativa e itinerarios educativos"))
-    }
     Text(AppLanguageSupport.status(context,
-        "Només s’apliquen automàticament referències i itineraris locals revisats. Les consultes web requereixen confirmació i poden tenir cost.",
-        "Only reviewed local references and pathways update automatically. Web searches require confirmation and may incur costs.",
-        "Solo se actualizan automáticamente referencias e itinerarios locales revisados. Las búsquedas web requieren confirmación y pueden tener coste."),
+        "Només s’apliquen automàticament referències i itineraris locals revisats.",
+        "Only reviewed local references and pathways update automatically.",
+        "Solo se actualizan automáticamente referencias e itinerarios locales revisados."),
         style=MaterialTheme.typography.bodySmall)
-    if(confirmPolicy) ChatGPTUsageConfirmDialog(
-        guard=usageGuard,
-        onConfirm={
-            confirmPolicy=false;busy=true;message=""
-            val c=settings.countryCode;val r=settings.regionCode
-            scope.launch {
-                try {
-                    val result=RegionCurriculumSync.refreshTerritory(
-                        context.applicationContext,c,r,usageGuard)
-                    TerritoryCurriculumPolicy.markRefreshed(context,c,r)
-                    message=AppLanguageSupport.status(context,
-                        "Normativa actualitzada: ","Regulations updated: ",
-                        "Normativa actualizada: ")+result.laws.size
-                } catch(e:CancellationException) {throw e}
-                catch(e:Exception) {
-                    message=e.localizedMessage.orEmpty()
-                } finally {busy=false}
-            }
-        },onDismiss={confirmPolicy=false})
 }

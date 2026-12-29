@@ -196,10 +196,10 @@ internal fun CurriculumSourceScreen(
             Text(document.extractedText.take(4000),style=MaterialTheme.typography.bodySmall)
         }
         HorizontalDivider()
-        Text("Proposta didàctica amb ChatGPT",style=MaterialTheme.typography.titleMedium)
+        Text("Proposta didàctica amb Ollama",style=MaterialTheme.typography.titleMedium)
         Text(
             "Opcional: només si prems el botó d'anàlisi, el curs, la " +
-            "matèria i un extracte del PDF oficial s'enviaran a OpenAI. " +
+            "matèria i un extracte del PDF oficial s'enviaran a Ollama. " +
             "És una nova petició que compta per al teu límit de LECTAV. " +
             "La resposta serà una proposta editable i NO un temari " +
             "oficialment prescrit.",
@@ -207,12 +207,11 @@ internal fun CurriculumSourceScreen(
         )
         if(!chatGPTStatus.inferenceAllowed) {
             OutlinedButton(onClick=onChatGPT) {
-                Text("Connecta i autoritza ChatGPT")
+                Text("Connecta i autoritza Ollama")
             }
         } else {
-            Text("LECTAV no limita els intents locals; comprova la quota i " +
-                "els crèdits reals a Configuració → Ús de ChatGPT.",
-                style=MaterialTheme.typography.bodySmall)
+            Text("Ollama · Revisa els resultats.",
+            style=MaterialTheme.typography.bodySmall)
             Box(modifier=Modifier.fillMaxWidth()) {
                 OutlinedButton(
                     onClick={menu=true}, modifier=Modifier.fillMaxWidth(),
@@ -237,7 +236,7 @@ internal fun CurriculumSourceScreen(
                     models.any { it.slug==chosenModel },
                 onClick={showConsent=true}
             ) {
-                Text(if(aiBusy) "Analitzant…" else "Proposa unitats amb ChatGPT")
+                Text(if(aiBusy) "Analitzant…" else "Proposa unitats amb Ollama")
             }
         }
     }

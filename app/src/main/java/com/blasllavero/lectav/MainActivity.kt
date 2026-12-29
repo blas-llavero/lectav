@@ -124,8 +124,10 @@ private fun LectavApp(foreground:Boolean) {
     }
     fun hasValidatedInternet():Boolean {
         val caps=connectivity.getNetworkCapabilities(connectivity.activeNetwork)
-        return caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)==true &&
-            caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        return ChatGPTAuth.state.value.email.startsWith("http://127.") ||
+            caps?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)==true ||
+            caps?.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET)==true ||
+            caps?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)==true
     }
     var internetAvailable by remember { mutableStateOf(hasValidatedInternet()) }
     LaunchedEffect(internetAvailable) {
@@ -155,6 +157,8 @@ private fun LectavApp(foreground:Boolean) {
     }
     remember(context.applicationContext) { ChatGPTAuth.initialize(context.applicationContext); true }
     val chatGPTStatus by ChatGPTAuth.state.collectAsState()
+    LaunchedEffect(chatGPTStatus.email) { internetAvailable=hasValidatedInternet() }
+    LaunchedEffect(chatGPTStatus.email) { internetAvailable=hasValidatedInternet() }
     val chatGPTGuard = remember(context.applicationContext) {
         ChatGPTUsageGuard(context.applicationContext)
     }
@@ -326,7 +330,7 @@ private fun LectavApp(foreground:Boolean) {
     LaunchedEffect(chatGPTStatus.email, chatGPTStatus.inferenceAllowed) {
         if (chatGPTStatus.inferenceAllowed) {
             runCatching { ChatGPTInference.availableModels() }.onSuccess { models ->
-                AutoGenerationConfig.strongestAvailableModel(models)?.let { best ->
+                if (models.none { it.slug == AutoGenerationConfig.globalModel(context) }) AutoGenerationConfig.strongestAvailableModel(models)?.let { best ->
                     AutoGenerationConfig.setGlobalModel(context, best.slug)
                 }
             }
@@ -647,7 +651,7 @@ private fun LectavApp(foreground:Boolean) {
                     }
                 }
                 // Network status stays directly under the single progress bar.
-                // This reports Android's validated connectivity, not ChatGPT
+                // This reports Android's validated connectivity, not Ollama
                 // server availability. Avoid falsely showing a working request.
                 if(internetAvailable &&
                     AutomaticRunControl.serviceConnectionWarning.isNotBlank()) {
@@ -1122,9 +1126,6 @@ private fun LectavApp(foreground:Boolean) {
                     "chatgpt" -> ChatGPTAccountScreen(
                         status = chatGPTStatus,
                         usageGuard = chatGPTGuard,
-                        onSignIn = { ChatGPTAuth.signIn(context,
-                            requestConsent = chatGPTStatus.connected &&
-                                !chatGPTStatus.inferenceAllowed) },
                         onSignOut = { ChatGPTAuth.signOut() }
                     )
                     "automatic" -> Unit
@@ -2336,9 +2337,9 @@ private fun SettingsScreen(
                 "Material entries, lesson plans, quiz answers and drafts will disappear from the app. Settings and saved course list remain.",
                 "Se borrarán registros de materiales, programaciones, respuestas y borradores. Se mantienen opciones y cursos.")
             AppResetMode.EVERYTHING->AppLanguageSupport.status(context,
-                "S'esborraran opcions, seleccions, cursos desats, materials visibles, programacions, respostes i esborranys. No es tancarà la sessió ChatGPT.",
-                "Settings, selections, saved courses, visible materials, lesson plans and drafts are cleared. ChatGPT stays signed in.",
-                "Se borrarán opciones, cursos, materiales visibles, programaciones y borradores. La sesión ChatGPT permanece.")
+                "S'esborraran opcions, seleccions, cursos desats, materials visibles, programacions, respostes i esborranys. No es tancarà la sessió Ollama.",
+                "Settings, selections, saved courses, visible materials, lesson plans and drafts are cleared. Ollama stays signed in.",
+                "Se borrarán opciones, cursos, materiales visibles, programaciones y borradores. La sesión Ollama permanece.")
         }
         AlertDialog(
             onDismissRequest={resetRequest=null},

@@ -16,7 +16,8 @@ with ZipFile(argv[1]) as apk:
     with ZipFile(io.BytesIO(apk.read("assets/lectav-voices.zip"))) as voices:
         if any(n.endswith("/yue_dict") for n in voices.namelist()):
             raise ValueError("Unexpected Cantonese dictionary")
-    for notice in ("lectav-ucd-license.txt", "licenses/PDFBox-LICENSE.txt", "licenses/PDFBox-NOTICE.txt",
+    for notice in ("licenses/Runtime.txt", "licenses/LECTAV-GPL-3.0.txt", "licenses/Apache-2.0.txt", "licenses/BouncyCastle.txt",
+                   "lectav-ucd-license.txt", "licenses/PDFBox-LICENSE.txt", "licenses/PDFBox-NOTICE.txt",
                    "licenses/OFL.txt", "licenses/Markdown-dependencies.txt"):
         if not apk.read("assets/"+notice).strip():
             raise ValueError(notice)
@@ -31,7 +32,8 @@ with ZipFile(argv[1]) as apk:
         if name.lower().endswith((".onnx", ".tar.bz2")): raise ValueError(name)
         if name.endswith(".dex"):
             code = apk.read(name)
-            for marker in (b"vits-piper-", b"lectav_pack_files", b"lectav_country_packs", b"lectav_regional_catalogues",
+            for marker in (b"api.openai.com", b"auth.openai.com", b"chatgpt.com", b"Lcom/google/firebase/", b"Lcom/google/android/gms/ads/",
+                           b"vits-piper-", b"lectav_pack_files", b"lectav_country_packs", b"lectav_regional_catalogues",
                            b"catalogue-ES-CT-", b"raw.githubusercontent.com/blas-llavero/lectav/main/catalogue"):
                 if marker in code:
                     raise ValueError(marker)
