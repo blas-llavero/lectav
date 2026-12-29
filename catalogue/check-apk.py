@@ -2,6 +2,7 @@
 import io
 import os
 import hashlib
+import urllib.request
 import xml.etree.ElementTree as ET
 import subprocess
 import json
@@ -15,11 +16,21 @@ with ZipFile(argv[1]) as apk:
         cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
         core = cache / "caches/modules-2/files-2.1/androidx.arch.core/core-runtime/2.2.0"
         aar, = core.glob("*/core-runtime-2.2.0.aar")
-        pom, = core.glob("*/core-runtime-2.2.0.pom")
-        for artifact in (aar, pom):
+        # Gradle can resolve solely via .module metadata and leave the POM uncached.
+        poms = list(core.glob("*/core-runtime-2.2.0.pom"))
+        for artifact in (aar, *poms):
             if hashlib.sha1(artifact.read_bytes()).hexdigest() != artifact.parent.name:
                 raise ValueError("Gradle cache checksum mismatch for " + artifact.name)
-        metadata = ET.parse(pom).getroot()
+        if poms:
+            pom, = poms
+            xml = pom.read_bytes()
+        else:
+            url = ("https://dl.google.com/dl/android/maven2/androidx/arch/core/"
+                   "core-runtime/2.2.0/core-runtime-2.2.0.pom")
+            with urllib.request.urlopen(url, timeout=30) as response:
+                xml = response.read(262144)
+        print("core-runtime POM SHA256", hashlib.sha256(xml).hexdigest())
+        metadata = ET.fromstring(xml)
         if [metadata.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [
                 "androidx.arch.core", "core-runtime", "2.2.0"]:
             raise ValueError("Unexpected core-runtime coordinates")
