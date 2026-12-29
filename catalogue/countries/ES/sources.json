@@ -8997,6 +8997,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Centres de formació d’adults. Preparació per accedir a CFGS, pàg. 7–9. Quatre matèries comunes i dues de la mateixa opció. A, B i C permeten triar dues de tres. D requereix Educació Física i una matèria de B. Informàtica i comunicacions admet A o C. Oferta segons el centre.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Redistribució, adaptació i ús comercial amb atribució. Resolució EDU/1855/2024, annex 2, DOGC 9175. RD 659/2023, art. 113.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Ensenyaments en els centres de formació d’adults, 10/06/2026. CC BY 4.0. Adaptació no oficial de LECTAV amb codis locals, agrupacions i indicacions de tria. Hores setmanals, sense conversió a hores anuals per matèria. La tutoria és addicional i no avaluable.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

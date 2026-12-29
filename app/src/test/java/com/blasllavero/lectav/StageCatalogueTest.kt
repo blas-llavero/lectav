@@ -53,7 +53,20 @@ class StageCatalogueTest {
         assertNull(TerritoryPacks.select(packs,"FR","ES-CT"))
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
-        val fp=all.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }
+        val prep=all.single { it.id=="ct-prep-gs" }
+        assertEquals("cfgs",prep.pathway)
+        assertTrue(prep in regional && national.programmes.none { it.id==prep.id })
+        assertEquals(15,prep.subjects.size)
+        assertTrue(prep.subjects.all { it.schedule!!.hours==0 })
+        assertEquals(14,prep.subjects.count { it.name.endsWith("3 h/setm.") })
+        assertEquals(4,prep.subjects.count { it.name.contains("· comuna ·") })
+        assertTrue(prep.subjects.single { it.id=="ct-ps-co-4" }.name.startsWith("Matemàtiques"))
+        assertTrue(prep.subjects.single { it.id=="ct-ps-tut" }.name.endsWith("1 h/setm."))
+        for ((key,count) in mapOf("a" to 3,"b" to 3,"c" to 3,"d" to 1)) {
+            assertEquals(count,prep.subjects.count { it.id.startsWith("ct-ps-$key-") })
+        }
+        assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
+        val fp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }
         assertEquals(listOf("cfgm","cfgs","cfgs","cfgs"),fp.map { it.pathway })
         assertTrue(fp.all { it.name.endsWith(national.scope) && it !in regional })
         assertTrue(fp.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })

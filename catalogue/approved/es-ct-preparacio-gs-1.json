@@ -1,0 +1,192 @@
+{
+  "id": "es-ct-preparacio-gs",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "cfgs": "Formació professional de grau superior"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Centres de formació d’adults. Preparació per accedir a CFGS, pàg. 7–9. Quatre matèries comunes i dues de la mateixa opció. A, B i C permeten triar dues de tres. D requereix Educació Física i una matèria de B. Informàtica i comunicacions admet A o C. Oferta segons el centre.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Redistribució, adaptació i ús comercial amb atribució. Resolució EDU/1855/2024, annex 2, DOGC 9175. RD 659/2023, art. 113.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Ensenyaments en els centres de formació d’adults, 10/06/2026. CC BY 4.0. Adaptació no oficial de LECTAV amb codis locals, agrupacions i indicacions de tria. Hores setmanals, sense conversió a hores anuals per matèria. La tutoria és addicional i no avaluable.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cfgs",
+      "ct-prep-gs",
+      "Accés a grau superior · curs preparatori de CFA · 594 h + tutoria · una opció A, B, C o D",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf",
+      [
+        [
+          "Comunicació en Llengua Catalana · comuna · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-co-1"
+        ],
+        [
+          "Comunicació en Llengua Castellana · comuna · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-co-2"
+        ],
+        [
+          "Comunicació en Llengua Estrangera · comuna · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-co-3"
+        ],
+        [
+          "Matemàtiques · comuna · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-co-4"
+        ],
+        [
+          "Dibuix Tècnic · A · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-a-1"
+        ],
+        [
+          "Física · A · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-a-2"
+        ],
+        [
+          "Tecnologia Industrial · A · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-a-3"
+        ],
+        [
+          "Biologia · B · tria’n 2 o D · tria’n 1 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-b-1"
+        ],
+        [
+          "Ciències de la Terra i del Medi Ambient · B · tria’n 2 o D · tria’n 1 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-b-2"
+        ],
+        [
+          "Química · B · tria’n 2 o D · tria’n 1 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-b-3"
+        ],
+        [
+          "Economia de l’Empresa · C · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-c-1"
+        ],
+        [
+          "Geografia · C · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-c-2"
+        ],
+        [
+          "Psicologia i Sociologia · C · tria’n 2 · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-c-3"
+        ],
+        [
+          "Educació Física · D · obligatòria + 1 de B · 3 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-d-1"
+        ],
+        [
+          "Tutoria · no avaluable · 1 h/setm.",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-ps-tut"
+        ]
+      ]
+    ]
+  ]
+}
