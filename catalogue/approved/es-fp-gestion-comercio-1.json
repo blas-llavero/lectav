@@ -1,0 +1,704 @@
+{
+  "id": "es-fp-gestion-comercio",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-29",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cfgm": "Formación Profesional de Grado Medio",
+    "cfgs": "Formación Profesional de Grado Superior"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/eli/es/rd/2024/05/21/499",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 499/2024, anexo LX, RD 1631/2009. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10684 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/eli/es/rd/2024/05/21/499",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/eli/es/rd/2024/05/21/500",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 500/2024, anexos LXXXIII, LXXXIV y LXXXV. RD 1574/2011, 1582/2011 y 1584/2011. La asignación del anexo LXXXIV se basa en el apartado ochenta y tres que lo incorpora al RD 1582/2011. Módulos con código estatal. Sin optativas autonómicas, distribución por curso, horas ni resultados de aprendizaje.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · BOE-A-2024-10685 · 28/05/2024. Síntesis no oficial de LECTAV. Selección de módulos identificados, orden por código, normalización de nombres y claves propias de ciclo. No equivale al plan de un centro.",
+      "evidence_url": "https://www.boe.es/eli/es/rd/2024/05/21/500",
+      "last_verified": "2026-12-29",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cfgm",
+      "es-fp-ga",
+      "Gestión Administrativa · módulos estatales sin optativas",
+      "https://www.boe.es/eli/es/rd/2024/05/21/499",
+      [
+        [
+          "0156 · Inglés profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "0437 · Comunicación empresarial y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0437"
+        ],
+        [
+          "0438 · Operaciones administrativas de compra-venta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0438"
+        ],
+        [
+          "0439 · Empresa y Administración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0439"
+        ],
+        [
+          "0440 · Tratamiento informático de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0440"
+        ],
+        [
+          "0441 · Técnica contable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0441"
+        ],
+        [
+          "0442 · Operaciones administrativas de recursos humanos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0442"
+        ],
+        [
+          "0443 · Tratamiento de la documentación contable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0443"
+        ],
+        [
+          "0446 · Empresa en el aula",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0446"
+        ],
+        [
+          "0448 · Operaciones auxiliares de gestión de Tesorería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0448"
+        ],
+        [
+          "1664 · Digitalización aplicada a los sectores productivos (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1664"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ],
+        [
+          "1713 · Proyecto intermodular",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1713"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-ci",
+      "Comercio Internacional · módulos estatales sin optativas",
+      "https://www.boe.es/eli/es/rd/2024/05/21/500",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0622 · Transporte internacional de mercancías",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0622"
+        ],
+        [
+          "0623 · Gestión económica y financiera de la empresa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0623"
+        ],
+        [
+          "0625 · Logística de almacenamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0625"
+        ],
+        [
+          "0627 · Gestión administrativa del comercio internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0627"
+        ],
+        [
+          "0822 · Sistema de información de mercados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0822"
+        ],
+        [
+          "0823 · Marketing internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0823"
+        ],
+        [
+          "0824 · Negociación internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0824"
+        ],
+        [
+          "0825 · Financiación internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0825"
+        ],
+        [
+          "0826 · Medios de pago internacionales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0826"
+        ],
+        [
+          "0827 · Comercio digital internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0827"
+        ],
+        [
+          "0828 · Proyecto intermodular de comercio internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0828"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-ad",
+      "Asistencia a la Dirección · módulos estatales sin optativas",
+      "https://www.boe.es/eli/es/rd/2024/05/21/500",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "0647 · Gestión de la documentación jurídica y empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0647"
+        ],
+        [
+          "0648 · Recursos humanos y responsabilidad social corporativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0648"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0650 · Proceso integral de la actividad comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0650"
+        ],
+        [
+          "0651 · Comunicación y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0651"
+        ],
+        [
+          "0661 · Protocolo empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0661"
+        ],
+        [
+          "0662 · Organización de eventos empresariales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0662"
+        ],
+        [
+          "0663 · Gestión avanzada de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0663"
+        ],
+        [
+          "0664 · Proyecto intermodular de asistencia a la dirección",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0664"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "es-fp-af",
+      "Administración y Finanzas · módulos estatales sin optativas",
+      "https://www.boe.es/eli/es/rd/2024/05/21/500",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0647 · Gestión de la documentación jurídica y empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0647"
+        ],
+        [
+          "0648 · Recursos humanos y responsabilidad social corporativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0648"
+        ],
+        [
+          "0649 · Ofimática y proceso de la información",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0649"
+        ],
+        [
+          "0650 · Proceso integral de la actividad comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0650"
+        ],
+        [
+          "0651 · Comunicación y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0651"
+        ],
+        [
+          "0652 · Gestión de recursos humanos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0652"
+        ],
+        [
+          "0653 · Gestión financiera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0653"
+        ],
+        [
+          "0654 · Contabilidad y fiscalidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0654"
+        ],
+        [
+          "0655 · Gestión logística y comercial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0655"
+        ],
+        [
+          "0656 · Simulación empresarial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0656"
+        ],
+        [
+          "0657 · Proyecto intermodular de administración y finanzas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0657"
+        ],
+        [
+          "1665 · Digitalización aplicada a los sectores productivos (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1665"
+        ],
+        [
+          "1708 · Sostenibilidad aplicada al sistema productivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1708"
+        ],
+        [
+          "1709 · Itinerario personal para la empleabilidad I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1709"
+        ],
+        [
+          "1710 · Itinerario personal para la empleabilidad II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1710"
+        ]
+      ]
+    ]
+  ]
+}

@@ -14,8 +14,9 @@ class StageCatalogueTest {
         val courses=pack.programmes
         assertEquals(listOf("es-ei-ciclo-1","es-ei-ciclo-2","es-ep-ciclo-1",
             "es-ep-ciclo-2","es-ep-ciclo-3","es-eso-1-3","es-eso-4","es-eso-etapa",
+            "es-fp-ga","es-fp-ci","es-fp-ad","es-fp-af",
             "es-fp-smr","es-fp-asir","es-fp-dam","es-fp-daw"),courses.map { it.id })
-        assertEquals(listOf(3,4,7,7,8,11,17,1,14,16,16,15),courses.map { it.subjects.size })
+        assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -66,7 +67,24 @@ class StageCatalogueTest {
             assertEquals(count,prep.subjects.count { it.id.startsWith("ct-ps-$key-") })
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
-        val fp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }
+        val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }
+        assertEquals(8,nationalFp.size)
+        assertTrue(nationalFp.all { it.name.endsWith(national.scope) && it !in regional })
+        val codes=nationalFp.flatMap { it.subjects }.groupBy { it.id }
+        assertEquals(78,codes.size)
+        assertTrue(codes.values.all { group -> group.map { it.name }.distinct().size==1 })
+        assertEquals(8,codes.getValue("1709").size)
+        assertEquals(2,codes.getValue("0649").size)
+        val business=nationalFp.take(4)
+        assertEquals(listOf("cfgm","cfgs","cfgs","cfgs"),business.map { it.pathway })
+        assertEquals(44,business.flatMap { it.subjects }.map { it.id }.distinct().size)
+        assertTrue(business.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        for ((i,project) in listOf("1713","0828","0664","0657").withIndex()) {
+            assertTrue(business[i].subjects.single { it.id==project }.name.contains("Proyecto intermodular"))
+        }
+        assertTrue(business[0].subjects.single { it.id=="0440" }.name.endsWith("Tratamiento informático de la información"))
+        assertTrue(business[2].subjects.single { it.id=="0664" }.name.endsWith("asistencia a la dirección"))
+        val fp=nationalFp.drop(4)
         assertEquals(listOf("cfgm","cfgs","cfgs","cfgs"),fp.map { it.pathway })
         assertTrue(fp.all { it.name.endsWith(national.scope) && it !in regional })
         assertTrue(fp.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
