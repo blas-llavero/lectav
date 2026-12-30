@@ -510,3 +510,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.83 · SEGPA i prépa-métiers
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-1422-segpa-083.md). Recuperada i verificada la compilació pendent. Cinc cursos FR i 39 relacions, ES-CT intacte. Certificat diferent de la 0.9.82. Revisats Okio i tres arxius històrics. Reprendre ES-CT, URV, certificats, STAV, avisos JVM i tram 195–200 km. Tram 190–195 km parcial.
+
+## 2026-12-30 · 0.9.84 · CFA
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1524-adults-084.md). 18 altes ES-CT, 363 cursos acumulats. Segona execució correcta, APK contrastat. Certificat diferent del de la 0.9.83. Reprendre batxillerat i informàtica ES-CT, CFA, certificats, URV, STAV, POM de serialització i tram 200–205 km. Tram 195–200 km parcial.
