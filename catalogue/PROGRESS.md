@@ -490,3 +490,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.78 · Micropigmentació i assistència clínica veterinària
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0725-certificats-078.md). RD 488 i 489/2026, dos certificats estatals, 510 i 690 hores. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.77. Revisats AndroidX Activity i quatre fitxers històrics. Reprendre ES-CT, URV, annexos de collège, paquets de Galícia, seus pendents de 165–170 km i tram 170–175 km.
+
+## 2026-12-30 · 0.9.79 · Collège
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0823-college-079.md). Quatre cursos comuns francesos i 41 relacions de matèria i curs. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.78. Revisats AndroidX Browser i DocumentFile i cinc fitxers històrics de Galícia. Reprendre ES-CT, URV, certificats, lycée, arxius universitaris i tram 175–180 km. Tram 170–175 km parcial.
