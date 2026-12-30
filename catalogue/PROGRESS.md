@@ -538,3 +538,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.90 · Projectes de segon ES-CT
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-2124-projectes-090.md). Dotze projectes per títol, deu codis, 386 registres verificats a l’APK. Certificat diferent del de la 0.9.89. Contrastada la instantània inicial IT. Reprendre batxillerat, hores i RA d’FP, discrepància PFI, certificats, URV, CFA, STAV, Arch Core, POM, trams parcials i 230–235 km.
+
+## 2026-12-30 · 0.9.91 · Grau bàsic ES-CT
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-2223-grau-basic-091.md). Dos cursos parcials i un detall de cicle, 389 registres verificats a l’APK. Certificat diferent del de la 0.9.90. Contrastats AU, BR, PT i DJ i conciliades 57 exclusions inicials. Reprendre batxillerat, hores i RA d’FP, perfils de grau bàsic, PFI, certificats, URV, CFA, STAV, Arch Core, POM, altres revisions històriques, trams parcials i 235–240 km.
