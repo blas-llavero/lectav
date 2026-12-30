@@ -9555,6 +9555,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=5",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "CFA del Departament, apartat 1.1.1, pàg. 5. Educació secundària obligatòria per a adults. Estructura i càrrega anual de cada nivell. Sense desglossament per àmbits ni assignació de mòduls a trimestres concrets.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Decret 161/2009, de 27 d’octubre, referenciat a les pàg. 5 i 20. Contrast amb el RD 217/2022, disposició addicional tercera.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Ensenyaments en els centres de formació d’adults, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes pròpies. Un bloc global per nivell, 17 mòduls trimestrals de 35 hores cadascun. La càrrega setmanal depèn de la matrícula. No es pressuposen convalidacions.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=5",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

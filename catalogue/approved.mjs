@@ -24,7 +24,18 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-via-batxibac') {
+    if (id==='es-ct-via-geso') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{adults:'Formació de persones adultes · CFA'})
+      assert.equal(sources.length,1)
+      assert.equal(sources[0].source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=5')
+      assert.equal(sources[0].license,'CC BY 4.0')
+      assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(sources[0].attribution.includes('10/06/2026'))
+      assert.deepEqual(courses.map(c=>c[1]),['ct-cfa-geso-1','ct-cfa-geso-2'])
+    } else if (id==='es-ct-via-batxibac') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -141,9 +152,16 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental')
+      assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental'||id==='es-ct-via-geso')
       assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
-      if (id==='es-ct-via-batxibac') {
+      assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
+      if (id==='es-ct-via-geso') {
+        const title='GESO · nivell '+(code.endsWith('-1')?'I':'II')
+        const hours=17*35
+        assert.equal(url,sources[0].source_url)
+        assert.equal(name,title+' · 595 h')
+        assert.deepEqual(modules,[[title+' · conjunt de 17 mòduls trimestrals de 35 h',hours,{kind:'bloc',count:1,hours},code+'-bloc']])
+      } else if (id==='es-ct-via-batxibac') {
         const year=code.slice(-1)
         assert.equal(stage,'batx')
         assert.equal(url,sources[0].source_url)
