@@ -482,3 +482,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.76 · Hostaleria, turisme i enoturisme
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0522-hostaleria-enoturisme-076.md). 28 certificats estatals, 150 relacions i 66 codis de mòdul diferents. Enoturisme amb 670 hores estatals. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.75. AndroidX DocumentFile i quatre arxius històrics revisats. Tram 155–160 km parcial. Reprendre ES-CT, URV, RD 1127/2025, base comuna francesa, auditoria i tram 160–165 km.
+
+## 2026-12-30 · 0.9.77 · Ecoturisme, palmeres i primària francesa
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0627-ecoturisme-franca-077.md). Dos certificats estatals amb 860 i 530 hores, cinc cursos francesos amb 24 hores setmanals cadascun. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.76. AppCompat, AppCompat Resources i quatre arxius històrics revisats. Tram 160–165 km parcial. Reprendre ES-CT, URV, RD 488 i 489/2026, collège francès, auditoria i tram 165–170 km.
