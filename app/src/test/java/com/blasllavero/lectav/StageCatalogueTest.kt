@@ -458,7 +458,18 @@ class StageCatalogueTest {
         for ((key,count) in mapOf("a" to 3,"b" to 3,"c" to 3,"d" to 1)) {
             assertEquals(count,prep.subjects.count { it.id.startsWith("ct-ps-$key-") })
         }
-        assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
+        val shared=all.filter { it.id.startsWith("ct-ifc-") }
+        assertEquals(listOf("ct-ifc-gm","ct-ifc-gs"),shared.map { it.id })
+        assertEquals(listOf("cfgm","cfgs"),shared.map { it.pathway })
+        assertEquals(listOf(prep)+shared,regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" })
+        assertTrue((national.programmes+france.programmes).none { it.id.startsWith("ct-ifc-") })
+        shared.forEachIndexed { index,c ->
+            val ids=if(index==0) listOf("0156","1664") else listOf("0179","1665")
+            assertEquals(ids+listOf("1708","1709","1710"),c.subjects.map { it.id })
+            assertTrue(c.subjects.all { it.schedule!!.hours==0 })
+            assertTrue(c.subjects[3].name.endsWith("1r curs") && c.subjects[4].name.endsWith("2n curs"))
+            assertTrue(c.sourceUrl.endsWith("CUR_FP.pdf#page=5") && notices.contains(c.sourceUrl))
+        }
         val certs=all.filter { it.pathway=="cert" }
         assertEquals(262,certs.size)
         assertEquals(262,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
@@ -475,7 +486,7 @@ class StageCatalogueTest {
         assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })
         assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })
         assertTrue(certs.none { it.id.startsWith("ifc_") })
-        val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id }
+        val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id && it !in shared }
         assertEquals(12,nationalFp.size)
         assertTrue(nationalFp.all { it.name.endsWith(national.scope) && it !in regional })
         val codes=nationalFp.flatMap { it.subjects }.groupBy { it.id }

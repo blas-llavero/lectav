@@ -24,7 +24,20 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-via-pfi') {
+    if (id==='es-ct-vies-fp-ifc') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{"cfgm":"Formació professional de grau mitjà","cfgs":"Formació professional de grau superior"})
+      assert.equal(sources.length,1)
+      const source=sources[0]
+      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=5')
+      assert.equal(source.evidence_url,source.source_url)
+      assert.equal(source.license,'CC BY 4.0')
+      assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(source.attribution.includes('10/06/2026') && source.attribution.includes(source.rights_holder))
+      assert.deepEqual(courses.map(c=>c[1]),['ct-ifc-gm','ct-ifc-gs'])
+    } else if (id==='es-ct-via-pfi') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -170,7 +183,15 @@ export function reviewed(root, valid, registers) {
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
       assert.equal(stage==='pfi',id==='es-ct-via-pfi')
       assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
-      if (stage==='pfi') {
+      assert.equal(code.startsWith('ct-ifc-'),id==='es-ct-vies-fp-ifc')
+      if (id==='es-ct-vies-fp-ifc') {
+        const gm=code==='ct-ifc-gm'
+        assert.equal(stage,gm?'cfgm':'cfgs')
+        assert.equal(name,(gm?'SMX':'ASIX, DAM i DAW')+' · mòduls transversals · bloc parcial')
+        const codes=[gm?'0156':'0179',gm?'1664':'1665','1708','1709','1710']
+        const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
+        assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]))
+      } else if (stage==='pfi') {
         assert.equal(url,sources[0].source_url)
         assert.equal(name,'PFI · formació general · 315 h · bloc parcial')
         assert.deepEqual(modules.map(m=>[m[0],m[1]]),[
@@ -393,6 +414,13 @@ export function reviewed(root, valid, registers) {
       entry.courses.push(row)
     }
     assert.equal(new Set(courses.map(c=>c[3])).size,rights.size)
+  }
+  for (const [stage,code,,,modules] of territories['ES-CT']?.courses??[]) {
+    if (!code.startsWith('ct-ifc-')) continue
+    for (const title of stage==='cfgm'?['smr']:['asir','dam','daw']) {
+      const base=territories.ES.courses.find(c=>c[0]===stage && c[1]==='es-fp-'+title)
+      assert(base && modules.every(m=>base[4].some(b=>b[3]===m[3])))
+    }
   }
   for (const [area,pack] of Object.entries(territories)) {
     if (!area.includes('-')) continue
