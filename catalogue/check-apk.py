@@ -37,13 +37,28 @@ with ZipFile(argv[1]) as apk:
             if not metadata_only:
                 jar, = folder.glob(f"*/{module}-{version}.jar")
                 verify_maven_file(jar)
-            for descriptor in folder.glob(f"*/{module}-{version}.module"):
+            descriptors = list(folder.glob(f"*/{module}-{version}.module"))
+            metadata = []
+            for descriptor in descriptors:
                 verify_maven_file(descriptor)
-                component = json.loads(descriptor.read_bytes())["component"]
+                metadata.append(descriptor.read_bytes())
+            if not descriptors and module.endswith("-core-jvm"):
+                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                       f"{module}/{version}/{module}-{version}.module")
+                with urllib.request.urlopen(uri, timeout=30) as response:
+                    metadata.append(response.read(1048576))
+            for data in metadata:
+                model = json.loads(data)
+                component = model["component"]
+                if module.endswith("-core-jvm"):
+                    hashes = {file.get("sha256") for variant in model["variants"]
+                              for file in variant.get("files", []) if file["url"] == jar.name}
+                    if hashes != {hashlib.sha256(jar.read_bytes()).hexdigest()}:
+                        raise ValueError("Gradle JAR digest mismatch for " + module)
                 if (component["group"] != "org.jetbrains.kotlinx" or component["version"] != version
                         or component["module"] not in (module, module.removesuffix("-jvm"))):
                     raise ValueError("Unexpected Gradle coordinates for " + module)
-                print(module, version, "metadata SHA256", hashlib.sha256(descriptor.read_bytes()).hexdigest())
+                print(module, version, "metadata SHA256", hashlib.sha256(data).hexdigest())
             poms = list(folder.glob(f"*/{module}-{version}.pom"))
             if poms:
                 pom, = poms

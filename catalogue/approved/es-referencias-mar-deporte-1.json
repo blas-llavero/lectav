@@ -1,0 +1,1989 @@
+{
+  "id": "es-referencias-mar-deporte",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 212/2025, arts. 2–4 y 22, anexo I.1, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Actividades Físicas y Deportivas. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025. LECTAV, síntesis no oficial de la familia Actividades Físicas y Deportivas con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 212/2025, arts. 12–19 y 22, anexo I.3, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Marítimo-Pesquera. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 212/2025, BOE-A-2025-7193, 10/04/2025. LECTAV, síntesis no oficial de la familia Marítimo-Pesquera con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-afd-c-001-3b",
+      "AFD_C_001_3B · Auxiliar de operaciones en la organización de actividades y funcionamiento de instalaciones deportivas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "3148 · Acceso de usuarios y organización de la instalación físico-deportiva",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3148"
+        ],
+        [
+          "3149 · Asistencia en la organización de espacios, actividades y reparto de material en la instalación físico-deportiva",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3149"
+        ],
+        [
+          "3150 · Reparación de averías y reposición de enseres",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3150"
+        ],
+        [
+          "3151 · Operaciones básicas de prevención en las instalaciones deportivas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3151"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-002-3b",
+      "AFD_C_002_3B · Auxiliar de servicios administrativos y generales · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "3003 · Técnicas administrativas básicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3003"
+        ],
+        [
+          "3004 · Archivo y comunicación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3004"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-001-4b",
+      "AFD_C_001_4B · Cuidados, manejo y cría de caballos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1319 · Alimentación, manejo general y primeros auxilios de équidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1319"
+        ],
+        [
+          "1320 · Mantenimiento físico, cuidados e higiene equina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1320"
+        ],
+        [
+          "1321 · Reproducción, cría y recría de équidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1321"
+        ],
+        [
+          "1322 · Herrado de équidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1322"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-002-4b",
+      "AFD_C_002_4B · Adiestramiento, doma, monta y exhibición de caballos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1323 · Desbrave y doma a la cuerda de potros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1323"
+        ],
+        [
+          "1324 · Adiestramiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1324"
+        ],
+        [
+          "1325 · Técnicas de equitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1325"
+        ],
+        [
+          "1326 · Exhibiciones y concursos de ganado equino",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1326"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-003-4b",
+      "AFD_C_003_4B · Guía ecuestre en el medio natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1325 · Técnicas de equitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1325"
+        ],
+        [
+          "1327 · Guía ecuestre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1327"
+        ],
+        [
+          "1328 · Atención a grupos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1328"
+        ],
+        [
+          "1329 · Organización de itinerarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1329"
+        ],
+        [
+          "0020 · Primeros auxilios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0020"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-004-4b",
+      "AFD_C_004_4B · Guía de baja y media montaña, ocio y aventura en el medio natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1328 · Atención a grupos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1328"
+        ],
+        [
+          "1329 · Organización de itinerarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1329"
+        ],
+        [
+          "1333 · Guía de baja y media montaña",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1333"
+        ],
+        [
+          "1337 · Socorrismo en el medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1337"
+        ],
+        [
+          "1339 · Maniobras con cuerdas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1339"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-005-4b",
+      "AFD_C_005_4B · Guía de bicicleta en el medio natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1328 · Atención a grupos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1328"
+        ],
+        [
+          "1329 · Organización de itinerarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1329"
+        ],
+        [
+          "1334 · Guía de bicicleta",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1334"
+        ],
+        [
+          "1337 · Socorrismo en el medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1337"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-afd-c-006-4b",
+      "AFD_C_006_4B · Guía de actividades en el medio acuático · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2",
+      [
+        [
+          "1328 · Atención a grupos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1328"
+        ],
+        [
+          "1329 · Organización de itinerarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1329"
+        ],
+        [
+          "1336 · Técnicas de natación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1336"
+        ],
+        [
+          "1337 · Socorrismo en el medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1337"
+        ],
+        [
+          "1338 · Guía en el medio natural acuático",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1338"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-001-3b",
+      "MAP_C_001_3B · Actividades en pesca de palangre, arrastre, cerco, artes de enmalle y marisqueo, y en cubiertas de barcos de pesca · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "3138 · Actividades en cubiertas de barcos de pesca",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3138"
+        ],
+        [
+          "3141 · Pesca con artes de enmalle y marisqueo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3141"
+        ],
+        [
+          "3139 · Pesca con palangre, arrastre y cerco",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3139"
+        ],
+        [
+          "3143 · Seguridad y primeros auxilios en barcos de pesca",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3143"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-002-3b",
+      "MAP_C_002_3B · Mantenimiento de motores y de equipos auxiliares en barcos de pesca · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "3142 · Mantenimiento de motores en barcos de pesca",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3142"
+        ],
+        [
+          "3140 · Mantenimiento de equipos auxiliares en barcos de pesca",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3140"
+        ],
+        [
+          "3143 · Seguridad y primeros auxilios en barcos de pesca",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3143"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-001-4b",
+      "MAP_C_001_4B · Cultivo de peces · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0703 · Técnicas de cultivos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0703"
+        ],
+        [
+          "0704 · Técnicas de engorde de peces",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0704"
+        ],
+        [
+          "0707 · Técnicas de criadero de peces",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0707"
+        ],
+        [
+          "0706 · Instalaciones y equipos de cultivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0706"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-002-4b",
+      "MAP_C_002_4B · Cultivo de crustáceos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0703 · Técnicas de cultivos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0703"
+        ],
+        [
+          "0709 · Técnicas de cultivo de crustáceos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0709"
+        ],
+        [
+          "0706 · Instalaciones y equipos de cultivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0706"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-003-4b",
+      "MAP_C_003_4B · Cultivo de moluscos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0703 · Técnicas de cultivos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0703"
+        ],
+        [
+          "0705 · Técnicas de engorde de moluscos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0705"
+        ],
+        [
+          "0708 · Técnicas de criadero de moluscos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0708"
+        ],
+        [
+          "0706 · Instalaciones y equipos de cultivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0706"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-004-4b",
+      "MAP_C_004_4B · Mantenimiento y control de la planta propulsora y maquinaria auxiliar, y procedimientos de guardia de máquinas en buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1172 · Mantenimiento de la planta propulsora y maquinaria auxiliar",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1172"
+        ],
+        [
+          "1177 · Procedimientos de guardia de máquinas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1177"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-005-4b",
+      "MAP_C_005_4B · Mantenimiento y control de la maquinaria de cubierta, del parque de pesca y de los sistemas automáticos, y operaciones de varada en buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1173 · Procedimientos de mecanizado y soldadura en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1173"
+        ],
+        [
+          "1174 · Regulación y mantenimiento de automatismos en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1174"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-006-4b",
+      "MAP_C_006_4B · Mantenimiento y control de las instalaciones de frío y climatización en buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1175 · Mantenimiento de las instalaciones y máquinas eléctricas en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1175"
+        ],
+        [
+          "1176 · Instalación y mantenimiento de maquinaria de frío y climatización en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1176"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-007-4b",
+      "MAP_C_007_4B · Operaciones subacuáticas y control de instalaciones y cámaras hiperbáricas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0758 · Intervención hiperbárica con aire y nitrox",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0758"
+        ],
+        [
+          "0759 · Instalaciones y equipos hiperbáricos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0759"
+        ],
+        [
+          "0763 · Fisiopatología del buceo y emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0763"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-008-4b",
+      "MAP_C_008_4B · Operaciones subacuáticas de reparaciones a flote, reflotamientos, corte y soldadura · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0758 · Intervención hiperbárica con aire y nitrox",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0758"
+        ],
+        [
+          "0760 · Reparaciones y reflotamientos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0760"
+        ],
+        [
+          "0761 · Corte y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0761"
+        ],
+        [
+          "0763 · Fisiopatología del buceo y emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0763"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-009-4b",
+      "MAP_C_009_4B · Operaciones subacuáticas en construcción, reforma y reparación de obras hidráulicas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0758 · Intervención hiperbárica con aire y nitrox",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0758"
+        ],
+        [
+          "0762 · Construcción y obra hidráulica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0762"
+        ],
+        [
+          "0763 · Fisiopatología del buceo y emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0763"
+        ],
+        [
+          "1248 · Inmersión desde campana húmeda",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1248"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-010-4b",
+      "MAP_C_010_4B · Navegación en aguas interiores y control de la planta propulsora del buque · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0763 · Fisiopatología del buceo y emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0763"
+        ],
+        [
+          "0764 · Navegación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0764"
+        ],
+        [
+          "0765 · Maniobra y propulsión",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0765"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-011-4b",
+      "MAP_C_011_4B · Navegación en buques y embarcaciones de litoral · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1027 · Técnicas de navegación y comunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1027"
+        ],
+        [
+          "1030 · Despacho y administración del buque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1030"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1035 · Técnicas de maniobra",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1035"
+        ],
+        [
+          "1036 · Estabilidad, trimado y estiba del buque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1036"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-012-4b",
+      "MAP_C_012_4B · Pesca de litoral · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1029 · Pesca de litoral",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1029"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1034 · Instalaciones y servicios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1034"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-013-4b",
+      "MAP_C_013_4B · Guardia de puente en buques y embarcaciones de litoral · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1028 · Procedimientos de guardia",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1028"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1032 · Seguridad marítima",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1032"
+        ],
+        [
+          "1033 · Atención sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1033"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-001-5b",
+      "MAP_C_001_5B · Gestión de la producción de peces y cultivos auxiliares · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1015 · Técnicas y gestión de la producción de cultivos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1015"
+        ],
+        [
+          "1016 · Técnicas y gestión de la producción de peces",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1016"
+        ],
+        [
+          "1019 · Instalaciones, innovación y sistemas de automatización en acuicultura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1019"
+        ],
+        [
+          "1021 · Gestión medioambiental de los procesos acuícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1021"
+        ],
+        [
+          "1020 · Técnicas analíticas y métodos de control sanitario en acuicultura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1020"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-002-5b",
+      "MAP_C_002_5B · Gestión de la producción de crustáceos, moluscos y cultivos auxiliares · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1015 · Técnicas y gestión de la producción de cultivos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1015"
+        ],
+        [
+          "1017 · Técnicas y gestión de la producción de moluscos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1017"
+        ],
+        [
+          "1018 · Técnicas y gestión de la producción de crustáceos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1018"
+        ],
+        [
+          "1020 · Técnicas analíticas y métodos de control sanitario en acuicultura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1020"
+        ],
+        [
+          "1021 · Gestión medioambiental de los procesos acuícolas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1021"
+        ],
+        [
+          "1019 · Instalaciones, innovación y sistemas de automatización en acuicultura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1019"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-003-5b",
+      "MAP_C_003_5B · Navegación y transporte marítimo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0798 · Maniobra y estiba",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0798"
+        ],
+        [
+          "0799 · Navegación, gobierno y comunicaciones del buque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0799"
+        ],
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "0803 · Administración y gestión del buque y de la actividad pesquera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0803"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-004-5b",
+      "MAP_C_004_5B · Pesca de altura · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "0805 · Pesca de altura y gran altura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0805"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-005-5b",
+      "MAP_C_005_5B · Guardia de puente en buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "0804 · Guardia de puente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0804"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-006-5b",
+      "MAP_C_006_5B · Organización y supervisión del mantenimiento de la planta propulsora y maquinaria auxiliar, y de la guardia de máquinas de buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1308 · Organización del mantenimiento de planta propulsora y maquinaria auxiliar de buques",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1308"
+        ],
+        [
+          "1314 · Organización de la guardia de máquinas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1314"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-007-5b",
+      "MAP_C_007_5B · Organización, planificación y programación del mantenimiento de la maquinaria, de los sistemas de propulsión, de gobierno y automáticos de buques y embarcaciones a flote y en seco · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1309 · Organización del mantenimiento en seco de buques y embarcaciones y montaje de motores térmicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1309"
+        ],
+        [
+          "1310 · Programación y mantenimiento de automatismos hidráulicos y neumáticos en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1310"
+        ],
+        [
+          "1313 · Planificación del mantenimiento de maquinaria de buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1313"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-map-c-008-5b",
+      "MAP_C_008_5B · Organización y supervisión del mantenimiento y montaje de instalaciones y sistemas eléctricos y electrónicos e instalaciones frigoríficas y sistemas de climatización de buques y embarcaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12",
+      [
+        [
+          "1311 · Organización del mantenimiento y montaje de instalaciones y sistemas eléctricos de buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1311"
+        ],
+        [
+          "1312 · Organización del mantenimiento y montaje de instalaciones frigoríficas y sistemas de climatización de buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1312"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0800 · Control de las emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0800"
+        ],
+        [
+          "0802 · Organización de la asistencia sanitaria a bordo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0802"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

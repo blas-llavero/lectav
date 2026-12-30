@@ -61,13 +61,45 @@ class StageCatalogueTest {
             "es-mam-c-005-4b",
             "es-mam-c-006-4b",
             "es-mam-c-001-5b",
-            "es-mam-c-002-5b"),courses.map { it.id })
+            "es-mam-c-002-5b",
+            "es-afd-c-001-3b",
+            "es-afd-c-002-3b",
+            "es-afd-c-001-4b",
+            "es-afd-c-002-4b",
+            "es-afd-c-003-4b",
+            "es-afd-c-004-4b",
+            "es-afd-c-005-4b",
+            "es-afd-c-006-4b",
+            "es-map-c-001-3b",
+            "es-map-c-002-3b",
+            "es-map-c-001-4b",
+            "es-map-c-002-4b",
+            "es-map-c-003-4b",
+            "es-map-c-004-4b",
+            "es-map-c-005-4b",
+            "es-map-c-006-4b",
+            "es-map-c-007-4b",
+            "es-map-c-008-4b",
+            "es-map-c-009-4b",
+            "es-map-c-010-4b",
+            "es-map-c-011-4b",
+            "es-map-c-012-4b",
+            "es-map-c-013-4b",
+            "es-map-c-001-5b",
+            "es-map-c-002-5b",
+            "es-map-c-003-5b",
+            "es-map-c-004-5b",
+            "es-map-c-005-5b",
+            "es-map-c-006-5b",
+            "es-map-c-007-5b",
+            "es-map-c-008-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
             4,5,3,4,4,3,3,9,6,4,6,4,5,3,3,3,6,4,6,6,4,5,4,4,5,
             4,5,4,5,5,4,4,5,6,5,6,6,4,5,5,5,5,6,5,5,6,6,
-            4,4,5,5,6,5,5,5,5,5),courses.map { it.subjects.size })
+            4,4,5,5,6,5,5,5,5,5,
+            5,4,5,5,6,6,5,6,5,4,5,4,5,6,6,6,4,5,5,4,8,6,5,6,7,7,5,5,6,7,6),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -75,7 +107,28 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (commerce,others)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-com-c-") }
+        val (seaSport,previousCerts)=courses.filter { it.pathway=="cert" }.partition {
+            it.id.startsWith("es-afd-c-") || it.id.startsWith("es-map-c-")
+        }
+        val newModules=seaSport.flatMap { it.subjects }
+        assertEquals(169,newModules.size)
+        assertEquals(86,newModules.map { it.id }.distinct().size)
+        assertTrue(newModules.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        assertEquals(listOf(
+            "3148 3149 3150 3151 1782","3003 3004 3005 1782","1319 1320 1321 1322 1782",
+            "1323 1324 1325 1326 1782","1325 1327 1328 1329 0020 1782","1328 1329 1333 1337 1339 1782",
+            "1328 1329 1334 1337 1782","1328 1329 1336 1337 1338 1782",
+            "3138 3141 3139 3143 1782","3142 3140 3143 1782","0703 0704 0707 0706 1782",
+            "0703 0709 0706 1782","0703 0705 0708 0706 1782","1172 1177 0156 1032 1033 1782",
+            "1173 1174 0156 1032 1033 1782","1175 1176 0156 1032 1033 1782","0758 0759 0763 1782",
+            "0758 0760 0761 0763 1782","0758 0762 0763 1248 1782","0763 0764 0765 1782",
+            "1027 1030 0156 1032 1033 1035 1036 1782","1029 0156 1032 1033 1034 1782","1028 0156 1032 1033 1782",
+            "1015 1016 1019 1021 1020 1782","1015 1017 1018 1020 1021 1019 1782",
+            "0798 0799 0800 0179 0802 0803 1782","0800 0179 0802 0805 1782","0800 0179 0802 0804 1782",
+            "1308 1314 0179 0800 0802 1782","1309 1310 1313 0179 0800 0802 1782","1311 1312 0179 0800 0802 1782"),
+            seaSport.map { it.subjects.joinToString(" ") { m -> m.id } })
+        assertTrue(seaSport.single { it.id=="es-map-c-005-5b" }.subjects.none { it.id in setOf("0798","0799") })
+        val (commerce,others)=previousCerts.partition { it.id.startsWith("es-com-c-") }
         val cm=commerce.flatMap { it.subjects }
         assertEquals(111,cm.size)
         assertEquals(54,cm.map { it.id }.distinct().size)
@@ -225,7 +278,9 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(83,certs.size)
+        assertEquals(114,certs.size)
+        assertEquals(8,certs.count { it.id.startsWith("es-afd-c-") })
+        assertEquals(23,certs.count { it.id.startsWith("es-map-c-") })
         assertEquals(22,certs.count { it.id.startsWith("es-com-c-") })
         assertEquals(10,certs.count { it.id.startsWith("es-mam-c-") })
         assertEquals(25,certs.count { it.id.startsWith("es-aga-c-") })

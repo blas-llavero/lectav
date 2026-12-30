@@ -43,9 +43,21 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com') {
+      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte') {
         assert.equal(stage,'cert')
         if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        else if (id==='es-referencias-mar-deporte') {
+          assert.equal(courses.length,31)
+          assert.equal(sources.length,2)
+          if (code.startsWith('es-afd-')) {
+            assert.match(code,/^es-afd-c-00(?:[12]-3|[1-6]-4)b$/)
+            assert.equal(url,'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a2')
+          } else {
+            assert.match(code,/^es-map-c-(?:00[12]-3|0(?:0[1-9]|1[0-3])-4|00[1-8]-5)b$/)
+            assert.equal(url,'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7193#a12')
+            if (code==='es-map-c-005-5b') assert(!modules.some(m=>['0798','0799'].includes(m[3])))
+          }
+        }
         else if (id==='es-referencias-com') {
           assert.match(code,/^es-com-c-(?:00[1-3]-3|00[1-6]-4|0(?:0[1-9]|1[0-3])-5)b$/)
           assert.equal(courses.length,22)
