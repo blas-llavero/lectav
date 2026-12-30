@@ -267,7 +267,8 @@ internal object TerritoryCurriculumPolicy {
                 TerritoryStage("cfgm","Formació Professional de grau mitjà"),
                 TerritoryStage("cfgs","Formació Professional de grau superior"),
                 TerritoryStage("cert","Certificats professionals")) +
-                if(isCatalan)listOf(TerritoryStage("grau","Graus universitaris"),
+                if(isCatalan)listOf(TerritoryStage("adults","Formació de persones adultes · CFA"),
+                    TerritoryStage("grau","Graus universitaris"),
                     TerritoryStage("master","Màsters universitaris")) else emptyList(),
             if(isCatalan)"curated-links" else "national-only")
     }

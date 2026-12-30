@@ -20,6 +20,8 @@ class TerritoryCurriculumPolicyTest {
         assertTrue(p.laws.any { it.scope=="regional" &&
             it.url.contains("xtec.gencat.cat") })
         assertEquals(supportedStages,p.pathways.map { it.id }.toSet())
+        assertEquals("Formació de persones adultes · CFA",p.pathways.single { it.id=="adults" }.name)
+        assertTrue(TerritoryCurriculumPolicy.curated("ES","ES-MD")!!.pathways.none { it.id=="adults" })
         assertTrue(p.status=="curated-links")
     }
 
