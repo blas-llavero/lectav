@@ -1,0 +1,3707 @@
+{
+  "id": "es-referencias-rd211",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 211/2025, arts. 2–6 y 29–30, anexo I.1, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Industrias Alimentarias. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 211/2025, BOE-A-2025-7096, 09/04/2025. LECTAV, síntesis no oficial de la familia Industrias Alimentarias con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 211/2025, arts. 7–9 y 29–30, anexo I.2, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Seguridad y Medio Ambiente. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 211/2025, BOE-A-2025-7096, 09/04/2025. LECTAV, síntesis no oficial de la familia Seguridad y Medio Ambiente con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 211/2025, arts. 10–18 y 29–30, anexo I.3, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Textil, Confección y Piel. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 211/2025, BOE-A-2025-7096, 09/04/2025. LECTAV, síntesis no oficial de la familia Textil, Confección y Piel con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 211/2025, arts. 19–27 y 29–30, anexo I.4, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Transporte y Mantenimiento de Vehículos. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 211/2025, BOE-A-2025-7096, 09/04/2025. LECTAV, síntesis no oficial de la familia Transporte y Mantenimiento de Vehículos con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-ina-c-001-3b",
+      "INA_C_001_3B · Operaciones básicas en el laboratorio de análisis de alimentos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "3135 · Limpieza y mantenimiento de instalaciones y equipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3135"
+        ],
+        [
+          "3136 · Operaciones básicas de laboratorio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3136"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-002-3b",
+      "INA_C_002_3B · Elaboración de productos alimenticios · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "3133 · Operaciones auxiliares en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3133"
+        ],
+        [
+          "3134 · Elaboración de productos alimentarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3134"
+        ],
+        [
+          "3135 · Limpieza y mantenimiento de instalaciones y equipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3135"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-003-3b",
+      "INA_C_003_3B · Recepción, almacenamiento y expedición en la industria alimentaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "3070 · Operaciones auxiliares de almacenaje",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3070"
+        ],
+        [
+          "3135 · Limpieza y mantenimiento de instalaciones y equipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3135"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-001-4b",
+      "INA_C_001_4B · Panadería y bollería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0024 · Materias primas y procesos en panadería, pastelería y repostería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0024"
+        ],
+        [
+          "0025 · Elaboraciones de panadería-bollería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0025"
+        ],
+        [
+          "0029 · Productos de obrador",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0029"
+        ],
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-002-4b",
+      "INA_C_002_4B · Pastelería y confitería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0026 · Procesos básicos de pastelería y repostería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0026"
+        ],
+        [
+          "0027 · Elaboraciones de confitería y otras especialidades",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0027"
+        ],
+        [
+          "0028 · Postres en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0028"
+        ],
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-003-4b",
+      "INA_C_003_4B · Almacenamiento y venta en panadería, pastelería y confitería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0030 · Operaciones y control de almacén en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0030"
+        ],
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0032 · Presentación y venta de productos de panadería y pastelería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0032"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-004-4b",
+      "INA_C_004_4B · Obtención de aceites de oliva · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0317 · Extracción de aceites de oliva",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0317"
+        ],
+        [
+          "0319 · Acondicionamiento de aceites de oliva",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0319"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-005-4b",
+      "INA_C_005_4B · Elaboración de vinos y licores · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0318 · Elaboración de vinos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0318"
+        ],
+        [
+          "0320 · Elaboración de otras bebidas y derivados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0320"
+        ],
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-001-5b",
+      "INA_C_001_5B · Gestión ambiental, de la calidad y la seguridad alimentaria en la industria vitivinícola, de otras bebidas alcohólicas y del vinagre · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0086 · Gestión de calidad y ambiental en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0086"
+        ],
+        [
+          "0085 · Legislación vitivinícola y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0085"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-002-5b",
+      "INA_C_002_5B · Control de calidad en la industria vitivinícola, de otras bebidas alcohólicas y del vinagre · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0081 · Análisis enológico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0081"
+        ],
+        [
+          "0083 · Cata y cultura vitivinícola",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0083"
+        ],
+        [
+          "0085 · Legislación vitivinícola y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0085"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-003-5b",
+      "INA_C_003_5B · Gestión de la producción en la industria vitivinícola, de otras bebidas alcohólicas y del vinagre · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0077 · Viticultura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0077"
+        ],
+        [
+          "0078 · Vinificaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0078"
+        ],
+        [
+          "0080 · Estabilización, crianza y envasado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0080"
+        ],
+        [
+          "0082 · Industrias derivadas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0082"
+        ],
+        [
+          "0085 · Legislación vitivinícola y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0085"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-004-5b",
+      "INA_C_004_5B · Gestión logística y comercial en la industria vitivinícola, de otras bebidas alcohólicas y del vinagre · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0084 · Comercialización y logística en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0084"
+        ],
+        [
+          "0085 · Legislación vitivinícola y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0085"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-005-5b",
+      "INA_C_005_5B · Gestión ambiental, de la calidad y la seguridad alimentaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0086 · Gestión de calidad y ambiental en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0086"
+        ],
+        [
+          "0462 · Tecnología alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0462"
+        ],
+        [
+          "0468 · Nutrición y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0468"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-006-5b",
+      "INA_C_006_5B · Control de calidad en la industria alimentaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0464 · Análisis de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0464"
+        ],
+        [
+          "0467 · Control microbiológico y sensorial de los alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0467"
+        ],
+        [
+          "0468 · Nutrición y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0468"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-007-5b",
+      "INA_C_007_5B · Gestión de la producción en la industria alimentaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0191 · Mantenimiento electromecánico en industrias de proceso",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0191"
+        ],
+        [
+          "0465 · Tratamientos de preparación y conservación de los alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0465"
+        ],
+        [
+          "0466 · Organización de la producción alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0466"
+        ],
+        [
+          "0468 · Nutrición y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0468"
+        ],
+        [
+          "0469 · Procesos integrados en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0469"
+        ],
+        [
+          "0470 · Innovación alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0470"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ina-c-008-5b",
+      "INA_C_008_5B · Gestión logística y comercial en la industria alimentaria · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a2",
+      [
+        [
+          "0084 · Comercialización y logística en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0084"
+        ],
+        [
+          "0466 · Organización de la producción alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0466"
+        ],
+        [
+          "0468 · Nutrición y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0468"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-001-5b",
+      "SEA_C_001_5B · Sensibilización y educación ambiental · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "0785 · Estructura y dinámica del medio ambiente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0785"
+        ],
+        [
+          "0790 · Técnicas de educación ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0790"
+        ],
+        [
+          "0791 · Programas de educación ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0791"
+        ],
+        [
+          "0017 · Habilidades sociales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0017"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-002-5b",
+      "SEA_C_002_5B · Promoción y protección del medio natural y su uso público · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "0786 · Medio natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0786"
+        ],
+        [
+          "0789 · Métodos y productos cartográficos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0789"
+        ],
+        [
+          "0792 · Actividades de uso público",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0792"
+        ],
+        [
+          "0793 · Desenvolvimiento en el medio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0793"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-003-5b",
+      "SEA_C_003_5B · Gestión ambiental para el control y protección del medio natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "0785 · Estructura y dinámica del medio ambiente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0785"
+        ],
+        [
+          "0787 · Actividades humanas y problemática ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0787"
+        ],
+        [
+          "0788 · Gestión ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0788"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-004-5b",
+      "SEA_C_004_5B · Planificación y supervisión de emergencias de origen natural, tecnológico y antrópico · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1501 · Planificación en emergencias y protección civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1501"
+        ],
+        [
+          "1504 · Supervisión de la intervención en riesgos producidos por fenómenos naturales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1504"
+        ],
+        [
+          "1505 · Supervisión de la intervención en riesgos tecnológicos y antrópicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1505"
+        ],
+        [
+          "1506 · Supervisión de la intervención en incendios forestales y quemas prescritas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1506"
+        ],
+        [
+          "1507 · Supervisión de la intervención en operaciones de incendios urbanos y emergencias ordinarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1507"
+        ],
+        [
+          "1510 · Gestión de recursos de emergencias y protección civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1510"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-005-5b",
+      "SEA_C_005_5B · Apoyo logístico y supervisión de operaciones de rescate y salvamento · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1501 · Planificación en emergencias y protección civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1501"
+        ],
+        [
+          "1508 · Supervisión de la intervención en operaciones de salvamento y rescate",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1508"
+        ],
+        [
+          "1509 · Supervisión de las acciones de apoyo a las personas afectadas por desastres y catástrofes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1509"
+        ],
+        [
+          "1510 · Gestión de recursos de emergencias y protección civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1510"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-006-5b",
+      "SEA_C_006_5B · Planificación de protección civil y evaluación de riesgos en emergencias de origen natural, tecnológico y antrópico · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1501 · Planificación en emergencias y protección civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1501"
+        ],
+        [
+          "1502 · Evaluación de riesgos y medidas preventivas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1502"
+        ],
+        [
+          "1503 · Planificación y desarrollo de acciones formativas, informativas y divulgativas en protección civil y emergencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1503"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-007-5b",
+      "SEA_C_007_5B · Control de riesgos para la salud asociados a los alimentos, consumo de agua y organismos nocivos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1548 · Control de aguas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1548"
+        ],
+        [
+          "1551 · Control y seguridad alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1551"
+        ],
+        [
+          "1553 · Control de organismos nocivos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1553"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-008-5b",
+      "SEA_C_008_5B · Vigilancia y control de la contaminación ambiental · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1548 · Control de aguas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1548"
+        ],
+        [
+          "1549 · Control de residuos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1549"
+        ],
+        [
+          "1552 · Contaminación ambiental y atmosférica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1552"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-sea-c-009-5b",
+      "SEA_C_009_5B · Gestión de la salud y el medio ambiente · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a7",
+      [
+        [
+          "1546 · Sistemas de gestión ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1546"
+        ],
+        [
+          "1547 · Educación para la salud y el medio ambiente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1547"
+        ],
+        [
+          "1549 · Control de residuos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1549"
+        ],
+        [
+          "1550 · Salud y riesgos del medio construido",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1550"
+        ],
+        [
+          "1554 · Unidad de salud ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1554"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-001-3b",
+      "TCP_C_001_3B · Arreglos y composturas de prendas y artículos de decoración en textil y piel · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3095 · Arreglos y adaptaciones en prendas de vestir y ropa de hogar",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3095"
+        ],
+        [
+          "3101 · Confección de artículos textiles para decoración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3101"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-002-3b",
+      "TCP_C_002_3B · Reparación de calzado, artículos de marroquinería y guarnicionería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3091 · Reparación de artículos de marroquinería y elaboración de pequeños artículos de guarnicionería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3091"
+        ],
+        [
+          "3092 · Reparación de calzado y actividades complementarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3092"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-003-3b",
+      "TCP_C_003_3B · Confección y montaje de cortinas, estores y artículos para decoración · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3100 · Confección y montaje de cortinas y estores",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3100"
+        ],
+        [
+          "3101 · Confección de artículos textiles para decoración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3101"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-004-3b",
+      "TCP_C_004_3B · Tapicería para mobiliario y artículos de decoración · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3078 · Tapizado de muebles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3078"
+        ],
+        [
+          "3099 · Tapizado de murales y entelado de superficies",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3099"
+        ],
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-001-4b",
+      "TCP_C_001_4B · Confección y arreglos de prendas y complementos en el vestuario a medida · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0264 · Moda y tendencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0264"
+        ],
+        [
+          "0265 · Patrones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0265"
+        ],
+        [
+          "0268 · Confección a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0268"
+        ],
+        [
+          "0270 · Acabados en confección",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0270"
+        ],
+        [
+          "0271 · Información y atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0271"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-002-4b",
+      "TCP_C_002_4B · Operaciones de corte y confección en la industria textil · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0116 · Principios de mantenimiento electromecánico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0116"
+        ],
+        [
+          "0275 · Materias textiles y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0275"
+        ],
+        [
+          "0267 · Corte de materiales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0267"
+        ],
+        [
+          "0269 · Confección industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0269"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-003-4b",
+      "TCP_C_003_4B · Montaje y acabado de calzado · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0116 · Principios de mantenimiento electromecánico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0116"
+        ],
+        [
+          "0269 · Confección industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0269"
+        ],
+        [
+          "0604 · Montado y acabado de calzado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0604"
+        ],
+        [
+          "0605 · Procesos de elaboración de calzado a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0605"
+        ],
+        [
+          "0606 · Técnicas de elaboración de calzado a medida y ortopédico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0606"
+        ],
+        [
+          "0607 · Transformación de calzado para espectáculos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0607"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-004-4b",
+      "TCP_C_004_4B · Diseño de sistemas de corte de calzado y complementos de moda · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0611 · Calzado y tendencias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0611"
+        ],
+        [
+          "0267 · Corte de materiales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0267"
+        ],
+        [
+          "0275 · Materias textiles y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0275"
+        ],
+        [
+          "0603 · Montado y acabado de artículos de marroquinería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0603"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-005-4b",
+      "TCP_C_005_4B · Operaciones de ennoblecimiento en la industria textil · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "1040 · Aplicación de aprestos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1040"
+        ],
+        [
+          "1041 · Acabados textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1041"
+        ],
+        [
+          "1042 · Preparación y tintura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1042"
+        ],
+        [
+          "1043 · Estampación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1043"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-006-4b",
+      "TCP_C_006_4B · Tejeduría por recogida y urdimbre · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0116 · Principios de mantenimiento electromecánico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0116"
+        ],
+        [
+          "1041 · Acabados textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1041"
+        ],
+        [
+          "1044 · Fabricación de hilatura y telas no tejidas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1044"
+        ],
+        [
+          "1046 · Técnicas de tejeduría de punto por recogida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1046"
+        ],
+        [
+          "1047 · Técnicas de tejeduría de punto por urdimbre",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1047"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-007-4b",
+      "TCP_C_007_4B · Tejeduría para tejido de calada · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0116 · Principios de mantenimiento electromecánico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0116"
+        ],
+        [
+          "1041 · Acabados textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1041"
+        ],
+        [
+          "1044 · Fabricación de hilatura y telas no tejidas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1044"
+        ],
+        [
+          "1045 · Técnicas de tejeduría de calada",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1045"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-001-5b",
+      "TCP_C_001_5B · Patronaje en confección industrial · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0283 · Análisis de diseños en textil y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0283"
+        ],
+        [
+          "0284 · Elaboración de prototipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0284"
+        ],
+        [
+          "0285 · Patronaje industrial en textil y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0285"
+        ],
+        [
+          "0286 · Industrialización y escalado de patrones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0286"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-002-5b",
+      "TCP_C_002_5B · Gestión en la industria de la confección · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0165 · Gestión de la calidad, prevención de riesgos laborales y protección ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0165"
+        ],
+        [
+          "0276 · Materiales en textil, confección y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0276"
+        ],
+        [
+          "0277 · Técnicas de confección",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0277"
+        ],
+        [
+          "0278 · Procesos en confección industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0278"
+        ],
+        [
+          "0280 · Organización de la producción en confección industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0280"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-003-5b",
+      "TCP_C_003_5B · Diseño y patronaje en el calzado · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0283 · Análisis de diseños en textil y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0283"
+        ],
+        [
+          "0593 · Diseño técnico de calzado y complementos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0593"
+        ],
+        [
+          "0594 · Ajuste y patronaje de calzado y complementos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0594"
+        ],
+        [
+          "0595 · Industrialización de patrones de calzado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0595"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-004-5b",
+      "TCP_C_004_5B · Gestión en la fabricación de calzado y complementos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0284 · Elaboración de prototipos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0284"
+        ],
+        [
+          "0280 · Organización de la producción en confección industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0280"
+        ],
+        [
+          "0165 · Gestión de la calidad, prevención de riesgos laborales y protección ambiental",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0165"
+        ],
+        [
+          "0596 · Procesos de producción de calzado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0596"
+        ],
+        [
+          "0276 · Materiales en textil, confección y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0276"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-005-5b",
+      "TCP_C_005_5B · Diseño en estampación, grabados y acabados en textil y piel · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0279 · Muestras de artículos en textil y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0279"
+        ],
+        [
+          "0444 · Procesos de ennoblecimiento y estampación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0444"
+        ],
+        [
+          "0445 · Procesos en tintura y acabado de pieles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0445"
+        ],
+        [
+          "0450 · Diseño técnico de acabados de pieles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0450"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-006-5b",
+      "TCP_C_006_5B · Análisis y control de calidad en tejidos textiles y piel · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0281 · Procesos y análisis de hilatura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0281"
+        ],
+        [
+          "0282 · Procesos y análisis de tejidos y no tejidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0282"
+        ],
+        [
+          "0283 · Análisis de diseños en textil y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0283"
+        ],
+        [
+          "0447 · Diseño técnico de textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0447"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-007-5b",
+      "TCP_C_007_5B · Confección a medida · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0586 · Gestión de recursos de vestuario a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0586"
+        ],
+        [
+          "0588 · Sastrería clásica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0588"
+        ],
+        [
+          "0590 · Diseño de vestuario a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0590"
+        ],
+        [
+          "0591 · Confección de vestuario a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0591"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tcp-c-008-5b",
+      "TCP_C_008_5B · Confección para espectáculos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a10",
+      [
+        [
+          "0276 · Materiales en textil, confección y piel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0276"
+        ],
+        [
+          "0585 · Técnicas de modelaje y patronaje de vestuario a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0585"
+        ],
+        [
+          "0586 · Gestión de recursos de vestuario a medida",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0586"
+        ],
+        [
+          "0587 · Vestuario de espectáculos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0587"
+        ],
+        [
+          "0589 · Moda y tendencias en el vestir",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0589"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-001-3b",
+      "TMV_C_001_3B · Operaciones auxiliares y/o básicas referentes al mantenimiento y reparación de vehículos automóviles en el área de electromecánica · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "3043 · Mecanizado y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3043"
+        ],
+        [
+          "3046 · Electricidad del vehículo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3046"
+        ],
+        [
+          "3047 · Mecánica del vehículo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3047"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-002-3b",
+      "TMV_C_002_3B · Operaciones auxiliares y/o básicas referentes al mantenimiento y reparación de vehículos automóviles en el área de carrocería · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "3043 · Mecanizado y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3043"
+        ],
+        [
+          "3044 · Amovibles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3044"
+        ],
+        [
+          "3045 · Preparación de superficies",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3045"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-003-3b",
+      "TMV_C_003_3B · Mantenimiento básico de estructuras y superficies de embarcaciones deportivas y de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "3028 · Reparación estructural básica de embarcaciones deportivas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3028"
+        ],
+        [
+          "3040 · Protección y embellecimiento de superficies de embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3040"
+        ],
+        [
+          "3043 · Mecanizado y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3043"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-004-3b",
+      "TMV_C_004_3B · Mantenimiento electromecánico básico en embarcaciones deportivas y de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "3043 · Mecanizado y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3043"
+        ],
+        [
+          "3048 · Mantenimiento básico de la planta propulsora y equipos asociados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3048"
+        ],
+        [
+          "3066 · Mantenimiento básico de sistemas eléctricos e informáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3066"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-005-3b",
+      "TMV_C_005_3B · Operaciones auxiliares de mantenimiento de aparejos en embarcaciones deportivas y de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "3068 · Mantenimiento básico de aparejos de embarcaciones deportivas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3068"
+        ],
+        [
+          "3043 · Mecanizado y soldadura",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3043"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-001-4b",
+      "TMV_C_001_4B · Preparación, protección y embellecimiento de superficies de carrocerías · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0257 · Preparación de superficies",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0257"
+        ],
+        [
+          "0259 · Embellecimiento de superficies",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0259"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-002-4b",
+      "TMV_C_002_4B · Mantenimiento de estructuras y de elementos no estructurales de carrocerías · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0254 · Elementos amovibles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0254"
+        ],
+        [
+          "0255 · Elementos metálicos y sintéticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0255"
+        ],
+        [
+          "0256 · Elementos fijos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0256"
+        ],
+        [
+          "0258 · Elementos estructurales del vehículo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0258"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-003-4b",
+      "TMV_C_003_4B · Mantenimiento del motor de combustión interna y sus sistemas auxiliares referente a los vehículos automóviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0452 · Motores",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0452"
+        ],
+        [
+          "0453 · Sistemas auxiliares del motor",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0453"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-004-4b",
+      "TMV_C_004_4B · Mantenimiento de los sistemas eléctricos y electrónicos referente a los vehículos automóviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0456 · Sistemas de carga y arranque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0456"
+        ],
+        [
+          "0457 · Circuitos eléctricos auxiliares del vehículo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0457"
+        ],
+        [
+          "0458 · Sistemas de seguridad y confortabilidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0458"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-005-4b",
+      "TMV_C_005_4B · Mantenimiento de los sistemas de fuerza y trenes de rodaje referente a vehículos automóviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0454 · Circuitos de fluidos. Suspensión y dirección",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0454"
+        ],
+        [
+          "0455 · Sistemas de transmisión y frenado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0455"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-006-4b",
+      "TMV_C_006_4B · Mantenimiento, reparación y ajuste de los sistemas mecánicos, eléctricos y electrónicos referente a la maquinaria de la industria agropecuaria, extractiva, industrial y constructiva · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0452 · Motores",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0452"
+        ],
+        [
+          "0742 · Sistemas auxiliares del motor diésel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0742"
+        ],
+        [
+          "0456 · Sistemas de carga y arranque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0456"
+        ],
+        [
+          "0718 · Circuitos eléctricos, electrónicos y de confortabilidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0718"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-007-4b",
+      "TMV_C_007_4B · Mantenimiento, reparación y ajuste de los sistemas hidráulicos y neumáticos referente a la maquinaria de la industria agropecuaria, extractiva, industrial y constructiva · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0714 · Sistemas de suspensión y guiado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0714"
+        ],
+        [
+          "0715 · Sistemas de fuerza y detención",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0715"
+        ],
+        [
+          "0716 · Sistemas de accionamiento de equipos y aperos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0716"
+        ],
+        [
+          "0717 · Equipos y aperos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0717"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-008-4b",
+      "TMV_C_008_4B · Mantenimiento de los sistemas mecánicos del material rodante ferroviario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0452 · Motores",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0452"
+        ],
+        [
+          "0742 · Sistemas auxiliares del motor diésel",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0742"
+        ],
+        [
+          "0974 · Sistemas de frenos en material rodante ferroviario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0974"
+        ],
+        [
+          "0978 · Bogie, tracción y choque",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0978"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-009-4b",
+      "TMV_C_009_4B · Mantenimiento de los sistemas eléctricos y electrónicos del material rodante ferroviario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0973 · Tracción eléctrica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0973"
+        ],
+        [
+          "0975 · Circuitos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0975"
+        ],
+        [
+          "0976 · Sistemas lógicos de material rodante ferroviario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0976"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-010-4b",
+      "TMV_C_010_4B · Mantenimiento de los sistemas de confortabilidad en material rodante ferroviario · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0975 · Circuitos auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0975"
+        ],
+        [
+          "0977 · Confortabilidad y climatización",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0977"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-011-4b",
+      "TMV_C_011_4B · Mantenimiento de elementos de interiores de embarcaciones de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0540 · Operaciones básicas de carpintería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0540"
+        ],
+        [
+          "0541 · Operaciones básicas de mobiliario",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0541"
+        ],
+        [
+          "1633 · Mantenimiento de elementos interiores de madera y mobiliario de embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1633"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-012-4b",
+      "TMV_C_012_4B · Mantenimiento de elementos de madera en embarcaciones de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0540 · Operaciones básicas de carpintería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0540"
+        ],
+        [
+          "1618 · Preparación de embarcaciones de recreo para trabajos de mantenimiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1618"
+        ],
+        [
+          "1630 · Mecanizado de elementos de carpintería de ribera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1630"
+        ],
+        [
+          "1631 · Mantenimiento de cubiertas y cascos de madera en embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1631"
+        ],
+        [
+          "1632 · Mantenimiento de elementos estructurales de madera de embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1632"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-013-4b",
+      "TMV_C_013_4B · Mantenimiento, reparación, ajuste e instalación de máquinas eléctricas, equipos electrónicos e informáticos en embarcaciones de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "1175 · Mantenimiento de las instalaciones y máquinas eléctricas en buques y embarcaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1175"
+        ],
+        [
+          "1623 · Mantenimiento de instalaciones de equipos electrónicos e informáticos de embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1623"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1618 · Preparación de embarcaciones de recreo para trabajos de mantenimiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1618"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-014-4b",
+      "TMV_C_014_4B · Mantenimiento, reparación, ajuste e instalación de sistemas de propulsión y equipos auxiliares, sistemas de refrigeración y climatización en embarcaciones de recreo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "1619 · Mantenimiento del sistema de propulsión y equipos auxiliares de las embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1619"
+        ],
+        [
+          "1620 · Mantenimiento de sistemas de refrigeración y de climatización en embarcaciones de recreo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1620"
+        ],
+        [
+          "0156 · Inglés Profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1618 · Preparación de embarcaciones de recreo para trabajos de mantenimiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1618"
+        ],
+        [
+          "0260 · Mecanizado básico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0260"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-001-5b",
+      "TMV_C_001_5B · Planificación y supervisión de las áreas de electromecánica y de transmisión de fuerzas y trenes de rodaje de vehículos automóviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0291 · Sistemas eléctricos y de seguridad y confortabilidad",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0291"
+        ],
+        [
+          "0292 · Sistemas de transmisión de fuerzas y trenes de rodaje",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0292"
+        ],
+        [
+          "0293 · Motores térmicos y sus sistemas auxiliares",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0293"
+        ],
+        [
+          "0297 · Gestión y logística del mantenimiento de vehículos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0297"
+        ],
+        [
+          "0309 · Técnicas de comunicación y de relaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0309"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-tmv-c-002-5b",
+      "TMV_C_002_5B · Planificación y supervisión del área de carrocería de vehículos automóviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a19",
+      [
+        [
+          "0294 · Elementos amovibles y fijos no estructurales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0294"
+        ],
+        [
+          "0295 · Tratamiento y recubrimiento de superficies",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0295"
+        ],
+        [
+          "0296 · Estructuras del vehículo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0296"
+        ],
+        [
+          "0297 · Gestión y logística del mantenimiento de vehículos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0297"
+        ],
+        [
+          "0309 · Técnicas de comunicación y de relaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0309"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

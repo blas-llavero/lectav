@@ -43,9 +43,17 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte' || id==='es-referencias-rd210') {
+      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte' || id==='es-referencias-rd211' || id==='es-referencias-rd210') {
         assert.equal(stage,'cert')
         if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        else if (id==='es-referencias-rd211') {
+          assert.equal(courses.length,65)
+          assert.equal(sources.length,4)
+          assert.match(code,/^es-(?:ina-c-00(?:[1-3]-3|[1-5]-4|[1-8]-5)|sea-c-00[1-9]-5|tcp-c-00(?:[1-4]-3|[1-7]-4|[1-8]-5)|tmv-c-(?:00[1-5]-3|0(?:0[1-9]|1[0-4])-4|00[12]-5))b$/)
+          const article = {ina:2,sea:7,tcp:10,tmv:19}[code.split('-')[1]]
+          assert.equal(url,'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7096#a'+article)
+          assert(!modules.some(m=>['1621','1622'].includes(m[3])))
+        }
         else if (id==='es-referencias-rd210') {
           assert.equal(courses.length,51)
           assert.equal(sources.length,4)
@@ -82,6 +90,9 @@ export function reviewed(root, valid, registers) {
         if (id==='es-referencias-rd210') {
           const prevention = code.startsWith('es-eoc-') ? '1724' : /^es-ena-c-00[34]-5b$/.test(code) ? '0671' : '1782'
           assert.deepEqual(modules.map(m=>m[3]).filter(x=>['1724','0671','1782'].includes(x)),[prevention])
+        } else if (id==='es-referencias-rd211') {
+          const prevention = /^es-tcp-c-00[24]-5b$/.test(code) ? '0165' : '1782'
+          assert.deepEqual(modules.map(m=>m[3]).filter(x=>['0165','1782'].includes(x)),[prevention])
         } else assert(modules.some(m=>m[3]==='1782'))
       }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))

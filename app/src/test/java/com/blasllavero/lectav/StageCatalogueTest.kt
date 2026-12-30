@@ -143,7 +143,20 @@ class StageCatalogueTest {
             "es-iex-c-003-4b",
             "es-iex-c-004-4b",
             "es-iex-c-005-4b",
-            "es-iex-c-006-4b"),courses.map { it.id })
+            "es-iex-c-006-4b",
+            "es-ina-c-001-3b","es-ina-c-002-3b","es-ina-c-003-3b","es-ina-c-001-4b","es-ina-c-002-4b",
+            "es-ina-c-003-4b","es-ina-c-004-4b","es-ina-c-005-4b","es-ina-c-001-5b","es-ina-c-002-5b",
+            "es-ina-c-003-5b","es-ina-c-004-5b","es-ina-c-005-5b","es-ina-c-006-5b","es-ina-c-007-5b",
+            "es-ina-c-008-5b","es-sea-c-001-5b","es-sea-c-002-5b","es-sea-c-003-5b","es-sea-c-004-5b",
+            "es-sea-c-005-5b","es-sea-c-006-5b","es-sea-c-007-5b","es-sea-c-008-5b","es-sea-c-009-5b",
+            "es-tcp-c-001-3b","es-tcp-c-002-3b","es-tcp-c-003-3b","es-tcp-c-004-3b","es-tcp-c-001-4b",
+            "es-tcp-c-002-4b","es-tcp-c-003-4b","es-tcp-c-004-4b","es-tcp-c-005-4b","es-tcp-c-006-4b",
+            "es-tcp-c-007-4b","es-tcp-c-001-5b","es-tcp-c-002-5b","es-tcp-c-003-5b","es-tcp-c-004-5b",
+            "es-tcp-c-005-5b","es-tcp-c-006-5b","es-tcp-c-007-5b","es-tcp-c-008-5b","es-tmv-c-001-3b",
+            "es-tmv-c-002-3b","es-tmv-c-003-3b","es-tmv-c-004-3b","es-tmv-c-005-3b","es-tmv-c-001-4b",
+            "es-tmv-c-002-4b","es-tmv-c-003-4b","es-tmv-c-004-4b","es-tmv-c-005-4b","es-tmv-c-006-4b",
+            "es-tmv-c-007-4b","es-tmv-c-008-4b","es-tmv-c-009-4b","es-tmv-c-010-4b","es-tmv-c-011-4b",
+            "es-tmv-c-012-4b","es-tmv-c-013-4b","es-tmv-c-014-4b","es-tmv-c-001-5b","es-tmv-c-002-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
@@ -152,7 +165,8 @@ class StageCatalogueTest {
             4,4,5,5,6,5,5,5,5,5,
             5,4,5,5,6,6,5,6,5,4,5,4,5,6,6,6,4,5,5,4,8,6,5,6,7,7,5,5,6,7,6,
             4,4,6,5,6,4,6,5,5,5,6,7,5,4,5,6,6,4,3,3,5,4,4,3,6,4,4,6,4,4,5,7,5,5,3,
-            7,4,5,5,6,3,3,3,3,7,6,5,3,5,4,3),courses.map { it.subjects.size })
+            7,4,5,5,6,3,3,3,3,7,6,5,3,5,4,3,
+            3,4,3,5,5,4,4,4,3,4,6,3,4,4,7,4,5,5,4,7,5,4,4,4,6,5,5,5,5,6,5,7,5,5,6,5,5,5,5,5,5,5,5,6,4,4,4,4,3,3,5,4,5,4,6,6,6,4,3,4,6,6,6,6,6),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -160,7 +174,12 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (technical,rest)=courses.filter { it.pathway=="cert" }.partition {
+        val (rd211,priorCertificates)=courses.filter { it.pathway=="cert" }.partition {
+            it.id.split("-")[1] in setOf("ina","sea","tcp","tmv")
+        }
+        checkRd211(rd211.map { c -> c.id+" "+c.subjects.joinToString(" ") { it.id } })
+        assertTrue(rd211.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        val (technical,rest)=priorCertificates.partition {
             it.id.split("-")[1] in setOf("eoc","ele","ena","iex")
         }
         checkTechnicalCertificates(technical.map { c -> c.subjects.map { it.id } })
@@ -336,7 +355,8 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(165,certs.size)
+        assertEquals(230,certs.size)
+        assertEquals(230,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
         assertEquals(18,certs.count { it.id.startsWith("es-eoc-c-") })
         assertEquals(17,certs.count { it.id.startsWith("es-ele-c-") })
         assertEquals(10,certs.count { it.id.startsWith("es-ena-c-") })
@@ -461,6 +481,76 @@ class StageCatalogueTest {
         assertEquals("own-test",RegionalCurriculumCatalogue.checkedPersonal(raw).programmes.single().id)
         raw.getJSONArray("programmes").getJSONObject(0).put("id","archived")
         assertThrows(IllegalArgumentException::class.java) { RegionalCurriculumCatalogue.checkedPersonal(raw) }
+    }
+
+    private fun checkRd211(rows: List<String>) {
+        assertEquals(listOf(
+            "es-ina-c-001-3b 3135 3136 1782",
+            "es-ina-c-002-3b 3133 3134 3135 1782",
+            "es-ina-c-003-3b 3070 3135 1782",
+            "es-ina-c-001-4b 0024 0025 0029 0031 1782",
+            "es-ina-c-002-4b 0026 0027 0028 0031 1782",
+            "es-ina-c-003-4b 0030 0031 0032 1782",
+            "es-ina-c-004-4b 0031 0317 0319 1782",
+            "es-ina-c-005-4b 0318 0320 0031 1782",
+            "es-ina-c-001-5b 0086 0085 1782",
+            "es-ina-c-002-5b 0081 0083 0085 1782",
+            "es-ina-c-003-5b 0077 0078 0080 0082 0085 1782",
+            "es-ina-c-004-5b 0084 0085 1782",
+            "es-ina-c-005-5b 0086 0462 0468 1782",
+            "es-ina-c-006-5b 0464 0467 0468 1782",
+            "es-ina-c-007-5b 0191 0465 0466 0468 0469 0470 1782",
+            "es-ina-c-008-5b 0084 0466 0468 1782",
+            "es-sea-c-001-5b 0785 0790 0791 0017 1782",
+            "es-sea-c-002-5b 0786 0789 0792 0793 1782",
+            "es-sea-c-003-5b 0785 0787 0788 1782",
+            "es-sea-c-004-5b 1501 1504 1505 1506 1507 1510 1782",
+            "es-sea-c-005-5b 1501 1508 1509 1510 1782",
+            "es-sea-c-006-5b 1501 1502 1503 1782",
+            "es-sea-c-007-5b 1548 1551 1553 1782",
+            "es-sea-c-008-5b 1548 1549 1552 1782",
+            "es-sea-c-009-5b 1546 1547 1549 1550 1554 1782",
+            "es-tcp-c-001-3b 3077 3095 3101 3005 1782",
+            "es-tcp-c-002-3b 3077 3091 3092 3005 1782",
+            "es-tcp-c-003-3b 3077 3100 3101 3005 1782",
+            "es-tcp-c-004-3b 3077 3078 3099 3005 1782",
+            "es-tcp-c-001-4b 0264 0265 0268 0270 0271 1782",
+            "es-tcp-c-002-4b 0116 0275 0267 0269 1782",
+            "es-tcp-c-003-4b 0116 0269 0604 0605 0606 0607 1782",
+            "es-tcp-c-004-4b 0611 0267 0275 0603 1782",
+            "es-tcp-c-005-4b 1040 1041 1042 1043 1782",
+            "es-tcp-c-006-4b 0116 1041 1044 1046 1047 1782",
+            "es-tcp-c-007-4b 0116 1041 1044 1045 1782",
+            "es-tcp-c-001-5b 0283 0284 0285 0286 1782",
+            "es-tcp-c-002-5b 0165 0276 0277 0278 0280",
+            "es-tcp-c-003-5b 0283 0593 0594 0595 1782",
+            "es-tcp-c-004-5b 0284 0280 0165 0596 0276",
+            "es-tcp-c-005-5b 0279 0444 0445 0450 1782",
+            "es-tcp-c-006-5b 0281 0282 0283 0447 1782",
+            "es-tcp-c-007-5b 0586 0588 0590 0591 1782",
+            "es-tcp-c-008-5b 0276 0585 0586 0587 0589 1782",
+            "es-tmv-c-001-3b 3043 3046 3047 1782",
+            "es-tmv-c-002-3b 3043 3044 3045 1782",
+            "es-tmv-c-003-3b 3028 3040 3043 1782",
+            "es-tmv-c-004-3b 3043 3048 3066 1782",
+            "es-tmv-c-005-3b 3068 3043 1782",
+            "es-tmv-c-001-4b 0257 0259 1782",
+            "es-tmv-c-002-4b 0254 0255 0256 0258 1782",
+            "es-tmv-c-003-4b 0452 0453 0260 1782",
+            "es-tmv-c-004-4b 0456 0457 0458 0260 1782",
+            "es-tmv-c-005-4b 0454 0455 0260 1782",
+            "es-tmv-c-006-4b 0452 0742 0456 0718 0260 1782",
+            "es-tmv-c-007-4b 0714 0715 0716 0717 0260 1782",
+            "es-tmv-c-008-4b 0452 0742 0974 0978 0260 1782",
+            "es-tmv-c-009-4b 0973 0975 0976 1782",
+            "es-tmv-c-010-4b 0975 0977 1782",
+            "es-tmv-c-011-4b 0540 0541 1633 1782",
+            "es-tmv-c-012-4b 0540 1618 1630 1631 1632 1782",
+            "es-tmv-c-013-4b 1175 1623 0156 1618 0260 1782",
+            "es-tmv-c-014-4b 1619 1620 0156 1618 0260 1782",
+            "es-tmv-c-001-5b 0291 0292 0293 0297 0309 1782",
+            "es-tmv-c-002-5b 0294 0295 0296 0297 0309 1782"
+        ),rows)
     }
 
     private fun checkTechnicalCertificates(rows: List<List<String>>) {
