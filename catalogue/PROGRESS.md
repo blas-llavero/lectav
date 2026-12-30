@@ -514,3 +514,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.84 · CFA
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-1524-adults-084.md). 18 altes ES-CT, 363 cursos acumulats. Segona execució correcta, APK contrastat. Certificat diferent del de la 0.9.83. Reprendre batxillerat i informàtica ES-CT, CFA, certificats, URV, STAV, POM de serialització i tram 200–205 km. Tram 195–200 km parcial.
+
+## 2026-12-30 · 0.9.85 · Formació instrumental
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1622-instrumental-085.md). Quatre nivells ES-CT, 367 cursos. APK verificat, certificat diferent del de la 0.9.84. Contrast resolt de les vuit opcions de modalitat de segon d’humanitats. Cinc paquets històrics gallecs retinguts. Reprendre ES-CT, certificats, URV, STAV, POM, centres del tram parcial 200–205 km i tram 205–210 km.
