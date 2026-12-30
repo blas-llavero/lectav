@@ -534,3 +534,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.89 · FP d’informàtica ES-CT
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-2022-fp-ifc-089.md). Dos blocs parcials, set codis, 374 registres verificats a l’APK. Certificat diferent del de la 0.9.88. Contrastada la instantània inicial GB. Reprendre batxillerat, hores i RA d’FP, discrepància PFI, certificats, URV, CFA, STAV, Arch Core, POM, trams parcials i 225–230 km.
+
+## 2026-12-30 · 0.9.90 · Projectes de segon ES-CT
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-2124-projectes-090.md). Dotze projectes per títol, deu codis, 386 registres verificats a l’APK. Certificat diferent del de la 0.9.89. Contrastada la instantània inicial IT. Reprendre batxillerat, hores i RA d’FP, discrepància PFI, certificats, URV, CFA, STAV, Arch Core, POM, trams parcials i 230–235 km.
