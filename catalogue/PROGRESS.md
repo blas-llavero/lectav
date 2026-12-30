@@ -470,3 +470,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · LECTAV 0.9.73 · Activitats físiques i família maritimopesquera
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0125-certificats-afd-map-073.md). 31 certificats estatals sense hores, 169 relacions i 86 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.72. Dos descriptors Gradle JVM contrastats i quatre arxius històrics revisats. Tram 140–145 km parcial. Reprendre ES-CT, URV, annex I.2 del RD 210/2025 amb les modificacions del RD 183/2026, auditoria i tram 145–150 km.
+
+## 2026-12-30 · 0.9.74 · RD 210/2025
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0225-certificats-rd210-074.md). 51 certificats estatals sense hores, 240 relacions i 157 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.73. POM i JAR d’annotations 23.0.0 contrastats i cinc arxius històrics revisats. Tram 145–150 km parcial. Reprendre ES-CT, URV, RD 211/2025, auditoria i tram 150–155 km.
