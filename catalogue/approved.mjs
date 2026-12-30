@@ -24,7 +24,18 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-transversal-instrumental') {
+    if (id==='es-ct-via-batxibac') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{batx:'Batxillerat'})
+      assert.equal(sources.length,1)
+      assert.equal(sources[0].source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=10')
+      assert.equal(sources[0].license,'CC BY 4.0')
+      assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(sources[0].attribution.includes('06/07/2026'))
+      assert.deepEqual(courses.map(c=>c[1]),['ct-bat-bac-1','ct-bat-bac-2'])
+    } else if (id==='es-ct-transversal-instrumental') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -131,7 +142,17 @@ export function reviewed(root, valid, registers) {
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
       assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental')
-      if (id==='es-ct-transversal-instrumental') {
+      assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
+      if (id==='es-ct-via-batxibac') {
+        const year=code.slice(-1)
+        assert.equal(stage,'batx')
+        assert.equal(url,sources[0].source_url)
+        assert.equal(name,'Batxibac · '+(year==='1'?'1r':'2n')+' · matèries específiques · 2026–27')
+        assert.deepEqual(modules,[
+          ['Llengua i Literatura Franceses · Langue et littérature françaises',0,{kind:'bloc',count:1,hours:0},'ct-bac-llf-'+year],
+          ['Història de França · Histoire de France',0,{kind:'bloc',count:1,hours:0},'ct-bac-hist-'+year]
+        ])
+      } else if (id==='es-ct-transversal-instrumental') {
         const n=Number(code.slice(-1)), hours=[280,210,210,280][n-1]
         const title='Formació instrumental · nivell '+n
         assert.equal(url,sources[0].source_url)

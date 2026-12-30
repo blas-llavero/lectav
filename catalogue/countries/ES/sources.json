@@ -9537,6 +9537,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=10",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Batxibac en centres autoritzats. Només les dues matèries específiques de la franja d’optatives de 1r i 2n, apartats 1.3.3, 1.3.4 i 1.9, pàg. 10, 12 i 16. Complements de modalitat, sense càrrega horària assignada.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Decret 171/2022, resolucions EDU/3741/2010 i EDU/1610/2021. Contrast amb l’Ordre EDU/2157/2010, art. 2 i 3, sense importar continguts del BOE.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Concreció i desenvolupament del currículum del batxillerat, 06/07/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i traduccions pròpies al francès. Docència en francès. Història de França s’integra en el currículum mixt d’història. No sumar hores ni duplicar matèries de la modalitat.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=10",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

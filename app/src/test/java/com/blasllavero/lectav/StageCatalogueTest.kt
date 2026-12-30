@@ -522,7 +522,18 @@ class StageCatalogueTest {
         assertEquals(9,night.flatMap { it.subjects }.map { it.id }.distinct().size)
         assertTrue(night.all { it.name.contains("comunes fixes") && it.name.contains("2026–27") })
         assertTrue(night.none { n -> n.subjects.any { it.id=="ct-bat-4" || it.id=="ct-bat-17" } })
-        val (electives,batx)=day.partition { it.id.startsWith("ct-bat-opt-") }
+        val (mixed,ordinary)=day.partition { it.id.startsWith("ct-bat-bac-") }
+        assertEquals(listOf("ct-bat-bac-1","ct-bat-bac-2"),mixed.map { it.id })
+        assertTrue(mixed.all { it in all && notices.contains(it.sourceUrl) && it.sourceUrl.endsWith("#page=10") })
+        assertTrue(france.programmes.none { it.id.startsWith("ct-bat-bac-") })
+        mixed.forEachIndexed { index,c ->
+            val year=index+1
+            assertEquals(listOf("ct-bac-llf-$year","ct-bac-hist-$year"),c.subjects.map { it.id })
+            assertTrue(c.subjects.all { it.schedule!!.hours==0 })
+            assertTrue(c.subjects.first().name.contains("Langue et littérature françaises"))
+            assertTrue(c.subjects.last().name.contains("Histoire de France"))
+        }
+        val (electives,batx)=ordinary.partition { it.id.startsWith("ct-bat-opt-") }
         assertEquals(listOf("ct-bat-opt-1","ct-bat-opt-2"),electives.map { it.id })
         assertEquals(listOf(27,4),electives.map { it.subjects.size })
         assertEquals(31,electives.flatMap { it.subjects }.map { it.id }.distinct().size)
