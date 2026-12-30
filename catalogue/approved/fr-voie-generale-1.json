@@ -1,0 +1,535 @@
+{
+  "id": "fr-voie-generale",
+  "version": 1,
+  "country": "FR",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "France · Lycée · année 2026-2027",
+  "stages": {
+    "batx": "Lycée général et technologique"
+  },
+  "sources": [
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · Seconde générale et technologique · octobre 2026. Lycées non agricoles, hors options, accompagnements et dispositifs particuliers. Tronc commun, hors seconde spécifique. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202776/2026-02-20 Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Seconde générale et technologique · octobre 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, identifiants internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · Cycle terminal de la voie générale · janvier 2026. Lycées non agricoles, hors options, accompagnements et dispositifs particuliers. Tronc commun et spécialités selon offre locale. Réforme de juin 2026 applicable en première, en terminale seulement dès 2027. https://www.legifrance.gouv.fr/loda/id/LEGITEXT000037208167/2026-08-29 Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Cycle terminal de la voie générale · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, identifiants internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "batx",
+      "fr-2de-gt",
+      "Seconde générale et technologique · Tronc commun · Observation de 2 semaines",
+      "https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique",
+      [
+        [
+          "Français · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-fr"
+        ],
+        [
+          "Histoire-géographie · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-hg"
+        ],
+        [
+          "LVA et LVB (ensemble) · 5 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-lv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-eps"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-ly-emc"
+        ],
+        [
+          "Sciences économiques et sociales · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-ses"
+        ],
+        [
+          "Mathématiques · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-math"
+        ],
+        [
+          "Physique-chimie · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-pc"
+        ],
+        [
+          "Sciences de la vie et de la Terre · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-svt"
+        ],
+        [
+          "Sciences numériques et technologie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-snt"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-1re-g",
+      "Première générale · 3 spécialités à choisir",
+      "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      [
+        [
+          "Français · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-fr"
+        ],
+        [
+          "Histoire-géographie · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-hg"
+        ],
+        [
+          "LVA et LVB (ensemble) · 4 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-lv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-eps"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-ly-emc"
+        ],
+        [
+          "Enseignement scientifique · 2 h + 1 h 30 de maths si spécialité mathématiques non choisie/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sc"
+        ],
+        [
+          "Spécialité au choix — Arts · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-arts"
+        ],
+        [
+          "Spécialité au choix — Éducation physique, pratiques et culture sportives (hors option EPS) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-ep"
+        ],
+        [
+          "Spécialité au choix — Histoire-géographie, géopolitique et sciences politiques · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-hggsp"
+        ],
+        [
+          "Spécialité au choix — Humanités, littérature et philosophie · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-hlp"
+        ],
+        [
+          "Spécialité au choix — Langues, littératures et cultures étrangères et régionales · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-llcer"
+        ],
+        [
+          "Spécialité au choix — Littérature et langues et cultures de l’Antiquité · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-lca"
+        ],
+        [
+          "Spécialité au choix — Mathématiques · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-math"
+        ],
+        [
+          "Spécialité au choix — Numérique et sciences informatiques · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-nsi"
+        ],
+        [
+          "Spécialité au choix — Physique-chimie · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-pc"
+        ],
+        [
+          "Spécialité au choix — Sciences de la vie et de la Terre · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-svt"
+        ],
+        [
+          "Spécialité au choix — Sciences de l’ingénieur · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-si"
+        ],
+        [
+          "Spécialité au choix — Sciences économiques et sociales · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-ses"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-tle-g",
+      "Terminale générale · 2 spécialités à conserver parmi les 3 de première",
+      "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      [
+        [
+          "Philosophie · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-philo"
+        ],
+        [
+          "Histoire-géographie · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-hg"
+        ],
+        [
+          "LVA et LVB (ensemble) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-lv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-eps"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-ly-emc"
+        ],
+        [
+          "Enseignement scientifique · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sc"
+        ],
+        [
+          "Spécialité au choix — Arts · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-arts"
+        ],
+        [
+          "Spécialité au choix — Éducation physique, pratiques et culture sportives (hors option EPS) · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-ep"
+        ],
+        [
+          "Spécialité au choix — Histoire-géographie, géopolitique et sciences politiques · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-hggsp"
+        ],
+        [
+          "Spécialité au choix — Humanités, littérature et philosophie · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-hlp"
+        ],
+        [
+          "Spécialité au choix — Langues, littératures et cultures étrangères et régionales · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-llcer"
+        ],
+        [
+          "Spécialité au choix — Littérature et langues et cultures de l’Antiquité · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-lca"
+        ],
+        [
+          "Spécialité au choix — Mathématiques · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-math"
+        ],
+        [
+          "Spécialité au choix — Numérique et sciences informatiques · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-nsi"
+        ],
+        [
+          "Spécialité au choix — Physique-chimie · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-pc"
+        ],
+        [
+          "Spécialité au choix — Sciences de la vie et de la Terre · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-svt"
+        ],
+        [
+          "Spécialité au choix — Sciences de l’ingénieur · 6 h + 2 h de sciences physiques/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-si"
+        ],
+        [
+          "Spécialité au choix — Sciences économiques et sociales · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-ly-sp-ses"
+        ]
+      ]
+    ]
+  ]
+}

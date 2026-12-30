@@ -361,12 +361,12 @@ class StageCatalogueTest {
         val france=packs.getValue("FR")
         assertSame(france,TerritoryPacks.select(packs,"FR","ES-CT"))
         assertSame(france,TerritoryPacks.select(packs,"FR",""))
-        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e"),france.programmes.map { it.id })
-        assertEquals(listOf(6,6,6,7,7,8,11,11,11),france.programmes.map { it.subjects.size })
+        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e","fr-2de-gt","fr-1re-g","fr-tle-g"),france.programmes.map { it.id })
+        assertEquals(listOf(6,6,6,7,7,8,11,11,11,10,18,18),france.programmes.map { it.subjects.size })
         assertTrue(france.programmes.all { it !in national.programmes })
         assertTrue(france.programmes.take(5).all { it.pathway=="primaria" })
         val notices=java.io.File("build/reviewedAssets/catalogue-notices.txt").readText()
-        val college=france.programmes.drop(5)
+        val college=france.programmes.drop(5).take(4)
         assertTrue(college.all { it.pathway=="eso" && notices.contains(it.sourceUrl) })
         assertEquals(listOf(1500,1560,1560,1560),college.map { c ->
             c.subjects.sumOf { subject ->
@@ -376,7 +376,16 @@ class StageCatalogueTest {
         })
         assertEquals("fr-col-svt-pc",college.first().subjects.last().id)
         assertTrue(college.drop(1).all { c -> c.subjects.any { it.id=="fr-col-techno" } })
-        assertTrue(france.programmes.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
+        val lycee=france.programmes.drop(9)
+        assertTrue(lycee.all { it.pathway=="batx" && notices.contains(it.sourceUrl) })
+        assertEquals(listOf(0,12,12),lycee.map { c -> c.subjects.count { it.id.startsWith("fr-ly-sp-") } })
+        for (c in lycee) {
+            assertEquals(18,c.subjects.single { it.id=="fr-ly-emc" }.schedule!!.hours)
+            assertTrue(c.subjects.filterNot { it.id=="fr-ly-emc" }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
+        }
+        assertTrue(lycee[1].subjects.single { it.id=="fr-ly-sc" }.name.contains("1 h 30"))
+        assertTrue(lycee[2].subjects.single { it.id=="fr-ly-sp-si" }.name.contains("6 h + 2 h"))
+        assertTrue(france.programmes.take(9).flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
         val prep=all.single { it.id=="ct-prep-gs" }

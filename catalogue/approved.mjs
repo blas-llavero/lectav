@@ -24,7 +24,16 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='fr-secondaire') {
+    if (id==='fr-voie-generale') {
+      assert.equal(country,'FR')
+      assert.equal(version,1)
+      assert.equal(scope,'France · Lycée · année 2026-2027')
+      assert(!Object.hasOwn(pack,'region'))
+      assert.deepEqual(stages,{batx:'Lycée général et technologique'})
+      assert.deepEqual(courses.map(c=>c[1]),['fr-2de-gt','fr-1re-g','fr-tle-g'])
+      assert.deepEqual(sources.map(s=>s.source_url),['https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique','https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale'])
+      assert(sources.every(s=>s.license==='Licence Ouverte Etalab 2.0'))
+    } else if (id==='fr-secondaire') {
       assert.equal(country,'FR')
       assert.equal(version,1)
       assert.equal(scope,'France · Collège · horaires hebdomadaires communs')
@@ -44,7 +53,7 @@ export function reviewed(root, valid, registers) {
       assert(typeof pack.region==='string' && pack.region.startsWith(country+'-') && regions.has(pack.region))
       assert(id.startsWith(area.toLowerCase()+'-'))
     }
-    const displayScope=country==='FR' ? 'France · horaires hebdomadaires' : scope
+    const displayScope=country==='FR' ? 'France · horaires par matière' : scope
     const entry = territories[area] ??= {scope:displayScope,stages:Object.create(null),courses:[]}
     assert.equal(entry.scope,displayScope)
     const rights = new Map()
@@ -59,7 +68,22 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='fr-secondaire') {
+      if (id==='fr-voie-generale') {
+        assert.equal(stage,'batx')
+        const second=code==='fr-2de-gt', first=code==='fr-1re-g'
+        assert.equal(url,sources[second?0:1].source_url)
+        const common=[second||first?'fr':'philo','hg','lv','eps','emc']
+        const extra=second ? ['ses','math','pc','svt','snt']
+          : 'sc sp-arts sp-ep sp-hggsp sp-hlp sp-llcer sp-lca sp-math sp-nsi sp-pc sp-svt sp-si sp-ses'.split(' ')
+        assert.deepEqual(modules.map(m=>m[3]),common.concat(extra).map(k=>'fr-ly-'+k))
+        const times=['4 h','3 h',second?'5 h 30':first?'4 h 30':'4 h','2 h','18 h/an']
+        if(second) times.push('1 h 30','4 h','3 h','1 h 30','1 h 30')
+        else {
+          times.push(first?'2 h + 1 h 30 de maths si spécialité mathématiques non choisie':'2 h')
+          for(const k of extra.slice(1)) times.push(first?'4 h':k==='sp-si'?'6 h + 2 h de sciences physiques':'6 h')
+        }
+        assert.deepEqual(modules.map(m=>[m[0].split(' · ')[1],m[1]]),times.map((t,i)=>i===4?[t,18]:[t+'/semaine',0]))
+      } else if (id==='fr-secondaire') {
         assert.equal(stage,'eso')
         const sixth=code==='fr-col-6e', third=code==='fr-col-3e'
         const subjects=sixth ? 'eps arts musique francais hg-emc lv1 maths svt-pc'

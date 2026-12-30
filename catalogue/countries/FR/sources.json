@@ -39,6 +39,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · Seconde générale et technologique · octobre 2026. Lycées non agricoles, hors options, accompagnements et dispositifs particuliers. Tronc commun, hors seconde spécifique. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202776/2026-02-20 Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Seconde générale et technologique · octobre 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, identifiants internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · Cycle terminal de la voie générale · janvier 2026. Lycées non agricoles, hors options, accompagnements et dispositifs particuliers. Tronc commun et spécialités selon offre locale. Réforme de juin 2026 applicable en première, en terminale seulement dès 2027. https://www.legifrance.gouv.fr/loda/id/LEGITEXT000037208167/2026-08-29 Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Cycle terminal de la voie générale · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, identifiants internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ],
   "historicalSources": [
