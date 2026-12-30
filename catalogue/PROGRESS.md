@@ -494,3 +494,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.79 · Collège
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0823-college-079.md). Quatre cursos comuns francesos i 41 relacions de matèria i curs. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.78. Revisats AndroidX Browser i DocumentFile i cinc fitxers històrics de Galícia. Reprendre ES-CT, URV, certificats, lycée, arxius universitaris i tram 175–180 km. Tram 170–175 km parcial.
+
+## 2026-12-30 · 0.9.80 · Lycée
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0930-lycee-080.md). Tres cursos i 46 relacions de matèria i curs. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.79. Revisats DataStore i tres fitxers històrics universitaris. Reprendre ES-CT, URV, certificats, sèries tecnològiques franceses, dependències transitives i tram 180–185 km. Tram 175–180 km parcial.
