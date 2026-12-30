@@ -62,6 +62,16 @@ export function reviewed(root, valid, registers) {
       assert.deepEqual(courses.map(c=>c[1]),['fr-2de-gt','fr-1re-g','fr-tle-g'])
       assert.deepEqual(sources.map(s=>s.source_url),['https://eduscol.education.gouv.fr/5466/seconde-generale-et-technologique','https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale'])
       assert(sources.every(s=>s.license==='Licence Ouverte Etalab 2.0'))
+    } else if (id==='fr-segpa-prepa') {
+      assert.equal(country,'FR')
+      assert.equal(version,1)
+      assert(!Object.hasOwn(pack,'region'))
+      assert.equal(scope,'France · Collège · SEGPA et prépa-métiers · 2026-2027')
+      assert.deepEqual(stages,{eso:'Collège'})
+      assert.deepEqual(courses.map(c=>c[1]),["fr-segpa-6e","fr-segpa-5e","fr-segpa-4e","fr-segpa-3e","fr-prepa-metiers-3e"])
+      assert.deepEqual(courses.map(c=>c[2]),["Sixième SEGPA","Cinquième SEGPA","Quatrième SEGPA","Troisième SEGPA","Troisième prépa-métiers"])
+      assert.deepEqual(sources.map(s=>s.source_url),["https://eduscol.education.gouv.fr/5412/sections-d-enseignement-general-et-professionnel-adapte","https://eduscol.education.gouv.fr/5214/la-classe-de-troisieme-dite-prepa-metiers"])
+      assert(sources.every(s=>s.license==='Licence Ouverte Etalab 2.0' && s.license_url==='https://github.com/etalab/licence-ouverte/blob/master/LO.md' && s.attribution.includes('DGESCO')))
     } else if (id==='fr-secondaire') {
       assert.equal(country,'FR')
       assert.equal(version,1)
@@ -137,6 +147,18 @@ export function reviewed(root, valid, registers) {
           for(const k of extra.slice(1)) times.push(first?'4 h':k==='sp-si'?'6 h + 2 h de sciences physiques':'6 h')
         }
         assert.deepEqual(modules.map(m=>[m[0].split(' · ')[1],m[1]]),times.map((t,i)=>i===4?[t,18]:[t+'/semaine',0]))
+      } else if (id==='fr-segpa-prepa') {
+        const i=courses.indexOf(row), pm=i===4
+        assert.equal(stage,'eso')
+        assert.equal(url,sources[pm?1:0].source_url)
+        const keys='eps arts fr hg-emc lv maths st dec aides'.split(' ')
+        const minutes=[[240,120,270,180,240,270,180],[180,120,270,180,180,210,270,0,150],[180,120,270,180,180,210,180,360],[180,120,240,120,180,210,120,720],[180,60,300,180,330,270,180,300]][i]
+        assert.equal(minutes.reduce((a,b)=>a+b),[1500,1560,1680,1890,1800][i])
+        assert.deepEqual(modules.map(m=>[m[3],m[0].split(' · ')[1],m[1]]),minutes.flatMap((m,j)=>{
+          if (!m) return []
+          const annual=pm && j===7
+          return [[(pm?'fr-pm-':'fr-segpa-')+keys[j],Math.floor(m/60)+' h'+(m%60?' 30':'')+'/semaine'+(annual?' (180 h/an)':''),annual?180:0]]
+        }))
       } else if (id==='fr-secondaire') {
         assert.equal(stage,'eso')
         const sixth=code==='fr-col-6e', third=code==='fr-col-3e'

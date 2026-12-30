@@ -43,5 +43,6 @@
   "catalogue/approved/fr-secondaire-1.json": "61162dadf609acf55035c88af90524d7f19e027341c36b929f532e0e76d1eb32",
   "catalogue/approved/fr-voie-generale-1.json": "4b0b10a1a6367e9796444686275b03127da95e5ce795e7d57d063da2512f6ace",
   "catalogue/approved/fr-voie-technologique-1.json": "480590f09d689846bec906565f661a1548a8c7b24324745cb39a2e15dcc1b89d",
-  "catalogue/approved/fr-cycle1-maternelle-1.json": "a9a192ff1ae489f23c9e29fb48615fb103f64c5963446ca96f08db231f3ca6ad"
+  "catalogue/approved/fr-cycle1-maternelle-1.json": "a9a192ff1ae489f23c9e29fb48615fb103f64c5963446ca96f08db231f3ca6ad",
+  "catalogue/approved/fr-segpa-prepa-1.json": "602693928178fde7f3ff5d33912be555786b0b63341d4790c44eab0bb78db0a9"
 }

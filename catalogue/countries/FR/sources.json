@@ -219,6 +219,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5412/sections-d-enseignement-general-et-professionnel-adapte",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Grille hebdomadaire obligatoire. Vie de classe en plus (10 h/an minimum). Hors ressources tierces. EMC inclus. Aide aux devoirs en 6e, projets de citoyenneté de la 5e à la 3e et soutien variable hors grille. Stages de 2 semaines en 4e et de 2 à 4 semaines en 3e. https://www.legifrance.gouv.fr/codes/section_lc/JORFTEXT000031360088/LEGISCTA000031385425/",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Sections d’enseignement général et professionnel adapté · janvier 2026 · Licence Ouverte 2.0 · https://eduscol.education.gouv.fr/4656/mentions-legales · LECTAV, synthèse non officielle, titres abrégés, codes internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5412/sections-d-enseignement-general-et-professionnel-adapte",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5214/la-classe-de-troisieme-dite-prepa-metiers",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Grille hebdomadaire obligatoire. Vie de classe en plus (10 h/an minimum). Hors ressources tierces. Consolidation incluse en français et mathématiques. Découverte professionnelle annualisée. Orientation indicative intégrée aux enseignements. Stages et immersions de 1 à 4 semaines en plus de la séquence d’observation. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038386769/",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · La classe de troisième dite prépa-métiers · mars 2026 · Licence Ouverte 2.0 · https://eduscol.education.gouv.fr/4656/mentions-legales · LECTAV, synthèse non officielle, titres abrégés, codes internes et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5214/la-classe-de-troisieme-dite-prepa-metiers",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ],
   "historicalSources": [

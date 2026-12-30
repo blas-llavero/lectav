@@ -361,8 +361,8 @@ class StageCatalogueTest {
         val france=packs.getValue("FR")
         assertSame(france,TerritoryPacks.select(packs,"FR","ES-CT"))
         assertSame(france,TerritoryPacks.select(packs,"FR",""))
-        assertEquals(listOf("fr-mat-ps","fr-mat-ms","fr-mat-gs","fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e","fr-2de-gt","fr-1re-g","fr-tle-g","fr-sthr-2de","fr-sti2d-1re","fr-sti2d-tle","fr-st2s-1re","fr-st2s-tle","fr-stmg-1re","fr-stmg-tle","fr-stl-1re","fr-stl-tle","fr-std2a-1re","fr-std2a-tle","fr-sthr-1re","fr-sthr-tle","fr-s2tmd-1re","fr-s2tmd-tle"),france.programmes.map { it.id })
-        assertEquals(listOf(6,6,6,6,6,6,7,7,8,11,11,11,10,18,18,10,9,8,9,8,9,8,9,8,9,8,9,8,9,8),france.programmes.map { it.subjects.size })
+        assertEquals(listOf("fr-mat-ps","fr-mat-ms","fr-mat-gs","fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e","fr-segpa-6e","fr-segpa-5e","fr-segpa-4e","fr-segpa-3e","fr-prepa-metiers-3e","fr-2de-gt","fr-1re-g","fr-tle-g","fr-sthr-2de","fr-sti2d-1re","fr-sti2d-tle","fr-st2s-1re","fr-st2s-tle","fr-stmg-1re","fr-stmg-tle","fr-stl-1re","fr-stl-tle","fr-std2a-1re","fr-std2a-tle","fr-sthr-1re","fr-sthr-tle","fr-s2tmd-1re","fr-s2tmd-tle"),france.programmes.map { it.id })
+        assertEquals(listOf(6,6,6,6,6,6,7,7,8,11,11,11,7,8,8,8,8,10,18,18,10,9,8,9,8,9,8,9,8,9,8,9,8,9,8),france.programmes.map { it.subjects.size })
         assertTrue(france.programmes.all { it !in national.programmes })
         assertTrue(france.programmes.drop(3).take(5).all { it.pathway=="primaria" })
         val notices=java.io.File("build/reviewedAssets/catalogue-notices.txt").readText()
@@ -381,7 +381,18 @@ class StageCatalogueTest {
         })
         assertEquals("fr-col-svt-pc",college.first().subjects.last().id)
         assertTrue(college.drop(1).all { c -> c.subjects.any { it.id=="fr-col-techno" } })
-        val tech=france.programmes.drop(15)
+        val routes=france.programmes.drop(12).take(5)
+        assertTrue(routes.all { it.pathway=="eso" && notices.contains(it.sourceUrl) })
+        assertEquals(listOf(1500,1560,1680,1890,1800),routes.map { c ->
+            c.subjects.sumOf { m ->
+                val t=m.name.substringAfterLast(" · ").substringBefore("/semaine")
+                t.substringBefore(" h").toInt()*60 + t.substringAfter(" h","").trim().ifEmpty { "0" }.toInt()
+            }
+        })
+        assertEquals("fr-segpa-aides",routes[1].subjects.last().id)
+        assertEquals("fr-pm-dec",routes.last().subjects.last().id)
+        assertEquals(listOf(0,0,0,0,180),routes.map { c -> c.subjects.sumOf { it.schedule!!.hours } })
+        val tech=france.programmes.drop(20)
         assertTrue(tech.all { it.pathway=="batx" && notices.contains(it.sourceUrl) })
         assertEquals(7,tech.map { it.sourceUrl }.distinct().size)
         for (c in tech) {
@@ -390,7 +401,7 @@ class StageCatalogueTest {
         }
         assertTrue(tech.single { it.id=="fr-sti2d-tle" }.subjects.single { it.id=="fr-tech-2i2d" }.name.endsWith("12 h/semaine"))
         assertTrue(tech.single { it.id=="fr-stmg-tle" }.subjects.single { it.id=="fr-tech-msgn" }.name.endsWith("10 h/semaine"))
-        val lycee=france.programmes.drop(12).take(3)
+        val lycee=france.programmes.drop(17).take(3)
         assertTrue(lycee.all { it.pathway=="batx" && notices.contains(it.sourceUrl) })
         assertEquals(listOf(0,12,12),lycee.map { c -> c.subjects.count { it.id.startsWith("fr-ly-sp-") } })
         for (c in lycee) {
