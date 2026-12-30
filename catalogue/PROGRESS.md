@@ -506,3 +506,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.82 · École maternelle
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-1123-maternelle-082.md). Tres cursos i 18 relacions amb àmbits de cicle 1. APK verificat, signatura diferent de la 0.9.81. Sense canvis ES-CT. Revisats Serialization core i tres fitxers històrics. Reprendre ES-CT, certificats, URV, STAV, avisos JVM, ZER Montgrí i tram 190–195 km. Tram 185–190 km parcial.
+
+## 2026-12-30 · 0.9.83 · SEGPA i prépa-métiers
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1422-segpa-083.md). Recuperada i verificada la compilació pendent. Cinc cursos FR i 39 relacions, ES-CT intacte. Certificat diferent de la 0.9.82. Revisats Okio i tres arxius històrics. Reprendre ES-CT, URV, certificats, STAV, avisos JVM i tram 195–200 km. Tram 190–195 km parcial.
