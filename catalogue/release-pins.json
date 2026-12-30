@@ -41,5 +41,6 @@
   "catalogue/approved/fr-elementaire-1.json": "a316c7b259a2a28bb1098d7ced7fdd9ca9c0da777a3a7225b0107c39e6c1ca94",
   "catalogue/approved/es-referencias-rdjunio-1.json": "458b1b14c72f9695c261c9c17ac4f07cb56def09ceed0eb4907f3fd2357af4e6",
   "catalogue/approved/fr-secondaire-1.json": "61162dadf609acf55035c88af90524d7f19e027341c36b929f532e0e76d1eb32",
-  "catalogue/approved/fr-voie-generale-1.json": "4b0b10a1a6367e9796444686275b03127da95e5ce795e7d57d063da2512f6ace"
+  "catalogue/approved/fr-voie-generale-1.json": "4b0b10a1a6367e9796444686275b03127da95e5ce795e7d57d063da2512f6ace",
+  "catalogue/approved/fr-voie-technologique-1.json": "480590f09d689846bec906565f661a1548a8c7b24324745cb39a2e15dcc1b89d"
 }

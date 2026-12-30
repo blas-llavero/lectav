@@ -1,0 +1,1551 @@
+{
+  "id": "fr-voie-technologique",
+  "version": 1,
+  "country": "FR",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "France · Lycée · année 2026-2027",
+  "stages": {
+    "batx": "Lycée général et technologique"
+  },
+  "sources": [
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5667/horaires-de-la-serie-sciences-et-technologies-de-l-industrie-et-du-developpement-durable-sti2d",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · STI2D · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série STI2D · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5667/horaires-de-la-serie-sciences-et-technologies-de-l-industrie-et-du-developpement-durable-sti2d",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5673/horaires-de-la-serie-sciences-et-technologies-de-la-sante-et-du-social-st2s",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · ST2S · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série ST2S · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5673/horaires-de-la-serie-sciences-et-technologies-de-la-sante-et-du-social-st2s",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5691/horaires-de-la-serie-sciences-et-technologies-du-management-et-de-la-gestion-stmg",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · STMG · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série STMG · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5691/horaires-de-la-serie-sciences-et-technologies-du-management-et-de-la-gestion-stmg",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5679/horaires-de-la-serie-sciences-et-technologies-de-laboratoire-stl",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · STL · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série STL · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5679/horaires-de-la-serie-sciences-et-technologies-de-laboratoire-stl",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5685/horaires-de-la-serie-sciences-et-technologies-du-design-et-des-arts-appliques-std2a",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · STD2A · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série STD2A · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5685/horaires-de-la-serie-sciences-et-technologies-du-design-et-des-arts-appliques-std2a",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · STHR · Seconde et cycle terminal, stages en semaines. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202776/2026-02-20 Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série STHR · février 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5652/horaires-de-la-serie-sciences-et-techniques-du-theatre-de-la-musique-et-de-la-danse-s2tmd",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol · S2TMD · Cycle terminal. Enseignements communs et spécialités, hors options et accompagnements variables. https://www.legifrance.gouv.fr/loda/id/JORFTEXT000037202894/ Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · Horaires de la série S2TMD · janvier 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle, identifiants internes, choix regroupés et horaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5652/horaires-de-la-serie-sciences-et-techniques-du-theatre-de-la-musique-et-de-la-danse-s2tmd",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "batx",
+      "fr-sthr-2de",
+      "Seconde · STHR · Stage de 4 semaines",
+      "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+      [
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Français · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "LVA et LVB (anglais obligatoire) · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-lv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Sciences · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-sc"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "Économie et gestion hôtelière · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-egh"
+        ],
+        [
+          "Sciences et technologies des services · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-sts"
+        ],
+        [
+          "Sciences et technologies culinaires · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-stc"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-sti2d-1re",
+      "Première · STI2D",
+      "https://eduscol.education.gouv.fr/5667/horaires-de-la-serie-sciences-et-technologies-de-l-industrie-et-du-developpement-durable-sti2d",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Innovation technologique · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-it"
+        ],
+        [
+          "Ingénierie et développement durable · 9 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-i2d"
+        ],
+        [
+          "Physique-chimie et mathématiques · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pcm"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-sti2d-tle",
+      "Terminale · STI2D",
+      "https://eduscol.education.gouv.fr/5667/horaires-de-la-serie-sciences-et-technologies-de-l-industrie-et-du-developpement-durable-sti2d",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Ingénierie, innovation et développement durable (architecture et construction, énergies et environnement, innovation technologique et écoconception ou systèmes d’information et numériques) · 12 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-2i2d"
+        ],
+        [
+          "Physique-chimie et mathématiques · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pcm"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-st2s-1re",
+      "Première · ST2S",
+      "https://eduscol.education.gouv.fr/5673/horaires-de-la-serie-sciences-et-technologies-de-la-sante-et-du-social-st2s",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Physique-chimie pour la santé · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pcs"
+        ],
+        [
+          "Biologie et physiopathologie humaines · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-bph"
+        ],
+        [
+          "Sciences et techniques sanitaires et sociales · 7 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-stss"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-st2s-tle",
+      "Terminale · ST2S",
+      "https://eduscol.education.gouv.fr/5673/horaires-de-la-serie-sciences-et-technologies-de-la-sante-et-du-social-st2s",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Chimie, biologie et physiopathologie humaines · 8 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-cbph"
+        ],
+        [
+          "Sciences et techniques sanitaires et sociales · 8 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-stss"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-stmg-1re",
+      "Première · STMG",
+      "https://eduscol.education.gouv.fr/5691/horaires-de-la-serie-sciences-et-technologies-du-management-et-de-la-gestion-stmg",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Sciences de gestion et numérique · 7 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-sgn"
+        ],
+        [
+          "Management · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-mg"
+        ],
+        [
+          "Droit et économie · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-de"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-stmg-tle",
+      "Terminale · STMG",
+      "https://eduscol.education.gouv.fr/5691/horaires-de-la-serie-sciences-et-technologies-du-management-et-de-la-gestion-stmg",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Management, sciences de gestion et numérique (gestion et finance, mercatique, ressources humaines et communication ou systèmes d’information de gestion) · 10 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-msgn"
+        ],
+        [
+          "Droit et économie · 6 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-de"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-stl-1re",
+      "Première · STL",
+      "https://eduscol.education.gouv.fr/5679/horaires-de-la-serie-sciences-et-technologies-de-laboratoire-stl",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Physique-chimie et mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pcm"
+        ],
+        [
+          "Biochimie-biologie · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-bb"
+        ],
+        [
+          "Biotechnologie ou sciences physiques et chimiques en laboratoire · 9 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-labo1"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-stl-tle",
+      "Terminale · STL",
+      "https://eduscol.education.gouv.fr/5679/horaires-de-la-serie-sciences-et-technologies-de-laboratoire-stl",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Physique-chimie et mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pcm"
+        ],
+        [
+          "Biochimie-biologie-biotechnologie ou sciences physiques et chimiques en laboratoire · 13 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-labo2"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-std2a-1re",
+      "Première · STD2A",
+      "https://eduscol.education.gouv.fr/5685/horaires-de-la-serie-sciences-et-technologies-du-design-et-des-arts-appliques-std2a",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Physique-chimie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pc"
+        ],
+        [
+          "Outils et langage numérique · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-oln"
+        ],
+        [
+          "Design et métiers d’art · 14 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-dma"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-std2a-tle",
+      "Terminale · STD2A",
+      "https://eduscol.education.gouv.fr/5685/horaires-de-la-serie-sciences-et-technologies-du-design-et-des-arts-appliques-std2a",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Analyse et méthode en design · 9 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-amd"
+        ],
+        [
+          "Conception et création en design et métiers d’art · 9 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-ccd"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-sthr-1re",
+      "Première · STHR · Stage de 4 semaines",
+      "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Enseignement scientifique alimentation-environnement · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-esae"
+        ],
+        [
+          "Sciences et technologies culinaires et des services · 10 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-stcs"
+        ],
+        [
+          "Économie et gestion hôtelière · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-egh"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-sthr-tle",
+      "Terminale · STHR",
+      "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Sciences et technologies culinaires et des services et enseignement scientifique alimentation-environnement · 13 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-stcs-esae"
+        ],
+        [
+          "Économie et gestion hôtelière · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-egh"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-s2tmd-1re",
+      "Première · S2TMD",
+      "https://eduscol.education.gouv.fr/5652/horaires-de-la-serie-sciences-et-techniques-du-theatre-de-la-musique-et-de-la-danse-s2tmd",
+      [
+        [
+          "Français · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-fr"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Économie, droit et environnement du spectacle vivant · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eds"
+        ],
+        [
+          "Culture et sciences (danse, musique ou théâtre) · 5 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-cs"
+        ],
+        [
+          "Pratique de la même discipline artistique · 5 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pra"
+        ]
+      ]
+    ],
+    [
+      "batx",
+      "fr-s2tmd-tle",
+      "Terminale · S2TMD",
+      "https://eduscol.education.gouv.fr/5652/horaires-de-la-serie-sciences-et-techniques-du-theatre-de-la-musique-et-de-la-danse-s2tmd",
+      [
+        [
+          "Philosophie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-philo"
+        ],
+        [
+          "Histoire-géographie · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-hg"
+        ],
+        [
+          "Enseignement moral et civique · 18 h/an",
+          18,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 18
+          },
+          "fr-tech-emc"
+        ],
+        [
+          "LVA et LVB (dont 1 h d’enseignement technologique en langue vivante) · 4 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-etlv"
+        ],
+        [
+          "Éducation physique et sportive · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-eps"
+        ],
+        [
+          "Mathématiques · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-math"
+        ],
+        [
+          "Culture et sciences (danse, musique ou théâtre) · 7 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-cs"
+        ],
+        [
+          "Pratique de la même discipline artistique · 7 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-tech-pra"
+        ]
+      ]
+    ]
+  ]
+}

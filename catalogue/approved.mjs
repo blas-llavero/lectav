@@ -24,7 +24,24 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='fr-voie-generale') {
+    if (id==='fr-voie-technologique') {
+      assert.equal(country,'FR')
+      assert.equal(version,1)
+      assert.equal(scope,'France · Lycée · année 2026-2027')
+      assert(!Object.hasOwn(pack,'region'))
+      assert.deepEqual(stages,{batx:'Lycée général et technologique'})
+      assert.deepEqual(courses.map(c=>c[1]),["fr-sthr-2de","fr-sti2d-1re","fr-sti2d-tle","fr-st2s-1re","fr-st2s-tle","fr-stmg-1re","fr-stmg-tle","fr-stl-1re","fr-stl-tle","fr-std2a-1re","fr-std2a-tle","fr-sthr-1re","fr-sthr-tle","fr-s2tmd-1re","fr-s2tmd-tle"])
+      assert.deepEqual(sources.map(s=>s.source_url),[
+        "https://eduscol.education.gouv.fr/5667/horaires-de-la-serie-sciences-et-technologies-de-l-industrie-et-du-developpement-durable-sti2d",
+        "https://eduscol.education.gouv.fr/5673/horaires-de-la-serie-sciences-et-technologies-de-la-sante-et-du-social-st2s",
+        "https://eduscol.education.gouv.fr/5691/horaires-de-la-serie-sciences-et-technologies-du-management-et-de-la-gestion-stmg",
+        "https://eduscol.education.gouv.fr/5679/horaires-de-la-serie-sciences-et-technologies-de-laboratoire-stl",
+        "https://eduscol.education.gouv.fr/5685/horaires-de-la-serie-sciences-et-technologies-du-design-et-des-arts-appliques-std2a",
+        "https://eduscol.education.gouv.fr/5658/horaires-de-la-serie-sciences-et-technologies-de-l-hotellerie-et-de-la-restauration-sthr",
+        "https://eduscol.education.gouv.fr/5652/horaires-de-la-serie-sciences-et-techniques-du-theatre-de-la-musique-et-de-la-danse-s2tmd"
+])
+      assert(sources.every(s=>s.license==='Licence Ouverte Etalab 2.0'))
+    } else if (id==='fr-voie-generale') {
       assert.equal(country,'FR')
       assert.equal(version,1)
       assert.equal(scope,'France · Lycée · année 2026-2027')
@@ -68,7 +85,26 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='fr-voie-generale') {
+      if (id==='fr-voie-technologique') {
+        assert.equal(stage,'batx')
+        const [,series,year]=code.split('-')
+        assert.equal(url,sources[["sti2d","st2s","stmg","stl","std2a","sthr","s2tmd"].indexOf(series)].source_url)
+        const extra={
+          sti2d:['it3 i2d9 pcm6','2i2d12 pcm6'],
+          st2s:['pcs3 bph5 stss7','cbph8 stss8'],
+          stmg:['sgn7 mg4 de4','msgn10 de6'],
+          stl:['pcm5 bb4 labo1:9','pcm5 labo2:13'],
+          std2a:['pc2 oln2 dma14','amd9 ccd9'],
+          sthr:['esae3 stcs10 egh5','stcs-esae13 egh5'],
+          s2tmd:['eds3 cs5.5 pra5.5','cs7 pra7']
+        }
+        const layout=year==='2de'?'math3 fr4 hg3 lv5 eps2 sc3 emc18 egh2 sts4 stc4'
+          :(year==='1re'?'fr3':'philo2')+' hg1.5 emc18 etlv4 eps2 math3 '+extra[series][year==='1re'?0:1]
+        assert.deepEqual(modules.map(m=>[m[3],m[0].split(' · ')[1],m[1]]),layout.split(' ').map(item=>{
+          const [,key,value]=item.match(/^(.+?):?(\d+(?:\.5)?)$/)
+          return ['fr-tech-'+key,key==='emc'?'18 h/an':Math.floor(value)+' h'+(value%1?' 30':'')+'/semaine',key==='emc'?18:0]
+        }))
+      } else if (id==='fr-voie-generale') {
         assert.equal(stage,'batx')
         const second=code==='fr-2de-gt', first=code==='fr-1re-g'
         assert.equal(url,sources[second?0:1].source_url)
