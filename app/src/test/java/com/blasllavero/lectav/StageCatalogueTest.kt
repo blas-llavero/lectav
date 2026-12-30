@@ -361,9 +361,21 @@ class StageCatalogueTest {
         val france=packs.getValue("FR")
         assertSame(france,TerritoryPacks.select(packs,"FR","ES-CT"))
         assertSame(france,TerritoryPacks.select(packs,"FR",""))
-        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2"),france.programmes.map { it.id })
-        assertEquals(listOf(6,6,6,7,7),france.programmes.map { it.subjects.size })
-        assertTrue(france.programmes.all { it.pathway=="primaria" && it !in national.programmes })
+        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e"),france.programmes.map { it.id })
+        assertEquals(listOf(6,6,6,7,7,8,11,11,11),france.programmes.map { it.subjects.size })
+        assertTrue(france.programmes.all { it !in national.programmes })
+        assertTrue(france.programmes.take(5).all { it.pathway=="primaria" })
+        val notices=java.io.File("build/reviewedAssets/catalogue-notices.txt").readText()
+        val college=france.programmes.drop(5)
+        assertTrue(college.all { it.pathway=="eso" && notices.contains(it.sourceUrl) })
+        assertEquals(listOf(1500,1560,1560,1560),college.map { c ->
+            c.subjects.sumOf { subject ->
+                val time=subject.name.substringAfterLast(" · ").substringBefore("/semaine")
+                time.substringBefore(" h").toInt()*60 + time.substringAfter(" h","").trim().ifEmpty { "0" }.toInt()
+            }
+        })
+        assertEquals("fr-col-svt-pc",college.first().subjects.last().id)
+        assertTrue(college.drop(1).all { c -> c.subjects.any { it.id=="fr-col-techno" } })
         assertTrue(france.programmes.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes

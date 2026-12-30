@@ -21,6 +21,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5208/l-organisation-des-enseignements-au-college",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol, septembre 2026. Horaires communs de la 6e à la 3e hors compléments, options et dispositifs particuliers. En 6e, Devoirs faits obligatoire à durée locale en plus. Arts modulables par semestre. EMC inclus. Vérification des annexes 1 et 2 de https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053652601. Aucune ressource externe reprise.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · L’organisation des enseignements au collège · septembre 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle des horaires hebdomadaires, identifiants internes et libellés normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5208/l-organisation-des-enseignements-au-college",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ],
   "historicalSources": [
