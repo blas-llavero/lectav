@@ -518,3 +518,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.85 · Formació instrumental
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-1622-instrumental-085.md). Quatre nivells ES-CT, 367 cursos. APK verificat, certificat diferent del de la 0.9.84. Contrast resolt de les vuit opcions de modalitat de segon d’humanitats. Cinc paquets històrics gallecs retinguts. Reprendre ES-CT, certificats, URV, STAV, POM, centres del tram parcial 200–205 km i tram 205–210 km.
+
+## 2026-12-30 · 0.9.86 · Batxibac
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1723-batxibac-086.md). Complements de 1r i 2n a ES-CT, 369 registres. APK verificat, certificat diferent del de la 0.9.85. Cinc paquets estatals històrics retinguts. Reprendre ES-CT, FP, certificats, URV, CFA, STAV, POM, centres del tram parcial 205–210 km i tram 210–215 km.
