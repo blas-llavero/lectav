@@ -9465,6 +9465,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 488/2026, arts. 2 y 8 y anexo III. IMP_C_012_5B, códigos, nombres y horas estatales de los módulos.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 488/2026, BOE-A-2026-13294, 19/06/2026. LECTAV, síntesis no oficial de IMP_C_012_5B con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 489/2026, arts. 2 y 8 y anexo III. AGA_C_010_5B, códigos, nombres y horas estatales de los módulos.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 489/2026, BOE-A-2026-13295, 19/06/2026. LECTAV, síntesis no oficial de AGA_C_010_5B con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

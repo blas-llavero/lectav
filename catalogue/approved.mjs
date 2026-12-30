@@ -60,6 +60,18 @@ export function reviewed(root, valid, registers) {
         const times=code.startsWith('fr-elem-cm') ? ['8','5','1 h 30','3','2','2','2 h 30'] : ['10','5','1 h 30','3','2','2 h 30']
         assert.deepEqual(modules.map(m=>m[0].split(' · ')[1]),times.map(t=>(t.includes('h')?t:t+' h')+'/semaine'))
         assert(modules.every(m=>m[1]===0))
+      } else if (id==='es-referencias-rdjunio') {
+        assert.equal(country,'ES')
+        assert.equal(stage,'cert')
+        assert.deepEqual(courses.map(c=>c[1]),["es-imp-c-012-5b","es-aga-c-010-5b"])
+        assert.equal(sources.length,2)
+        const imp=code==='es-imp-c-012-5b'
+        assert.equal(url,imp?'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294':'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295')
+        assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
+        assert(modules.every(m=>m[0].startsWith(m[3]+' · ')))
+        assert.deepEqual(modules.map(m=>[m[3],m[1]]),imp
+          ? [['1422',60],['1423',90],['1424',150],['1761',90],['1789',90],['1782',30]]
+          : [['1776',60],['1777',120],['1778',210],['1779',120],['1780',90],['1781',60],['1782',30]])
       } else if (id==='es-referencias-rd490') {
         assert.equal(country,'ES')
         assert.equal(stage,'cert')

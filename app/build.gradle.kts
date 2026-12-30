@@ -16,8 +16,8 @@ android {
         applicationId = "com.blasllavero.lectav"
         minSdk = 26
         targetSdk = 36
-        versionCode = 95
-        versionName = "0.9.77"
+        versionCode = 96
+        versionName = "0.9.78"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

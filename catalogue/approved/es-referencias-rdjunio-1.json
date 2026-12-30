@@ -1,0 +1,197 @@
+{
+  "id": "es-referencias-rdjunio",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 488/2026, arts. 2 y 8 y anexo III. IMP_C_012_5B, códigos, nombres y horas estatales de los módulos.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 488/2026, BOE-A-2026-13294, 19/06/2026. LECTAV, síntesis no oficial de IMP_C_012_5B con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 489/2026, arts. 2 y 8 y anexo III. AGA_C_010_5B, códigos, nombres y horas estatales de los módulos.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 489/2026, BOE-A-2026-13295, 19/06/2026. LECTAV, síntesis no oficial de AGA_C_010_5B con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-imp-c-012-5b",
+      "IMP_C_012_5B · Procedimientos y técnicas de micropigmentación · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13294",
+      [
+        [
+          "1422 · Seguridad y salud en procesos de micropigmentación, tatuaje y piercing",
+          60,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 60
+          },
+          "1422"
+        ],
+        [
+          "1423 · Asesoría en procesos de micropigmentación",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1423"
+        ],
+        [
+          "1424 · Procesos de micropigmentación",
+          150,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 150
+          },
+          "1424"
+        ],
+        [
+          "1761 · Procesos de renovación, modificación y eliminación de micropigmentación",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1761"
+        ],
+        [
+          "1789 · Gestión de empresas de imagen personal",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1789"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-010-5b",
+      "AGA_C_010_5B · Asistencia clínica en centros veterinarios · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13295",
+      [
+        [
+          "1776 · Atención al cliente y gestión en centros veterinarios",
+          60,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 60
+          },
+          "1776"
+        ],
+        [
+          "1777 · Análisis de muestras biológicas animales",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "1777"
+        ],
+        [
+          "1778 · Cuidados auxiliares de veterinaria",
+          210,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 210
+          },
+          "1778"
+        ],
+        [
+          "1779 · Apoyo en el quirófano de centros veterinarios",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "1779"
+        ],
+        [
+          "1780 · Atención en la hospitalización de animales",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1780"
+        ],
+        [
+          "1781 · Asistencia en los procedimientos de imagen para el diagnóstico en centros veterinarios",
+          60,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 60
+          },
+          "1781"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}
