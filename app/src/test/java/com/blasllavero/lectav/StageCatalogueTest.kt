@@ -156,7 +156,13 @@ class StageCatalogueTest {
             "es-tmv-c-002-3b","es-tmv-c-003-3b","es-tmv-c-004-3b","es-tmv-c-005-3b","es-tmv-c-001-4b",
             "es-tmv-c-002-4b","es-tmv-c-003-4b","es-tmv-c-004-4b","es-tmv-c-005-4b","es-tmv-c-006-4b",
             "es-tmv-c-007-4b","es-tmv-c-008-4b","es-tmv-c-009-4b","es-tmv-c-010-4b","es-tmv-c-011-4b",
-            "es-tmv-c-012-4b","es-tmv-c-013-4b","es-tmv-c-014-4b","es-tmv-c-001-5b","es-tmv-c-002-5b"),courses.map { it.id })
+            "es-tmv-c-012-4b","es-tmv-c-013-4b","es-tmv-c-014-4b","es-tmv-c-001-5b","es-tmv-c-002-5b",
+            "es-hot-c-001-3b","es-hot-c-002-3b","es-hot-c-003-3b","es-hot-c-004-3b","es-hot-c-005-3b",
+            "es-hot-c-006-3b","es-hot-c-007-3b","es-hot-c-001-4b","es-hot-c-002-4b","es-hot-c-003-4b",
+            "es-hot-c-004-4b","es-hot-c-005-4b","es-hot-c-006-4b","es-hot-c-001-5b","es-hot-c-002-5b",
+            "es-hot-c-003-5b","es-hot-c-004-5b","es-hot-c-005-5b","es-hot-c-006-5b","es-hot-c-007-5b",
+            "es-hot-c-008-5b","es-hot-c-009-5b","es-hot-c-010-5b","es-hot-c-011-5b","es-hot-c-012-5b",
+            "es-hot-c-013-5b","es-hot-c-014-5b","es-hot-c-015-5b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
@@ -166,7 +172,8 @@ class StageCatalogueTest {
             5,4,5,5,6,6,5,6,5,4,5,4,5,6,6,6,4,5,5,4,8,6,5,6,7,7,5,5,6,7,6,
             4,4,6,5,6,4,6,5,5,5,6,7,5,4,5,6,6,4,3,3,5,4,4,3,6,4,4,6,4,4,5,7,5,5,3,
             7,4,5,5,6,3,3,3,3,7,6,5,3,5,4,3,
-            3,4,3,5,5,4,4,4,3,4,6,3,4,4,7,4,5,5,4,7,5,4,4,4,6,5,5,5,5,6,5,7,5,5,6,5,5,5,5,5,5,5,5,6,4,4,4,4,3,3,5,4,5,4,6,6,6,4,3,4,6,6,6,6,6),courses.map { it.subjects.size })
+            3,4,3,5,5,4,4,4,3,4,6,3,4,4,7,4,5,5,4,7,5,4,4,4,6,5,5,5,5,6,5,7,5,5,6,5,5,5,5,5,5,5,5,6,4,4,4,4,3,3,5,4,5,4,6,6,6,4,3,4,6,6,6,6,6,
+            4,5,4,4,6,3,4,4,5,4,5,6,5,5,6,6,5,6,6,6,7,7,6,5,6,6,8,6),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -174,7 +181,12 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (rd211,priorCertificates)=courses.filter { it.pathway=="cert" }.partition {
+        val (hot,older)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-hot-c-") }
+        checkHospitality(hot.map { c -> c.id+" "+c.subjects.joinToString(" ") { it.id } })
+        assertTrue(hot.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
+        assertEquals(listOf(200,150,160,60,70,30),hot.last().subjects.map { it.schedule!!.hours })
+        assertEquals(670,hot.last().subjects.sumOf { it.schedule!!.hours })
+        val (rd211,priorCertificates)=older.partition {
             it.id.split("-")[1] in setOf("ina","sea","tcp","tmv")
         }
         checkRd211(rd211.map { c -> c.id+" "+c.subjects.joinToString(" ") { it.id } })
@@ -355,8 +367,8 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(230,certs.size)
-        assertEquals(230,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
+        assertEquals(258,certs.size)
+        assertEquals(258,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
         assertEquals(18,certs.count { it.id.startsWith("es-eoc-c-") })
         assertEquals(17,certs.count { it.id.startsWith("es-ele-c-") })
         assertEquals(10,certs.count { it.id.startsWith("es-ena-c-") })
@@ -481,6 +493,39 @@ class StageCatalogueTest {
         assertEquals("own-test",RegionalCurriculumCatalogue.checkedPersonal(raw).programmes.single().id)
         raw.getJSONArray("programmes").getJSONObject(0).put("id","archived")
         assertThrows(IllegalArgumentException::class.java) { RegionalCurriculumCatalogue.checkedPersonal(raw) }
+    }
+
+    private fun checkHospitality(rows: List<String>) {
+        assertEquals(listOf(
+            "es-hot-c-001-3b 3034 3035 3036 1782",
+            "es-hot-c-002-3b 3005 3036 3037 3038 1782",
+            "es-hot-c-003-3b 3005 3036 3039 1782",
+            "es-hot-c-004-3b 3005 3130 3131 1782",
+            "es-hot-c-005-3b 3005 3131 3077 3093 3094 1782",
+            "es-hot-c-006-3b 3007 3017 1782",
+            "es-hot-c-007-3b 3005 3026 3133 1782",
+            "es-hot-c-001-4b 0031 0046 0047 1782",
+            "es-hot-c-002-4b 0026 0028 0031 0045 1782",
+            "es-hot-c-003-4b 0031 0045 0048 1782",
+            "es-hot-c-004-4b 0031 0151 0153 0156 1782",
+            "es-hot-c-005-4b 0031 0045 0154 0155 0156 1782",
+            "es-hot-c-006-4b 0031 0150 0152 0156 1782",
+            "es-hot-c-001-5b 0172 0174 0176 0179 1782",
+            "es-hot-c-002-5b 0172 0174 0175 0177 0179 1782",
+            "es-hot-c-003-5b 0171 0172 0173 0178 0179 1782",
+            "es-hot-c-004-5b 0173 0383 0397 0179 1782",
+            "es-hot-c-005-5b 0171 0172 0397 0179 0180 1782",
+            "es-hot-c-006-5b 0383 0398 0399 0179 0180 1782",
+            "es-hot-c-007-5b 0383 0384 0386 0179 0180 1782",
+            "es-hot-c-008-5b 0173 0179 0180 0384 0385 0387 1782",
+            "es-hot-c-009-5b 0500 0501 0502 0503 0504 0179 1782",
+            "es-hot-c-010-5b 0496 0497 0499 0501 0179 1782",
+            "es-hot-c-011-5b 0496 0498 0501 0502 1782",
+            "es-hot-c-012-5b 0179 0501 0502 0510 0512 1782",
+            "es-hot-c-013-5b 0179 0501 0502 0509 0511 1782",
+            "es-hot-c-014-5b 0179 0180 0496 0501 0503 0504 0512 1782",
+            "es-hot-c-015-5b 1737 1738 1232 0020 0179 1782"
+        ),rows)
     }
 
     private fun checkRd211(rows: List<String>) {

@@ -43,7 +43,23 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte' || id==='es-referencias-rd211' || id==='es-referencias-rd210') {
+      if (id==='es-referencias-rd213') {
+        assert.equal(courses.length,28)
+        assert.equal(sources.length,2)
+        assert.equal(stage,'cert')
+        assert.match(code,/^es-hot-c-(?:00[1-7]-3|00[1-6]-4|0(?:0[1-9]|1[0-5])-5)b$/)
+        assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
+        assert(modules.every(m=>/^\d{4}$/.test(m[3]) && m[0].startsWith(m[3]+' · ')))
+        assert.equal(modules.filter(m=>m[3]==='1782').length,1)
+        if (code==='es-hot-c-015-5b') {
+          assert.equal(url,'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701')
+          assert.deepEqual(modules.map(m=>[m[3],m[1]]),[['1737',200],['1738',150],['1232',160],['0020',60],['0179',70],['1782',30]])
+        } else {
+          assert.equal(url,'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295')
+          assert(modules.every(m=>m[1]===0))
+          assert.equal(modules.some(m=>m[3]==='0178'),code==='es-hot-c-003-5b')
+        }
+      } else if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte' || id==='es-referencias-rd211' || id==='es-referencias-rd210') {
         assert.equal(stage,'cert')
         if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
         else if (id==='es-referencias-rd211') {

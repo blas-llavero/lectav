@@ -1,0 +1,1775 @@
+{
+  "id": "es-referencias-rd213",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 213/2025, arts. 2–11 y 13–14, anexo I, puntos 1 y 7 de cada certificado. Nombres y códigos de los certificados de grado C y módulos de Hostelería y Turismo. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 213/2025, BOE-A-2025-7295, 11/04/2025. LECTAV, síntesis no oficial de la familia Hostelería y Turismo con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 1128/2025, arts. 2 y 8, anexo III. Enoturismo, códigos, nombres y horas estatales de los seis módulos. Sin adaptación autonómica ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 1128/2025, BOE-A-2025-25701, 16/12/2025. LECTAV, síntesis no oficial de la familia Hostelería y Turismo con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-hot-c-001-3b",
+      "HOT_C_001_3B · Servicios auxiliares en cocina · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3034 · Técnicas elementales de preelaboración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3034"
+        ],
+        [
+          "3035 · Procesos básicos de producción culinaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3035"
+        ],
+        [
+          "3036 · Aprovisionamiento y conservación de materias primas e higiene en la manipulación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3036"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-002-3b",
+      "HOT_C_002_3B · Servicios auxiliares en restaurante y bar · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3036 · Aprovisionamiento y conservación de materias primas e higiene en la manipulación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3036"
+        ],
+        [
+          "3037 · Técnicas elementales de servicio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3037"
+        ],
+        [
+          "3038 · Procesos básicos de preparación de alimentos y bebidas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3038"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-003-3b",
+      "HOT_C_003_3B · Servicios auxiliares en catering y colectividades · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3036 · Aprovisionamiento y conservación de materias primas e higiene en la manipulación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3036"
+        ],
+        [
+          "3039 · Preparación y montaje de materiales para colectividades y catering",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3039"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-004-3b",
+      "HOT_C_004_3B · Actividades básicas del departamento de pisos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3130 · Puesta a punto de habitaciones y zonas comunes en alojamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3130"
+        ],
+        [
+          "3131 · Lavandería y mantenimiento de lencería en el alojamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3131"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-005-3b",
+      "HOT_C_005_3B · Actividades básicas de lavandería y lencería · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3131 · Lavandería y mantenimiento de lencería en el alojamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3131"
+        ],
+        [
+          "3077 · Materiales y productos textiles",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3077"
+        ],
+        [
+          "3093 · Lavado y secado de ropa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3093"
+        ],
+        [
+          "3094 · Planchado y embolsado de ropa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3094"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-006-3b",
+      "HOT_C_006_3B · Actividades básicas de panadería y pastelería · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3007 · Procesos básicos de panadería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3007"
+        ],
+        [
+          "3017 · Procesos básicos de pastelería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3017"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-007-3b",
+      "HOT_C_007_3B · Venta en panadería y pastelería · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "3005 · Atención al cliente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3005"
+        ],
+        [
+          "3026 · Dispensación en panadería y pastelería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3026"
+        ],
+        [
+          "3133 · Operaciones auxiliares en la industria alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3133"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-001-4b",
+      "HOT_C_001_4B · Cocina · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0046 · Preelaboración y conservación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0046"
+        ],
+        [
+          "0047 · Técnicas culinarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0047"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-002-4b",
+      "HOT_C_002_4B · Repostería en restauración · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0026 · Procesos básicos de pastelería y repostería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0026"
+        ],
+        [
+          "0028 · Postres en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0028"
+        ],
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0045 · Ofertas gastronómicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0045"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-003-4b",
+      "HOT_C_003_4B · Cocina gastronómica · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0045 · Ofertas gastronómicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0045"
+        ],
+        [
+          "0048 · Productos culinarios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0048"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-004-4b",
+      "HOT_C_004_4B · Servicios en restaurante · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0151 · Operaciones básicas en restaurante",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0151"
+        ],
+        [
+          "0153 · Servicios en restaurante y eventos especiales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0153"
+        ],
+        [
+          "0156 · Inglés profesional (GM )",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-005-4b",
+      "HOT_C_005_4B · Servicio de vinos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0045 · Ofertas gastronómicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0045"
+        ],
+        [
+          "0154 · El vino y su servicio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0154"
+        ],
+        [
+          "0155 · Técnicas de comunicación en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0155"
+        ],
+        [
+          "0156 · Inglés profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-006-4b",
+      "HOT_C_006_4B · Servicios en bar y cafetería · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0031 · Seguridad e higiene en la manipulación de alimentos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0031"
+        ],
+        [
+          "0150 · Operaciones básicas en bar-cafetería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0150"
+        ],
+        [
+          "0152 · Servicios en bar-cafetería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0152"
+        ],
+        [
+          "0156 · Inglés profesional (GM)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0156"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-001-5b",
+      "HOT_C_001_5B · Gestión del departamento de recepción y reservas en alojamientos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0172 · Protocolo y relaciones públicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0172"
+        ],
+        [
+          "0174 · Dirección de alojamientos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0174"
+        ],
+        [
+          "0176 · Recepción y reservas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0176"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-002-5b",
+      "HOT_C_002_5B · Gestión del departamento de pisos en alojamientos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0172 · Protocolo y relaciones públicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0172"
+        ],
+        [
+          "0174 · Dirección de alojamientos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0174"
+        ],
+        [
+          "0175 · Gestión del departamento de pisos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0175"
+        ],
+        [
+          "0177 · Recursos humanos en el alojamiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0177"
+        ],
+        [
+          "0179 · Inglés profesional (GS )",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-003-5b",
+      "HOT_C_003_5B · Comercial de alojamientos turísticos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0171 · Estructura del mercado turístico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0171"
+        ],
+        [
+          "0172 · Protocolo y relaciones públicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0172"
+        ],
+        [
+          "0173 · Marketing turístico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0173"
+        ],
+        [
+          "0178 · Comercialización de eventos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0178"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-004-5b",
+      "HOT_C_004_5B · Viajes combinados · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0173 · Marketing turístico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0173"
+        ],
+        [
+          "0383 · Destinos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0383"
+        ],
+        [
+          "0397 · Gestión de productos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0397"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-005-5b",
+      "HOT_C_005_5B · Organización de eventos turísticos · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0171 · Estructura del mercado turístico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0171"
+        ],
+        [
+          "0172 · Protocolo y relaciones públicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0172"
+        ],
+        [
+          "0397 · Gestión de productos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0397"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-006-5b",
+      "HOT_C_006_5B · Agente de viajes · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0383 · Destinos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0383"
+        ],
+        [
+          "0398 · Venta de servicios turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0398"
+        ],
+        [
+          "0399 · Dirección de entidades de intermediación turística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0399"
+        ],
+        [
+          "0179 · Inglés profesional. (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-007-5b",
+      "HOT_C_007_5B · Guía y asistencia turísticas · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0383 · Destinos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0383"
+        ],
+        [
+          "0384 · Recursos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0384"
+        ],
+        [
+          "0386 · Procesos de guía y asistencia turística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0386"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-008-5b",
+      "HOT_C_008_5B · Promoción e información turística local · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0173 · Marketing turístico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0173"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "0384 · Recursos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0384"
+        ],
+        [
+          "0385 · Servicios de información turística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0385"
+        ],
+        [
+          "0387 · Diseño de productos turísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0387"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-009-5b",
+      "HOT_C_009_5B · Organización de la producción en cocina · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0500 · Gestión de la producción en cocina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0500"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0502 · Gastronomía y nutrición",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0502"
+        ],
+        [
+          "0503 · Gestión administrativa y comercial en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0503"
+        ],
+        [
+          "0504 · Recursos humanos y dirección de equipos en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0504"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-010-5b",
+      "HOT_C_010_5B · Procesos productivos en cocina · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0496 · Control del aprovisionamiento de materias primas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0496"
+        ],
+        [
+          "0497 · Procesos de preelaboración y conservación en cocina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0497"
+        ],
+        [
+          "0499 · Procesos de elaboración culinaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0499"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-011-5b",
+      "HOT_C_011_5B · Procesos de pastelería y repostería en cocina · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0496 · Control del aprovisionamiento de materias primas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0496"
+        ],
+        [
+          "0498 · Elaboraciones de pastelería y repostería en cocina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0498"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentarias",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0502 · Gastronomía y nutrición",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0502"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-012-5b",
+      "HOT_C_012_5B · Gestión de procesos de servicio en restauración · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0502 · Gastronomía y nutrición",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0502"
+        ],
+        [
+          "0510 · Procesos de servicios en restaurante",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0510"
+        ],
+        [
+          "0512 · Planificación y dirección de servicios y eventos en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0512"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-013-5b",
+      "HOT_C_013_5B · Sumillería · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0502 · Gastronomía y nutrición",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0502"
+        ],
+        [
+          "0509 · Procesos de servicios en bar-cafetería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0509"
+        ],
+        [
+          "0511 · Sumillería",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0511"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-014-5b",
+      "HOT_C_014_5B · Dirección en restauración · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      [
+        [
+          "0179 · Inglés profesional (GS)",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0179"
+        ],
+        [
+          "0180 · Segunda lengua extranjera",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0180"
+        ],
+        [
+          "0496 · Control del aprovisionamiento de materias primas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0496"
+        ],
+        [
+          "0501 · Gestión de la calidad y de la seguridad e higiene alimentaria",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0501"
+        ],
+        [
+          "0503 · Gestión administrativa y comercial en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0503"
+        ],
+        [
+          "0504 · Recursos humanos y dirección de equipos en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0504"
+        ],
+        [
+          "0512 · Planificación y dirección de servicios y eventos en restauración",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0512"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-hot-c-015-5b",
+      "HOT_C_015_5B · Enoturismo · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701",
+      [
+        [
+          "1737 · Experiencias enoturísticas",
+          200,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 200
+          },
+          "1737"
+        ],
+        [
+          "1738 · Análisis sensorial de productos selectos propios de sumillería y diseño de sus ofertas",
+          150,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 150
+          },
+          "1738"
+        ],
+        [
+          "1232 · Procesos de venta",
+          160,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 160
+          },
+          "1232"
+        ],
+        [
+          "0020 · Primeros auxilios",
+          60,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 60
+          },
+          "0020"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

@@ -9393,6 +9393,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 213/2025, arts. 2–11 y 13–14, anexo I, puntos 1 y 7 de cada certificado. Nombres y códigos de los certificados de grado C y módulos de Hostelería y Turismo. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 213/2025, BOE-A-2025-7295, 11/04/2025. LECTAV, síntesis no oficial de la familia Hostelería y Turismo con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-7295",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 1128/2025, arts. 2 y 8, anexo III. Enoturismo, códigos, nombres y horas estatales de los seis módulos. Sin adaptación autonómica ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 1128/2025, BOE-A-2025-25701, 16/12/2025. LECTAV, síntesis no oficial de la familia Hostelería y Turismo con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25701",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }
