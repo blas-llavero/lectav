@@ -498,3 +498,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.80 · Lycée
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0930-lycee-080.md). Tres cursos i 46 relacions de matèria i curs. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.79. Revisats DataStore i tres fitxers històrics universitaris. Reprendre ES-CT, URV, certificats, sèries tecnològiques franceses, dependències transitives i tram 180–185 km. Tram 175–180 km parcial.
+
+## 2026-12-30 · 0.9.81 · Via tecnològica francesa
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1023-technologique-081.md). Quinze cursos de set sèries i 129 relacions de matèria i curs. ES-CT sense canvis. APK verificat, signatura diferent de la 0.9.80. Revisats Kotlinx Coroutines i tres fitxers històrics. Reprendre ES-CT, URV, certificats, STAV, avisos de Serialization i tram 185–190 km. Tram 180–185 km parcial.
