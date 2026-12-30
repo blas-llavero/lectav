@@ -24,7 +24,20 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-via-geso') {
+    if (id==='es-ct-via-pfi') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{pfi:'Programes de formació i inserció · PFI'})
+      assert.equal(sources.length,1)
+      const source=sources[0]
+      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=6')
+      assert.equal(source.evidence_url,source.source_url)
+      assert.equal(source.license,'CC BY 4.0')
+      assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(source.attribution.includes('14/07/2026') && source.attribution.includes(source.rights_holder))
+      assert.deepEqual(courses.map(c=>c[1]),['ct-pfi-general'])
+    } else if (id==='es-ct-via-geso') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -155,7 +168,19 @@ export function reviewed(root, valid, registers) {
       assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental'||id==='es-ct-via-geso')
       assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
-      if (id==='es-ct-via-geso') {
+      assert.equal(stage==='pfi',id==='es-ct-via-pfi')
+      assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
+      if (stage==='pfi') {
+        assert.equal(url,sources[0].source_url)
+        assert.equal(name,'PFI · formació general · 315 h · bloc parcial')
+        assert.deepEqual(modules.map(m=>[m[0],m[1]]),[
+          ["Estratègies i eines de comunicació",110],
+          ["Entorn social i territorial",45],
+          ["Estratègies i eines matemàtiques",110],
+          ["Incorporació al món professional",50]
+        ])
+        assert.deepEqual(modules.map(m=>m[3]),[1,2,3,4].map(n=>code+'-'+n))
+      } else if (id==='es-ct-via-geso') {
         const title='GESO · nivell '+(code.endsWith('-1')?'I':'II')
         const hours=17*35
         assert.equal(url,sources[0].source_url)
@@ -353,7 +378,7 @@ export function reviewed(root, valid, registers) {
         } else assert(modules.some(m=>m[3]==='1782'))
       }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))
-      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master','adults'].includes(stage))
+      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master','adults','pfi'].includes(stage))
       assert(label(stages[stage]) && !entry.courses.some(x=>x[1]===code || (x[0]===stage && x[2]===name)))
       if (entry.stages[stage]) assert.equal(entry.stages[stage],stages[stage])
       entry.stages[stage]=stages[stage]

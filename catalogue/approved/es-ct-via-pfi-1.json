@@ -1,0 +1,82 @@
+{
+  "id": "es-ct-via-pfi",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "pfi": "Programes de formació i inserció · PFI"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=6",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "PFI ordinaris a Catalunya, apartat 4, pàg. 5–6. Només els quatre mòduls de formació general, sense tutoria, formació professional ni perfils.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2 de les instruccions 2026–2027. Estructura catalana del PFI, apartat 4. Normativa de perfils a la pàg. 20, Resolució EDF/582/2026.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Programes de formació i inserció: desenvolupament i aplicació, 14/07/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb etiquetes normalitzades, identificadors interns i suma pròpia de les hores. Bloc parcial, sense atribuir hores per trimestre.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=6",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "pfi",
+      "ct-pfi-general",
+      "PFI · formació general · 315 h · bloc parcial",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=6",
+      [
+        [
+          "Estratègies i eines de comunicació",
+          110,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 110
+          },
+          "ct-pfi-general-1"
+        ],
+        [
+          "Entorn social i territorial",
+          45,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 45
+          },
+          "ct-pfi-general-2"
+        ],
+        [
+          "Estratègies i eines matemàtiques",
+          110,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 110
+          },
+          "ct-pfi-general-3"
+        ],
+        [
+          "Incorporació al món professional",
+          50,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 50
+          },
+          "ct-pfi-general-4"
+        ]
+      ]
+    ]
+  ]
+}

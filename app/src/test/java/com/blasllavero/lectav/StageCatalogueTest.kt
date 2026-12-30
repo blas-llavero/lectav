@@ -413,6 +413,12 @@ class StageCatalogueTest {
         assertTrue(france.programmes.drop(3).take(9).flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
+        val pfi=all.single { it.pathway=="pfi" }
+        assertTrue(pfi in regional && pfi.id=="ct-pfi-general")
+        assertTrue(pfi.sourceUrl.endsWith("CUR_PFI.pdf#page=6") && notices.contains(pfi.sourceUrl))
+        assertEquals((1..4).map { "ct-pfi-general-$it" },pfi.subjects.map { it.id })
+        assertEquals(listOf(110,45,110,50),pfi.subjects.map { it.schedule!!.hours })
+        assertTrue((national.programmes+france.programmes).none { it.pathway=="pfi" })
         val adults=all.filter { it.pathway=="adults" }
         assertEquals(24,adults.size)
         val geso=adults.filter { it.id.startsWith("ct-cfa-geso-") }
