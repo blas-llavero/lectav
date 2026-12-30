@@ -282,7 +282,7 @@ internal object TerritoryCurriculumPolicy {
     }
     fun allowedPathways(context:Context,country:String,region:String):List<TerritoryStage> =
         (effective(context,country,region)?.pathways.orEmpty()+TerritoryPacks.lookup(country,region)?.stages.orEmpty() +
-            supportedStages.map { TerritoryStage(it,it.uppercase()) }).distinctBy { it.id }
+            supportedStages.filterNot { it=="adults" }.map { TerritoryStage(it,it.uppercase()) }).distinctBy { it.id }
 
     fun guidance(context:Context,course:SavedCourse):String {
         val policy=effective(context,course.countryCode,course.regionCode)

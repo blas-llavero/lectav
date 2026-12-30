@@ -24,7 +24,19 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='fr-cycle1-maternelle') {
+    if (id==='es-ct-transversal-cfa') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{adults:'Formació de persones adultes · CFA'})
+      assert.equal(sources.length,1)
+      assert.equal(sources[0].source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11')
+      assert.equal(sources[0].license,'CC BY 4.0')
+      assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(sources[0].attribution.includes('10/06/2026'))
+      assert.deepEqual(courses.map(c=>c[1]),['ca','es','oc','en','fr','tic'].flatMap(lang=>
+        [0,1,2].map(n=>'ct-cfa-'+lang+'-'+(lang==='tic'?n:n+1))))
+    } else if (id==='fr-cycle1-maternelle') {
       assert.equal(country,'FR')
       assert.equal(version,1)
       assert(!Object.hasOwn(pack,'region'))
@@ -107,7 +119,16 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='fr-cycle1-maternelle') {
+      assert.equal(stage==='adults',id==='es-ct-transversal-cfa')
+      if (stage==='adults') {
+        const [,,lang,n]=code.split('-')
+        const hours=(lang==='tic'?n!=='2':n==='1')?105:140
+        const title={ca:'Llengua catalana',es:'Llengua castellana',oc:'Llengua occitana',en:'Anglès',fr:'Francès',tic:'COMPETIC'}[lang]
+        const levels=['en','fr'].includes(lang)?['A1','A2.1','A2.2']:['A1','A2','B1']
+        const label=title+(lang==='tic'?' '+(n==='0'?'inicial':n):' · nivell '+n+' · '+levels[n-1])
+        assert.equal(name,label+' · '+hours+' h')
+        assert.deepEqual(modules,[[label+' · '+hours/35+' h/setm. · 35 setmanes',hours,{kind:'bloc',count:1,hours},code+'-bloc']])
+      } else if (id==='fr-cycle1-maternelle') {
         assert.equal(stage,'infantil')
         assert.equal(name,["Petite section · 24 h/semaine au total (aménagement possible)","Moyenne section · 24 h/semaine au total","Grande section · 24 h/semaine au total"][courses.indexOf(row)])
         assert.deepEqual(modules.map(m=>m[3]),["fr-mat-langage","fr-mat-physique","fr-mat-arts","fr-mat-maths","fr-mat-temps-espace","fr-mat-monde"])
@@ -276,7 +297,7 @@ export function reviewed(root, valid, registers) {
         } else assert(modules.some(m=>m[3]==='1782'))
       }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))
-      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master'].includes(stage))
+      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master','adults'].includes(stage))
       assert(label(stages[stage]) && !entry.courses.some(x=>x[1]===code || (x[0]===stage && x[2]===name)))
       if (entry.stages[stage]) assert.equal(entry.stages[stage],stages[stage])
       entry.stages[stage]=stages[stage]

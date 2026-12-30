@@ -2,7 +2,7 @@
   "app/src/main/assets/geo/country-regions.json": "1545521fa7e0622452bac3b9fee8afae96d3603acae188a2e4cb84409deb08d0",
   "app/src/main/assets/geo/LICENSE_country-region-data.txt": "77e2bc5e3611278ac22cc9aa638fcb2c7446be8be68718945b17bd10bbd05e8c",
   "app/src/main/assets/UNICODE-LICENSE.txt": "220ba0e1c43b99530d2d5bdb892a99dca0989414f51ab695ecd90163eaa1ec3b",
-  "app/src/main/java/com/blasllavero/lectav/StageCatalogue.kt": "949b8adac85b67bf54cd21806f9d16294b8ee2ce57f7337eeed7cdafc0b24839",
+  "app/src/main/java/com/blasllavero/lectav/StageCatalogue.kt": "fbe22fa76ceee670fca846887c11fca6df531c1f2d3d359aa805182b9702870f",
   "app/src/main/java/com/blasllavero/lectav/CurriculumCatalogue.kt": "f5dc56d9f4d6dc5e68e2268458eb3632f88cf9db881c77b6d9ae9881a648c5f4",
   "app/src/main/java/com/blasllavero/lectav/FpCatalunyaCatalogue.kt": "6c391208e257f16a4f16a3f46024624946784e68a012dce388752e0eb93b0755",
   "app/src/main/java/com/blasllavero/lectav/TerritoryPacks.kt": "60c1ca99d579589544364a41cc3fdb86d3b655831582d20793879782774041f5",
@@ -44,5 +44,6 @@
   "catalogue/approved/fr-voie-generale-1.json": "4b0b10a1a6367e9796444686275b03127da95e5ce795e7d57d063da2512f6ace",
   "catalogue/approved/fr-voie-technologique-1.json": "480590f09d689846bec906565f661a1548a8c7b24324745cb39a2e15dcc1b89d",
   "catalogue/approved/fr-cycle1-maternelle-1.json": "a9a192ff1ae489f23c9e29fb48615fb103f64c5963446ca96f08db231f3ca6ad",
-  "catalogue/approved/fr-segpa-prepa-1.json": "602693928178fde7f3ff5d33912be555786b0b63341d4790c44eab0bb78db0a9"
+  "catalogue/approved/fr-segpa-prepa-1.json": "602693928178fde7f3ff5d33912be555786b0b63341d4790c44eab0bb78db0a9",
+  "catalogue/approved/es-ct-transversal-cfa-1.json": "92c2e55ef8dad66e8ddb1c395e8d7c59a652663bc8dc3f27b50dfc9d021a4abc"
 }

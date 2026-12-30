@@ -1,0 +1,358 @@
+{
+  "id": "es-ct-transversal-cfa",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "adults": "Formació de persones adultes · CFA"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "CFA del Departament, apartats 1.2.1, 1.2.2 i 1.3.1, pàg. 11–15. Cursos anuals de llengües i COMPETIC inicial, 1 i 2. Oferta variable segons el centre. Un bloc per curs, sense desglossament per competències ni equivalències ACTIC.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Llei 12/2009, art. 69. Resolucions ENS/1403/2018, de 14 de juny de 2016 (COMPETIC) i de 10 de maig de 2013 (llengües pròpies i castellà).",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Ensenyaments en els centres de formació d’adults, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes normalitzades. Distribució anual de 35 setmanes. Català, castellà i occità admeten organització trimestral o quadrimestral. COMPETIC 1 i 2 també es poden organitzar quadrimestralment. Anglès i francès de nivell 3 inclouen prova A2.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "adults",
+      "ct-cfa-ca-1",
+      "Llengua catalana · nivell 1 · A1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua catalana · nivell 1 · A1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-ca-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-ca-2",
+      "Llengua catalana · nivell 2 · A2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua catalana · nivell 2 · A2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-ca-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-ca-3",
+      "Llengua catalana · nivell 3 · B1 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua catalana · nivell 3 · B1 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-ca-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-es-1",
+      "Llengua castellana · nivell 1 · A1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua castellana · nivell 1 · A1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-es-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-es-2",
+      "Llengua castellana · nivell 2 · A2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua castellana · nivell 2 · A2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-es-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-es-3",
+      "Llengua castellana · nivell 3 · B1 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua castellana · nivell 3 · B1 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-es-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-oc-1",
+      "Llengua occitana · nivell 1 · A1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua occitana · nivell 1 · A1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-oc-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-oc-2",
+      "Llengua occitana · nivell 2 · A2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua occitana · nivell 2 · A2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-oc-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-oc-3",
+      "Llengua occitana · nivell 3 · B1 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Llengua occitana · nivell 3 · B1 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-oc-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-en-1",
+      "Anglès · nivell 1 · A1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Anglès · nivell 1 · A1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-en-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-en-2",
+      "Anglès · nivell 2 · A2.1 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Anglès · nivell 2 · A2.1 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-en-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-en-3",
+      "Anglès · nivell 3 · A2.2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Anglès · nivell 3 · A2.2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-en-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fr-1",
+      "Francès · nivell 1 · A1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Francès · nivell 1 · A1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-fr-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fr-2",
+      "Francès · nivell 2 · A2.1 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Francès · nivell 2 · A2.1 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-fr-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fr-3",
+      "Francès · nivell 3 · A2.2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "Francès · nivell 3 · A2.2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-fr-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-tic-0",
+      "COMPETIC inicial · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "COMPETIC inicial · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-tic-0-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-tic-1",
+      "COMPETIC 1 · 105 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "COMPETIC 1 · 3 h/setm. · 35 setmanes",
+          105,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 105
+          },
+          "ct-cfa-tic-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-tic-2",
+      "COMPETIC 2 · 140 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      [
+        [
+          "COMPETIC 2 · 4 h/setm. · 35 setmanes",
+          140,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 140
+          },
+          "ct-cfa-tic-2-bloc"
+        ]
+      ]
+    ]
+  ]
+}

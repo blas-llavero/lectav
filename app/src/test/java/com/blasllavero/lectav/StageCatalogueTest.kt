@@ -413,6 +413,17 @@ class StageCatalogueTest {
         assertTrue(france.programmes.drop(3).take(9).flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
+        val adults=all.filter { it.pathway=="adults" }
+        assertEquals(18,adults.size)
+        assertTrue(national.programmes.none { it.pathway=="adults" })
+        assertTrue(france.programmes.none { it.pathway=="adults" })
+        assertTrue(adults.all { it in regional && notices.contains(it.sourceUrl) })
+        assertEquals(7,adults.count { it.subjects.single().schedule!!.hours==105 })
+        assertEquals(11,adults.count { it.subjects.single().schedule!!.hours==140 })
+        assertTrue(adults.single { it.id=="ct-cfa-tic-2" }.subjects.single().name.contains("4 h/setm."))
+        assertTrue(adults.single { it.id=="ct-cfa-fr-3" }.name.contains("A2.2"))
+        assertTrue(adults.single { it.id=="ct-cfa-ca-3" }.name.contains("B1"))
+        assertTrue(adults.none { it.id=="ct-cfa-tic-3" })
         val prep=all.single { it.id=="ct-prep-gs" }
         assertEquals("cfgs",prep.pathway)
         assertTrue(prep in regional && national.programmes.none { it.id==prep.id })

@@ -9501,6 +9501,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "CFA del Departament, apartats 1.2.1, 1.2.2 i 1.3.1, pàg. 11–15. Cursos anuals de llengües i COMPETIC inicial, 1 i 2. Oferta variable segons el centre. Un bloc per curs, sense desglossament per competències ni equivalències ACTIC.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Llei 12/2009, art. 69. Resolucions ENS/1403/2018, de 14 de juny de 2016 (COMPETIC) i de 10 de maig de 2013 (llengües pròpies i castellà).",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Ensenyaments en els centres de formació d’adults, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes normalitzades. Distribució anual de 35 setmanes. Català, castellà i occità admeten organització trimestral o quadrimestral. COMPETIC 1 i 2 també es poden organitzar quadrimestralment. Anglès i francès de nivell 3 inclouen prova A2.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=11",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }
