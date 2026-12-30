@@ -1,0 +1,128 @@
+{
+  "id": "es-ct-vies-tronc-gb",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "cfgb": "Formació professional de grau bàsic"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Grau bàsic, apartat 2.2, pàg. 5–6. Àmbits comuns i tutoria per curs. Educació física dins de ciències aplicades, 66 h totals a distribuir pel centre en un curs o entre tots dos. No sumar-les a les de l’àmbit.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Resolució DOIGC 2026–2027, document 9. Decret 175/2022, annex 6, i RD 659/2023, art. 85.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles formatius de formació professional de grau bàsic, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes per curs. Tutoria no avaluable. El detall d’educació física és del conjunt del cicle.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cfgb",
+      "ct-gb-1",
+      "Grau bàsic · 1r · àmbits comuns i tutoria",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      [
+        [
+          "Comunicació i ciències socials I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-1-ccs"
+        ],
+        [
+          "Ciències aplicades I",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-1-ca"
+        ],
+        [
+          "Tutoria I · no avaluable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-1-tut"
+        ]
+      ]
+    ],
+    [
+      "cfgb",
+      "ct-gb-2",
+      "Grau bàsic · 2n · àmbits comuns i tutoria",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      [
+        [
+          "Comunicació i ciències socials II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-2-ccs"
+        ],
+        [
+          "Ciències aplicades II",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-2-ca"
+        ],
+        [
+          "Tutoria II · no avaluable",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "ct-gb-2-tut"
+        ]
+      ]
+    ],
+    [
+      "cfgb",
+      "ct-gb-ef",
+      "Grau bàsic · detall de ciències aplicades · conjunt del cicle",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      [
+        [
+          "Educació física · 66 h totals de cicle · distribució del centre",
+          66,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 66
+          },
+          "ct-gb-ef-total"
+        ]
+      ]
+    ]
+  ]
+}

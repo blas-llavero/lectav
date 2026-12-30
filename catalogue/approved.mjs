@@ -24,7 +24,20 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-vies-projectes') {
+    if (id==='es-ct-vies-tronc-gb') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{cfgb:'Formació professional de grau bàsic'})
+      assert.equal(sources.length,1)
+      const source=sources[0]
+      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5')
+      assert.equal(source.evidence_url,source.source_url)
+      assert.equal(source.license,'CC BY 4.0')
+      assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(source.attribution.includes('10/06/2026') && source.attribution.includes(source.rights_holder))
+      assert.deepEqual(courses.map(c=>c[1]),['ct-gb-1','ct-gb-2','ct-gb-ef'])
+    } else if (id==='es-ct-vies-projectes') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -215,7 +228,23 @@ export function reviewed(root, valid, registers) {
       assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
       assert.equal(code.startsWith('ct-pi-'),id==='es-ct-vies-projectes')
       assert.equal(code.startsWith('ct-ifc-'),id==='es-ct-vies-fp-ifc')
-      if (id==='es-ct-vies-fp-ifc') {
+      assert.equal(stage==='cfgb',id==='es-ct-vies-tronc-gb')
+      assert.equal(code.startsWith('ct-gb-'),stage==='cfgb')
+      if (stage==='cfgb') {
+        if (code==='ct-gb-ef') {
+          assert.equal(name,'Grau bàsic · detall de ciències aplicades · conjunt del cicle')
+          assert.deepEqual(modules,[["Educació física · 66 h totals de cicle · distribució del centre",66,{"kind":"bloc","count":1,"hours":66},"ct-gb-ef-total"]])
+        } else {
+          const first=code==='ct-gb-1'
+          const level=first?'I':'II'
+          assert.equal(name,'Grau bàsic · '+(first?'1r':'2n')+' · àmbits comuns i tutoria')
+          assert.deepEqual(modules,[
+            ['Comunicació i ciències socials '+level,'ccs'],
+            ['Ciències aplicades '+level,'ca'],
+            ['Tutoria '+level+' · no avaluable','tut']
+          ].map(([label,key])=>[label,0,{kind:'bloc',count:1,hours:0},code+'-'+key]))
+        }
+      } else if (id==='es-ct-vies-fp-ifc') {
         const gm=code==='ct-ifc-gm'
         assert.equal(stage,gm?'cfgm':'cfgs')
         assert.equal(name,(gm?'SMX':'ASIX, DAM i DAW')+' · mòduls transversals · bloc parcial')
@@ -430,7 +459,7 @@ export function reviewed(root, valid, registers) {
         } else assert(modules.some(m=>m[3]==='1782'))
       }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))
-      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master','adults','pfi'].includes(stage))
+      assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master','adults','pfi','cfgb'].includes(stage))
       assert(label(stages[stage]) && !entry.courses.some(x=>x[1]===code || (x[0]===stage && x[2]===name)))
       if (entry.stages[stage]) assert.equal(entry.stages[stage],stages[stage])
       entry.stages[stage]=stages[stage]

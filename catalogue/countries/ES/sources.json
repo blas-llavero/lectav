@@ -9627,6 +9627,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "Grau bàsic, apartat 2.2, pàg. 5–6. Àmbits comuns i tutoria per curs. Educació física dins de ciències aplicades, 66 h totals a distribuir pel centre en un curs o entre tots dos. No sumar-les a les de l’àmbit.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Resolució DOIGC 2026–2027, document 9. Decret 175/2022, annex 6, i RD 659/2023, art. 85.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles formatius de formació professional de grau bàsic, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes per curs. Tutoria no avaluable. El detall d’educació física és del conjunt del cicle.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FPGB.pdf#page=5",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

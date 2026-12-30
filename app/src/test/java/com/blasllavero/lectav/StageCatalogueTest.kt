@@ -417,6 +417,18 @@ class StageCatalogueTest {
         assertEquals(1,localStages.count { it.id=="pfi" })
         assertTrue(TerritoryPacks.select(packs,"ES","ES-MD")!!.stages.none { it.id=="pfi" })
         assertTrue(TerritoryPacks.select(packs,"FR","ES-CT")!!.stages.none { it.id=="pfi" })
+        assertEquals(1,localStages.count { it.id=="cfgb" })
+        val basicFp=all.filter { it.pathway=="cfgb" }
+        assertEquals(listOf("ct-gb-1","ct-gb-2","ct-gb-ef"),basicFp.map { it.id })
+        assertTrue(basicFp.all { it in regional && it.sourceUrl.endsWith("CUR_FPGB.pdf#page=5") && notices.contains(it.sourceUrl) })
+        assertTrue((national.programmes+france.programmes).none { it.pathway=="cfgb" })
+        basicFp.take(2).forEach { course ->
+            assertEquals(listOf("ccs","ca","tut").map { course.id+"-"+it },course.subjects.map { it.id })
+            assertTrue(course.subjects.all { it.schedule!!.hours==0 })
+            assertTrue(course.subjects.last().name.endsWith("no avaluable"))
+        }
+        assertEquals(66,basicFp.last().subjects.single().schedule!!.hours)
+        assertTrue(basicFp.last().name.endsWith("conjunt del cicle"))
         val pfi=all.single { it.pathway=="pfi" }
         assertTrue(pfi in regional && pfi.id=="ct-pfi-general")
         assertTrue(pfi.sourceUrl.endsWith("CUR_PFI.pdf#page=6") && notices.contains(pfi.sourceUrl))
