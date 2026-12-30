@@ -526,3 +526,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.87 · GESO
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-1824-geso-087.md). Dos nivells globals de GESO a ES-CT, 371 registres. APK verificat, certificat diferent del de la 0.9.86. Contrastats 33 blobs històrics ES. Reprendre annex 1, batxillerat i FP ES-CT, certificats, URV, CFA, STAV, marcador Arch Core, POM, centres del tram parcial 210–215 km i tram 215–220 km.
+
+## 2026-12-30 · 0.9.88 · PFI
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-1923-pfi-088.md). Un bloc parcial de formació general, quatre mòduls, 315 h. APK verificat, 372 registres. Certificat diferent del de la 0.9.87. Auditada la instantània inicial DE. Reprendre batxillerat i FP ES-CT, perfils PFI, certificats, URV, CFA, STAV, Arch Core, POM, trams parcials i 220–225 km.
