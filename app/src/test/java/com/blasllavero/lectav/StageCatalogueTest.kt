@@ -361,12 +361,17 @@ class StageCatalogueTest {
         val france=packs.getValue("FR")
         assertSame(france,TerritoryPacks.select(packs,"FR","ES-CT"))
         assertSame(france,TerritoryPacks.select(packs,"FR",""))
-        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e","fr-2de-gt","fr-1re-g","fr-tle-g","fr-sthr-2de","fr-sti2d-1re","fr-sti2d-tle","fr-st2s-1re","fr-st2s-tle","fr-stmg-1re","fr-stmg-tle","fr-stl-1re","fr-stl-tle","fr-std2a-1re","fr-std2a-tle","fr-sthr-1re","fr-sthr-tle","fr-s2tmd-1re","fr-s2tmd-tle"),france.programmes.map { it.id })
-        assertEquals(listOf(6,6,6,7,7,8,11,11,11,10,18,18,10,9,8,9,8,9,8,9,8,9,8,9,8,9,8),france.programmes.map { it.subjects.size })
+        assertEquals(listOf("fr-mat-ps","fr-mat-ms","fr-mat-gs","fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2","fr-col-6e","fr-col-5e","fr-col-4e","fr-col-3e","fr-2de-gt","fr-1re-g","fr-tle-g","fr-sthr-2de","fr-sti2d-1re","fr-sti2d-tle","fr-st2s-1re","fr-st2s-tle","fr-stmg-1re","fr-stmg-tle","fr-stl-1re","fr-stl-tle","fr-std2a-1re","fr-std2a-tle","fr-sthr-1re","fr-sthr-tle","fr-s2tmd-1re","fr-s2tmd-tle"),france.programmes.map { it.id })
+        assertEquals(listOf(6,6,6,6,6,6,7,7,8,11,11,11,10,18,18,10,9,8,9,8,9,8,9,8,9,8,9,8,9,8),france.programmes.map { it.subjects.size })
         assertTrue(france.programmes.all { it !in national.programmes })
-        assertTrue(france.programmes.take(5).all { it.pathway=="primaria" })
+        assertTrue(france.programmes.drop(3).take(5).all { it.pathway=="primaria" })
         val notices=java.io.File("build/reviewedAssets/catalogue-notices.txt").readText()
-        val college=france.programmes.drop(5).take(4)
+        val maternelle=france.programmes.take(3)
+        assertTrue(maternelle.all { it.pathway=="infantil" && it.name.contains("24 h/semaine au total") && notices.contains(it.sourceUrl) })
+        assertTrue(maternelle.all { c -> c.subjects.map { it.id } == listOf("fr-mat-langage","fr-mat-physique","fr-mat-arts","fr-mat-maths","fr-mat-temps-espace","fr-mat-monde") })
+        assertTrue(maternelle.flatMap { it.subjects }.all { it.schedule!!.hours==0 })
+        assertTrue(notices.contains("864 h/an"))
+        val college=france.programmes.drop(8).take(4)
         assertTrue(college.all { it.pathway=="eso" && notices.contains(it.sourceUrl) })
         assertEquals(listOf(1500,1560,1560,1560),college.map { c ->
             c.subjects.sumOf { subject ->
@@ -376,7 +381,7 @@ class StageCatalogueTest {
         })
         assertEquals("fr-col-svt-pc",college.first().subjects.last().id)
         assertTrue(college.drop(1).all { c -> c.subjects.any { it.id=="fr-col-techno" } })
-        val tech=france.programmes.drop(12)
+        val tech=france.programmes.drop(15)
         assertTrue(tech.all { it.pathway=="batx" && notices.contains(it.sourceUrl) })
         assertEquals(7,tech.map { it.sourceUrl }.distinct().size)
         for (c in tech) {
@@ -385,7 +390,7 @@ class StageCatalogueTest {
         }
         assertTrue(tech.single { it.id=="fr-sti2d-tle" }.subjects.single { it.id=="fr-tech-2i2d" }.name.endsWith("12 h/semaine"))
         assertTrue(tech.single { it.id=="fr-stmg-tle" }.subjects.single { it.id=="fr-tech-msgn" }.name.endsWith("10 h/semaine"))
-        val lycee=france.programmes.drop(9).take(3)
+        val lycee=france.programmes.drop(12).take(3)
         assertTrue(lycee.all { it.pathway=="batx" && notices.contains(it.sourceUrl) })
         assertEquals(listOf(0,12,12),lycee.map { c -> c.subjects.count { it.id.startsWith("fr-ly-sp-") } })
         for (c in lycee) {
@@ -394,7 +399,7 @@ class StageCatalogueTest {
         }
         assertTrue(lycee[1].subjects.single { it.id=="fr-ly-sc" }.name.contains("1 h 30"))
         assertTrue(lycee[2].subjects.single { it.id=="fr-ly-sp-si" }.name.contains("6 h + 2 h"))
-        assertTrue(france.programmes.take(9).flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
+        assertTrue(france.programmes.drop(3).take(9).flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
         val prep=all.single { it.id=="ct-prep-gs" }

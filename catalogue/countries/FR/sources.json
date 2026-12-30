@@ -201,6 +201,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5256/l-ecole-maternelle-une-ecole-de-l-epanouissement-et-des-premiers-apprentissages-scolaires",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol, L’école maternelle, novembre 2026. Sections, domaines et durée scolaire globale uniquement. Hors illustrations, vidéos, textes de tiers et ressources liées.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · L’école maternelle, une école de l’épanouissement et des premiers apprentissages scolaires · novembre 2026 · Licence Ouverte 2.0 · https://eduscol.education.gouv.fr/4656/mentions-legales · LECTAV, synthèse non officielle du cycle 1, libellés abrégés et identifiants internes. Les 24 h/semaine (864 h/an) incluent les récréations. Aménagement possible en petite section. Aucune ventilation horaire par domaine.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5256/l-ecole-maternelle-une-ecole-de-l-epanouissement-et-des-premiers-apprentissages-scolaires",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ],
   "historicalSources": [

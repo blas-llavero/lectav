@@ -24,7 +24,19 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='fr-voie-technologique') {
+    if (id==='fr-cycle1-maternelle') {
+      assert.equal(country,'FR')
+      assert.equal(version,1)
+      assert(!Object.hasOwn(pack,'region'))
+      assert.equal(scope,'France · École maternelle · cycle 1 · 2026-2027')
+      assert.deepEqual(stages,{infantil:'École maternelle'})
+      assert.deepEqual(courses.map(c=>c[1]),['fr-mat-ps','fr-mat-ms','fr-mat-gs'])
+      assert.equal(sources.length,1)
+      assert.equal(sources[0].source_url,'https://eduscol.education.gouv.fr/5256/l-ecole-maternelle-une-ecole-de-l-epanouissement-et-des-premiers-apprentissages-scolaires')
+      assert.equal(sources[0].license,'Licence Ouverte Etalab 2.0')
+      assert.equal(sources[0].license_url,'https://github.com/etalab/licence-ouverte/blob/master/LO.md')
+      assert(sources[0].attribution.includes('novembre 2026'))
+    } else if (id==='fr-voie-technologique') {
       assert.equal(country,'FR')
       assert.equal(version,1)
       assert.equal(scope,'France · Lycée · année 2026-2027')
@@ -70,7 +82,7 @@ export function reviewed(root, valid, registers) {
       assert(typeof pack.region==='string' && pack.region.startsWith(country+'-') && regions.has(pack.region))
       assert(id.startsWith(area.toLowerCase()+'-'))
     }
-    const displayScope=country==='FR' ? 'France · horaires par matière' : scope
+    const displayScope=country==='FR' ? 'France · horaires globaux en maternelle, par matière ensuite' : scope
     const entry = territories[area] ??= {scope:displayScope,stages:Object.create(null),courses:[]}
     assert.equal(entry.scope,displayScope)
     const rights = new Map()
@@ -85,7 +97,13 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='fr-voie-technologique') {
+      if (id==='fr-cycle1-maternelle') {
+        assert.equal(stage,'infantil')
+        assert.equal(name,["Petite section · 24 h/semaine au total (aménagement possible)","Moyenne section · 24 h/semaine au total","Grande section · 24 h/semaine au total"][courses.indexOf(row)])
+        assert.deepEqual(modules.map(m=>m[3]),["fr-mat-langage","fr-mat-physique","fr-mat-arts","fr-mat-maths","fr-mat-temps-espace","fr-mat-monde"])
+        assert.deepEqual(modules.map(m=>m[0]),["Langage oral et écrit","Activité physique","Activités artistiques","Premiers outils mathématiques","Repérage dans le temps et l’espace","Vivant, matière et objets"])
+        assert(modules.every(m=>m[1]===0),'No timetable by domain in cycle 1')
+      } else if (id==='fr-voie-technologique') {
         assert.equal(stage,'batx')
         const [,series,year]=code.split('-')
         assert.equal(url,sources[["sti2d","st2s","stmg","stl","std2a","sthr","s2tmd"].indexOf(series)].source_url)
