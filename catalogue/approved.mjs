@@ -43,9 +43,16 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte') {
+      if (id==='es-ifc-referencias' || id==='es-referencias-adg' || id==='es-referencias-aga' || id==='es-referencias-mam' || id==='es-referencias-com' || id==='es-referencias-mar-deporte' || id==='es-referencias-rd210') {
         assert.equal(stage,'cert')
         if (id==='es-ifc-referencias') assert.match(code,/^es-ifc-c-00[1-8]-[345]b$/)
+        else if (id==='es-referencias-rd210') {
+          assert.equal(courses.length,51)
+          assert.equal(sources.length,4)
+          assert.match(code,/^es-(?:eoc-c-00(?:[12]-3|[1-8]-[45])|ele-c-(?:00[12]-3|00[1-4]-4|0(?:0[1-9]|1[01])-5)|ena-c-00(?:[12]-4|[1-8]-5)|iex-c-00[1-6]-4)b$/)
+          const article = {eoc:2,ele:8,ena:16,iex:21}[code.split('-')[1]]
+          assert.equal(url,'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a'+article)
+        }
         else if (id==='es-referencias-mar-deporte') {
           assert.equal(courses.length,31)
           assert.equal(sources.length,2)
@@ -72,7 +79,10 @@ export function reviewed(root, valid, registers) {
         else assert.match(code,/^es-adg-c-00(?:[1-4]-3|[1-3]-4|[1-5]-5)b$/)
         assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
         assert(modules.every(m=>m[1]===0 && /^\d{4}$/.test(m[3]) && m[0].startsWith(m[3]+' · ')))
-        assert(modules.some(m=>m[3]==='1782'))
+        if (id==='es-referencias-rd210') {
+          const prevention = code.startsWith('es-eoc-') ? '1724' : /^es-ena-c-00[34]-5b$/.test(code) ? '0671' : '1782'
+          assert.deepEqual(modules.map(m=>m[3]).filter(x=>['1724','0671','1782'].includes(x)),[prevention])
+        } else assert(modules.some(m=>m[3]==='1782'))
       }
       assert(row.length===5 && rights.has(url) && label(name) && key.test(code))
       assert(['infantil','primaria','eso','batx','cfgm','cfgs','cert','grau','master'].includes(stage))

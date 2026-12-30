@@ -1,0 +1,2895 @@
+{
+  "id": "es-referencias-rd210",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 210/2025, arts. 2–7 y 24–25, anexo I.1, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Edificación y Obra Civil. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 210/2025, BOE-A-2025-7588, 15/04/2025. LECTAV, síntesis no oficial de la familia Edificación y Obra Civil con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 210/2025, arts. 8–15 y 24–25, anexo I.2, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Electricidad y Electrónica. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 210/2025, BOE-A-2025-7588, 15/04/2025. LECTAV, síntesis no oficial de la familia Electricidad y Electrónica con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 210/2025, arts. 16–20 y 24–25, anexo I.3, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Energía y Agua. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 210/2025, BOE-A-2025-7588, 15/04/2025. LECTAV, síntesis no oficial de la familia Energía y Agua con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 210/2025, arts. 21–22 y 24–25, anexo I.4, apartados 1 y 7 de cada certificado. Nombres y códigos de certificados de grado C y módulos de la familia Industrias Extractivas. Sin duración, resultados de aprendizaje, equivalencias ni oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 210/2025, BOE-A-2025-7588, 15/04/2025. LECTAV, síntesis no oficial de la familia Industrias Extractivas con identificadores internos y puntuación normalizada. Consultar duración y oferta con la administración competente.",
+      "evidence_url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-eoc-c-001-3b",
+      "EOC_C_001_3B · Operaciones auxiliares de albañilería, revestimientos y pavimentación exterior · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "3082 · Albañilería básica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3082"
+        ],
+        [
+          "3086 · Reformas y mantenimiento básico de edificios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3086"
+        ],
+        [
+          "3087 · Trabajos de pavimentación exterior y de urbanización",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3087"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-002-3b",
+      "EOC_C_002_3B · Operaciones básicas de revestimientos con yeso, pintura y falsos techos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "3083 · Guarnecidos y enlucidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3083"
+        ],
+        [
+          "3084 · Falsos techos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3084"
+        ],
+        [
+          "3085 · Pintura y empapelado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3085"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-001-4b",
+      "EOC_C_001_4B · Fábricas de albañilería y revestimientos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0996 · Interpretación de planos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0996"
+        ],
+        [
+          "0997 · Fábricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0997"
+        ],
+        [
+          "0998 · Revestimientos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0998"
+        ],
+        [
+          "1001 · Organización de trabajos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1001"
+        ],
+        [
+          "1003 · Solados, alicatados y chapados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1003"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-002-4b",
+      "EOC_C_002_4B · Cubiertas e impermeabilizaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "1001 · Organización de trabajos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1001"
+        ],
+        [
+          "1004 · Cubiertas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1004"
+        ],
+        [
+          "1005 · Impermeabilizaciones y aislamientos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1005"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-003-4b",
+      "EOC_C_003_4B · Encofrados y hormigón armado · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "0996 · Interpretación de planos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0996"
+        ],
+        [
+          "0999 · Encofrados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0999"
+        ],
+        [
+          "1000 · Hormigón armado",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1000"
+        ],
+        [
+          "1001 · Organización de trabajos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1001"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-004-4b",
+      "EOC_C_004_4B · Ejecución de obras de urbanización · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "1001 · Organización de trabajos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1001"
+        ],
+        [
+          "1002 · Obras de urbanización",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1002"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-005-4b",
+      "EOC_C_005_4B · Instalación de placa de yeso laminado y falsos techos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "0996 · Interpretación de planos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0996"
+        ],
+        [
+          "1195 · Particiones prefabricadas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1195"
+        ],
+        [
+          "1197 · Techos suspendidos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1197"
+        ],
+        [
+          "1200 · Organización de trabajos de interior, decoración y rehabilitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1200"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-006-4b",
+      "EOC_C_006_4B · Instalación de mamparas y suelos técnicos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "0996 · Interpretación de planos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0996"
+        ],
+        [
+          "1196 · Mamparas y suelos técnicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1196"
+        ],
+        [
+          "1200 · Organización de trabajos de interior, decoración y rehabilitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1200"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-007-4b",
+      "EOC_C_007_4B · Pintura decorativa y revestimientos ligeros · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "1198 · Revestimientos ligeros",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1198"
+        ],
+        [
+          "1199 · Pintura decorativa en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1199"
+        ],
+        [
+          "1200 · Organización de trabajos de interior, decoración y rehabilitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1200"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-008-4b",
+      "EOC_C_008_4B · Revestimientos continuos y discontinuos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0995 · Construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0995"
+        ],
+        [
+          "1003 · Solados, alicatados y chapados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1003"
+        ],
+        [
+          "1194 · Revestimientos continuos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1194"
+        ],
+        [
+          "1200 · Organización de trabajos de interior, decoración y rehabilitación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1200"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-001-5b",
+      "EOC_C_001_5B · Representaciones de construcción y eficiencia energética en edificación · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0563 · Representaciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0563"
+        ],
+        [
+          "0569 · Eficiencia energética en edificación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0569"
+        ],
+        [
+          "0567 · Diseño y construcción de edificios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0567"
+        ],
+        [
+          "0568 · Instalaciones en edificación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0568"
+        ],
+        [
+          "0570 · Desarrollo de proyectos de edificación residencial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0570"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-002-5b",
+      "EOC_C_002_5B · Replanteos y control de proyectos y obras de edificación · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0562 · Estructuras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0562"
+        ],
+        [
+          "0564 · Mediciones y valoraciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0564"
+        ],
+        [
+          "0565 · Replanteos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0565"
+        ],
+        [
+          "0566 · Planificación de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0566"
+        ],
+        [
+          "0570 · Desarrollo de proyectos de edificación residencial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0570"
+        ],
+        [
+          "0571 · Desarrollo de proyectos de edificación no residencial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0571"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-003-5b",
+      "EOC_C_003_5B · Representaciones de obra civil · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0563 · Representaciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0563"
+        ],
+        [
+          "0770 · Redes y servicios en obra civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0770"
+        ],
+        [
+          "0772 · Desarrollo de proyectos urbanísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0772"
+        ],
+        [
+          "0773 · Desarrollo de proyectos de obras lineales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0773"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-004-5b",
+      "EOC_C_004_5B · Levantamientos topográficos y de construcciones, y replanteos de obra · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0563 · Representaciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0563"
+        ],
+        [
+          "0565 · Replanteos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0565"
+        ],
+        [
+          "0771 · Levantamientos topográficos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0771"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-005-5b",
+      "EOC_C_005_5B · Control de proyectos y obras civiles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0564 · Mediciones y valoraciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0564"
+        ],
+        [
+          "0566 · Planificación de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0566"
+        ],
+        [
+          "0772 · Desarrollo de proyectos urbanísticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0772"
+        ],
+        [
+          "0773 · Desarrollo de proyectos de obras lineales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0773"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-006-5b",
+      "EOC_C_006_5B · Organización y control de ejecución de obras de edificación · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0565 · Replanteos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0565"
+        ],
+        [
+          "1288 · Procesos constructivos en edificación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1288"
+        ],
+        [
+          "1290 · Control de estructuras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1290"
+        ],
+        [
+          "1291 · Control de ejecución en obras de edificación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1291"
+        ],
+        [
+          "1293 · Rehabilitación y conservación de obras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1293"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-007-5b",
+      "EOC_C_007_5B · Organización y control de ejecución de obras civiles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0562 · Estructuras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0562"
+        ],
+        [
+          "0565 · Replanteos de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0565"
+        ],
+        [
+          "1289 · Procesos constructivos en obra civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1289"
+        ],
+        [
+          "1290 · Control de estructuras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1290"
+        ],
+        [
+          "1292 · Control de ejecución en obra civil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1292"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-eoc-c-008-5b",
+      "EOC_C_008_5B · Control de obras de construcción y control documental · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a2",
+      [
+        [
+          "0564 · Mediciones y valoraciones de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0564"
+        ],
+        [
+          "0566 · Planificación de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0566"
+        ],
+        [
+          "1287 · Documentación de proyectos y obras de construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1287"
+        ],
+        [
+          "1724 · Prevención de riesgos laborales en construcción",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1724"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-001-3b",
+      "ELE_C_001_3B · Operaciones auxiliares de montaje de instalaciones electrotécnicas y de telecomunicaciones en edificios · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "3013 · Instalaciones eléctricas y domóticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3013"
+        ],
+        [
+          "3014 · Instalaciones de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3014"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-002-3b",
+      "ELE_C_002_3B · Operaciones auxiliares de montaje y mantenimiento de equipos eléctricos y electrónicos y de redes de transmisión de datos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "3015 · Equipos eléctricos y electrónicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3015"
+        ],
+        [
+          "3016 · Instalación y mantenimiento de redes para transmisión de datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "3016"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-001-4b",
+      "ELE_C_001_4B · Montaje y mantenimiento de instalaciones eléctricas y redes de distribución de baja tensión · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0235 · Instalaciones eléctricas interiores",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0235"
+        ],
+        [
+          "0236 · Instalaciones de distribución",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0236"
+        ],
+        [
+          "0239 · Instalaciones solares fotovoltaicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0239"
+        ],
+        [
+          "0240 · Máquinas eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0240"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-002-4b",
+      "ELE_C_002_4B · Montaje y mantenimiento de instalaciones automatizadas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0232 · Automatismos industriales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0232"
+        ],
+        [
+          "0238 · Instalaciones domóticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0238"
+        ],
+        [
+          "0240 · Máquinas eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0240"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-003-4b",
+      "ELE_C_003_4B · Montaje y mantenimiento de infraestructuras de telecomunicaciones, redes locales de datos y sistemas de telefonía · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0237 · Infraestructuras comunes de telecomunicación en viviendas y edificios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0237"
+        ],
+        [
+          "0360 · Equipos microinformáticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0360"
+        ],
+        [
+          "0361 · Infraestructuras de redes de datos y sistemas de telefonía",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0361"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-004-4b",
+      "ELE_C_004_4B · Montaje y mantenimiento de instalaciones de megafonía, sonorización de locales y circuito cerrado de televisión · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0363 · Instalaciones de megafonía y sonorización",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0363"
+        ],
+        [
+          "0364 · Circuito cerrado de televisión y seguridad electrónica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0364"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-001-5b",
+      "ELE_C_001_5B · Desarrollo de proyectos de instalaciones eléctricas de baja tensión y centros de transformación · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0519 · Documentación técnica en instalaciones eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0519"
+        ],
+        [
+          "0520 · Sistemas y circuitos eléctricos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0520"
+        ],
+        [
+          "0522 · Desarrollo de redes eléctricas y centros de transformación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0522"
+        ],
+        [
+          "0523 · Configuración instalaciones domóticas y automáticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0523"
+        ],
+        [
+          "0524 · Configuración de instalaciones eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0524"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-002-5b",
+      "ELE_C_002_5B · Gestión y supervisión del montaje y mantenimiento de Instalaciones eléctricas de baja tensión · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0518 · Técnicas y procesos en instalaciones eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0518"
+        ],
+        [
+          "0521 · Técnicas y procesos en instalaciones domóticas y automáticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0521"
+        ],
+        [
+          "0602 · Gestión del montaje y del mantenimiento de instalaciones eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0602"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-003-5b",
+      "ELE_C_003_5B · Gestión y supervisión del montaje y mantenimiento de sistemas de producción audiovisual y de radiodifusión en unidades fijas y móviles · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0551 · Elementos de sistemas de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0551"
+        ],
+        [
+          "0554 · Sistemas de producción audiovisual",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0554"
+        ],
+        [
+          "0556 · Sistemas de radiocomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0556"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-004-5b",
+      "ELE_C_004_5B · Gestión y supervisión del montaje y mantenimiento de las infraestructuras de telecomunicación, sistemas telemáticos y de redes de voz y datos en el entorno de edificios · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0552 · Sistemas informáticos y redes locales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0552"
+        ],
+        [
+          "0553 · Técnicas y procesos en infraestructuras de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0553"
+        ],
+        [
+          "0555 · Redes telemáticas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0555"
+        ],
+        [
+          "0601 · Gestión de proyectos de instalaciones de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0601"
+        ],
+        [
+          "0713 · Sistemas de telefonía fija y móvil",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0713"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-005-5b",
+      "ELE_C_005_5B · Desarrollo de proyectos de infraestructuras de telecomunicación y de redes de voz y datos, con integración de servicios de hogar digital, en el entorno de edificios inteligentes · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0525 · Configuración de infraestructuras de sistemas de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0525"
+        ],
+        [
+          "0557 · Sistemas integrados y hogar digital",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0557"
+        ],
+        [
+          "0601 · Gestión de proyectos de instalaciones de telecomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0601"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-006-5b",
+      "ELE_C_006_5B · Mantenimiento y reparación de equipos y sistemas microprocesados y de telecomunicaciones · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "1052 · Equipos microprogramables",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1052"
+        ],
+        [
+          "1053 · Mantenimiento de equipos de radiocomunicaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1053"
+        ],
+        [
+          "1054 · Mantenimiento de equipos de voz y datos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1054"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-007-5b",
+      "ELE_C_007_5B · Planificación de los procesos de mantenimiento y reparación de equipos industriales y profesionales de audio y vídeo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "1055 · Mantenimiento de equipos de electrónica industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1055"
+        ],
+        [
+          "1056 · Mantenimiento de equipos de audio",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1056"
+        ],
+        [
+          "1057 · Mantenimiento de equipos de vídeo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1057"
+        ],
+        [
+          "1059 · Infraestructuras y desarrollo del mantenimiento electrónico",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1059"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-008-5b",
+      "ELE_C_008_5B · Desarrollo de proyectos de sistemas de automatización industrial · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0959 · Sistemas eléctricos, neumáticos e hidráulicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0959"
+        ],
+        [
+          "0960 · Sistemas secuenciales programables",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0960"
+        ],
+        [
+          "0961 · Sistemas de medida y regulación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0961"
+        ],
+        [
+          "0963 · Documentación técnica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0963"
+        ],
+        [
+          "0965 · Sistemas programables avanzados",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0965"
+        ],
+        [
+          "0967 · Comunicaciones industriales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0967"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-009-5b",
+      "ELE_C_009_5B · Gestión y supervisión del montaje, puesta en marcha y mantenimiento de sistemas de automatización industrial · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "0962 · Sistemas de potencia",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0962"
+        ],
+        [
+          "0964 · Informática industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0964"
+        ],
+        [
+          "0966 · Robótica industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0966"
+        ],
+        [
+          "0968 · Integración de sistemas de automatización industrial",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0968"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-010-5b",
+      "ELE_C_010_5B · Supervisión, montaje y mantenimiento de sistemas de electromedicina · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "1588 · Sistemas de radiodiagnóstico, radioterapia e imagen médica",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1588"
+        ],
+        [
+          "1589 · Sistemas de monitorización, registro y cuidados críticos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1589"
+        ],
+        [
+          "1590 · Sistemas de laboratorio y hemodiálisis",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1590"
+        ],
+        [
+          "1591 · Sistemas de rehabilitación y pruebas funcionales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1591"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ele-c-011-5b",
+      "ELE_C_011_5B · Planificación de planes de renovación, montaje y mantenimiento de sistemas de electromedicina · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a8",
+      [
+        [
+          "1593 · Planificación de la adquisición de sistemas de electromedicina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1593"
+        ],
+        [
+          "1594 · Gestión del montaje y mantenimiento de sistemas de electromedicina",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1594"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-001-4b",
+      "ENA_C_001_4B · Montaje y mantenimiento de redes de agua · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "1559 · Replanteo en redes de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1559"
+        ],
+        [
+          "1562 · Técnicas de mecanizado y unión",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1562"
+        ],
+        [
+          "1563 · Montaje y puesta en servicio de redes de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1563"
+        ],
+        [
+          "1565 · Construcción en redes y estaciones de tratamiento de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1565"
+        ],
+        [
+          "1567 · Hidráulica y redes de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1567"
+        ],
+        [
+          "1568 · Mantenimiento de redes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1568"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-002-4b",
+      "ENA_C_002_4B · Operación de estaciones de tratamiento de aguas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "1560 · Estaciones de tratamiento de aguas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1560"
+        ],
+        [
+          "1564 · Calidad del agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1564"
+        ],
+        [
+          "1566 · Mantenimiento de equipos e instalaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1566"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-001-5b",
+      "ENA_C_001_5B · Eficiencia energética de edificios · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0349 · Eficiencia energética de instalaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0349"
+        ],
+        [
+          "0350 · Certificación energética de edificios",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0350"
+        ],
+        [
+          "0351 · Gestión eficiente del agua en edificación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0351"
+        ],
+        [
+          "0354 · Promoción del uso eficiente de la energía y del agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0354"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-002-5b",
+      "ENA_C_002_5B · Organización y proyectos de instalaciones solares térmicas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0122 · Procesos de montaje de instalaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0122"
+        ],
+        [
+          "0123 · Representación gráfica de instalaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0123"
+        ],
+        [
+          "0352 · Configuración de instalaciones solares térmicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0352"
+        ],
+        [
+          "0353 · Gestión del montaje y mantenimiento de instalaciones solares térmicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0353"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-003-5b",
+      "ENA_C_003_5B · Gestión del montaje y mantenimiento de centrales eléctricas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0670 · Telecontrol y automatismos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0670"
+        ],
+        [
+          "0671 · Prevención de riesgos eléctricos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0671"
+        ],
+        [
+          "0672 · Centrales de producción eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0672"
+        ],
+        [
+          "0673 · Operación en centrales eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0673"
+        ],
+        [
+          "0674 · Mantenimiento de centrales eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0674"
+        ],
+        [
+          "0675 · Coordinación de equipos humanos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0675"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-004-5b",
+      "ENA_C_004_5B · Gestión del montaje y mantenimiento de subestaciones eléctricas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0669 · Subestaciones eléctricas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0669"
+        ],
+        [
+          "0670 · Telecontrol y automatismos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0670"
+        ],
+        [
+          "0671 · Prevención de riesgos eléctricos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0671"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-005-5b",
+      "ENA_C_005_5B · Gestión del montaje y mantenimiento de parques eólicos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0683 · Gestión del montaje de parques eólicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0683"
+        ],
+        [
+          "0684 · Operación y mantenimiento de parques eólicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0684"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-006-5b",
+      "ENA_C_006_5B · Organización y proyectos de instalaciones solares fotovoltaicas · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "0681 · Configuración de instalaciones solares fotovoltaicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0681"
+        ],
+        [
+          "0682 · Gestión del montaje de instalaciones solares fotovoltaicas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0682"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-007-5b",
+      "ENA_C_007_5B · Optimización de redes e instalaciones de agua · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "1574 · Gestión eficiente del agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1574"
+        ],
+        [
+          "1575 · Configuración de redes de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1575"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-ena-c-008-5b",
+      "ENA_C_008_5B · Organización y control del montaje y mantenimiento de redes e instalaciones de agua y saneamiento · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a16",
+      [
+        [
+          "1572 · Planificación y replanteo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1572"
+        ],
+        [
+          "1575 · Configuración de redes de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1575"
+        ],
+        [
+          "1577 · Automatismos y telecontrol en instalaciones de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1577"
+        ],
+        [
+          "1578 · Operaciones en redes en instalaciones de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1578"
+        ],
+        [
+          "1579 · Gestión de operaciones, calidad y medioambiente",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1579"
+        ],
+        [
+          "1580 · Técnicas de montaje en instalaciones de agua",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1580"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-001-4b",
+      "IEX_C_001_4B · Extracción y elaboración de la piedra natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "0887 · Corte de bloques",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0887"
+        ],
+        [
+          "0888 · Tratamientos superficiales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0888"
+        ],
+        [
+          "0889 · Elaboración de piezas",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0889"
+        ],
+        [
+          "0892 · Conocimiento y extracción de la piedra",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0892"
+        ],
+        [
+          "0895 · Tecnologías de mecanizado en piedra natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0895"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-002-4b",
+      "IEX_C_002_4B · Restauración y artesanía en piedra natural · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "0890 · Modelos en obras de piedra",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0890"
+        ],
+        [
+          "0891 · Comercialización de obras de piedra",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0891"
+        ],
+        [
+          "0893 · Talla y montaje de piedra natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0893"
+        ],
+        [
+          "0894 · Restauración de piedra natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0894"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-003-4b",
+      "IEX_C_003_4B · Colocación y restauración de piedra natural en construcción · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "0894 · Restauración de piedra natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0894"
+        ],
+        [
+          "0896 · Montaje de piedra natural",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0896"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-004-4b",
+      "IEX_C_004_4B · Excavación subterránea y a cielo abierto con explosivos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "0881 · Perforaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0881"
+        ],
+        [
+          "1031 · Técnicas de voladuras",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1031"
+        ],
+        [
+          "1077 · Sostenimiento",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1077"
+        ],
+        [
+          "1078 · Estabilización de taludes",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1078"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-005-4b",
+      "IEX_C_005_4B · Excavación mecanizada con arranque selectivo · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "1079 · Excavaciones con arranque selectivo",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1079"
+        ],
+        [
+          "1080 · Operaciones de carga y transporte en excavaciones",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1080"
+        ],
+        [
+          "1081 · Operación y manejo de maquinaria de excavación",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1081"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-iex-c-006-4b",
+      "IEX_C_006_4B · Sondeos y trabajos geotécnicos · grado C estatal",
+      "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-7588#a21",
+      [
+        [
+          "0847 · Sondeos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0847"
+        ],
+        [
+          "0850 · Trabajos geotécnicos",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0850"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}

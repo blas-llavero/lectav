@@ -20,8 +20,11 @@ with ZipFile(argv[1]) as apk:
                                 ("kotlinx-coroutines-bom", "1.8.1"),
                                 ("kotlinx-serialization-bom", "1.7.3"),
                                 ("kotlinx-coroutines-core", "1.8.1"),
-                                ("kotlinx-serialization-core", "1.7.3")):
-            folder = cache / "caches/modules-2/files-2.1/org.jetbrains.kotlinx" / module / version
+                                ("kotlinx-serialization-core", "1.7.3"),
+                                ("annotations", "23.0.0")):
+            group = "org.jetbrains" if module == "annotations" else "org.jetbrains.kotlinx"
+            base = "https://repo.maven.apache.org/maven2/" + group.replace(".", "/") + "/"
+            folder = cache / "caches/modules-2/files-2.1" / group / module / version
             metadata_only = module.endswith(("-bom", "-core"))
             # Gradle's content-store directory can omit leading zeroes in SHA-1.
             # Compare the resolved bytes with the original Maven Central artifact too.
@@ -29,7 +32,7 @@ with ZipFile(argv[1]) as apk:
                 data = path.read_bytes()
                 if int(hashlib.sha1(data).hexdigest(), 16) != int(path.parent.name, 16):
                     raise ValueError("Cache checksum mismatch for " + module)
-                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                uri = (base +
                        f"{module}/{version}/{path.name}")
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     if response.read(len(data)+1) != data:
@@ -43,7 +46,7 @@ with ZipFile(argv[1]) as apk:
                 verify_maven_file(descriptor)
                 metadata.append(descriptor.read_bytes())
             if not descriptors and module.endswith("-core-jvm"):
-                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                uri = (base +
                        f"{module}/{version}/{module}-{version}.module")
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     metadata.append(response.read(1048576))
@@ -55,7 +58,7 @@ with ZipFile(argv[1]) as apk:
                               for file in variant.get("files", []) if file["url"] == jar.name}
                     if hashes != {hashlib.sha256(jar.read_bytes()).hexdigest()}:
                         raise ValueError("Gradle JAR digest mismatch for " + module)
-                if (component["group"] != "org.jetbrains.kotlinx" or component["version"] != version
+                if (component["group"] != group or component["version"] != version
                         or component["module"] not in (module, module.removesuffix("-jvm"))):
                     raise ValueError("Unexpected Gradle coordinates for " + module)
                 print(module, version, "metadata SHA256", hashlib.sha256(data).hexdigest())
@@ -65,13 +68,13 @@ with ZipFile(argv[1]) as apk:
                 xml = pom.read_bytes()
                 verify_maven_file(pom)
             else:
-                uri = ("https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/"
+                uri = (base +
                        f"{module}/{version}/{module}-{version}.pom")
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     xml = response.read(262144)
             meta = ET.fromstring(xml)
             if [meta.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [
-                    "org.jetbrains.kotlinx", module, version]:
+                    group, module, version]:
                 raise ValueError("Unexpected coordinates for " + module)
             licenses = meta.findall("./{*}licenses/{*}license/{*}url")
             if len(licenses) != 1 or (licenses[0].text or "").strip() not in {

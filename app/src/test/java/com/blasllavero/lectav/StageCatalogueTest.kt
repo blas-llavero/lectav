@@ -92,14 +92,67 @@ class StageCatalogueTest {
             "es-map-c-005-5b",
             "es-map-c-006-5b",
             "es-map-c-007-5b",
-            "es-map-c-008-5b"),courses.map { it.id })
+            "es-map-c-008-5b",
+            "es-eoc-c-001-3b",
+            "es-eoc-c-002-3b",
+            "es-eoc-c-001-4b",
+            "es-eoc-c-002-4b",
+            "es-eoc-c-003-4b",
+            "es-eoc-c-004-4b",
+            "es-eoc-c-005-4b",
+            "es-eoc-c-006-4b",
+            "es-eoc-c-007-4b",
+            "es-eoc-c-008-4b",
+            "es-eoc-c-001-5b",
+            "es-eoc-c-002-5b",
+            "es-eoc-c-003-5b",
+            "es-eoc-c-004-5b",
+            "es-eoc-c-005-5b",
+            "es-eoc-c-006-5b",
+            "es-eoc-c-007-5b",
+            "es-eoc-c-008-5b",
+            "es-ele-c-001-3b",
+            "es-ele-c-002-3b",
+            "es-ele-c-001-4b",
+            "es-ele-c-002-4b",
+            "es-ele-c-003-4b",
+            "es-ele-c-004-4b",
+            "es-ele-c-001-5b",
+            "es-ele-c-002-5b",
+            "es-ele-c-003-5b",
+            "es-ele-c-004-5b",
+            "es-ele-c-005-5b",
+            "es-ele-c-006-5b",
+            "es-ele-c-007-5b",
+            "es-ele-c-008-5b",
+            "es-ele-c-009-5b",
+            "es-ele-c-010-5b",
+            "es-ele-c-011-5b",
+            "es-ena-c-001-4b",
+            "es-ena-c-002-4b",
+            "es-ena-c-001-5b",
+            "es-ena-c-002-5b",
+            "es-ena-c-003-5b",
+            "es-ena-c-004-5b",
+            "es-ena-c-005-5b",
+            "es-ena-c-006-5b",
+            "es-ena-c-007-5b",
+            "es-ena-c-008-5b",
+            "es-iex-c-001-4b",
+            "es-iex-c-002-4b",
+            "es-iex-c-003-4b",
+            "es-iex-c-004-4b",
+            "es-iex-c-005-4b",
+            "es-iex-c-006-4b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
             4,5,3,4,4,3,3,9,6,4,6,4,5,3,3,3,6,4,6,6,4,5,4,4,5,
             4,5,4,5,5,4,4,5,6,5,6,6,4,5,5,5,5,6,5,5,6,6,
             4,4,5,5,6,5,5,5,5,5,
-            5,4,5,5,6,6,5,6,5,4,5,4,5,6,6,6,4,5,5,4,8,6,5,6,7,7,5,5,6,7,6),courses.map { it.subjects.size })
+            5,4,5,5,6,6,5,6,5,4,5,4,5,6,6,6,4,5,5,4,8,6,5,6,7,7,5,5,6,7,6,
+            4,4,6,5,6,4,6,5,5,5,6,7,5,4,5,6,6,4,3,3,5,4,4,3,6,4,4,6,4,4,5,7,5,5,3,
+            7,4,5,5,6,3,3,3,3,7,6,5,3,5,4,3),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -107,7 +160,12 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (seaSport,previousCerts)=courses.filter { it.pathway=="cert" }.partition {
+        val (technical,rest)=courses.filter { it.pathway=="cert" }.partition {
+            it.id.split("-")[1] in setOf("eoc","ele","ena","iex")
+        }
+        checkTechnicalCertificates(technical.map { c -> c.subjects.map { it.id } })
+        assertTrue(technical.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.startsWith(it.id+" · ") })
+        val (seaSport,previousCerts)=rest.partition {
             it.id.startsWith("es-afd-c-") || it.id.startsWith("es-map-c-")
         }
         val newModules=seaSport.flatMap { it.subjects }
@@ -278,7 +336,11 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(114,certs.size)
+        assertEquals(165,certs.size)
+        assertEquals(18,certs.count { it.id.startsWith("es-eoc-c-") })
+        assertEquals(17,certs.count { it.id.startsWith("es-ele-c-") })
+        assertEquals(10,certs.count { it.id.startsWith("es-ena-c-") })
+        assertEquals(6,certs.count { it.id.startsWith("es-iex-c-") })
         assertEquals(8,certs.count { it.id.startsWith("es-afd-c-") })
         assertEquals(23,certs.count { it.id.startsWith("es-map-c-") })
         assertEquals(22,certs.count { it.id.startsWith("es-com-c-") })
@@ -399,5 +461,28 @@ class StageCatalogueTest {
         assertEquals("own-test",RegionalCurriculumCatalogue.checkedPersonal(raw).programmes.single().id)
         raw.getJSONArray("programmes").getJSONObject(0).put("id","archived")
         assertThrows(IllegalArgumentException::class.java) { RegionalCurriculumCatalogue.checkedPersonal(raw) }
+    }
+
+    private fun checkTechnicalCertificates(rows: List<List<String>>) {
+        assertEquals(240,rows.flatten().size)
+        assertEquals(157,rows.flatten().distinct().size)
+        assertEquals(listOf(
+            "3082 3086 3087 1724","3083 3084 3085 1724","0996 0997 0998 1001 1003 1724",
+            "0995 1001 1004 1005 1724","0995 0996 0999 1000 1001 1724","0995 1001 1002 1724",
+            "0995 0996 1195 1197 1200 1724","0995 0996 1196 1200 1724","0995 1198 1199 1200 1724",
+            "0995 1003 1194 1200 1724","0563 0569 0567 0568 0570 1724","0562 0564 0565 0566 0570 0571 1724",
+            "0563 0770 0772 0773 1724","0563 0565 0771 1724","0564 0566 0772 0773 1724",
+            "0565 1288 1290 1291 1293 1724","0562 0565 1289 1290 1292 1724","0564 0566 1287 1724",
+            "3013 3014 1782","3015 3016 1782","0235 0236 0239 0240 1782","0232 0238 0240 1782",
+            "0237 0360 0361 1782","0363 0364 1782","0519 0520 0522 0523 0524 1782","0518 0521 0602 1782",
+            "0551 0554 0556 1782","0552 0553 0555 0601 0713 1782","0525 0557 0601 1782",
+            "1052 1053 1054 1782","1055 1056 1057 1059 1782","0959 0960 0961 0963 0965 0967 1782",
+            "0962 0964 0966 0968 1782","1588 1589 1590 1591 1782","1593 1594 1782",
+            "1559 1562 1563 1565 1567 1568 1782","1560 1564 1566 1782","0349 0350 0351 0354 1782",
+            "0122 0123 0352 0353 1782","0670 0671 0672 0673 0674 0675","0669 0670 0671",
+            "0683 0684 1782","0681 0682 1782","1574 1575 1782","1572 1575 1577 1578 1579 1580 1782",
+            "0887 0888 0889 0892 0895 1782","0890 0891 0893 0894 1782","0894 0896 1782",
+            "0881 1031 1077 1078 1782","1079 1080 1081 1782","0847 0850 1782"),
+            rows.map { it.joinToString(" ") })
     }
 }
