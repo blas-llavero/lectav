@@ -1,0 +1,106 @@
+{
+  "id": "es-ct-transversal-instrumental",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "adults": "Formació de persones adultes · CFA"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "CFA del Departament, apartat 1.3.2, pàg. 15–16. Formació instrumental en organització anual. Un bloc global per nivell, sense imputació d’hores per àrea.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Llei 12/2009, art. 69. Ordre EDU/217/2022 i Resolució EDU/3774/2022, referenciades a les pàg. 15 i 22.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Ensenyaments en els centres de formació d’adults, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i etiquetes normalitzades. Formació instrumental, 35 setmanes. El centre pot optar per organització quadrimestral amb el doble d’hores setmanals o biennal amb la meitat d’hores anuals.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "adults",
+      "ct-cfa-fi-1",
+      "Formació instrumental · nivell 1 · 280 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      [
+        [
+          "Formació instrumental · nivell 1 · 8 h/setm. · 35 setmanes",
+          280,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 280
+          },
+          "ct-cfa-fi-1-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fi-2",
+      "Formació instrumental · nivell 2 · 210 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      [
+        [
+          "Formació instrumental · nivell 2 · 6 h/setm. · 35 setmanes",
+          210,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 210
+          },
+          "ct-cfa-fi-2-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fi-3",
+      "Formació instrumental · nivell 3 · 210 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      [
+        [
+          "Formació instrumental · nivell 3 · 6 h/setm. · 35 setmanes",
+          210,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 210
+          },
+          "ct-cfa-fi-3-bloc"
+        ]
+      ]
+    ],
+    [
+      "adults",
+      "ct-cfa-fi-4",
+      "Formació instrumental · nivell 4 · 280 h",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=15",
+      [
+        [
+          "Formació instrumental · nivell 4 · 8 h/setm. · 35 setmanes",
+          280,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 280
+          },
+          "ct-cfa-fi-4-bloc"
+        ]
+      ]
+    ]
+  ]
+}

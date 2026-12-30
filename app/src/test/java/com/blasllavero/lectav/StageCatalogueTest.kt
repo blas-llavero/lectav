@@ -414,7 +414,13 @@ class StageCatalogueTest {
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
         val adults=all.filter { it.pathway=="adults" }
-        assertEquals(18,adults.size)
+        assertEquals(22,adults.size)
+        val fi=adults.filter { it.id.startsWith("ct-cfa-fi-") }
+        assertEquals(18,adults.size-fi.size)
+        assertEquals((1..4).map { "ct-cfa-fi-$it" },fi.map { it.id })
+        assertEquals(listOf(280,210,210,280),fi.map { it.subjects.single().schedule!!.hours })
+        assertTrue(fi.all { it.sourceUrl.endsWith("#page=15") && it.subjects.single().id==it.id+"-bloc" })
+        assertTrue(fi.all { it.subjects.single().name.endsWith("35 setmanes") })
         assertTrue(national.programmes.none { it.pathway=="adults" })
         assertTrue(france.programmes.none { it.pathway=="adults" })
         assertTrue(adults.all { it in regional && notices.contains(it.sourceUrl) })
