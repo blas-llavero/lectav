@@ -1,0 +1,393 @@
+{
+  "id": "fr-elementaire",
+  "version": 1,
+  "country": "FR",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "France · École élémentaire · horaires hebdomadaires moyens",
+  "stages": {
+    "primaria": "École élémentaire"
+  },
+  "sources": [
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol, L’école élémentaire, février 2026. Classes et domaines, horaires hebdomadaires moyens des cycles 2 et 3 à l’école élémentaire uniquement. Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · L’école élémentaire · février 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, libellés et horaires hebdomadaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "primaria",
+      "fr-elem-cp",
+      "CP · Cours préparatoire · Cycle 2",
+      "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      [
+        [
+          "Français · 10 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-francais"
+        ],
+        [
+          "Mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-maths"
+        ],
+        [
+          "Langues vivantes (étrangères ou régionales) · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-lv"
+        ],
+        [
+          "EPS · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-eps"
+        ],
+        [
+          "Enseignements artistiques · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-arts"
+        ],
+        [
+          "Questionner le monde / EMC · 2 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-monde-emc"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "fr-elem-ce1",
+      "CE1 · Cours élémentaire 1re année · Cycle 2",
+      "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      [
+        [
+          "Français · 10 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-francais"
+        ],
+        [
+          "Mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-maths"
+        ],
+        [
+          "Langues vivantes (étrangères ou régionales) · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-lv"
+        ],
+        [
+          "EPS · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-eps"
+        ],
+        [
+          "Enseignements artistiques · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-arts"
+        ],
+        [
+          "Questionner le monde / EMC · 2 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-monde-emc"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "fr-elem-ce2",
+      "CE2 · Cours élémentaire 2e année · Cycle 2",
+      "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      [
+        [
+          "Français · 10 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-francais"
+        ],
+        [
+          "Mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-maths"
+        ],
+        [
+          "Langues vivantes (étrangères ou régionales) · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-lv"
+        ],
+        [
+          "EPS · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-eps"
+        ],
+        [
+          "Enseignements artistiques · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-arts"
+        ],
+        [
+          "Questionner le monde / EMC · 2 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-monde-emc"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "fr-elem-cm1",
+      "CM1 · Cours moyen 1re année · Cycle 3",
+      "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      [
+        [
+          "Français · 8 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-francais"
+        ],
+        [
+          "Mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-maths"
+        ],
+        [
+          "Langues vivantes · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-lv"
+        ],
+        [
+          "EPS · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-eps"
+        ],
+        [
+          "Sciences et technologie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-sciences"
+        ],
+        [
+          "Enseignements artistiques · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-arts"
+        ],
+        [
+          "Histoire et géographie / EMC · 2 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-histoire-geo-emc"
+        ]
+      ]
+    ],
+    [
+      "primaria",
+      "fr-elem-cm2",
+      "CM2 · Cours moyen 2e année · Cycle 3",
+      "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      [
+        [
+          "Français · 8 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-francais"
+        ],
+        [
+          "Mathématiques · 5 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-maths"
+        ],
+        [
+          "Langues vivantes · 1 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-lv"
+        ],
+        [
+          "EPS · 3 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-eps"
+        ],
+        [
+          "Sciences et technologie · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-sciences"
+        ],
+        [
+          "Enseignements artistiques · 2 h/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-arts"
+        ],
+        [
+          "Histoire et géographie / EMC · 2 h 30/semaine",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "fr-histoire-geo-emc"
+        ]
+      ]
+    ]
+  ]
+}

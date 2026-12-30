@@ -24,6 +24,11 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (country==='FR') {
+      assert.equal(id,'fr-elementaire')
+      const history=JSON.parse(read('catalogue/countries/FR/sources.json')).historicalSources
+      assert(history.some(s=>s.origin==='app/src/main/assets/territories.json' && s.release_hold && s.source_url===sources[0].source_url))
+    }
     const area = pack.region ?? country
     if (Object.hasOwn(pack,'region')) {
       assert(typeof pack.region==='string' && pack.region.startsWith(country+'-') && regions.has(pack.region))
@@ -34,7 +39,7 @@ export function reviewed(root, valid, registers) {
     const rights = new Map()
     for (const s of sources) {
       const prior = registers.get(country).get(s.source_url)
-      if (pack.region || courses.some(c=>['cfgm','cfgs','cert'].includes(c[0]))) assert.deepEqual(prior,s,'Regional or FP rights register mismatch')
+      if (country==='FR' || pack.region || courses.some(c=>['cfgm','cfgs','cert'].includes(c[0]))) assert.deepEqual(prior,s,'Regional or FP rights register mismatch')
       assert(valid(s) && (!prior || valid(prior)) && s.last_verified===reviewDate && !rights.has(s.source_url))
       assert(s.source_url===s.evidence_url && s.jurisdiction===country)
       rights.set(s.source_url,s)
@@ -43,7 +48,32 @@ export function reviewed(root, valid, registers) {
     assert(Array.isArray(courses) && courses.length)
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
-      if (id==='es-referencias-rd213') {
+      if (id==='fr-elementaire') {
+        assert.equal(country,'FR')
+        assert(!pack.region)
+        assert.equal(stage,'primaria')
+        assert.equal(courses.length,5)
+        assert.equal(sources.length,1)
+        assert.equal(url,'https://eduscol.education.gouv.fr/5229/l-ecole-elementaire')
+        assert.equal(sources[0].license,'Licence Ouverte Etalab 2.0')
+        assert.match(code,/^fr-elem-(cp|ce[12]|cm[12])$/)
+        const times=code.startsWith('fr-elem-cm') ? ['8','5','1 h 30','3','2','2','2 h 30'] : ['10','5','1 h 30','3','2','2 h 30']
+        assert.deepEqual(modules.map(m=>m[0].split(' · ')[1]),times.map(t=>(t.includes('h')?t:t+' h')+'/semaine'))
+        assert(modules.every(m=>m[1]===0))
+      } else if (id==='es-referencias-rd490') {
+        assert.equal(country,'ES')
+        assert.equal(stage,'cert')
+        assert.equal(courses.length,2)
+        assert.equal(sources.length,2)
+        assert(['es-hot-c-016-5b','es-aga-c-011-4b'].includes(code))
+        const eco=code==='es-hot-c-016-5b'
+        assert.equal(url,eco?'https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700':'https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296')
+        assert(name.startsWith(code.slice(3).replaceAll('-','_').toUpperCase()+' · '))
+        assert(modules.every(m=>m[0].startsWith(m[3]+' · ')))
+        assert.deepEqual(modules.map(m=>[m[3],m[1]]),eco
+          ? [['1714',200],['1715',200],['1716',200],['0171',100],['0020',60],['0179',70],['1782',30]]
+          : [['1793',90],['1794',120],['1795',90],['1796',110],['1797',90],['1782',30]])
+      } else if (id==='es-referencias-rd213') {
         assert.equal(courses.length,28)
         assert.equal(sources.length,2)
         assert.equal(stage,'cert')

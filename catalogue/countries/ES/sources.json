@@ -9429,6 +9429,42 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 1127/2025, arts. 2 y 8, con la disposición final primera del RD 490/2026, https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296. Ecoturismo, códigos, nombres y horas estatales corregidas del anexo III.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 1127/2025, BOE-A-2025-25700, 16/12/2025 y RD 490/2026, BOE-A-2026-13296, 19/06/2026. LECTAV, síntesis no oficial de Ecoturismo con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 490/2026, arts. 2 y 8 y anexo III para Cultivo y trabajos en palmeras. Disposición final primera para Ecoturismo. Identificadores, nombres y horas estatales, sin oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 490/2026, BOE-A-2026-13296, 19/06/2026. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

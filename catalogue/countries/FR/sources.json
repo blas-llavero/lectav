@@ -10,6 +10,26 @@
       "license": "Licence Ouverte Etalab 2.0",
       "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
       "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
+      "jurisdiction": "FR",
+      "scope": "Éduscol, L’école élémentaire, février 2026. Classes et domaines, horaires hebdomadaires moyens des cycles 2 et 3 à l’école élémentaire uniquement. Aucun document tiers.",
+      "legal_basis": "https://eduscol.education.gouv.fr/4656/mentions-legales · Autorisation de reproduction des contenus de la DGESCO, Licence Ouverte 2.0. Hors contenus de tiers.",
+      "access_terms": "Créditer la DGESCO, la source et sa date de mise à jour. Ne pas induire en erreur ni suggérer de validation officielle.",
+      "database_rights": "Licence Ouverte 2.0, droits sui generis du producteur compris pour les données du concédant. Aucune autre base intégrée.",
+      "attribution": "Ministère de l’Éducation nationale · DGESCO · Éduscol · L’école élémentaire · février 2026 · https://eduscol.education.gouv.fr/4656/mentions-legales · Licence Ouverte 2.0. LECTAV, synthèse non officielle par classe, libellés et horaires hebdomadaires normalisés.",
+      "evidence_url": "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "historicalSources": [
+    {
+      "source_url": "https://eduscol.education.gouv.fr/5229/l-ecole-elementaire",
+      "status": "verified",
+      "license": "Licence Ouverte Etalab 2.0",
+      "license_url": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+      "rights_holder": "Ministère de l’Éducation nationale · DGESCO",
       "jurisdiction": "FR / EU",
       "scope": "Éduscol February 2026 page. Ministry cycle and weekly timetable facts only. No third-party works or assurance of annual conversions.",
       "legal_basis": "Reproduction notice expressly covers page information. Etalab permits adaptation, extraction, commercial reuse and redistribution.",

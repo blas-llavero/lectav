@@ -9,7 +9,7 @@ class StageCatalogueTest {
             for(stage in supportedStages)
                 assertTrue(StageCatalogue.local(country,"",stage).isEmpty())
         val root=org.json.JSONObject(java.io.File("build/reviewedAssets/territories.json").readText())
-        assertEquals(setOf("ES","ES-CT"),root.keys().asSequence().toSet())
+        assertEquals(setOf("ES","ES-CT","FR"),root.keys().asSequence().toSet())
         val pack=TerritoryPacks.parse(root.getJSONObject("ES"))
         val courses=pack.programmes
         assertEquals(listOf("es-ei-ciclo-1","es-ei-ciclo-2","es-ep-ciclo-1",
@@ -162,7 +162,7 @@ class StageCatalogueTest {
             "es-hot-c-004-4b","es-hot-c-005-4b","es-hot-c-006-4b","es-hot-c-001-5b","es-hot-c-002-5b",
             "es-hot-c-003-5b","es-hot-c-004-5b","es-hot-c-005-5b","es-hot-c-006-5b","es-hot-c-007-5b",
             "es-hot-c-008-5b","es-hot-c-009-5b","es-hot-c-010-5b","es-hot-c-011-5b","es-hot-c-012-5b",
-            "es-hot-c-013-5b","es-hot-c-014-5b","es-hot-c-015-5b"),courses.map { it.id })
+            "es-hot-c-013-5b","es-hot-c-014-5b","es-hot-c-015-5b","es-hot-c-016-5b","es-aga-c-011-4b"),courses.map { it.id })
         assertEquals(listOf(3,4,7,7,8,11,17,1,15,16,15,16,14,16,16,15,16,16,15,16,
             3,3,3,3,5,3,3,4,5,5,4,4,6,5,
             4,4,4,3,5,5,3,6,6,5,5,5,
@@ -173,7 +173,7 @@ class StageCatalogueTest {
             4,4,6,5,6,4,6,5,5,5,6,7,5,4,5,6,6,4,3,3,5,4,4,3,6,4,4,6,4,4,5,7,5,5,3,
             7,4,5,5,6,3,3,3,3,7,6,5,3,5,4,3,
             3,4,3,5,5,4,4,4,3,4,6,3,4,4,7,4,5,5,4,7,5,4,4,4,6,5,5,5,5,6,5,7,5,5,6,5,5,5,5,5,5,5,5,6,4,4,4,4,3,3,5,4,5,4,6,6,6,4,3,4,6,6,6,6,6,
-            4,5,4,4,6,3,4,4,5,4,5,6,5,5,6,6,5,6,6,6,7,7,6,5,6,6,8,6),courses.map { it.subjects.size })
+            4,5,4,4,6,3,4,4,5,4,5,6,5,5,6,6,5,6,6,6,7,7,6,5,6,6,8,6,7,6),courses.map { it.subjects.size })
         assertEquals(listOf(0,0,1030,1035,1085),courses.take(5).map { p ->
             p.subjects.sumOf { it.schedule!!.hours }
         })
@@ -181,7 +181,11 @@ class StageCatalogueTest {
         val maths=selected.subjects.single { it.id=="ep-7" }
         assertEquals("Matemáticas",maths.name)
         assertEquals(185,maths.schedule!!.hours)
-        val (hot,older)=courses.filter { it.pathway=="cert" }.partition { it.id.startsWith("es-hot-c-") }
+        val (updated,previous)=courses.filter { it.pathway=="cert" }.partition { it.id in setOf("es-hot-c-016-5b","es-aga-c-011-4b") }
+        assertEquals(listOf(860,530),updated.map { c -> c.subjects.sumOf { it.schedule!!.hours } })
+        assertEquals(listOf("1714 1715 1716 0171 0020 0179 1782","1793 1794 1795 1796 1797 1782"),updated.map { c -> c.subjects.joinToString(" ") { it.id } })
+        assertEquals(100,updated.first().subjects.single { it.id=="0171" }.schedule!!.hours)
+        val (hot,older)=previous.partition { it.id.startsWith("es-hot-c-") }
         checkHospitality(hot.map { c -> c.id+" "+c.subjects.joinToString(" ") { it.id } })
         assertTrue(hot.dropLast(1).flatMap { it.subjects }.all { it.schedule!!.hours==0 })
         assertEquals(listOf(200,150,160,60,70,30),hot.last().subjects.map { it.schedule!!.hours })
@@ -350,7 +354,14 @@ class StageCatalogueTest {
         val packs=root.keys().asSequence().associateWith { TerritoryPacks.parse(root.getJSONObject(it)) }
         val national=packs.getValue("ES")
         assertSame(national,TerritoryPacks.select(packs,"ES","ES-MD"))
-        assertNull(TerritoryPacks.select(packs,"FR","ES-CT"))
+        assertNull(TerritoryPacks.select(packs,"GB","ES-CT"))
+        val france=packs.getValue("FR")
+        assertSame(france,TerritoryPacks.select(packs,"FR","ES-CT"))
+        assertSame(france,TerritoryPacks.select(packs,"FR",""))
+        assertEquals(listOf("fr-elem-cp","fr-elem-ce1","fr-elem-ce2","fr-elem-cm1","fr-elem-cm2"),france.programmes.map { it.id })
+        assertEquals(listOf(6,6,6,7,7),france.programmes.map { it.subjects.size })
+        assertTrue(france.programmes.all { it.pathway=="primaria" && it !in national.programmes })
+        assertTrue(france.programmes.flatMap { it.subjects }.all { it.schedule!!.hours==0 && it.name.endsWith("/semaine") })
         val all=TerritoryPacks.select(packs,"ES","ES-CT")!!.programmes
         val regional=packs.getValue("ES-CT").programmes
         val prep=all.single { it.id=="ct-prep-gs" }
@@ -367,8 +378,8 @@ class StageCatalogueTest {
         }
         assertTrue(regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" }==listOf(prep))
         val certs=all.filter { it.pathway=="cert" }
-        assertEquals(258,certs.size)
-        assertEquals(258,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
+        assertEquals(260,certs.size)
+        assertEquals(260,certs.map { c -> c.subjects.map { it.id }.toSet() }.distinct().size)
         assertEquals(18,certs.count { it.id.startsWith("es-eoc-c-") })
         assertEquals(17,certs.count { it.id.startsWith("es-ele-c-") })
         assertEquals(10,certs.count { it.id.startsWith("es-ena-c-") })
@@ -377,7 +388,7 @@ class StageCatalogueTest {
         assertEquals(23,certs.count { it.id.startsWith("es-map-c-") })
         assertEquals(22,certs.count { it.id.startsWith("es-com-c-") })
         assertEquals(10,certs.count { it.id.startsWith("es-mam-c-") })
-        assertEquals(25,certs.count { it.id.startsWith("es-aga-c-") })
+        assertEquals(26,certs.count { it.id.startsWith("es-aga-c-") })
         assertEquals(12,certs.count { it.id.startsWith("es-adg-c-") })
         assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })
         assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })

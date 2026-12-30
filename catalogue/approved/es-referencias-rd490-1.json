@@ -1,0 +1,197 @@
+{
+  "id": "es-referencias-rd490",
+  "version": 1,
+  "country": "ES",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "España · base estatal por ciclo · síntesis no oficial · BOE",
+  "stages": {
+    "cert": "Certificados profesionales de grado C"
+  },
+  "sources": [
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 1127/2025, arts. 2 y 8, con la disposición final primera del RD 490/2026, https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296. Ecoturismo, códigos, nombres y horas estatales corregidas del anexo III.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 1127/2025, BOE-A-2025-25700, 16/12/2025 y RD 490/2026, BOE-A-2026-13296, 19/06/2026. LECTAV, síntesis no oficial de Ecoturismo con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296",
+      "status": "verified",
+      "license": "AEBOE condiciones generales I–V",
+      "license_url": "https://www.boe.es/informacion/aviso_legal/index.php",
+      "rights_holder": "Agencia Estatal Boletín Oficial del Estado",
+      "jurisdiction": "ES",
+      "scope": "RD 490/2026, arts. 2 y 8 y anexo III para Cultivo y trabajos en palmeras. Disposición final primera para Ecoturismo. Identificadores, nombres y horas estatales, sin oferta local.",
+      "legal_basis": "TRLPI art. 13. AEBOE III permite adaptación, redistribución y uso comercial de la disposición publicada.",
+      "access_terms": "Conservar fuente, fecha, condiciones y sentido. Sin aval oficial ni elementos de terceros.",
+      "database_rights": "AEBOE III.3, extracción y reordenación de hechos de la norma. Ley 37/2007 art. 4.4. Sin bases externas.",
+      "attribution": "Basado en datos de la Agencia Estatal Boletín Oficial del Estado · https://www.boe.es/ · RD 490/2026, BOE-A-2026-13296, 19/06/2026. LECTAV, síntesis no oficial con identificadores internos y puntuación normalizada.",
+      "evidence_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cert",
+      "es-hot-c-016-5b",
+      "HOT_C_016_5B · Ecoturismo · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25700",
+      [
+        [
+          "1714 · Avistamiento e interpretación de fauna en espacios naturales",
+          200,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 200
+          },
+          "1714"
+        ],
+        [
+          "1715 · Observación e interpretación de flora en espacios naturales",
+          200,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 200
+          },
+          "1715"
+        ],
+        [
+          "1716 · Interpretación del medio abiótico en espacios naturales",
+          200,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 200
+          },
+          "1716"
+        ],
+        [
+          "0171 · Estructura del mercado turístico",
+          100,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 100
+          },
+          "0171"
+        ],
+        [
+          "0020 · Primeros auxilios",
+          60,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 60
+          },
+          "0020"
+        ],
+        [
+          "0179 · Inglés Profesional (GS)",
+          70,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 70
+          },
+          "0179"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "1782"
+        ]
+      ]
+    ],
+    [
+      "cert",
+      "es-aga-c-011-4b",
+      "AGA_C_011_4B · Cultivo y trabajos en palmeras · grado C estatal",
+      "https://www.boe.es/buscar/doc.php?id=BOE-A-2026-13296",
+      [
+        [
+          "1793 · Cultivo de plantas leñosas y palmeras",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1793"
+        ],
+        [
+          "1794 · Labores de mantenimiento en palmeras",
+          120,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 120
+          },
+          "1794"
+        ],
+        [
+          "1795 · Producción de palma blanca, dátiles, guarapo y otros aprovechamientos agrícolas de las palmeras",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1795"
+        ],
+        [
+          "1796 · Operaciones de postcosecha, trasplante y transporte de palmeras",
+          110,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 110
+          },
+          "1796"
+        ],
+        [
+          "1797 · Confección de composiciones con palma blanca y elaboraciones con otros subproductos de la palmera",
+          90,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 90
+          },
+          "1797"
+        ],
+        [
+          "1782 · Prevención de riesgos laborales",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "1782"
+        ]
+      ]
+    ]
+  ]
+}
