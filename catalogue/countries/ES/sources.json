@@ -9609,6 +9609,24 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "FP inicial LOE en dos cursos, apartat 1.1.1, pàg. 6 i convalidacions a la pàg. 21. Només Projecte Intermodular de segon, per títol, sense hores ni resultats d’aprenentatge.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Instruccions catalanes 2026–2027. Identificadors enllaçats a les referències ES aprovades dels RD 499/2024 i 500/2024.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles de formació professional. Cursos de formació preparatoris per a l’accés a cicles formatius de grau mitjà i superior, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb etiquetes de projecte per títol i curs. El projecte no és convalidable entre cicles. Codis de la base ES, font AEBOE, BOE-A-2024-10684 i BOE-A-2024-10685, amb els seus avisos independents.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
     }
   ]
 }

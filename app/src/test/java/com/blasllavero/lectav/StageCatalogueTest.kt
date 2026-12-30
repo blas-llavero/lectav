@@ -461,7 +461,20 @@ class StageCatalogueTest {
         val shared=all.filter { it.id.startsWith("ct-ifc-") }
         assertEquals(listOf("ct-ifc-gm","ct-ifc-gs"),shared.map { it.id })
         assertEquals(listOf("cfgm","cfgs"),shared.map { it.pathway })
-        assertEquals(listOf(prep)+shared,regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" })
+        val projects=all.filter { it.id.startsWith("ct-pi-") }
+        assertEquals(12,projects.size)
+        assertEquals(listOf("1713","0379","0492","0616","1713","0664","0657","1713","0828","1012","0630","0932"),
+            projects.map { it.subjects.single().id })
+        assertTrue(projects.all { it.name.contains("2n · només Projecte Intermodular") &&
+            it.sourceUrl.endsWith("CUR_FP.pdf#page=6") && notices.contains(it.sourceUrl) &&
+            it.subjects.single().schedule!!.hours==0 })
+        assertTrue((national.programmes+france.programmes).none { it.id.startsWith("ct-pi-") })
+        projects.forEach { project ->
+            val baseTitle=national.programmes.single { it.id=="es-fp-"+project.id.removePrefix("ct-pi-") }
+            assertEquals(baseTitle.pathway,project.pathway)
+            assertTrue(baseTitle.subjects.any { it.id==project.subjects.single().id })
+        }
+        assertEquals(listOf(prep)+shared+projects,regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" })
         assertTrue((national.programmes+france.programmes).none { it.id.startsWith("ct-ifc-") })
         shared.forEachIndexed { index,c ->
             val ids=if(index==0) listOf("0156","1664") else listOf("0179","1665")
@@ -486,7 +499,7 @@ class StageCatalogueTest {
         assertEquals(14,certs.count { it.id.startsWith("es-ifc-c-") })
         assertTrue(certs.all { it.name.endsWith(national.scope) && it !in regional })
         assertTrue(certs.none { it.id.startsWith("ifc_") })
-        val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id && it !in shared }
+        val nationalFp=all.filter { (it.pathway=="cfgm" || it.pathway=="cfgs") && it.id!=prep.id && it !in shared && it !in projects }
         assertEquals(12,nationalFp.size)
         assertTrue(nationalFp.all { it.name.endsWith(national.scope) && it !in regional })
         val codes=nationalFp.flatMap { it.subjects }.groupBy { it.id }

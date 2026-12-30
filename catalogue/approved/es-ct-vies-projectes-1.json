@@ -1,0 +1,251 @@
+{
+  "id": "es-ct-vies-projectes",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-30",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "cfgm": "Formació professional de grau mitjà",
+    "cfgs": "Formació professional de grau superior"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "FP inicial LOE en dos cursos, apartat 1.1.1, pàg. 6 i convalidacions a la pàg. 21. Només Projecte Intermodular de segon, per títol, sense hores ni resultats d’aprenentatge.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2. Instruccions catalanes 2026–2027. Identificadors enllaçats a les referències ES aprovades dels RD 499/2024 i 500/2024.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles de formació professional. Cursos de formació preparatoris per a l’accés a cicles formatius de grau mitjà i superior, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb etiquetes de projecte per títol i curs. El projecte no és convalidable entre cicles. Codis de la base ES, font AEBOE, BOE-A-2024-10684 i BOE-A-2024-10685, amb els seus avisos independents.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      "last_verified": "2026-12-30",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "cfgm",
+      "ct-pi-smr",
+      "SMX · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "1713 · Projecte Intermodular · SMX",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1713"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-asir",
+      "ASIX · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0379 · Projecte Intermodular · ASIX",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0379"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-dam",
+      "DAM · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0492 · Projecte Intermodular · DAM",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0492"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-daw",
+      "DAW · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0616 · Projecte Intermodular · DAW",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0616"
+        ]
+      ]
+    ],
+    [
+      "cfgm",
+      "ct-pi-ga",
+      "Gestió administrativa · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "1713 · Projecte Intermodular · Gestió administrativa",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1713"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-ad",
+      "Assistència a la direcció · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0664 · Projecte Intermodular · Assistència a la direcció",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0664"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-af",
+      "Administració i finances · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0657 · Projecte Intermodular · Administració i finances",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0657"
+        ]
+      ]
+    ],
+    [
+      "cfgm",
+      "ct-pi-ac",
+      "Activitats comercials · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "1713 · Projecte Intermodular · Activitats comercials",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1713"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-ci",
+      "Comerç internacional · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0828 · Projecte Intermodular · Comerç internacional",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0828"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-mp",
+      "Màrqueting i publicitat · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "1012 · Projecte Intermodular · Màrqueting i publicitat",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "1012"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-tl",
+      "Transport i logística · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0630 · Projecte Intermodular · Transport i logística",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0630"
+        ]
+      ]
+    ],
+    [
+      "cfgs",
+      "ct-pi-gvec",
+      "Gestió de vendes i espais comercials · 2n · només Projecte Intermodular",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6",
+      [
+        [
+          "0932 · Projecte Intermodular · Gestió de vendes i espais comercials",
+          0,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 0
+          },
+          "0932"
+        ]
+      ]
+    ]
+  ]
+}

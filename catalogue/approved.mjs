@@ -24,7 +24,37 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
-    if (id==='es-ct-vies-fp-ifc') {
+    if (id==='es-ct-vies-projectes') {
+      assert.equal(country,'ES')
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(version,1)
+      assert.deepEqual(stages,{"cfgm":"Formació professional de grau mitjà","cfgs":"Formació professional de grau superior"})
+      assert.equal(sources.length,1)
+      const source=sources[0]
+      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=6')
+      assert.equal(source.evidence_url,source.source_url)
+      assert.equal(source.license,'CC BY 4.0')
+      assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
+      assert(source.attribution.includes('10/06/2026') && source.attribution.includes(source.rights_holder))
+      const titles=[
+        ["smr","1713","SMX"],
+        ["asir","0379","ASIX"],
+        ["dam","0492","DAM"],
+        ["daw","0616","DAW"],
+        ["ga","1713","Gestió administrativa"],
+        ["ad","0664","Assistència a la direcció"],
+        ["af","0657","Administració i finances"],
+        ["ac","1713","Activitats comercials"],
+        ["ci","0828","Comerç internacional"],
+        ["mp","1012","Màrqueting i publicitat"],
+        ["tl","0630","Transport i logística"],
+        ["gvec","0932","Gestió de vendes i espais comercials"]
+      ]
+      assert.deepEqual(courses,titles.map(([key,mid,title])=>[
+        mid==='1713'?'cfgm':'cfgs','ct-pi-'+key,title+' · 2n · només Projecte Intermodular',
+        source.source_url,[[mid+' · Projecte Intermodular · '+title,0,{kind:'bloc',count:1,hours:0},mid]]
+      ]))
+    } else if (id==='es-ct-vies-fp-ifc') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
@@ -183,6 +213,7 @@ export function reviewed(root, valid, registers) {
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
       assert.equal(stage==='pfi',id==='es-ct-via-pfi')
       assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
+      assert.equal(code.startsWith('ct-pi-'),id==='es-ct-vies-projectes')
       assert.equal(code.startsWith('ct-ifc-'),id==='es-ct-vies-fp-ifc')
       if (id==='es-ct-vies-fp-ifc') {
         const gm=code==='ct-ifc-gm'
@@ -416,6 +447,10 @@ export function reviewed(root, valid, registers) {
     assert.equal(new Set(courses.map(c=>c[3])).size,rights.size)
   }
   for (const [stage,code,,,modules] of territories['ES-CT']?.courses??[]) {
+    if (code.startsWith('ct-pi-')) {
+      const base=territories.ES.courses.find(c=>c[0]===stage && c[1]==='es-fp-'+code.slice(6))
+      assert(base && base[4].some(b=>b[3]===modules[0][3] && b[0].includes('Proyecto intermodular')))
+    }
     if (!code.startsWith('ct-ifc-')) continue
     for (const title of stage==='cfgm'?['smr']:['asir','dam','daw']) {
       const base=territories.ES.courses.find(c=>c[0]===stage && c[1]==='es-fp-'+title)
