@@ -478,3 +478,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.75 · RD 211/2025
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0422-certificats-rd211-075.md). 65 certificats estatals sense hores, 310 relacions i 181 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.74. AndroidX Browser i quatre arxius històrics revisats. Tram 150–155 km parcial. Reprendre ES-CT, URV, RD 213/2025 i RD 1128/2025, auditoria i tram 155–160 km.
+
+## 2026-12-30 · 0.9.76 · Hostaleria, turisme i enoturisme
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0522-hostaleria-enoturisme-076.md). 28 certificats estatals, 150 relacions i 66 codis de mòdul diferents. Enoturisme amb 670 hores estatals. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.75. AndroidX DocumentFile i quatre arxius històrics revisats. Tram 155–160 km parcial. Reprendre ES-CT, URV, RD 1127/2025, base comuna francesa, auditoria i tram 160–165 km.
