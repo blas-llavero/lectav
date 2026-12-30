@@ -474,3 +474,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-30 · 0.9.74 · RD 210/2025
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-30-0225-certificats-rd210-074.md). 51 certificats estatals sense hores, 240 relacions i 157 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.73. POM i JAR d’annotations 23.0.0 contrastats i cinc arxius històrics revisats. Tram 145–150 km parcial. Reprendre ES-CT, URV, RD 211/2025, auditoria i tram 150–155 km.
+
+## 2026-12-30 · 0.9.75 · RD 211/2025
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-30-0422-certificats-rd211-075.md). 65 certificats estatals sense hores, 310 relacions i 181 codis de mòdul diferents. ES-CT sense canvis. APK verificat, signatura de prova diferent de la 0.9.74. AndroidX Browser i quatre arxius històrics revisats. Tram 150–155 km parcial. Reprendre ES-CT, URV, RD 213/2025 i RD 1128/2025, auditoria i tram 155–160 km.
