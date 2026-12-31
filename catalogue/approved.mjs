@@ -6,7 +6,11 @@ import fs from 'node:fs'
 export function reviewed(root, valid, registers) {
   const read = p => fs.readFileSync(new URL('../'+p,root),'utf8')
   const pins = JSON.parse(read('catalogue/release-pins.json'))
-  const held = JSON.parse(read('catalogue/distribution-hold.json')).held
+  const holdPath = 'catalogue/distribution-hold.json'
+  const holdBytes = fs.readFileSync(new URL('../'+holdPath,root))
+  assert.equal(createHash('sha256').update(holdBytes).digest('hex'),pins[holdPath],
+    'Unreviewed distribution hold change')
+  const held = JSON.parse(holdBytes.toString('utf8')).held
   const territories = Object.create(null), notices = [], ids = new Set()
   const key = /^[a-z0-9_-]{2,40}$/
   const label = v => typeof v === 'string' && v.trim() && !/[\r\n]/.test(v)

@@ -21,12 +21,29 @@ try {
   const run=()=>spawnSync(process.execPath,['catalogue/release-assets.mjs'],{cwd,encoding:'utf8'})
   const clean=run()
   assert.equal(clean.status,0,clean.stderr)
+  const holdPath=join(cwd,'catalogue/distribution-hold.json')
+  const holdOriginal=fs.readFileSync(holdPath)
+  const hold=JSON.parse(holdOriginal)
+  assert(Object.hasOwn(hold.held,'cat-universitats'))
+  delete hold.held['cat-universitats']
+  fs.writeFileSync(holdPath,JSON.stringify(hold,null,2)+'\n')
+  for(const script of ['check-data-rights.mjs','release-assets.mjs']){
+    const result=spawnSync(process.execPath,['catalogue/'+script],{cwd,encoding:'utf8'})
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Unreviewed distribution hold change/)
+  }
+  fs.writeFileSync(holdPath,holdOriginal)
   const registry=join(cwd,'catalogue/countries/ES/sources.json')
   const original=fs.readFileSync(registry,'utf8')
-  for(const id of ['1654','3296','4975']){
+  const sources=[
+    ...['1654','3296','4975'].map(id=>'https://www.boe.es/buscar/doc.php?id=BOE-A-2022-'+id),
+    'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf',
+    'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=5'
+  ]
+  for(const url of sources){
     for(const action of ['remove','change']){
       const data=JSON.parse(original)
-      const idx=data.sources.findIndex(s=>s.source_url==='https://www.boe.es/buscar/doc.php?id=BOE-A-2022-'+id)
+      const idx=data.sources.findIndex(s=>s.source_url===url)
       assert(idx>=0)
       if(action==='remove')data.sources.splice(idx,1)
       else data.sources[idx].attribution+=' (test)'
@@ -60,7 +77,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, six register mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, ten register mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
