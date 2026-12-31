@@ -10,6 +10,25 @@ from pathlib import Path
 from sys import argv
 from zipfile import ZipFile
 
+# SHA-256 over sorted UTF-8 paths, space, uncompressed SHA-256 hex and LF.
+# See docs/catalogue-proposals/2026-12-31-0423-inventari-apk.md.
+RUNTIME = "3661022c35721fb4b1cac2d3a6dc79c6c44e28967026ed7659a3db0faa9263d5"
+VOICE_SETS = {
+    "dff0f50b98c4a2de926e420db64a783f0b7116c59b452c72c50fceb29150ef99",
+    "fd3efdc3906ee05720ed2318775715d913ec36a611e96416e5d6560b4dbd8998",
+}
+
+
+def inventory(archive, paths):
+    digest = hashlib.sha256()
+    for path in sorted(paths):
+        if "\n" in path or archive.getinfo(path).orig_filename != path:
+            raise ValueError("Invalid asset path")
+        checksum = hashlib.sha256(archive.read(path)).hexdigest()
+        digest.update(f"{path} {checksum}\n".encode())
+    return digest.hexdigest()
+
+
 root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
     if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -123,9 +142,17 @@ with ZipFile(argv[1]) as apk:
         raise ValueError("Missing or unexpected course")
     if apk.read("assets/catalogue-notices.txt").decode() != approved["notices"]:
         raise ValueError("Incorrect catalogue attribution")
-    with ZipFile(io.BytesIO(apk.read("assets/lectav-voices.zip"))) as voices:
+    voice_zip = "assets/lectav-voices.zip"
+    runtime = {n for n in apk.namelist() if n.startswith("assets/")} - expected.keys() - {voice_zip}
+    if inventory(apk, runtime) != RUNTIME:
+        raise ValueError("Unexpected runtime asset inventory")
+    with ZipFile(io.BytesIO(apk.read(voice_zip))) as voices:
         if any(n.endswith("/yue_dict") for n in voices.namelist()):
             raise ValueError("Unexpected Cantonese dictionary")
+        if len(set(voices.namelist())) != len(voices.namelist()):
+            raise ValueError("Duplicate voice entry")
+        if inventory(voices, voices.namelist()) not in VOICE_SETS:
+            raise ValueError("Unexpected voice inventory")
     for notice in ("licenses/Runtime.txt", "licenses/LECTAV-GPL-3.0.txt", "licenses/Apache-2.0.txt", "licenses/BouncyCastle.txt",
                    "lectav-ucd-license.txt", "licenses/PDFBox-LICENSE.txt", "licenses/PDFBox-NOTICE.txt",
                    "licenses/OFL.txt", "licenses/Markdown-dependencies.txt"):
