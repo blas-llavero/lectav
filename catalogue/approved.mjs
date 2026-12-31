@@ -212,8 +212,8 @@ export function reviewed(root, valid, registers) {
     const rights = new Map()
     for (const s of sources) {
       const prior = registers.get(country).get(s.source_url)
-      if (country==='FR' || pack.region || courses.some(c=>['cfgm','cfgs','cert'].includes(c[0]))) assert.deepEqual(prior,s,'Regional or FP rights register mismatch')
-      assert(valid(s) && (!prior || valid(prior)) && s.last_verified===reviewDate && !rights.has(s.source_url))
+      assert.deepEqual(prior,s,'Rights register mismatch')
+      assert(valid(s) && valid(prior) && s.last_verified===reviewDate && !rights.has(s.source_url))
       assert(s.source_url===s.evidence_url && s.jurisdiction===country)
       rights.set(s.source_url,s)
       notices.push([id+' v'+version+' · '+reviewDate,s.attribution,s.scope,s.source_url,s.license,s.license_url,s.access_terms,s.database_rights].join('\n'))

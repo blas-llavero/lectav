@@ -21,6 +21,22 @@ try {
   const run=()=>spawnSync(process.execPath,['catalogue/release-assets.mjs'],{cwd,encoding:'utf8'})
   const clean=run()
   assert.equal(clean.status,0,clean.stderr)
+  const registry=join(cwd,'catalogue/countries/ES/sources.json')
+  const original=fs.readFileSync(registry,'utf8')
+  for(const id of ['1654','3296','4975']){
+    for(const action of ['remove','change']){
+      const data=JSON.parse(original)
+      const idx=data.sources.findIndex(s=>s.source_url==='https://www.boe.es/buscar/doc.php?id=BOE-A-2022-'+id)
+      assert(idx>=0)
+      if(action==='remove')data.sources.splice(idx,1)
+      else data.sources[idx].attribution+=' (test)'
+      fs.writeFileSync(registry,JSON.stringify(data))
+      const rejected=run()
+      assert.equal(rejected.status,1)
+      assert.match(rejected.stderr,/Rights register mismatch/)
+    }
+  }
+  fs.writeFileSync(registry,original)
   const asset=p=>join(cwd,'app/src/main/assets',p)
   for(const p of ['math/extra.json','licenses/extra.txt','math/fonts/extra.woff2']){
     fs.writeFileSync(asset(p),'test')
@@ -44,7 +60,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, six invalid asset trees rejected.')
+  console.log('Clean export passed, six register mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
