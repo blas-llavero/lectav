@@ -187,6 +187,19 @@ with ZipFile(argv[1]) as apk:
         raise ValueError("Incorrect catalogue attribution")
     voice_zip = "assets/lectav-voices.zip"
     runtime = {n for n in apk.namelist() if n.startswith("assets/")} - expected.keys() - {voice_zip}
+    # Runtime assets come from dependencies, outside the staged input tree.
+    for file, markers in {
+        "PDFBox-LICENSE.txt": (b"Adobe Font Metrics (AFM)", b"CMaps for PDF Fonts"),
+        "PDFBox-NOTICE.txt": (b"Apache PDFBox",),
+        "OFL.txt": (b"Liberation Sans", b"SIL OPEN FONT LICENSE Version 1.1"),
+        "Runtime.txt": (b"com.tom-roush:pdfbox-android:2.0.27.0 Apache-2.0",),
+    }.items():
+        path = "assets/licenses/" + file
+        if path not in apk.namelist() or path not in expected:
+            raise ValueError("Missing PDFBox attribution: " + file)
+        notice = apk.read(path)
+        if notice != expected[path].read_bytes() or not all(m in notice for m in markers):
+            raise ValueError("Incorrect PDFBox attribution: " + file)
     if inventory(apk, runtime) != RUNTIME:
         raise ValueError("Unexpected runtime asset inventory")
     with ZipFile(io.BytesIO(apk.read(voice_zip))) as voices:

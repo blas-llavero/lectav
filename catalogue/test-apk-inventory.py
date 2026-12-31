@@ -34,6 +34,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     shutil.copytree(stage, work / stage)
     extra = work / stage / "extra.sqlite"
     for case, reason in [
+        ("afm", "Missing PDFBox attribution: PDFBox-LICENSE.txt"),
+        ("font", "Incorrect PDFBox attribution: OFL.txt"),
         ("missing-marker", "Unexpected AndroidX marker inventory"),
         ("extra-marker", "Unexpected AndroidX marker inventory"),
         ("version", "AndroidX notice mismatch: " + browser),
@@ -46,9 +48,13 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "afm" and name == "assets/licenses/PDFBox-LICENSE.txt":
+                    continue
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if case == "font" and name == "assets/licenses/OFL.txt":
+                    data = data.replace(b"Liberation Sans", b"")
                 if (case == "version" and name == browser) or (case == "arch" and name == arch):
                     data = b"0.0.0\n"
                 if name == "assets/lectav-espeak-license.txt" and case == "notice":
@@ -86,4 +92,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and twelve invalid cases rejected.")
+print("APK passed and fourteen invalid cases rejected.")

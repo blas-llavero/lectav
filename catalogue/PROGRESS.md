@@ -546,3 +546,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-31 · 0.9.92 (110)
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-31-1322-pfi-092.md). ES-CT, PFI ordinaris, un bloc parcial nou amb PRL i Projecte (30 + 25 h). 390 registres a l’APK. Certificat diferent de la 0.9.91. Revisades .33–38 i marcadors AndroidX. Reprendre .32 i anteriors, perfils PFI i altres buits ES-CT, certificats, URV, CFA, STAV i tram parcial 285–290 km.
+
+## 2026-12-31 · Controls de PDFBox
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-31-1424-pdfbox-27-32.md). Sense altes. Contrastades .27–32 i 107 recursos en sis APK. Revisar avisos .50–52, .26 i anteriors, accés a grau mitjà, altres buits ES-CT i tram parcial 287,5–290 km.

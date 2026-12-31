@@ -21,6 +21,16 @@ const checked=p=>{
 const approved=JSON.parse(execFileSync(process.execPath,['catalogue/check-data-rights.mjs','--export'],{encoding:'utf8',maxBuffer:32*1024*1024}))
 assert.deepEqual(json(root+'packs/index.json'),{})
 for(const p of Object.keys(pins))checked(p)
+// Required even if a future inventory update removes both an input and its pin.
+for(const [file,markers] of Object.entries({
+  'PDFBox-LICENSE.txt':['Adobe Font Metrics (AFM)','CMaps for PDF Fonts'],
+  'PDFBox-NOTICE.txt':['Apache PDFBox'],
+  'OFL.txt':['Liberation Sans','SIL OPEN FONT LICENSE Version 1.1'],
+  'Runtime.txt':['com.tom-roush:pdfbox-android:2.0.27.0 Apache-2.0']
+})){
+  const notice=checked(root+'licenses/'+file).toString('utf8')
+  for(const marker of markers)assert(notice.includes(marker),'Missing attribution in '+file)
+}
 // Never copy the archival tree.
 assert.deepEqual(fs.readdirSync(root+'packs'),['index.json'])
 assert(!fs.existsSync(root+'territories.json'))
