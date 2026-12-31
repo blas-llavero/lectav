@@ -12,9 +12,11 @@ const root='app/src/main/assets/'
 const dest='app/build/reviewedAssets/'
 const pins=json('catalogue/release-pins.json')
 const checked=p=>{
-  const hash=createHash('sha256').update(fs.readFileSync(p)).digest('hex')
+  assert(fs.lstatSync(p).isFile(),'Expected regular file: '+p)
+  const bytes=fs.readFileSync(p)
+  const hash=createHash('sha256').update(bytes).digest('hex')
   assert.equal(hash,pins[p],'Unreviewed change: '+p)
-  return read(p)
+  return bytes
 }
 const approved=JSON.parse(execFileSync(process.execPath,['catalogue/check-data-rights.mjs','--export'],{encoding:'utf8',maxBuffer:32*1024*1024}))
 assert.deepEqual(json(root+'packs/index.json'),{})
@@ -22,13 +24,27 @@ for(const p of Object.keys(pins))checked(p)
 // Never copy the archival tree.
 assert.deepEqual(fs.readdirSync(root+'packs'),['index.json'])
 assert(!fs.existsSync(root+'territories.json'))
-fs.rmSync(dest,{recursive:true,force:true})
-fs.mkdirSync(dest+'geo',{recursive:true})
-for(const p of ['geo/country-regions.json','geo/LICENSE_country-region-data.txt','UNICODE-LICENSE.txt']){
-  checked(root+p)
-  fs.copyFileSync(root+p,dest+p)
+// Reject extra files and symbolic links before replacing a previous export.
+// Copy the exact bytes that passed validation, including binary fonts.
+const inputs=new Map()
+function collect(dir){
+  assert(fs.lstatSync(dir).isDirectory(),'Expected directory: '+dir)
+  for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+    const p=dir+'/'+entry.name
+    if(entry.isDirectory()) collect(p)
+    else inputs.set(p,checked(p))
+  }
 }
-fs.cpSync(root+'math',dest+'math',{recursive:true})
-fs.cpSync(root+'licenses',dest+'licenses',{recursive:true})
+for(const dir of ['math','licenses']) collect(root+dir)
+for(const name of ['geo/country-regions.json','geo/LICENSE_country-region-data.txt','UNICODE-LICENSE.txt']){
+  inputs.set(root+name,checked(root+name))
+}
+assert.deepEqual([...inputs.keys()].sort(),Object.keys(pins).filter(p=>p.startsWith(root)).sort())
+fs.rmSync(dest,{recursive:true,force:true})
+for(const [p,bytes] of inputs){
+  const output=dest+p.slice(root.length)
+  fs.mkdirSync(output.slice(0,output.lastIndexOf('/')),{recursive:true})
+  fs.writeFileSync(output,bytes)
+}
 fs.writeFileSync(dest+'territories.json',JSON.stringify(approved.territories))
 fs.writeFileSync(dest+'catalogue-notices.txt',approved.notices)

@@ -143,7 +143,7 @@ with ZipFile(argv[1]) as apk:
     for name in names:
         if name.startswith("assets/") and name not in expected:
             # AndroidX and other runtime libraries can supply non-catalogue assets.
-            if name.startswith(("assets/packs/", "assets/geo/")) or name.lower().endswith((".json", ".tsv", ".csv")):
+            if name.startswith(("assets/packs/", "assets/geo/", "assets/math/", "assets/licenses/")) or name.lower().endswith((".json", ".tsv", ".csv")):
                 raise ValueError(name)
         if name.lower().endswith((".onnx", ".tar.bz2")): raise ValueError(name)
         if name.endswith(".dex"):

@@ -19,7 +19,8 @@ MARKDOWN="$TEMP_DIR/node_modules/markdown-it"
 mkdir -p "$OUT"
 cp "$KATEX/dist/katex.min.js" "$OUT/katex.min.js"
 cp "$KATEX/dist/katex.min.css" "$OUT/katex.min.css"
-cp -R "$KATEX/dist/fonts" "$OUT/fonts"
+mkdir -p "$OUT/fonts"
+cp -R "$KATEX/dist/fonts/." "$OUT/fonts/"
 cp "$MARKDOWN/dist/markdown-it.min.js" "$OUT/markdown-it.min.js"
 
 for pkg in katex markdown-it; do
