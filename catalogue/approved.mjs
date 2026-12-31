@@ -84,19 +84,20 @@ export function reviewed(root, valid, registers) {
       assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
       assert(source.attribution.includes('10/06/2026') && source.attribution.includes(source.rights_holder))
       assert.deepEqual(courses.map(c=>c[1]),['ct-ifc-gm','ct-ifc-gs'])
-    } else if (id==='es-ct-via-pfi') {
+    } else if (id==='es-ct-via-pfi' || id==='es-ct-via-pfi-comu') {
+      const common=id==='es-ct-via-pfi-comu'
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
       assert.equal(version,1)
       assert.deepEqual(stages,{pfi:'Programes de formació i inserció · PFI'})
       assert.equal(sources.length,1)
       const source=sources[0]
-      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=6')
+      assert.equal(source.source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page='+(common?5:6))
       assert.equal(source.evidence_url,source.source_url)
       assert.equal(source.license,'CC BY 4.0')
       assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
       assert(source.attribution.includes('14/07/2026') && source.attribution.includes(source.rights_holder))
-      assert.deepEqual(courses.map(c=>c[1]),['ct-pfi-general'])
+      assert.deepEqual(courses.map(c=>c[1]),[common?'ct-pfi-comu':'ct-pfi-general'])
     } else if (id==='es-ct-via-geso') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
@@ -228,7 +229,7 @@ export function reviewed(root, valid, registers) {
       assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental'||id==='es-ct-via-geso')
       assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
-      assert.equal(stage==='pfi',id==='es-ct-via-pfi')
+      assert.equal(stage==='pfi',id==='es-ct-via-pfi'||id==='es-ct-via-pfi-comu')
       assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
       assert.equal(code.startsWith('ct-pi-'),id==='es-ct-vies-projectes')
       assert.equal(code.startsWith('ct-ifc-'),id==='es-ct-vies-fp-ifc')
@@ -255,6 +256,13 @@ export function reviewed(root, valid, registers) {
         const codes=[gm?'0156':'0179',gm?'1664':'1665','1708','1709','1710']
         const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
         assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]))
+      } else if (id==='es-ct-via-pfi-comu') {
+        assert.equal(url,sources[0].source_url)
+        assert.equal(name,'PFI ordinaris · PRL i Projecte · 55 h · bloc parcial')
+        assert.deepEqual(modules,[
+          ['Prevenció de Riscos Laborals',30,{kind:'bloc',count:1,hours:30},'ct-pfi-prl'],
+          ['Projecte',25,{kind:'bloc',count:1,hours:25},'ct-pfi-projecte']
+        ])
       } else if (stage==='pfi') {
         assert.equal(url,sources[0].source_url)
         assert.equal(name,'PFI · formació general · 315 h · bloc parcial')

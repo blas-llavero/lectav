@@ -21,6 +21,8 @@ def check(path, error=None, cwd=None):
 source = Path(sys.argv[1])
 check(source)
 voice = "assets/lectav-voices.zip"
+browser = "META-INF/androidx.browser_browser.version"
+arch = "META-INF/androidx.arch.core_core-runtime.version"
 with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     target = Path(folder) / "test.apk"
     # Simulate the same extra file in staging and the APK, then staging drift.
@@ -32,6 +34,10 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     shutil.copytree(stage, work / stage)
     extra = work / stage / "extra.sqlite"
     for case, reason in [
+        ("missing-marker", "Unexpected AndroidX marker inventory"),
+        ("extra-marker", "Unexpected AndroidX marker inventory"),
+        ("version", "AndroidX notice mismatch: " + browser),
+        ("arch", "Unexpected Arch Core marker"),
         ("extra", "Unexpected runtime asset inventory"),
         ("notice", "Unexpected runtime asset inventory"),
         ("hidden", "Unexpected voice inventory"),
@@ -40,7 +46,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "missing-marker" and name == browser:
+                    continue
                 data = apk.read(name)
+                if (case == "version" and name == browser) or (case == "arch" and name == arch):
+                    data = b"0.0.0\n"
                 if name == "assets/lectav-espeak-license.txt" and case == "notice":
                     data += b"!"
                 if name == voice and case in {"hidden", "changed", "duplicate"}:
@@ -60,6 +70,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 out.writestr(name, data)
             if case == "extra":
                 out.writestr("assets/extra.sqlite", b"test")
+            if case == "extra-marker":
+                out.writestr("META-INF/androidx.unreviewed_test.version", b"1.0.0\n")
         check(target, reason)
         if case == "extra":
             extra.write_bytes(b"test")
@@ -74,4 +86,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and eight invalid cases rejected.")
+print("APK passed and twelve invalid cases rejected.")

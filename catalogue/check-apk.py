@@ -29,6 +29,32 @@ def inventory(archive, paths):
     return digest.hexdigest()
 
 
+def check_androidx(apk, notices):
+    # 0.9.91 marker paths, sorted UTF-8 with one LF per path.
+    markers = sorted(n for n in apk.namelist()
+                     if n.startswith("META-INF/androidx.") and n.endswith(".version"))
+    paths = "".join(n + "\n" for n in markers).encode()
+    if hashlib.sha256(paths).hexdigest() != "3111107847383b39d076cf0fab5532d89f52dd516969904f2ee7fc75ef86028d":
+        raise ValueError("Unexpected AndroidX marker inventory")
+    versions = {}
+    for line in notices.read_text(encoding="utf-8").splitlines():
+        group, module, version = line.split()[0].split(":")
+        if group.startswith("androidx."):
+            path = f"META-INF/{group}_{module}.version"
+            if path in versions:
+                raise ValueError("Ambiguous AndroidX coordinates")
+            versions[path] = version
+    for path in markers:
+        version = versions.get(path)
+        data = apk.read(path)
+        if path == "META-INF/androidx.arch.core_core-runtime.version":
+            # Non-numeric upstream marker. Keep the separate AAR/POM checks in CI.
+            if version != "2.2.0" or hashlib.sha256(data).hexdigest() != "1b7c606370188534dac5561fba2b2988093829697fce9e6e8832e9291d24ed00":
+                raise ValueError("Unexpected Arch Core marker")
+        elif not version or data != (version + "\n").encode():
+            raise ValueError("AndroidX notice mismatch: " + path)
+
+
 root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
     if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -153,6 +179,7 @@ with ZipFile(argv[1]) as apk:
             raise ValueError("Reviewed asset checksum mismatch")
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
+    check_androidx(apk, expected["assets/licenses/Runtime.txt"])
     approved = json.loads(subprocess.check_output(["node", "catalogue/check-data-rights.mjs", "--export"]))
     if json.loads(apk.read("assets/territories.json")) != approved["territories"]:
         raise ValueError("Missing or unexpected course")

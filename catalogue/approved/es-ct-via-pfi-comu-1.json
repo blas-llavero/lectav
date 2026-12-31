@@ -1,0 +1,62 @@
+{
+  "id": "es-ct-via-pfi-comu",
+  "version": 1,
+  "country": "ES",
+  "region": "ES-CT",
+  "approved": true,
+  "reviewDate": "2026-12-31",
+  "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
+  "stages": {
+    "pfi": "Programes de formació i inserció · PFI"
+  },
+  "sources": [
+    {
+      "source_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=5",
+      "status": "verified",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
+      "jurisdiction": "ES",
+      "scope": "PFI ordinaris a Catalunya, apartat 4, pàg. 5–7. Només Prevenció de Riscos Laborals i Projecte. Sense perfils específics ni PFIE.",
+      "legal_basis": "CC BY 4.0 expressa, pàg. 2 de les instruccions 2026–2027. Estructura catalana del PFI, apartat 4. Normativa de perfils a la pàg. 20, Resolució EDF/582/2026.",
+      "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
+      "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Programes de formació i inserció: desenvolupament i aplicació, 14/07/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb codis interns i suma pròpia. PRL abans de l’estada. Projecte preferentment al darrer període, sense trimestre obligatori.",
+      "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=5",
+      "last_verified": "2026-12-31",
+      "redistribution_allowed": true,
+      "adaptation_allowed": true,
+      "commercial_use_allowed": true
+    }
+  ],
+  "courses": [
+    [
+      "pfi",
+      "ct-pfi-comu",
+      "PFI ordinaris · PRL i Projecte · 55 h · bloc parcial",
+      "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_PFI.pdf#page=5",
+      [
+        [
+          "Prevenció de Riscos Laborals",
+          30,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 30
+          },
+          "ct-pfi-prl"
+        ],
+        [
+          "Projecte",
+          25,
+          {
+            "kind": "bloc",
+            "count": 1,
+            "hours": 25
+          },
+          "ct-pfi-projecte"
+        ]
+      ]
+    ]
+  ]
+}

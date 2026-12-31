@@ -429,7 +429,14 @@ class StageCatalogueTest {
         }
         assertEquals(66,basicFp.last().subjects.single().schedule!!.hours)
         assertTrue(basicFp.last().name.endsWith("conjunt del cicle"))
-        val pfi=all.single { it.pathway=="pfi" }
+        val pfiBlocks=all.filter { it.pathway=="pfi" }
+        assertEquals(2,pfiBlocks.size)
+        val commonPfi=pfiBlocks.single { it.id=="ct-pfi-comu" }
+        assertTrue(commonPfi in regional && commonPfi.sourceUrl.endsWith("CUR_PFI.pdf#page=5"))
+        assertTrue(notices.contains(commonPfi.sourceUrl))
+        assertEquals(listOf("ct-pfi-prl","ct-pfi-projecte"),commonPfi.subjects.map { it.id })
+        assertEquals(listOf(30,25),commonPfi.subjects.map { it.schedule!!.hours })
+        val pfi=pfiBlocks.single { it.id=="ct-pfi-general" }
         assertTrue(pfi in regional && pfi.id=="ct-pfi-general")
         assertTrue(pfi.sourceUrl.endsWith("CUR_PFI.pdf#page=6") && notices.contains(pfi.sourceUrl))
         assertEquals((1..4).map { "ct-pfi-general-$it" },pfi.subjects.map { it.id })
