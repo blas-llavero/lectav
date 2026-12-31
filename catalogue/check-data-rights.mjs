@@ -26,6 +26,21 @@ for(const {c} of geo.countries){
     records.set(c,map);
   }catch(e){errors.push(c+': '+e.message)}
 }
+// Bind these exclusions to the repository item, including its PDF and locale URLs.
+const restrictedItems=new Set(['2691','4758','4764','6109']);
+const rde='repositori.educacio.gencat.cat';
+for(const id of restrictedItems){
+  const item=records.get('ES')?.get('https://'+rde+'/handle/20.500.12694/'+id);
+  if(item?.status!=='blocked'||item.license!=='CC BY-NC-ND 4.0'||!item.release_hold)
+    errors.push('Missing RDE exclusion: '+id);
+}
+for(const map of records.values()) for(const [address,record] of map){
+  if(record.status!=='verified') continue;
+  const u=new URL(address);
+  if(u.hostname.replace(/\.$/,'')!==rde) continue;
+  const id=decodeURIComponent(u.pathname).match(/\/20\.500\.12694\/(\d+)(?:\/|$)/)?.[1];
+  if(restrictedItems.has(id)) errors.push('Restricted RDE item: '+id);
+}
 const valid=s=>s?.status==='verified' && !s.release_hold && required.every(k=>typeof s[k]==='string'&&s[k].trim()&&!/^(unknown|pending|n\/a|tbd)$/i.test(s[k].trim())) && url(s.license_url)&&url(s.evidence_url)&&/^\d{4}-\d{2}-\d{2}$/.test(s.last_verified)&&s.redistribution_allowed===true&&s.adaptation_allowed===true&&s.commercial_use_allowed===true&&!/\b(?:NC|ND)\b/i.test(s.license);
 for(const [id,[scope,version]] of Object.entries(index)){
   try{

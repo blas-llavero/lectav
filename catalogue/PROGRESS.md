@@ -554,3 +554,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-31 · AndroidX Browser i veus
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-31-1522-browser-17-26.md). Sense altes. Contrastades .17–26 i recuperada .57. Reprendre .16 i anteriors, ES-CT, CFA, certificats, URV, STAV i tram parcial 289,6–295 km.
+
+## 2026-12-31 · Drets de quatre recursos RDE
+
+[Informe i represa](../docs/catalogue-proposals/2026-12-31-1623-rde-00-16.md). Quatre exclusions confirmades. Contrastades .0–16 de la sèrie 0.9 i recuperades .59 i .60. Sense altes. Reprendre 0.8.x, buits ES-CT i tram parcial 293–295 km.

@@ -303,6 +303,50 @@
   ],
   "sources": [
     {
+      "source_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/2691",
+      "status": "blocked",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "evidence_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/2691?locale-attribute=en",
+      "commercial_use_allowed": false,
+      "adaptation_allowed": false,
+      "reviewed_on": "2026-12-31",
+      "release_hold": "NC i ND per a aquest recurs. Cal una autorització compatible independent abans de distribuir adaptacions comercials."
+    },
+    {
+      "source_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/4758",
+      "status": "blocked",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "evidence_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/4758?locale-attribute=ca",
+      "commercial_use_allowed": false,
+      "adaptation_allowed": false,
+      "reviewed_on": "2026-12-31",
+      "release_hold": "NC i ND per a aquest recurs. Cal una autorització compatible independent abans de distribuir adaptacions comercials."
+    },
+    {
+      "source_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/4764",
+      "status": "blocked",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "evidence_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/4764",
+      "commercial_use_allowed": false,
+      "adaptation_allowed": false,
+      "reviewed_on": "2026-12-31",
+      "release_hold": "NC i ND per a aquest recurs. Cal una autorització compatible independent abans de distribuir adaptacions comercials."
+    },
+    {
+      "source_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/6109",
+      "status": "blocked",
+      "license": "CC BY-NC-ND 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "evidence_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/6109?show=full",
+      "commercial_use_allowed": false,
+      "adaptation_allowed": false,
+      "reviewed_on": "2026-12-31",
+      "release_hold": "NC i ND per a aquest recurs. Cal una autorització compatible independent abans de distribuir adaptacions comercials."
+    },
+    {
       "source_url": "https://anpecomunidadvalenciana.es/openFile.php?link=notices%2Fatt%2F4%2F2022_7571_curriculo_infantil_comunidad_valenciana__t1660125944_4_1.pdf",
       "status": "blocked",
       "license": "Restricted portal terms",
