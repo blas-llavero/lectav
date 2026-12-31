@@ -133,8 +133,24 @@ with ZipFile(argv[1]) as apk:
             if classes.read(marker) != apk.read(marker):
                 raise ValueError("AndroidX core-runtime marker mismatch")
         print("core-runtime 2.2.0 AAR SHA256", hashlib.sha256(aar.read_bytes()).hexdigest())
-    expected = {"assets/" + p.relative_to(root).as_posix(): p
-                for p in root.rglob("*") if p.is_file()}
+    # Recheck the staging tree independently. APK and staging can drift together.
+    prefix = "app/src/main/assets/"
+    pins = json.loads(Path("catalogue/release-pins.json").read_text(encoding="utf-8"))
+    pinned = {"assets/" + key[len(prefix):]: value for key, value in pins.items()
+              if key.startswith(prefix)}
+    expected = {}
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("Invalid reviewed asset root")
+    for path in root.rglob("*"):
+        if path.is_symlink() or not (path.is_dir() or path.is_file()):
+            raise ValueError("Invalid reviewed asset type")
+        if path.is_file():
+            expected["assets/" + path.relative_to(root).as_posix()] = path
+    if expected.keys() != set(pinned) | {"assets/territories.json", "assets/catalogue-notices.txt"}:
+        raise ValueError("Unexpected reviewed asset inventory")
+    for name, checksum in pinned.items():
+        if hashlib.sha256(expected[name].read_bytes()).hexdigest() != checksum:
+            raise ValueError("Reviewed asset checksum mismatch")
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
     approved = json.loads(subprocess.check_output(["node", "catalogue/check-data-rights.mjs", "--export"]))

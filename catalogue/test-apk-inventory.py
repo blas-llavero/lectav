@@ -1,5 +1,6 @@
 """Run after release-assets.mjs with a real APK. Never edit the original."""
 import io
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -8,9 +9,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 
-def check(path, error=None):
+def check(path, error=None, cwd=None):
     run = subprocess.run([sys.executable, "catalogue/check-apk.py", path],
-                         capture_output=True, text=True)
+                         cwd=cwd, capture_output=True, text=True)
     if error is None:
         run.check_returncode()
     elif not run.returncode or not run.stderr.rstrip().endswith("ValueError: " + error):
@@ -22,6 +23,14 @@ check(source)
 voice = "assets/lectav-voices.zip"
 with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     target = Path(folder) / "test.apk"
+    # Simulate the same extra file in staging and the APK, then staging drift.
+    stage = Path("app/build/reviewedAssets")
+    work = Path(folder)
+    (work / "catalogue").mkdir()
+    for item in ("check-apk.py", "release-pins.json"):
+        shutil.copyfile(Path("catalogue") / item, work / "catalogue" / item)
+    shutil.copytree(stage, work / stage)
+    extra = work / stage / "extra.sqlite"
     for case, reason in [
         ("extra", "Unexpected runtime asset inventory"),
         ("notice", "Unexpected runtime asset inventory"),
@@ -52,4 +61,17 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             if case == "extra":
                 out.writestr("assets/extra.sqlite", b"test")
         check(target, reason)
-print("APK passed and five invalid inventories rejected.")
+        if case == "extra":
+            extra.write_bytes(b"test")
+            check(target, "Unexpected reviewed asset inventory", work)
+            extra.unlink()
+        if case == "notice":
+            link = work / stage / "alias.txt"
+            link.symlink_to("UNICODE-LICENSE.txt")
+            check(target, "Invalid reviewed asset type", work)
+            link.unlink()
+            notice = work / stage / "UNICODE-LICENSE.txt"
+            notice.write_bytes(notice.read_bytes() + b"!")
+            check(target, "Reviewed asset checksum mismatch", work)
+            shutil.copyfile(stage / notice.name, notice)
+print("APK passed and eight invalid cases rejected.")
