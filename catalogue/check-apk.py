@@ -203,6 +203,16 @@ with ZipFile(argv[1]) as apk:
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
     # Dependency resources outside assets/. A match only establishes continuity.
+    coroutines = [n for n in apk.namelist() if n.startswith(
+        ("META-INF/kotlinx", "META-INF/services/kotlinx", "DebugProbesKt"))]
+    if len(coroutines) != 5 or len(set(coroutines)) != 5 or inventory(apk, coroutines) != (
+            "5de57c001ece245e209242da13484bb6c5f8873d2d0a01af038ee8cf0afebb66"):
+        raise ValueError("Unexpected coroutine resource inventory")
+    notices = expected["assets/licenses/Runtime.txt"].read_text(encoding="utf-8").splitlines()
+    for marker, module in (("android", "android"), ("core", "core-jvm")):
+        version = apk.read("META-INF/kotlinx_coroutines_" + marker + ".version").decode("ascii")
+        if notices.count(f"org.jetbrains.kotlinx:kotlinx-coroutines-{module}:{version} Apache-2.0") != 1:
+            raise ValueError("Coroutine attribution mismatch")
     bc = [n for n in apk.namelist() if n.startswith("org/bouncycastle/")]
     if len(bc) != 7 or len(set(bc)) != 7 or inventory(apk, bc) != (
             "635fee383d3ff0dbaf300b05eb3cfa49d19b173c6743369ac084863aeb63215a"):

@@ -626,3 +626,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Estades i recursos de Bouncy Castle
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-estades-recursos-bc.md). Set recursos coincidents en quinze APK i tres proves noves. Sense altes. Reprendre ES-CT, POM, avisos, signatura, STAV i radi parcial de 424,83 km.
+
+## 2027-01-01 · Continuïtat i coroutines
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-continuitat-coroutines.md). Cinc recursos en quinze APK i quatre proves noves. Sense altes. Reprendre ES-CT, JAR, avisos, signatura, STAV i radi parcial de 435,91 km.

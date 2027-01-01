@@ -38,6 +38,10 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     extra = work / stage / "extra.sqlite"
     messages = "org/bouncycastle/x509/CertPathReviewerMessages.properties"
     for case, reason in [
+        ("missing-handler", "Unexpected coroutine resource inventory"),
+        ("changed-probe", "Unexpected coroutine resource inventory"),
+        ("changed-core", "Unexpected coroutine resource inventory"),
+        ("extra-service", "Unexpected coroutine resource inventory"),
         ("missing-bc", "Unexpected Bouncy Castle resource inventory"),
         ("changed-bc", "Unexpected Bouncy Castle resource inventory"),
         ("extra-bc", "Unexpected Bouncy Castle resource inventory"),
@@ -63,6 +67,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "missing-handler" and name == "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler":
+                    continue
                 if case == "missing-bc" and name == messages:
                     continue
                 if case == "missing-gpl" and name == "assets/lectav-espeak-license.txt":
@@ -76,6 +82,10 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if case == "changed-probe" and name == "DebugProbesKt.bin":
+                    data += b"!"
+                if case == "changed-core" and name == "META-INF/kotlinx_coroutines_core.version":
+                    data = b"1.8.0"
                 if case == "changed-bc" and name == messages:
                     data += b"!"
                 if case == "changed-androidx-license" and name == androidx_license:
@@ -116,6 +126,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 out.writestr(name, data)
             if case == "extra":
                 out.writestr("assets/extra.sqlite", b"test")
+            if case == "extra-service":
+                out.writestr("META-INF/services/kotlinx.coroutines.Test", b"test")
             if case == "extra-bc":
                 out.writestr("org/bouncycastle/extra.properties", b"test")
             if case == "extra-marker":
@@ -139,4 +151,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and twenty-five invalid cases rejected.")
+print("APK passed and twenty-nine invalid cases rejected.")
