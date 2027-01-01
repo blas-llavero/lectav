@@ -622,3 +622,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Dansa, projectes i Bouncy Castle
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-dansa-projectes-bc.md). Vuit APK contrastats, quatre proves noves i tres itineraris diferents amb 1713. Sense altes. Reprendre ES-CT, POM, avisos externs, signatura, STAV i tram parcial fins a 415,10 km.
+
+## 2027-01-01 · Estades i recursos de Bouncy Castle
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-estades-recursos-bc.md). Set recursos coincidents en quinze APK i tres proves noves. Sense altes. Reprendre ES-CT, POM, avisos, signatura, STAV i radi parcial de 424,83 km.

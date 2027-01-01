@@ -36,7 +36,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         shutil.copyfile(Path("catalogue") / item, work / "catalogue" / item)
     shutil.copytree(stage, work / stage)
     extra = work / stage / "extra.sqlite"
+    messages = "org/bouncycastle/x509/CertPathReviewerMessages.properties"
     for case, reason in [
+        ("missing-bc", "Unexpected Bouncy Castle resource inventory"),
+        ("changed-bc", "Unexpected Bouncy Castle resource inventory"),
+        ("extra-bc", "Unexpected Bouncy Castle resource inventory"),
         ("missing-androidx-license", "Unexpected AndroidX license inventory"),
         ("changed-androidx-license", "Incorrect AndroidX license"),
         ("afm", "Missing PDFBox attribution: PDFBox-LICENSE.txt"),
@@ -59,6 +63,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "missing-bc" and name == messages:
+                    continue
                 if case == "missing-gpl" and name == "assets/lectav-espeak-license.txt":
                     continue
                 if case == "missing-androidx-license" and name == androidx_license:
@@ -70,6 +76,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if case == "changed-bc" and name == messages:
+                    data += b"!"
                 if case == "changed-androidx-license" and name == androidx_license:
                     data += b"!"
                 if case == "font" and name == "assets/licenses/OFL.txt":
@@ -108,6 +116,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 out.writestr(name, data)
             if case == "extra":
                 out.writestr("assets/extra.sqlite", b"test")
+            if case == "extra-bc":
+                out.writestr("org/bouncycastle/extra.properties", b"test")
             if case == "extra-marker":
                 out.writestr("META-INF/androidx.unreviewed_test.version", b"1.0.0\n")
         output = check(target, reason)
@@ -129,4 +139,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and twenty-two invalid cases rejected.")
+print("APK passed and twenty-five invalid cases rejected.")

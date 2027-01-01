@@ -202,6 +202,11 @@ with ZipFile(argv[1]) as apk:
             raise ValueError("Reviewed asset checksum mismatch")
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
+    # Dependency resources outside assets/. A match only establishes continuity.
+    bc = [n for n in apk.namelist() if n.startswith("org/bouncycastle/")]
+    if len(bc) != 7 or len(set(bc)) != 7 or inventory(apk, bc) != (
+            "635fee383d3ff0dbaf300b05eb3cfa49d19b173c6743369ac084863aeb63215a"):
+        raise ValueError("Unexpected Bouncy Castle resource inventory")
     check_androidx_licenses(apk, expected["assets/licenses/Runtime.txt"], expected["assets/licenses/Apache-2.0.txt"])
     check_androidx(apk, expected["assets/licenses/Runtime.txt"])
     approved = json.loads(subprocess.check_output(["node", "catalogue/check-data-rights.mjs", "--export"]))
