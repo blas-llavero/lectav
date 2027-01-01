@@ -634,3 +634,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Treball de Recerca i Kotlin
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-recerca-kotlin.md). Prioritat a l’avís BSD de ThreeTenBP. Quinze APK contrastats i tres proves noves. Sense altes. Reprendre JAR, signatura, ES-CT, STAV i tram parcial fins a 438,79 km.
+
+## 2027-01-01 · 0.9.95 (113)
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-recerca-095.md). Treball de Recerca en cinc opcions ES-CT, sense altes. Avisos ThreeTenBP i Boost dins l’APK verificat. Reprendre signatura, JAR, ES-CT, STAV i radi parcial de 444,45 km.
