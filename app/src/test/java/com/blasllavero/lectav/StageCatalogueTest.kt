@@ -594,13 +594,17 @@ class StageCatalogueTest {
         }
         val (electives,batx)=ordinary.partition { it.id.startsWith("ct-bat-opt-") }
         assertEquals(listOf("ct-bat-opt-1","ct-bat-opt-2"),electives.map { it.id })
-        assertEquals(listOf(27,4),electives.map { it.subjects.size })
-        assertEquals(31,electives.flatMap { it.subjects }.map { it.id }.distinct().size)
+        assertEquals(listOf(27,5),electives.map { it.subjects.size })
+        assertEquals(32,electives.flatMap { it.subjects }.map { it.id }.distinct().size)
         assertTrue(electives.flatMap { it.subjects }.all { it.schedule!!.hours==0 })
         assertTrue(electives.first().subjects.any { it.name=="Programació · anual" })
         assertTrue(electives.first().subjects.any { it.name=="Robòtica · trimestral" })
         assertEquals(3,electives.last().subjects.count { it.name.endsWith("trimestral · 4 h/setm.") })
-        assertTrue(electives.last().subjects.all { it.name.endsWith("4 h/setm.") })
+        val (placement,weekly)=electives.last().subjects.partition { it.id=="ct-bat-opt-2e-1" }
+        assertEquals("Estada a l’Empresa · segons el centre · horari a confirmar",placement.single().name)
+        assertEquals(4,weekly.size)
+        assertTrue(weekly.all { it.name.endsWith("4 h/setm.") })
+        assertTrue(notices.contains("es-ct-optatives v2"))
         assertEquals(10,batx.size)
         assertEquals(listOf(11,15,12,15,11,12,11,12,8,9),batx.map { it.subjects.size })
         assertTrue(batx.flatMap { it.subjects }.all { it.schedule!!.hours==0 })

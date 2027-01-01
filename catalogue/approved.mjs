@@ -28,6 +28,17 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-ct-optatives') {
+      assert.equal(version,2)
+      assert.equal(pack.region,'ES-CT')
+      assert.equal(sources.length,1)
+      assert.equal(sources[0].license,'CC BY 4.0')
+      assert.equal(sources[0].source_url,'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=8')
+      assert(sources[0].attribution.includes('06/07/2026') && sources[0].attribution.includes(sources[0].rights_holder))
+      assert.deepEqual(courses.map(c=>[c[0],c[1],c[4].length]),[['batx','ct-bat-opt-1',27],['batx','ct-bat-opt-2',5]])
+      assert(courses.every(c=>c[4].every(m=>m[1]===0)))
+      assert.deepEqual(courses[1][4][4],['Estada a l’Empresa · segons el centre · horari a confirmar',0,{kind:'bloc',count:1,hours:0},'ct-bat-opt-2e-1'])
+    }
     if (id==='es-ct-vies-tronc-gb') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
@@ -227,6 +238,7 @@ export function reviewed(root, valid, registers) {
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
       assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental'||id==='es-ct-via-geso')
+      assert.equal(code.startsWith('ct-bat-opt-'),id==='es-ct-optatives')
       assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
       assert.equal(stage==='pfi',id==='es-ct-via-pfi'||id==='es-ct-via-pfi-comu')
