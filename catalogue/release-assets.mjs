@@ -95,6 +95,14 @@ for(const [module,version] of Object.entries({
   'androidx.lifecycle:lifecycle-common':'2.9.0',
   'androidx.lifecycle:lifecycle-common-java8':'2.9.0'
 }))assert.equal(runtime.get(module),version+' Apache-2.0','Unexpected AndroidX attribution')
+// The reviewed MIT notice covers these three coordinates as a set.
+const bcModules=[...runtime.keys()].filter(name=>name.startsWith('org.bouncycastle:')).sort()
+assert.deepEqual(bcModules,[
+  'org.bouncycastle:bcpkix-jdk15to18',
+  'org.bouncycastle:bcprov-jdk15to18',
+  'org.bouncycastle:bcutil-jdk15to18'
+],'Unexpected Bouncy Castle modules')
+for(const name of bcModules)assert.equal(runtime.get(name),'1.72 MIT','Unexpected Bouncy Castle attribution')
 // Never copy the archival tree.
 assert.deepEqual(fs.readdirSync(root+'packs'),['index.json'])
 assert(!fs.existsSync(root+'territories.json'))

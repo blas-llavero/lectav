@@ -618,3 +618,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Cor i digitalització
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-cor-digitalitzacio.md). Sis proves noves de llicències, contrast dels README .50–54 i regles direccionals. Cap alta. Reprendre ES-CT, avisos històrics, signatura, STAV i radi parcial de 407,22 km.
+
+## 2027-01-01 · Dansa, projectes i Bouncy Castle
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-dansa-projectes-bc.md). Vuit APK contrastats, quatre proves noves i tres itineraris diferents amb 1713. Sense altes. Reprendre ES-CT, POM, avisos externs, signatura, STAV i tram parcial fins a 415,10 km.

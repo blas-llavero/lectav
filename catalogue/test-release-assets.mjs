@@ -136,6 +136,23 @@ try {
     assert.equal(result.status,1)
     assert.match(result.stderr,error)
   }
+  const provider='org.bouncycastle:bcprov-jdk15to18:1.72 MIT'
+  assert(notices.includes(provider+'\n'))
+  for(const [replacement,error] of [
+    ['',/Unexpected Bouncy Castle modules/],
+    [provider+'\n'+provider.replace('bcprov','bctest')+'\n',/Unexpected Bouncy Castle modules/],
+    [provider.replace('1.72','1.70')+'\n',/Unexpected Bouncy Castle attribution/],
+    [provider.replace('MIT','Apache-2.0')+'\n',/Unexpected Bouncy Castle attribution/]
+  ]){
+    const bytes=notices.replace(provider+'\n',replacement)
+    const pins=JSON.parse(pinBytes)
+    pins[runtime]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(file,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,error)
+  }
   fs.writeFileSync(file,notices)
   fs.writeFileSync(pinFile,pinBytes)
   const fullTexts=['licenses/Apache-2.0.txt','licenses/BouncyCastle.txt','licenses/LECTAV-GPL-3.0.txt']
@@ -206,7 +223,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, seven removed attributions, three truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, nine runtime mutations, seven removed attributions, three truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
