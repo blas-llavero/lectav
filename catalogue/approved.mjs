@@ -30,6 +30,7 @@ export function reviewed(root, valid, registers) {
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
     if (id==='es-ct-optatives') {
       assert.equal(version,2)
+      assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')
       assert.equal(pack.region,'ES-CT')
       assert.equal(sources.length,1)
       assert.equal(sources[0].license,'CC BY 4.0')
@@ -37,6 +38,24 @@ export function reviewed(root, valid, registers) {
       assert(sources[0].attribution.includes('06/07/2026') && sources[0].attribution.includes(sources[0].rights_holder))
       assert.deepEqual(courses.map(c=>[c[0],c[1],c[4].length]),[['batx','ct-bat-opt-1',27],['batx','ct-bat-opt-2',5]])
       assert(courses.every(c=>c[4].every(m=>m[1]===0)))
+      // A timetable slot is not an annual subject duration. Check both the year and the option group.
+      const groups=[
+        [['1a',7,'anual'],['1aa',3,'anual · Arts'],['1ac',4,'anual · Ciències i tecnologia'],
+         ['1t',8,'trimestral'],['1ta',4,'trimestral · Arts'],['1e',1,'anual o trimestral segons el centre']],
+        [['2a',1,'anual · 4 h/setm.'],['2t',3,'trimestral · 4 h/setm.'],['2e',1,'segons el centre · horari a confirmar']]
+      ]
+      for (const [year,group] of groups.entries()) {
+        const expected=new Map(group.flatMap(([prefix,count,suffix])=>
+          Array.from({length:count},(_,i)=>['ct-bat-opt-'+prefix+'-'+(i+1),suffix])))
+        for (const [title,,,mid] of courses[year][4]) {
+          assert(expected.has(mid) && title.slice(title.indexOf(' · ')+3)===expected.get(mid),
+            'Wrong elective year or timetable: '+mid)
+          expected.delete(mid)
+        }
+        assert.equal(expected.size,0)
+      }
+      assert.equal(courses[0][4].find(m=>m[3]==='ct-bat-opt-1e-1')[0],
+        'Estada a l’Empresa · anual o trimestral segons el centre')
       assert.deepEqual(courses[1][4][4],['Estada a l’Empresa · segons el centre · horari a confirmar',0,{kind:'bloc',count:1,hours:0},'ct-bat-opt-2e-1'])
     }
     if (id==='es-ct-vies-tronc-gb') {

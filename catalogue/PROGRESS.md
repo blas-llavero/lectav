@@ -570,3 +570,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · 0.9.93 (111) · Estada a l’Empresa
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-estada-093.md). Una opció de segon de batxillerat ES-CT, sense hores inferides. APK verificat. Signant diferent de la .92. Reprendre 0.4.0, FP, CFA, certificats, URV i tram parcial fins a Valros, 309,60 km.
+
+## 2027-01-01 · Controls d’optatives i versions 0.1–0.4
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-optatives-010-040.md). Sense altes. Quatre proves negatives noves. Reprendre recursos i fluxos des de ~75, ES-CT, URV, certificats, STAV i tram parcial fins a 313,22 km.

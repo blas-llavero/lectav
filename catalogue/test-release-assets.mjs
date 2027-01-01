@@ -2,6 +2,7 @@
 // Run after preparing the offline renderer. Never mutate the checkout.
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {createHash} from 'node:crypto'
 import {tmpdir} from 'node:os'
 import {join,dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -88,6 +89,31 @@ try {
     }
   }
   fs.writeFileSync(registry,original)
+  // Simulate a reviewed hash update in the temporary copy to exercise the independent curriculum checks.
+  const pinFile=join(cwd,'catalogue/release-pins.json')
+  const pinBytes=fs.readFileSync(pinFile)
+  const elective='catalogue/approved/es-ct-optatives-2.json'
+  const packFile=join(cwd,elective)
+  const packBytes=fs.readFileSync(packFile)
+  for(const mutate of [
+    (first,second)=>{[first[0],second[0]]=[second[0],first[0]]},
+    first=>{first[0][0]+=' · 6 h/setm.'},
+    first=>{first[7][0]=first[7][0].replace('Arts','Ciències i tecnologia')},
+    (_,second)=>{second[1][0]=second[1][0].replace('trimestral','anual')}
+  ]){
+    const pack=JSON.parse(packBytes)
+    mutate(...pack.courses.map(c=>c[4]))
+    const bytes=JSON.stringify(pack)
+    const pins=JSON.parse(pinBytes)
+    pins[elective]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(packFile,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Wrong elective year or timetable/)
+  }
+  fs.writeFileSync(packFile,packBytes)
+  fs.writeFileSync(pinFile,pinBytes)
   const asset=p=>join(cwd,'app/src/main/assets',p)
   for(const p of ['math/extra.json','licenses/extra.txt','math/fonts/extra.woff2']){
     fs.writeFileSync(asset(p),'test')
@@ -111,7 +137,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
