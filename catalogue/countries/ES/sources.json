@@ -6932,6 +6932,30 @@
       "release_hold": "No release. Confirm document-specific scope, provenance and client treatment."
     },
     {
+      "source_url": "https://xtec.gencat.cat/ca/curriculum/batxillerat/estadaempresa/",
+      "status": "blocked",
+      "license": "XTEC personal noncommercial use only",
+      "evidence_url": "https://xtec.gencat.cat/ca/avis-legal/",
+      "reviewed_on": "2027-01-01",
+      "scope": "XTEC page only. Personal noncommercial use, modification prohibited.",
+      "redistribution_allowed": false,
+      "adaptation_allowed": false,
+      "commercial_use_allowed": false,
+      "release_hold": "Verify a separate official source and its database rights."
+    },
+    {
+      "source_url": "https://xtec.gencat.cat/ca/curriculum/professionals/fp/cursos-despecialitzacio/",
+      "status": "blocked",
+      "license": "XTEC personal noncommercial use only",
+      "evidence_url": "https://xtec.gencat.cat/ca/avis-legal/",
+      "reviewed_on": "2027-01-01",
+      "scope": "XTEC page only. Personal noncommercial use, modification prohibited.",
+      "redistribution_allowed": false,
+      "adaptation_allowed": false,
+      "commercial_use_allowed": false,
+      "release_hold": "Verify a separate official source and its database rights."
+    },
+    {
       "source_url": "https://xtec.gencat.cat/ca/curriculum/infantil/decret-21-2023",
       "status": "blocked",
       "license": "XTEC personal use only",

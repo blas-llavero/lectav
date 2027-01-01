@@ -34,10 +34,31 @@ for(const id of restrictedItems){
   if(item?.status!=='blocked'||item.license!=='CC BY-NC-ND 4.0'||!item.release_hold)
     errors.push('Missing RDE exclusion: '+id);
 }
+// Limit exclusions to reviewed pages, leaving separately licensed documents independent.
+const xtecPages=[
+  'batxillerat/estadaempresa/',
+  'professionals/fp/cursos-despecialitzacio/',
+  'infantil/decret-21-2023',
+  'primaria/',
+  'professionals/fp/titolsloe/',
+  'professionals/fp/modelcurricular/',
+  'professionals/fp/titolsloe/infcomunicacions/',
+];
+const xtecPaths=new Set();
+for(const page of xtecPages){
+  const pathName='/ca/curriculum/'+page;
+  xtecPaths.add(pathName.replace(/\/$/,''));
+  const item=records.get('ES')?.get('https://xtec.gencat.cat'+pathName);
+  if(item?.status!=='blocked'||!item.release_hold||item.evidence_url!=='https://xtec.gencat.cat/ca/avis-legal/'||
+     item.commercial_use_allowed!==false||item.adaptation_allowed!==false||item.redistribution_allowed!==false)
+    errors.push('Missing XTEC exclusion: '+page);
+}
 for(const map of records.values()) for(const [address,record] of map){
   if(record.status!=='verified') continue;
   const u=new URL(address);
   const host=u.hostname.replace(/\.$/,'');
+  if(host==='xtec.gencat.cat'&&xtecPaths.has(decodeURIComponent(u.pathname).replace(/\/+$/,'')))
+    errors.push('Restricted XTEC page: '+address);
   if(![rde,'hdl.handle.net','handle.net'].includes(host)) continue;
   const id=decodeURIComponent(u.pathname).match(/\/20\.500\.12694\/(\d+)(?:\/|$)/)?.[1];
   if(restrictedItems.has(id)) errors.push('Restricted RDE item: '+id);

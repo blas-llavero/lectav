@@ -562,3 +562,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Revisió 0.8.x i drets d’FP
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-0222-rde-08.md). Tres exclusions RDE addicionals. Sense altes. Reprendre 0.7.x, ES-CT, grau E, CFA, certificats, URV, STAV i tram parcial fins a 299,9 km.
+
+## 2027-01-01 · IC01 i auditoria 0.7.0
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-xtec-070.md). Dues exclusions XTEC, col·lisió PFI/EFPS i 16 revisions contrastades. Sense altes. Reprendre 0.6.0, ES-CT, CFA, certificats, URV, STAV i radi parcial de 307,32 km.
