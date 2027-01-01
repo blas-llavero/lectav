@@ -558,3 +558,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2026-12-31 · Drets de quatre recursos RDE
 
 [Informe i represa](../docs/catalogue-proposals/2026-12-31-1623-rde-00-16.md). Quatre exclusions confirmades. Contrastades .0–16 de la sèrie 0.9 i recuperades .59 i .60. Sense altes. Reprendre 0.8.x, buits ES-CT i tram parcial 293–295 km.
+
+## 2027-01-01 · Revisió 0.8.x i drets d’FP
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-0222-rde-08.md). Tres exclusions RDE addicionals. Sense altes. Reprendre 0.7.x, ES-CT, grau E, CFA, certificats, URV, STAV i tram parcial fins a 299,9 km.

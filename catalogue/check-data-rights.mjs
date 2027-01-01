@@ -27,7 +27,7 @@ for(const {c} of geo.countries){
   }catch(e){errors.push(c+': '+e.message)}
 }
 // Bind these exclusions to the repository item, including its PDF and locale URLs.
-const restrictedItems=new Set(['2691','4758','4764','6109']);
+const restrictedItems=new Set(['2691','2933','4758','4764','6102','6109','6296']);
 const rde='repositori.educacio.gencat.cat';
 for(const id of restrictedItems){
   const item=records.get('ES')?.get('https://'+rde+'/handle/20.500.12694/'+id);
@@ -37,7 +37,8 @@ for(const id of restrictedItems){
 for(const map of records.values()) for(const [address,record] of map){
   if(record.status!=='verified') continue;
   const u=new URL(address);
-  if(u.hostname.replace(/\.$/,'')!==rde) continue;
+  const host=u.hostname.replace(/\.$/,'');
+  if(![rde,'hdl.handle.net','handle.net'].includes(host)) continue;
   const id=decodeURIComponent(u.pathname).match(/\/20\.500\.12694\/(\d+)(?:\/|$)/)?.[1];
   if(restrictedItems.has(id)) errors.push('Restricted RDE item: '+id);
 }

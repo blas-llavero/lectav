@@ -45,6 +45,17 @@ try {
     assert.match(result.stderr,alias?/Restricted RDE item: 6109/:/Missing RDE exclusion: 6109/)
   }
   fs.writeFileSync(registry,original)
+  for(const id of ['2933','6102','6296']){
+    for(const host of ['repositori.educacio.gencat.cat/bitstream/handle','hdl.handle.net']){
+      const data=JSON.parse(original)
+      data.sources.push({source_url:'https://'+host+'/20.500.12694/'+id,status:'verified'})
+      fs.writeFileSync(registry,JSON.stringify(data))
+      const result=run()
+      assert.equal(result.status,1)
+      assert(result.stderr.includes('Restricted RDE item: '+id),result.stderr)
+    }
+  }
+  fs.writeFileSync(registry,original)
   const sources=[
     ...['1654','3296','4975'].map(id=>'https://www.boe.es/buscar/doc.php?id=BOE-A-2022-'+id),
     'https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf',
@@ -87,7 +98,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirteen register mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, nineteen register mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
