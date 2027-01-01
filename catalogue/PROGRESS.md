@@ -566,3 +566,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · IC01 i auditoria 0.7.0
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-xtec-070.md). Dues exclusions XTEC, col·lisió PFI/EFPS i 16 revisions contrastades. Sense altes. Reprendre 0.6.0, ES-CT, CFA, certificats, URV, STAV i radi parcial de 307,32 km.
+
+## 2027-01-01 · 0.9.93 (111) · Estada a l’Empresa
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-estada-093.md). Una opció de segon de batxillerat ES-CT, sense hores inferides. APK verificat. Signant diferent de la .92. Reprendre 0.4.0, FP, CFA, certificats, URV i tram parcial fins a Valros, 309,60 km.
