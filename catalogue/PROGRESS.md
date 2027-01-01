@@ -598,3 +598,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Música professional i diccionaris
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-musica-diccionaris.md). Selecció condicionada de comunes, onze versions contrastades i vint proves negatives. Cap alta. Revisar signatura, ES-CT, dependències i tram parcial fins a 370,41 km.
+
+## 2027-01-01 · AndroidX i canvi de via
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-androidx-canvi-via.md). 75 avisos contrastats, 22 proves negatives i 15 certificats diferents. Sense altes. Reprendre ES-CT, AndroidX històric, signatura, STAV i radi parcial de 375,47 km.

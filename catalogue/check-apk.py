@@ -29,6 +29,29 @@ def inventory(archive, paths):
     return digest.hexdigest()
 
 
+def check_androidx_licenses(apk, runtime, apache):
+    # These notices live outside assets/. Match paths, versions and exact text.
+    modules = {
+        "annotation/annotation": "1.9.1",
+        "collection/collection": "1.5.0",
+        "collection/collection-ktx": "1.5.0",
+        "lifecycle/lifecycle-common": "2.9.0",
+        "lifecycle/lifecycle-common-java8": "2.9.0",
+    }
+    names = [n for n in apk.namelist()
+             if n.startswith("META-INF/androidx/") and n.endswith("/LICENSE.txt")]
+    if sorted(names) != sorted(f"META-INF/androidx/{m}/LICENSE.txt" for m in modules):
+        raise ValueError("Unexpected AndroidX license inventory")
+    lines = runtime.read_text(encoding="utf-8").splitlines()
+    reference = apache.read_bytes()
+    for module, version in modules.items():
+        coordinate = "androidx." + module.replace("/", ":") + ":" + version
+        if lines.count(coordinate + " Apache-2.0") != 1:
+            raise ValueError("Missing AndroidX license coordinate")
+        if apk.read(f"META-INF/androidx/{module}/LICENSE.txt") != reference:
+            raise ValueError("Incorrect AndroidX license")
+
+
 def check_androidx(apk, notices):
     # 0.9.91 marker paths, sorted UTF-8 with one LF per path.
     markers = sorted(n for n in apk.namelist()
@@ -179,6 +202,7 @@ with ZipFile(argv[1]) as apk:
             raise ValueError("Reviewed asset checksum mismatch")
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
+    check_androidx_licenses(apk, expected["assets/licenses/Runtime.txt"], expected["assets/licenses/Apache-2.0.txt"])
     check_androidx(apk, expected["assets/licenses/Runtime.txt"])
     approved = json.loads(subprocess.check_output(["node", "catalogue/check-data-rights.mjs", "--export"]))
     if json.loads(apk.read("assets/territories.json")) != approved["territories"]:

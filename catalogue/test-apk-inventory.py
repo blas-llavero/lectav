@@ -24,6 +24,7 @@ source = Path(sys.argv[1])
 check(source)
 voice = "assets/lectav-voices.zip"
 browser = "META-INF/androidx.browser_browser.version"
+androidx_license = "META-INF/androidx/collection/collection-ktx/LICENSE.txt"
 arch = "META-INF/androidx.arch.core_core-runtime.version"
 with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     target = Path(folder) / "test.apk"
@@ -36,6 +37,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     shutil.copytree(stage, work / stage)
     extra = work / stage / "extra.sqlite"
     for case, reason in [
+        ("missing-androidx-license", "Unexpected AndroidX license inventory"),
+        ("changed-androidx-license", "Incorrect AndroidX license"),
         ("afm", "Missing PDFBox attribution: PDFBox-LICENSE.txt"),
         ("font", "Incorrect PDFBox attribution: OFL.txt"),
         ("missing-marker", "Unexpected AndroidX marker inventory"),
@@ -58,6 +61,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             for name in apk.namelist():
                 if case == "missing-gpl" and name == "assets/lectav-espeak-license.txt":
                     continue
+                if case == "missing-androidx-license" and name == androidx_license:
+                    continue
                 if case == "missing-ucd" and name == "assets/lectav-ucd-license.txt":
                     continue
                 if case == "afm" and name == "assets/licenses/PDFBox-LICENSE.txt":
@@ -65,6 +70,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if case == "changed-androidx-license" and name == androidx_license:
+                    data += b"!"
                 if case == "font" and name == "assets/licenses/OFL.txt":
                     data = data.replace(b"Liberation Sans", b"")
                 if (case == "version" and name == browser) or (case == "arch" and name == arch):
@@ -122,4 +129,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and twenty invalid cases rejected.")
+print("APK passed and twenty-two invalid cases rejected.")
