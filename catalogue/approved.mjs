@@ -28,6 +28,18 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-ct-itineraris-batx') {
+      assert.equal(version,2)
+      assert.equal(pack.region,'ES-CT')
+      assert.deepEqual(sources.map(s=>[s.source_url,s.license]),[['https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf','CC BY 4.0']])
+      const research=courses.flatMap(([stage,code,,,modules])=>modules
+        .filter(m=>m[3]==='ct-bat-17' || m[0].startsWith('Treball de Recerca'))
+        .map(m=>[stage,code,m]))
+      assert.deepEqual(research,['ct','hs','ap','mu','ge'].map(track=>[
+        'batx','ct-bat-'+track+'-2',
+        ['Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n',0,{kind:'bloc',count:1,hours:0},'ct-bat-17']
+      ]),'Unexpected research hours or placement')
+    }
     if (id==='es-ct-optatives') {
       assert.equal(version,2)
       assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')

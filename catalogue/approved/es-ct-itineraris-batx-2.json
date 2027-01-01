@@ -1,10 +1,10 @@
 {
   "id": "es-ct-itineraris-batx",
-  "version": 1,
+  "version": 2,
   "country": "ES",
   "region": "ES-CT",
   "approved": true,
-  "reviewDate": "2026-12-29",
+  "reviewDate": "2027-01-01",
   "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
   "stages": {
     "batx": "Batxillerat"
@@ -17,13 +17,13 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
       "jurisdiction": "ES",
-      "scope": "Curs 2026–2027. Apartats 1.2, 1.3.1 i 1.3.2. Matèries comunes i de modalitat, hores setmanals i treball de recerca. Oferta parcial, sense optatives pròpies de centre.",
+      "scope": "Curs 2026–2027. Apartats 1.2, 1.3.1, 1.3.2 i 1.7 (p. 15–16). Matèries comunes i de modalitat, hores setmanals i treball de recerca. Oferta parcial, sense optatives pròpies de centre.",
       "legal_basis": "CC BY 4.0 expressa, pàgina 2. Reproducció, distribució, adaptació i ús comercial amb atribució. Decrets 171/2022 i 103/2026, DOGC 9704, 09/07/2026.",
       "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
       "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
-      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Concreció i desenvolupament del currículum del batxillerat, 06/07/2026. CC BY 4.0. Adaptació de LECTAV amb identificadors, agrupacions, abreviacions i indicacions de tria pròpies. Hores per setmana, sense extrapolació anual. Cal completar amb l’oferta del centre.",
+      "attribution": "Generalitat de Catalunya, Departament d’Educació i Formació Professional. Concreció i desenvolupament del currículum del batxillerat, 06/07/2026. CC BY 4.0. Adaptació de LECTAV amb identificadors, agrupacions, abreviacions i indicacions de tria pròpies. Hores per setmana, sense extrapolació anual. Cal completar amb l’oferta del centre. Treball de Recerca amb dedicació total de l’alumnat, sense imputació anual.",
       "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf",
-      "last_verified": "2026-12-29",
+      "last_verified": "2027-01-01",
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
@@ -215,7 +215,7 @@
           "ct-bat-6"
         ],
         [
-          "Treball de Recerca · presentació a 2n, sense horari fix",
+          "Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n",
           0,
           {
             "kind": "bloc",
@@ -501,7 +501,7 @@
           "ct-bat-6"
         ],
         [
-          "Treball de Recerca · presentació a 2n, sense horari fix",
+          "Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n",
           0,
           {
             "kind": "bloc",
@@ -777,7 +777,7 @@
           "ct-bat-6"
         ],
         [
-          "Treball de Recerca · presentació a 2n, sense horari fix",
+          "Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n",
           0,
           {
             "kind": "bloc",
@@ -1023,7 +1023,7 @@
           "ct-bat-6"
         ],
         [
-          "Treball de Recerca · presentació a 2n, sense horari fix",
+          "Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n",
           0,
           {
             "kind": "bloc",
@@ -1239,7 +1239,7 @@
           "ct-bat-6"
         ],
         [
-          "Treball de Recerca · presentació a 2n, sense horari fix",
+          "Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n",
           0,
           {
             "kind": "bloc",

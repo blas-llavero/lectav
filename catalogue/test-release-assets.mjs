@@ -155,7 +155,7 @@ try {
   }
   fs.writeFileSync(file,notices)
   fs.writeFileSync(pinFile,pinBytes)
-  const fullTexts=['licenses/Apache-2.0.txt','licenses/BouncyCastle.txt','licenses/LECTAV-GPL-3.0.txt']
+  const fullTexts=['licenses/Apache-2.0.txt','licenses/BouncyCastle.txt','licenses/ThreeTenBP.txt','licenses/Boost.txt','licenses/LECTAV-GPL-3.0.txt']
   for(const name of [...fullTexts,'math/katex-LICENSE.txt','math/markdown-it-LICENSE.txt',
     'licenses/Markdown-dependencies.txt','geo/LICENSE_country-region-data.txt']){
     const path='app/src/main/assets/'+name
@@ -223,7 +223,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, nine runtime mutations, seven removed attributions, three truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

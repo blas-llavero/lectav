@@ -34,6 +34,8 @@ for(const [file,markers] of Object.entries({
 // Keep the full reviewed license texts even if a pin is removed or refreshed.
 for(const [name,digest] of Object.entries({
   'Apache-2.0.txt':'809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0',
+  'ThreeTenBP.txt':'d1bc53b493a3ab387b42717ed5c4b1976a5048996f81154278100bff86d39331',
+  'Boost.txt':'8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b',
   'BouncyCastle.txt':'3e1a5fdedc7b9b26fadd781c3df2bb74b8153b23d1587032d2a58dde11515cb5',
   'LECTAV-GPL-3.0.txt':'3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 })){
