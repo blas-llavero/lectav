@@ -582,3 +582,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Diccionaris i recursos històrics
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-diccionaris.md). Dues proves noves de combinacions de veus rebutjades, 68 recursos coincidents en cinc APK. Sense altes. Reprendre ES-CT, URV, certificats, STAV, auditoria i radi parcial de 331,08 km.
+
+## 2027-01-01 · OFL en onze APK
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-ofl-11-apk.md). 61 tipografies coincidents en onze versions. Sense altes. Reprendre .53–.55, diccionaris, dobles titulacions, IFC, CFA, certificats, URV, STAV i tram parcial fins a 344,01 km.
