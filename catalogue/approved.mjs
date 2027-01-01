@@ -104,7 +104,7 @@ export function reviewed(root, valid, registers) {
     } else if (id==='es-ct-vies-fp-ifc') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
-      assert.equal(version,1)
+      assert.equal(version,2)
       assert.deepEqual(stages,{"cfgm":"Formació professional de grau mitjà","cfgs":"Formació professional de grau superior"})
       assert.equal(sources.length,1)
       const source=sources[0]
@@ -113,6 +113,7 @@ export function reviewed(root, valid, registers) {
       assert.equal(source.license,'CC BY 4.0')
       assert.equal(source.license_url,'https://creativecommons.org/licenses/by/4.0/')
       assert(source.attribution.includes('10/06/2026') && source.attribution.includes(source.rights_holder))
+      assert(source.scope.includes('1709, RA2') && source.attribution.includes('RA2'))
       assert.deepEqual(courses.map(c=>c[1]),['ct-ifc-gm','ct-ifc-gs'])
     } else if (id==='es-ct-via-pfi' || id==='es-ct-via-pfi-comu') {
       const common=id==='es-ct-via-pfi-comu'
@@ -285,7 +286,7 @@ export function reviewed(root, valid, registers) {
         assert.equal(stage,gm?'cfgm':'cfgs')
         assert.equal(name,(gm?'SMX':'ASIX, DAM i DAW')+' · mòduls transversals · bloc parcial')
         const codes=[gm?'0156':'0179',gm?'1664':'1665','1708','1709','1710']
-        const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
+        const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
         assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]))
       } else if (id==='es-ct-via-pfi-comu') {
         assert.equal(url,sources[0].source_url)

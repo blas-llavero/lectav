@@ -495,7 +495,10 @@ class StageCatalogueTest {
         }
         assertEquals(listOf(prep)+shared+projects,regional.filter { it.pathway=="cfgm" || it.pathway=="cfgs" })
         assertTrue((national.programmes+france.programmes).none { it.id.startsWith("ct-ifc-") })
+        assertTrue(notices.contains("es-ct-vies-fp-ifc v2") && notices.contains("1709, RA2"))
         shared.forEachIndexed { index,c ->
+            assertEquals("1709 · Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs",c.subjects.single { it.id=="1709" }.name)
+            assertEquals(1,c.subjects.count { it.name.contains("RA2") })
             val ids=if(index==0) listOf("0156","1664") else listOf("0179","1665")
             assertEquals(ids+listOf("1708","1709","1710"),c.subjects.map { it.id })
             assertTrue(c.subjects.all { it.schedule!!.hours==0 })

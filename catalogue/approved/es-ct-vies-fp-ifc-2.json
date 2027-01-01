@@ -1,10 +1,10 @@
 {
   "id": "es-ct-vies-fp-ifc",
-  "version": 1,
+  "version": 2,
   "country": "ES",
   "region": "ES-CT",
   "approved": true,
-  "reviewDate": "2026-12-30",
+  "reviewDate": "2027-01-01",
   "scope": "Catalunya · règim general fora de l’Aran · síntesi no oficial · horaris segons el centre",
   "stages": {
     "cfgm": "Formació professional de grau mitjà",
@@ -18,13 +18,13 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "rights_holder": "Generalitat de Catalunya · Departament d’Educació i Formació Professional",
       "jurisdiction": "ES",
-      "scope": "FP inicial LOE, apartat 1.1.1, pàg. 5–6. Mòduls transversals de SMX, ASIX, DAM i DAW. Curs només per als itineraris I i II. Hores sense determinar.",
+      "scope": "FP inicial LOE, apartat 1.1.1, pàg. 5–6. Mòduls transversals de SMX, ASIX, DAM i DAW. Curs només per als itineraris I i II. Hores sense determinar. 1709, RA2 de prevenció de riscos laborals de nivell bàsic abans de començar l’estada a l’empresa (p. 6). Referència parcial sense criteris ni hores.",
       "legal_basis": "CC BY 4.0 expressa, pàg. 2. Instruccions catalanes 2026–2027. Identificadors enllaçats a les referències ES aprovades dels RD 499/2024 i 500/2024.",
       "access_terms": "Consulta pública de la guia. Conservar font, llicència, data i indicació de canvis. Sense aval oficial ni continguts externs.",
       "database_rights": "CC BY 4.0, secció 4, inclou els drets sui generis del llicenciant. Sense extracció d’altres bases, infografies ni enllaços externs.",
-      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles de formació professional. Cursos de formació preparatoris per a l’accés a cicles formatius de grau mitjà i superior, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb noms normalitzats i curs quan consta. Codis de la base ES, font AEBOE, BOE-A-2024-10684 i BOE-A-2024-10685, amb els seus avisos independents.",
+      "attribution": "Generalitat de Catalunya · Departament d’Educació i Formació Professional · Cicles de formació professional. Cursos de formació preparatoris per a l’accés a cicles formatius de grau mitjà i superior, 10/06/2026 · CC BY 4.0. Síntesi no oficial de LECTAV amb noms normalitzats i curs quan consta. Codis de la base ES, font AEBOE, BOE-A-2024-10684 i BOE-A-2024-10685, amb els seus avisos independents. LECTAV resumeix el requisit previ de l’RA2 de la guia catalana. No és el programa complet del mòdul.",
       "evidence_url": "https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=5",
-      "last_verified": "2026-12-30",
+      "last_verified": "2027-01-01",
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
@@ -68,7 +68,7 @@
           "1708"
         ],
         [
-          "1709 · Itinerari personal per a l’ocupabilitat I · 1r curs",
+          "1709 · Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs",
           0,
           {
             "kind": "bloc",
@@ -126,7 +126,7 @@
           "1708"
         ],
         [
-          "1709 · Itinerari personal per a l’ocupabilitat I · 1r curs",
+          "1709 · Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs",
           0,
           {
             "kind": "bloc",
