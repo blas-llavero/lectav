@@ -602,3 +602,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · AndroidX i canvi de via
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-androidx-canvi-via.md). 75 avisos contrastats, 22 proves negatives i 15 certificats diferents. Sense altes. Reprendre ES-CT, AndroidX històric, signatura, STAV i radi parcial de 375,47 km.
+
+## 2027-01-01 · Convalidacions parcials i AndroidX Browser
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-convalidacions-browser.md). 944 marcadors contrastats i cinc proves noves del generador. Cap alta. Reprendre ES-CT, avisos .50–55, signatura, STAV i tram parcial fins a 382,45 km.

@@ -114,6 +114,30 @@ try {
   }
   fs.writeFileSync(packFile,packBytes)
   fs.writeFileSync(pinFile,pinBytes)
+  // Update only the fixture pin to exercise the independent notice checks.
+  const runtime='app/src/main/assets/licenses/Runtime.txt'
+  const file=join(cwd,runtime)
+  const notices=fs.readFileSync(file,'utf8')
+  const browser='androidx.browser:browser:1.10.0 Apache-2.0'
+  assert(notices.includes(browser+'\n'))
+  for(const [replacement,error] of [
+    ['',/Unexpected AndroidX attribution/],
+    [browser+' extra\n',/Invalid runtime attribution/],
+    [browser+'\n'+browser.replace('1.10.0','1.9.0')+'\n',/Duplicate runtime module/],
+    [browser.replace('Apache-2.0','MIT')+'\n',/Unexpected AndroidX attribution/],
+    [browser.replace('1.10.0','1.9.0')+'\n',/Unexpected AndroidX attribution/]
+  ]){
+    const bytes=notices.replace(browser+'\n',replacement)
+    const pins=JSON.parse(pinBytes)
+    pins[runtime]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(file,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,error)
+  }
+  fs.writeFileSync(file,notices)
+  fs.writeFileSync(pinFile,pinBytes)
   const asset=p=>join(cwd,'app/src/main/assets',p)
   for(const p of ['math/extra.json','licenses/extra.txt','math/fonts/extra.woff2']){
     fs.writeFileSync(asset(p),'test')
@@ -137,7 +161,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

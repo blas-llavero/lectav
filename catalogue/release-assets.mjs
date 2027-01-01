@@ -31,6 +31,26 @@ for(const [file,markers] of Object.entries({
   const notice=checked(root+'licenses/'+file).toString('utf8')
   for(const marker of markers)assert(notice.includes(marker),'Missing attribution in '+file)
 }
+// Check the same coordinates before Gradle collapses the notices into a set.
+// Pins remain mandatory. A syntactically valid line is not evidence of rights.
+const runtime=new Map()
+const lines=checked(root+'licenses/Runtime.txt').toString('utf8').split('\n')
+if(lines.at(-1)==='')lines.pop()
+for(const line of lines){
+  const match=/^([A-Za-z0-9_.-]+:[A-Za-z0-9_.-]+):([A-Za-z0-9_.-]+) (Apache-2\.0|MIT)$/.exec(line)
+  assert(match,'Invalid runtime attribution')
+  const [,module,version,license]=match
+  assert(!runtime.has(module),'Duplicate runtime module')
+  runtime.set(module,version+' '+license)
+}
+for(const [module,version] of Object.entries({
+  'androidx.annotation:annotation':'1.9.1',
+  'androidx.browser:browser':'1.10.0',
+  'androidx.collection:collection':'1.5.0',
+  'androidx.collection:collection-ktx':'1.5.0',
+  'androidx.lifecycle:lifecycle-common':'2.9.0',
+  'androidx.lifecycle:lifecycle-common-java8':'2.9.0'
+}))assert.equal(runtime.get(module),version+' Apache-2.0','Unexpected AndroidX attribution')
 // Never copy the archival tree.
 assert.deepEqual(fs.readdirSync(root+'packs'),['index.json'])
 assert(!fs.existsSync(root+'territories.json'))
