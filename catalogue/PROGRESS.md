@@ -590,3 +590,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Versions .53–.55 i accés als cicles
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-ofl-053-055.md). 183 comprovacions de tipografies i dues proves negatives noves. Sense altes. Reprendre .58, generador històric, IFC, CFA, certificats, URV, STAV i tram parcial fins a 351,38 km.
+
+## 2027-01-01 · Reproducció històrica i .58
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-reproduccio-058.md). Coincidència de catàleg i avisos .53–.54, 61 tipografies i cinc entrades de .58 contrastades. Sense altes. Reprendre ES-CT, IFC, CFA, certificats, URV, diccionaris, dependències i STAV. Radi parcial de 358,76 km.
