@@ -44,6 +44,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         ("arch", "Unexpected Arch Core marker"),
         ("extra", "Unexpected runtime asset inventory"),
         ("notice", "Unexpected runtime asset inventory"),
+        ("missing-ucd", "Unexpected runtime asset inventory"),
+        ("yue", "Unexpected Cantonese dictionary"),
         ("hidden", "Unexpected voice inventory"),
         ("changed", "Unexpected voice inventory"),
         ("th", "Unexpected voice inventory"),
@@ -52,6 +54,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "missing-ucd" and name == "assets/lectav-ucd-license.txt":
+                    continue
                 if case == "afm" and name == "assets/licenses/PDFBox-LICENSE.txt":
                     continue
                 if case == "missing-marker" and name == browser:
@@ -63,7 +67,7 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                     data = b"0.0.0\n"
                 if name == "assets/lectav-espeak-license.txt" and case == "notice":
                     data += b"!"
-                if name == voice and case in {"hidden", "changed", "duplicate", "th", "chr"}:
+                if name == voice and case in {"yue", "hidden", "changed", "duplicate", "th", "chr"}:
                     buf = io.BytesIO()
                     with ZipFile(io.BytesIO(data)) as original, ZipFile(buf, "w") as modified:
                         first = next(n for n in original.namelist() if not n.endswith("/"))
@@ -79,6 +83,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                                 cut = start + shift
                                 entry = entry[:start] + entry[cut:end] + entry[start:cut] + entry[end:]
                             modified.writestr(n, entry + suffix)
+                        if case == "yue":
+                            modified.writestr("espeak-ng-data/yue_dict", b"synthetic test")
                         if case == "hidden":
                             modified.writestr("extra.db", b"test")
                         if case == "duplicate":
@@ -110,4 +116,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and sixteen invalid cases rejected.")
+print("APK passed and eighteen invalid cases rejected.")
