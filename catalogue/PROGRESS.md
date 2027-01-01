@@ -610,3 +610,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Avisos MIT i convalidacions de modalitat
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-avisos-modalitat.md). Discrepància ct-bat-51, avisos històrics .50–55 i quatre proves noves. Sense altes. Reprendre ES-CT, avisos alternatius, signatura, STAV i tram parcial fins a 395,69 km.
+
+## 2027-01-01 · BSD-2-Clause i IPO
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-entities-ipo.md). Rectificació d’entities, cinc avisos verificats per separat i quatre proves noves. Sense altes. Reprendre ES-CT, documentació .50–54, signatura, STAV i tram parcial fins a 402,59 km.

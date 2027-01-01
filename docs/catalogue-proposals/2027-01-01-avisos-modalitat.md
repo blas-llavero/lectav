@@ -12,13 +12,13 @@ He comparat els SHA-256 dels fitxers descomprimits amb [release-pins.json](../..
 | math/markdown-it.min.js | math/markdown-it-LICENSE.txt | [markdown-it 14.3.0, MIT](https://github.com/markdown-it/markdown-it/blob/14.3.0/LICENSE). |
 | geo/country-regions.json | geo/LICENSE_country-region-data.txt | [country-region-data, MIT](https://github.com/country-regions/country-region-data/blob/1f21157a8d4e184fcfe0e85b3e9cd773d8a08053/LICENSE.txt). L’avís identifica les modificacions locals. Aquesta comparació no autoritza noves extraccions. |
 
-En la .55 i la .94, assets/licenses/Markdown-dependencies.txt és idèntic i inclou els cinc textos MIT contrastats amb [linkify-it](https://github.com/markdown-it/linkify-it/blob/5.0.2/LICENSE), [mdurl](https://github.com/markdown-it/mdurl/blob/2.0.0/LICENSE), [uc.micro](https://github.com/markdown-it/uc.micro/blob/2.1.0/LICENSE.txt), [punycode.js](https://github.com/mathiasbynens/punycode.js/blob/v2.3.1/LICENSE-MIT.txt) i [entities](https://github.com/fb55/entities/blob/v4.5.0/LICENSE). MIT permet l’ús comercial amb conservació dels avisos. Cap nova prohibició comercial confirmada.
+En la .55 i la .94, assets/licenses/Markdown-dependencies.txt és idèntic i inclou els textos MIT de [linkify-it](https://github.com/markdown-it/linkify-it/blob/5.0.2/LICENSE), [mdurl](https://github.com/markdown-it/mdurl/blob/2.0.0/LICENSE), [uc.micro](https://github.com/markdown-it/uc.micro/blob/2.1.0/LICENSE.txt), [punycode.js](https://github.com/mathiasbynens/punycode.js/blob/v2.3.1/LICENSE-MIT.txt) i el text BSD-2-Clause d’[entities](https://github.com/fb55/entities/blob/v4.5.0/LICENSE). MIT permet l’ús comercial amb conservació dels avisos. Cap nova prohibició comercial confirmada.
 
 | Enllaç | Motiu | Pas pendent |
 |---|---|---|
 | [Històric .50–54](2027-01-01-androidx-canvi-via.md) | No consta aquest fitxer separat de dependències malgrat coincidir el JavaScript. | Localitzar possibles avisos alternatius de cada distribució i coordinar amb desenvolupament i el xat del projecte abans de qualsevol actuació. |
 
-Cap retirada ni reedició històrica. El [generador](../../catalogue/release-assets.mjs) exigeix els quatre avisos MIT anteriors i comprova les clàusules de permís i conservació a més de les empremtes. Les [quatre proves noves](../../catalogue/test-release-assets.mjs) eliminen cada avís i el seu registre alhora en una còpia temporal. Totes fallen com correspon. La revisió del text i l’abast continua sent necessària.
+Cap retirada ni reedició històrica. El [generador](../../catalogue/release-assets.mjs) exigeix els quatre fitxers d’avisos anteriors i comprova les clàusules de permís i conservació a més de les empremtes. Les [quatre proves noves](../../catalogue/test-release-assets.mjs) eliminen cada avís i el seu registre alhora en una còpia temporal. Totes fallen com correspon. La revisió del text i l’abast continua sent necessària.
 
 ## Tarragona, 0 km · Modalitat d’arts i FP
 

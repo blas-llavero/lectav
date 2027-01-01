@@ -44,6 +44,27 @@ for(const [path,count] of Object.entries({
   assert.equal((notice.match(/Permission is hereby granted/g)||[]).length,count,'Incomplete attribution: '+path)
   assert.equal((notice.match(/The above copyright notice and this permission notice/g)||[]).length,count,'Missing retention clause: '+path)
 }
+// mdurl includes two MIT notices. The fifth package (entities) is BSD-2-Clause.
+// Pin the trimmed upstream text for each source as well as the entire asset.
+const markdownNotices=[
+  ['https://github.com/markdown-it/linkify-it/blob/5.0.2/LICENSE',
+   '655fb7baa3721defda72c48e7e4e0e12ee0699c13f4697bbc5fc1704839a252f'],
+  ['https://github.com/markdown-it/mdurl/blob/2.0.0/LICENSE',
+   'a094e8da18394b1d8eee1098a6a0d69d189db0a81c2bdf29711eea4d3695e560'],
+  ['https://github.com/markdown-it/uc.micro/blob/2.1.0/LICENSE.txt',
+   'e7f14c40a4fc6bcd3ac4cbbabe5b6a2fd9c4063f4fe124e3a5222fb3ce13f479'],
+  ['https://github.com/mathiasbynens/punycode.js/blob/v2.3.1/LICENSE-MIT.txt',
+   'e7f14c40a4fc6bcd3ac4cbbabe5b6a2fd9c4063f4fe124e3a5222fb3ce13f479'],
+  ['https://github.com/fb55/entities/blob/v4.5.0/LICENSE',
+   '0e57eeaccc07eadeb2c7f720ab2601ef37e02fbc6a86cd6667caf7bf5c614de6']
+]
+const sections=checked(root+'licenses/Markdown-dependencies.txt').toString('utf8').split(/(?=^https:\/\/github\.com\/)/m)
+assert.equal(sections.length,markdownNotices.length,'Unexpected Markdown notice count')
+for(const [i,[url,hash]] of markdownNotices.entries()){
+  const [source,...body]=sections[i].split('\n')
+  assert.equal(source,url,'Unexpected Markdown source')
+  assert.equal(createHash('sha256').update(body.join('\n').trim()).digest('hex'),hash,'Changed Markdown license')
+}
 // Check the same coordinates before Gradle collapses the notices into a set.
 // Pins remain mandatory. A syntactically valid line is not evidence of rights.
 const runtime=new Map()

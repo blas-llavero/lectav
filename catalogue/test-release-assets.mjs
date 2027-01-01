@@ -153,6 +153,26 @@ try {
     fs.writeFileSync(location,original)
     fs.writeFileSync(pinFile,pinBytes)
   }
+  // MIT clause counts alone cannot detect missing BSD terms or a swapped URL.
+  const mdPath='app/src/main/assets/licenses/Markdown-dependencies.txt'
+  const mdFile=join(cwd,mdPath)
+  const md=fs.readFileSync(mdFile,'utf8')
+  for(const [bytes,error] of [
+    [md.slice(0,md.indexOf('https://github.com/fb55/')),/Unexpected Markdown notice count/],
+    [md.replace('Redistributions in binary form','Test'),/Changed Markdown license/],
+    [md.replace('mdurl/blob/2.0.0','mdurl/blob/0.0.0'),/Unexpected Markdown source/],
+    [md.replace('Copyright Joyent','Test'),/Changed Markdown license/]
+  ]){
+    const pins=JSON.parse(pinBytes)
+    pins[mdPath]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(mdFile,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,error)
+  }
+  fs.writeFileSync(mdFile,md)
+  fs.writeFileSync(pinFile,pinBytes)
   const asset=p=>join(cwd,'app/src/main/assets',p)
   for(const p of ['math/extra.json','licenses/extra.txt','math/fonts/extra.woff2']){
     fs.writeFileSync(asset(p),'test')
@@ -176,7 +196,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, four removed attributions and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, four removed attributions, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
