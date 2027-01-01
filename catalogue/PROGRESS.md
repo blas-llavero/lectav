@@ -578,3 +578,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · 0.9.94 (112) · RA2 del mòdul 1709
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-ra2-094.md). Una precisió en dos grups IFC, cap alta. Reprendre inventari de veus, avisos històrics, ES-CT, URV, certificats, STAV i tram parcial fins a 321,80 km.
+
+## 2027-01-01 · Diccionaris i recursos històrics
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-diccionaris.md). Dues proves noves de combinacions de veus rebutjades, 68 recursos coincidents en cinc APK. Sense altes. Reprendre ES-CT, URV, certificats, STAV, auditoria i radi parcial de 331,08 km.

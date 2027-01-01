@@ -1,4 +1,5 @@
 """Run after release-assets.mjs with a real APK. Never edit the original."""
+import hashlib
 import io
 import shutil
 import subprocess
@@ -16,6 +17,7 @@ def check(path, error=None, cwd=None):
         run.check_returncode()
     elif not run.returncode or not run.stderr.rstrip().endswith("ValueError: " + error):
         raise AssertionError((error, run.stderr))
+    return run.stdout
 
 
 source = Path(sys.argv[1])
@@ -44,6 +46,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         ("notice", "Unexpected runtime asset inventory"),
         ("hidden", "Unexpected voice inventory"),
         ("changed", "Unexpected voice inventory"),
+        ("th", "Unexpected voice inventory"),
+        ("chr", "Unexpected voice inventory"),
         ("duplicate", "Duplicate voice entry"),
     ]:
         with ZipFile(target, "w") as out:
@@ -59,13 +63,22 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                     data = b"0.0.0\n"
                 if name == "assets/lectav-espeak-license.txt" and case == "notice":
                     data += b"!"
-                if name == voice and case in {"hidden", "changed", "duplicate"}:
+                if name == voice and case in {"hidden", "changed", "duplicate", "th", "chr"}:
                     buf = io.BytesIO()
                     with ZipFile(io.BytesIO(data)) as original, ZipFile(buf, "w") as modified:
                         first = next(n for n in original.namelist() if not n.endswith("/"))
                         for n in original.namelist():
                             suffix = b"!" if n == first and case == "changed" else b""
-                            modified.writestr(n, original.read(n) + suffix)
+                            entry = original.read(n)
+                            # Reproduce each mixed inventory from either approved APK.
+                            # See 2027-01-01-diccionaris.md. Neither mix is approved.
+                            if case in ("th", "chr") and n == "espeak-ng-data/" + case + "_dict":
+                                start, end, shift = (1457, 2207, 17) if case == "th" else (1225, 1292, 32)
+                                if hashlib.sha256(entry).hexdigest().startswith(("7df6b06b", "67458195")):
+                                    shift = end - start - shift
+                                cut = start + shift
+                                entry = entry[:start] + entry[cut:end] + entry[start:cut] + entry[end:]
+                            modified.writestr(n, entry + suffix)
                         if case == "hidden":
                             modified.writestr("extra.db", b"test")
                         if case == "duplicate":
@@ -78,7 +91,12 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 out.writestr("assets/extra.sqlite", b"test")
             if case == "extra-marker":
                 out.writestr("META-INF/androidx.unreviewed_test.version", b"1.0.0\n")
-        check(target, reason)
+        output = check(target, reason)
+        if case in ("th", "chr"):
+            mixed = ("7e0f09f4b67d577e6e524288d1fe56c466f0f2a4f3f8aeec26228011644d38a5",
+                     "072744cb29ca6e686c6902f8dbb47eba9d2af98b3698adc0ba8cf08e2e21382c")
+            if not any("Voice inventory SHA256 " + digest in output for digest in mixed):
+                raise AssertionError("Unexpected mixed voice fixture")
         if case == "extra":
             extra.write_bytes(b"test")
             check(target, "Unexpected reviewed asset inventory", work)
@@ -92,4 +110,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and fourteen invalid cases rejected.")
+print("APK passed and sixteen invalid cases rejected.")

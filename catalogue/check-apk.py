@@ -207,7 +207,14 @@ with ZipFile(argv[1]) as apk:
             raise ValueError("Unexpected Cantonese dictionary")
         if len(set(voices.namelist())) != len(voices.namelist()):
             raise ValueError("Duplicate voice entry")
-        if inventory(voices, voices.namelist()) not in VOICE_SETS:
+        voice_digest = inventory(voices, voices.namelist())
+        # Report only fixed paths and hashes, never unexpected archive contents.
+        print("Voice inventory SHA256", voice_digest)
+        for language in ("th", "chr"):
+            path = "espeak-ng-data/" + language + "_dict"
+            if path in voices.namelist():
+                print(language, "dictionary SHA256", hashlib.sha256(voices.read(path)).hexdigest())
+        if voice_digest not in VOICE_SETS:
             raise ValueError("Unexpected voice inventory")
     for notice in ("licenses/Runtime.txt", "licenses/LECTAV-GPL-3.0.txt", "licenses/Apache-2.0.txt", "licenses/BouncyCastle.txt",
                    "lectav-ucd-license.txt", "licenses/PDFBox-LICENSE.txt", "licenses/PDFBox-NOTICE.txt",
