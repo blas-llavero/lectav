@@ -614,3 +614,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · BSD-2-Clause i IPO
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-entities-ipo.md). Rectificació d’entities, cinc avisos verificats per separat i quatre proves noves. Sense altes. Reprendre ES-CT, documentació .50–54, signatura, STAV i tram parcial fins a 402,59 km.
+
+## 2027-01-01 · Cor i digitalització
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-cor-digitalitzacio.md). Sis proves noves de llicències, contrast dels README .50–54 i regles direccionals. Cap alta. Reprendre ES-CT, avisos històrics, signatura, STAV i radi parcial de 407,22 km.

@@ -31,6 +31,16 @@ for(const [file,markers] of Object.entries({
   const notice=checked(root+'licenses/'+file).toString('utf8')
   for(const marker of markers)assert(notice.includes(marker),'Missing attribution in '+file)
 }
+// Keep the full reviewed license texts even if a pin is removed or refreshed.
+for(const [name,digest] of Object.entries({
+  'Apache-2.0.txt':'809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9c0',
+  'BouncyCastle.txt':'3e1a5fdedc7b9b26fadd781c3df2bb74b8153b23d1587032d2a58dde11515cb5',
+  'LECTAV-GPL-3.0.txt':'3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+})){
+  const path=root+'licenses/'+name
+  assert(Object.hasOwn(pins,path),'Missing required attribution: '+path)
+  assert.equal(pins[path],digest,'Changed license text: '+name)
+}
 // Historical APKs included the renderer without all transitive notices.
 // Check these independently of directory enumeration and the editable pin list.
 for(const [path,count] of Object.entries({

@@ -138,12 +138,22 @@ try {
   }
   fs.writeFileSync(file,notices)
   fs.writeFileSync(pinFile,pinBytes)
-  for(const name of ['math/katex-LICENSE.txt','math/markdown-it-LICENSE.txt',
+  const fullTexts=['licenses/Apache-2.0.txt','licenses/BouncyCastle.txt','licenses/LECTAV-GPL-3.0.txt']
+  for(const name of [...fullTexts,'math/katex-LICENSE.txt','math/markdown-it-LICENSE.txt',
     'licenses/Markdown-dependencies.txt','geo/LICENSE_country-region-data.txt']){
     const path='app/src/main/assets/'+name
     const location=join(cwd,path)
     const original=fs.readFileSync(location,'utf8')
     const pins=JSON.parse(pinBytes)
+    if(fullTexts.includes(name)){
+      const truncated=original.slice(0,200)
+      pins[path]=createHash('sha256').update(truncated).digest('hex')
+      fs.writeFileSync(location,truncated)
+      fs.writeFileSync(pinFile,JSON.stringify(pins))
+      const changed=run()
+      assert.equal(changed.status,1)
+      assert.match(changed.stderr,/Changed license text/)
+    }
     delete pins[path]
     fs.unlinkSync(location)
     fs.writeFileSync(pinFile,JSON.stringify(pins))
@@ -196,7 +206,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, four removed attributions, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, seven removed attributions, three truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
