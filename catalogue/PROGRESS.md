@@ -574,3 +574,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Controls d’optatives i versions 0.1–0.4
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-optatives-010-040.md). Sense altes. Quatre proves negatives noves. Reprendre recursos i fluxos des de ~75, ES-CT, URV, certificats, STAV i tram parcial fins a 313,22 km.
+
+## 2027-01-01 · 0.9.94 (112) · RA2 del mòdul 1709
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-ra2-094.md). Una precisió en dos grups IFC, cap alta. Reprendre inventari de veus, avisos històrics, ES-CT, URV, certificats, STAV i tram parcial fins a 321,80 km.
