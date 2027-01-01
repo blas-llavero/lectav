@@ -116,6 +116,30 @@ try {
   }
   fs.writeFileSync(researchFile,researchBytes)
   fs.writeFileSync(pinFile,pinBytes)
+  const night='catalogue/approved/es-ct-nocturn-1.json'
+  const nightFile=join(cwd,night)
+  const nightBytes=fs.readFileSync(nightFile)
+  for(const [mutate,error] of [
+    [c=>{[c[0][4][0],c[1][4][0]]=[c[1][4][0],c[0][4][0]]}],
+    [c=>{c[0][2]=c[0][2].replace('7 h','17 h')}],
+    [c=>{c[1][4][1][1]=c[1][4][1][2].hours=3}],
+    [c=>{c[2][4][2][0]=c[2][4][2][0].replace('3 h','4 h')}],
+    [c=>{c[0][4].push(['TR',0,{kind:'bloc',count:1,hours:0},'ct-bat-17'])}],
+    [c=>{c[2][4][2][0]='Test · 3 h/setm.'},/Inconsistent shared nocturn subject/]
+  ]){
+    const pack=JSON.parse(nightBytes)
+    mutate(pack.courses)
+    const bytes=JSON.stringify(pack)
+    const pins=JSON.parse(pinBytes)
+    pins[night]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(nightFile,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,error??/Unexpected nocturn block or timetable/)
+  }
+  fs.writeFileSync(nightFile,nightBytes)
+  fs.writeFileSync(pinFile,pinBytes)
   const elective='catalogue/approved/es-ct-optatives-2.json'
   const packFile=join(cwd,elective)
   const packBytes=fs.readFileSync(packFile)
@@ -247,7 +271,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

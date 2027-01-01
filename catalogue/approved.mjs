@@ -40,6 +40,32 @@ export function reviewed(root, valid, registers) {
         ['Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n',0,{kind:'bloc',count:1,hours:0},'ct-bat-17']
       ]),'Unexpected research hours or placement')
     }
+    if (id==='es-ct-nocturn') {
+      assert.equal(version,1)
+      assert.equal(pack.region,'ES-CT')
+      assert.deepEqual(sources.map(s=>[s.source_url,s.license]),[
+        ['https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=18','CC BY 4.0']
+      ])
+      // Section 1.12, pp. 18–19. Only the fixed common subjects belong here.
+      const blocks=[
+        [[2,2],[3,3],[5,2]],
+        [[1,2],[14,3],[16,3]],
+        [[12,2],[13,2],[15,3]]
+      ]
+      const reason='Unexpected nocturn block or timetable'
+      assert.equal(courses.length,blocks.length,reason)
+      blocks.forEach((block,i)=>{
+        const [stage,code,name,,modules]=courses[i]
+        const total=block.reduce((sum,[,hours])=>sum+hours,0)
+        assert.deepEqual([stage,code,name],['batx','ct-bat-noc-'+(i+1),
+          'Nocturn · bloc '+'I'.repeat(i+1)+' de tres · comunes fixes · '+total+' h/setm. · 2026–27'],reason)
+        assert.deepEqual(modules.map(m=>m[3]),block.map(([n])=>'ct-bat-'+n),reason)
+        modules.forEach(([title,hours,timing],j)=>{
+          assert(title.endsWith(' · '+block[j][1]+' h/setm.'),reason)
+          assert.deepEqual([hours,timing],[0,{kind:'bloc',count:1,hours:0}],reason)
+        })
+      })
+    }
     if (id==='es-ct-optatives') {
       assert.equal(version,2)
       assert.equal(sources[0].license_url,'https://creativecommons.org/licenses/by/4.0/')
@@ -270,6 +296,7 @@ export function reviewed(root, valid, registers) {
     for (const row of courses) {
       const [stage,code,name,url,modules] = row
       assert.equal(stage==='adults',id==='es-ct-transversal-cfa'||id==='es-ct-transversal-instrumental'||id==='es-ct-via-geso')
+      assert.equal(code.startsWith('ct-bat-noc-'),id==='es-ct-nocturn')
       assert.equal(code.startsWith('ct-bat-opt-'),id==='es-ct-optatives')
       assert.equal(code.startsWith('ct-bat-bac-'),id==='es-ct-via-batxibac')
       assert.equal(code.startsWith('ct-cfa-geso-'),id==='es-ct-via-geso')
@@ -532,6 +559,14 @@ export function reviewed(root, valid, registers) {
     assert.equal(new Set(courses.map(c=>c[3])).size,rights.size)
   }
   for (const [stage,code,,,modules] of territories['ES-CT']?.courses??[]) {
+    if (code.startsWith('ct-bat-noc-')) {
+      for (const track of ['ct','hs','ap','mu','ge']) {
+        const shared=territories['ES-CT'].courses
+          .filter(c=>[1,2].some(year=>c[1]==='ct-bat-'+track+'-'+year))
+          .flatMap(c=>c[4])
+        for (const m of modules) assert.deepEqual(m,shared.find(x=>x[3]===m[3]),'Inconsistent shared nocturn subject')
+      }
+    }
     if (code.startsWith('ct-pi-')) {
       const base=territories.ES.courses.find(c=>c[0]===stage && c[1]==='es-fp-'+code.slice(6))
       assert(base && base[4].some(b=>b[3]===modules[0][3] && b[0].includes('Proyecto intermodular')))
