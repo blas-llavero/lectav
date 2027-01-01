@@ -92,6 +92,30 @@ try {
   // Simulate a reviewed hash update in the temporary copy to exercise the independent curriculum checks.
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
+  const research='catalogue/approved/es-ct-itineraris-batx-2.json'
+  const researchFile=join(cwd,research)
+  const researchBytes=fs.readFileSync(researchFile)
+  for(const mutate of [
+    m=>{m[1]=m[2].hours=70},
+    m=>{m[0]=m[0].replace('70 h totals','70 h anuals')},
+    (m,first,second)=>first.push(...second.splice(second.indexOf(m),1)),
+    (m,first)=>first.push(m)
+  ]){
+    const pack=JSON.parse(researchBytes)
+    const modules=year=>pack.courses.find(c=>c[1]==='ct-bat-ct-'+year)[4]
+    const second=modules(2)
+    mutate(second.find(m=>m[3]==='ct-bat-17'),modules(1),second)
+    const bytes=JSON.stringify(pack)
+    const pins=JSON.parse(pinBytes)
+    pins[research]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(researchFile,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Unexpected research hours or placement/)
+  }
+  fs.writeFileSync(researchFile,researchBytes)
+  fs.writeFileSync(pinFile,pinBytes)
   const elective='catalogue/approved/es-ct-optatives-2.json'
   const packFile=join(cwd,elective)
   const packBytes=fs.readFileSync(packFile)
@@ -223,7 +247,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

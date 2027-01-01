@@ -638,3 +638,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · 0.9.95 (113)
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-recerca-095.md). Treball de Recerca en cinc opcions ES-CT, sense altes. Avisos ThreeTenBP i Boost dins l’APK verificat. Reprendre signatura, JAR, ES-CT, STAV i radi parcial de 444,45 km.
+
+## 2027-01-01 · Nocturn i JSpecify
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-nocturn-jspecify.md). Quatre proves de batxillerat, optativitat d’FP i setze APK contrastats. Sense altes. Reprendre ES-CT, JAR, signatura, CFA, STAV i radi parcial de 451,15 km.
