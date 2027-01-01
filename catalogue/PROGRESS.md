@@ -630,3 +630,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Continuïtat i coroutines
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-continuitat-coroutines.md). Cinc recursos en quinze APK i quatre proves noves. Sense altes. Reprendre ES-CT, JAR, avisos, signatura, STAV i radi parcial de 435,91 km.
+
+## 2027-01-01 · Treball de Recerca i Kotlin
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-recerca-kotlin.md). Prioritat a l’avís BSD de ThreeTenBP. Quinze APK contrastats i tres proves noves. Sense altes. Reprendre JAR, signatura, ES-CT, STAV i tram parcial fins a 438,79 km.

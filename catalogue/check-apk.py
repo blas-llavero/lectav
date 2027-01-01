@@ -80,6 +80,7 @@ def check_androidx(apk, notices):
 
 root = Path("app/build/reviewedAssets")
 with ZipFile(argv[1]) as apk:
+    probe_digest = None
     if os.environ.get("GITHUB_ACTIONS") == "true":
         cache = Path(os.environ.get("GRADLE_USER_HOME", Path.home() / ".gradle"))
         for module, version in (("kotlinx-coroutines-android", "1.8.1"),
@@ -108,6 +109,11 @@ with ZipFile(argv[1]) as apk:
             if not metadata_only:
                 jar, = folder.glob(f"*/{module}-{version}.jar")
                 verify_maven_file(jar)
+                if module == "kotlinx-coroutines-core-jvm":
+                    with ZipFile(jar) as core_jar:
+                        if core_jar.namelist().count("DebugProbesKt.bin") != 1:
+                            raise ValueError("Missing or duplicate coroutine probe in Maven JAR")
+                        probe_digest = hashlib.sha256(core_jar.read("DebugProbesKt.bin")).hexdigest()
             descriptors = list(folder.glob(f"*/{module}-{version}.module"))
             metadata = []
             for descriptor in descriptors:
@@ -213,6 +219,16 @@ with ZipFile(argv[1]) as apk:
         version = apk.read("META-INF/kotlinx_coroutines_" + marker + ".version").decode("ascii")
         if notices.count(f"org.jetbrains.kotlinx:kotlinx-coroutines-{module}:{version} Apache-2.0") != 1:
             raise ValueError("Coroutine attribution mismatch")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if probe_digest != hashlib.sha256(apk.read("DebugProbesKt.bin")).hexdigest():
+            raise ValueError("Coroutine probe differs from Maven JAR")
+        print("Verified coroutine probe SHA256", probe_digest)
+    builtins = [n for n in apk.namelist() if n.startswith("kotlin/") or n.endswith(".kotlin_builtins")]
+    if len(builtins) != 8 or len(set(builtins)) != 8 or inventory(apk, builtins) != (
+            "4091af58ab11c8303c44187ed478ef11015a2223545ad90216210adf269f9f9c"):
+        raise ValueError("Unexpected Kotlin built-ins inventory")
+    if notices.count("org.jetbrains.kotlin:kotlin-stdlib:2.3.21 Apache-2.0") != 1:
+        raise ValueError("Kotlin stdlib attribution mismatch")
     bc = [n for n in apk.namelist() if n.startswith("org/bouncycastle/")]
     if len(bc) != 7 or len(set(bc)) != 7 or inventory(apk, bc) != (
             "635fee383d3ff0dbaf300b05eb3cfa49d19b173c6743369ac084863aeb63215a"):
