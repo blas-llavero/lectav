@@ -31,6 +31,19 @@ for(const [file,markers] of Object.entries({
   const notice=checked(root+'licenses/'+file).toString('utf8')
   for(const marker of markers)assert(notice.includes(marker),'Missing attribution in '+file)
 }
+// Historical APKs included the renderer without all transitive notices.
+// Check these independently of directory enumeration and the editable pin list.
+for(const [path,count] of Object.entries({
+  'math/katex-LICENSE.txt':1,
+  'math/markdown-it-LICENSE.txt':1,
+  'licenses/Markdown-dependencies.txt':5,
+  'geo/LICENSE_country-region-data.txt':1
+})){
+  assert(Object.hasOwn(pins,root+path),'Missing required attribution: '+path)
+  const notice=checked(root+path).toString('utf8')
+  assert.equal((notice.match(/Permission is hereby granted/g)||[]).length,count,'Incomplete attribution: '+path)
+  assert.equal((notice.match(/The above copyright notice and this permission notice/g)||[]).length,count,'Missing retention clause: '+path)
+}
 // Check the same coordinates before Gradle collapses the notices into a set.
 // Pins remain mandatory. A syntactically valid line is not evidence of rights.
 const runtime=new Map()

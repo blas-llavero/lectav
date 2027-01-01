@@ -606,3 +606,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Convalidacions parcials i AndroidX Browser
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-convalidacions-browser.md). 944 marcadors contrastats i cinc proves noves del generador. Cap alta. Reprendre ES-CT, avisos .50–55, signatura, STAV i tram parcial fins a 382,45 km.
+
+## 2027-01-01 · Avisos MIT i convalidacions de modalitat
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-avisos-modalitat.md). Discrepància ct-bat-51, avisos històrics .50–55 i quatre proves noves. Sense altes. Reprendre ES-CT, avisos alternatius, signatura, STAV i tram parcial fins a 395,69 km.

@@ -138,6 +138,21 @@ try {
   }
   fs.writeFileSync(file,notices)
   fs.writeFileSync(pinFile,pinBytes)
+  for(const name of ['math/katex-LICENSE.txt','math/markdown-it-LICENSE.txt',
+    'licenses/Markdown-dependencies.txt','geo/LICENSE_country-region-data.txt']){
+    const path='app/src/main/assets/'+name
+    const location=join(cwd,path)
+    const original=fs.readFileSync(location,'utf8')
+    const pins=JSON.parse(pinBytes)
+    delete pins[path]
+    fs.unlinkSync(location)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Missing required attribution/)
+    fs.writeFileSync(location,original)
+    fs.writeFileSync(pinFile,pinBytes)
+  }
   const asset=p=>join(cwd,'app/src/main/assets',p)
   for(const p of ['math/extra.json','licenses/extra.txt','math/fonts/extra.woff2']){
     fs.writeFileSync(asset(p),'test')
@@ -161,7 +176,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, four elective mutations, five runtime mutations, four removed attributions and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
