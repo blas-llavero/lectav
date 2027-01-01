@@ -594,3 +594,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-01 · Reproducció històrica i .58
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-01-reproduccio-058.md). Coincidència de catàleg i avisos .53–.54, 61 tipografies i cinc entrades de .58 contrastades. Sense altes. Reprendre ES-CT, IFC, CFA, certificats, URV, diccionaris, dependències i STAV. Radi parcial de 358,76 km.
+
+## 2027-01-01 · Música professional i diccionaris
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-01-musica-diccionaris.md). Selecció condicionada de comunes, onze versions contrastades i vint proves negatives. Cap alta. Revisar signatura, ES-CT, dependències i tram parcial fins a 370,41 km.

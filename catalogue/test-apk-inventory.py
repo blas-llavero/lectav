@@ -45,6 +45,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         ("extra", "Unexpected runtime asset inventory"),
         ("notice", "Unexpected runtime asset inventory"),
         ("missing-ucd", "Unexpected runtime asset inventory"),
+        ("missing-gpl", "Unexpected runtime asset inventory"),
+        ("cmn", "Unexpected voice inventory"),
         ("yue", "Unexpected Cantonese dictionary"),
         ("hidden", "Unexpected voice inventory"),
         ("changed", "Unexpected voice inventory"),
@@ -54,6 +56,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     ]:
         with ZipFile(target, "w") as out:
             for name in apk.namelist():
+                if case == "missing-gpl" and name == "assets/lectav-espeak-license.txt":
+                    continue
                 if case == "missing-ucd" and name == "assets/lectav-ucd-license.txt":
                     continue
                 if case == "afm" and name == "assets/licenses/PDFBox-LICENSE.txt":
@@ -67,13 +71,15 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                     data = b"0.0.0\n"
                 if name == "assets/lectav-espeak-license.txt" and case == "notice":
                     data += b"!"
-                if name == voice and case in {"yue", "hidden", "changed", "duplicate", "th", "chr"}:
+                if name == voice and case in {"cmn", "yue", "hidden", "changed", "duplicate", "th", "chr"}:
                     buf = io.BytesIO()
                     with ZipFile(io.BytesIO(data)) as original, ZipFile(buf, "w") as modified:
                         first = next(n for n in original.namelist() if not n.endswith("/"))
                         for n in original.namelist():
                             suffix = b"!" if n == first and case == "changed" else b""
                             entry = original.read(n)
+                            if case == "cmn" and n == "espeak-ng-data/cmn_dict":
+                                entry += b"synthetic extra list"
                             # Reproduce each mixed inventory from either approved APK.
                             # See 2027-01-01-diccionaris.md. Neither mix is approved.
                             if case in ("th", "chr") and n == "espeak-ng-data/" + case + "_dict":
@@ -116,4 +122,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and eighteen invalid cases rejected.")
+print("APK passed and twenty invalid cases rejected.")
