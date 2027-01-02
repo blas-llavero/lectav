@@ -666,3 +666,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Accés a grau superior i Parcelize
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-acces-parcelize.md). Opcions A i C per a Informàtica i comunicacions del curs preparatori ja integrat. Vuit proves noves i setze APK revisats. Cap alta. Reprendre ES-CT, URV, certificats, JAR, signatura, STAV i buits interiors fins a 524,85 km. Següent punt exterior a 527,38 km.
+
+## 2027-01-02 · Certificats IFC i AndroidX Core
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-ifc-core.md). Contrast de 14 certificats i 56 relacions, vuit proves noves, cap alta. Resoldre primer la discrepància entre l’art. 109.2 i les guies catalanes d’accés a grau mitjà. Reprendre ES-CT, URV, JAR i AAR, signatura, STAV i buits interiors fins a 546,90 km. Següent punt exterior a 549,11 km.

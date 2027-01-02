@@ -28,6 +28,45 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-ifc-referencias') {
+      // RD 207/2025, annex I.3 a–n. Indicative totals are not module hours.
+      const why='Unexpected national IFC certificate'
+      const decree='https://www.boe.es/eli/es/rd/2025/03/18/207'
+      assert.deepEqual([country,version,Object.hasOwn(pack,'region'),sources.map(s=>s.source_url)],
+        ['ES',1,false,[decree]],why)
+      const mapping=new Map([
+        ['IFC_C_001_3B','3015 3029 1782'],
+        ['IFC_C_002_3B','3016 3030 1782'],
+        ['IFC_C_003_3B','3016 3029 1782'],
+        ['IFC_C_001_4B','0221 0222 1782'],
+        ['IFC_C_002_4B','0224 0225 0226 0227 1782'],
+        ['IFC_C_003_4B','0223 0228 1782'],
+        ['IFC_C_001_5B','0372 0377 1782'],
+        ['IFC_C_002_5B','0370 0375 0378 1782'],
+        ['IFC_C_003_5B','0369 0371 0374 0376 1782'],
+        ['IFC_C_004_5B','0484 0485 0486 0491 1782'],
+        ['IFC_C_005_5B','0484 0485 0488 1782'],
+        ['IFC_C_006_5B','0483 0485 0490 1782'],
+        ['IFC_C_007_5B','0373 0485 0612 0614 0615 1782'],
+        ['IFC_C_008_5B','0483 0484 0485 0613 1782']
+      ])
+      const titles=new Map()
+      for(const [stage,code,name,url,modules] of courses){
+        const certificate=name.split(' · ')[0]
+        assert(mapping.has(certificate),why)
+        assert.deepEqual([stage,code,url],['cert','es-'+certificate.toLowerCase().replaceAll('_','-'),decree],why)
+        assert(name.endsWith(' · grado C estatal'),why)
+        assert.deepEqual(modules.map(m=>m[3]),mapping.get(certificate).split(' '),why)
+        mapping.delete(certificate)
+        for(const [title,hours,period,key] of modules){
+          assert.deepEqual([hours,period],[0,{kind:'bloc',count:1,hours:0}],why)
+          assert(title.startsWith(key+' · '),why)
+          if(titles.has(key))assert.equal(title,titles.get(key),why)
+          titles.set(key,title)
+        }
+      }
+      assert.equal(mapping.size,0,why)
+    }
     if (id==='es-ct-preparacio-gs') {
       // CUR_Adults 2026–27 pp. 7–9. Shared B/D choices, weekly loads only.
       const why='Unexpected ES-CT preparatory course'

@@ -93,6 +93,16 @@ try {
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
   for(const [path,error,mutations] of [
+    ['catalogue/approved/es-ifc-referencias-1.json',/Unexpected national IFC certificate/,[
+      c=>{c.pop()},
+      c=>{c[0][1]=c[1][1]},
+      c=>{c[0][2]=c[0][2].replace('estatal','ES-CT')},
+      c=>{c[0][3]+='#anexo-iii'},
+      c=>{c[0][4][0]=c[1][4][0]},
+      c=>{c[0][4][0][1]=c[0][4][0][2].hours=740},
+      c=>{c[1][4][2][0]+=' test'},
+      c=>{c[13][4].pop()}
+    ]],
     ['catalogue/approved/es-ct-preparacio-gs-1.json',/Unexpected ES-CT preparatory course/,[
       c=>{c[0][2]=c[0][2].replace('594','627')},
       c=>{c[0][3]=c[0][3].replace('Adults','FP')},
@@ -368,7 +378,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, eight preparatory mutations, nine school mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, eight preparatory mutations, nine school mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
