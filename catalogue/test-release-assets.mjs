@@ -92,6 +92,39 @@ try {
   // Simulate a reviewed hash update in the temporary copy to exercise the independent curriculum checks.
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
+  for(const [path,error,mutations] of [
+    ['catalogue/approved/es-fp-informatica-1.json',/Unexpected national IFC reference/,[
+      c=>{c[0][3]=c[1][3]},
+      c=>{c[1][4].find(m=>m[3]==='0373')[0]+=' test'},
+      c=>{c[2][4].find(m=>m[3]==='0486')[3]='0612'},
+      c=>{c[3][4].pop()},
+      c=>{c[0][4][0][1]=c[0][4][0][2].hours=50}
+    ]],
+    ['catalogue/approved/es-ct-vies-fp-ifc-2.json',/Unexpected ES-CT IFC module/,[
+      c=>{c[0][4][0]=c[1][4][0]},
+      c=>{c[1][4][1]=c[0][4][1]},
+      c=>{c[1][4][2][1]=c[1][4][2][2].hours=30},
+      c=>{c[0][4][3][0]=c[0][4][3][0].replace('RA2','RA1')},
+      c=>{c[1][4][4][0]=c[1][4][4][0].replace('2n curs','1r curs')}
+    ]]
+  ]){
+    const location=join(cwd,path)
+    const originalPack=fs.readFileSync(location)
+    for(const mutate of mutations){
+      const pack=JSON.parse(originalPack)
+      mutate(pack.courses)
+      const bytes=JSON.stringify(pack)
+      const pins=JSON.parse(pinBytes)
+      pins[path]=createHash('sha256').update(bytes).digest('hex')
+      fs.writeFileSync(location,bytes)
+      fs.writeFileSync(pinFile,JSON.stringify(pins))
+      const result=run()
+      assert.equal(result.status,1)
+      assert.match(result.stderr,error)
+    }
+    fs.writeFileSync(location,originalPack)
+    fs.writeFileSync(pinFile,pinBytes)
+  }
   const research='catalogue/approved/es-ct-itineraris-batx-2.json'
   const researchFile=join(cwd,research)
   const researchBytes=fs.readFileSync(researchFile)
@@ -293,7 +326,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

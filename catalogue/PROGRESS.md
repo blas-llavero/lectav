@@ -650,3 +650,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Modalitats i Guava
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-modalitats-guava.md). Deu combinacions de via i curs, sis proves noves i setze APK contrastats. Sense altes. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i radi parcial de 468,94 km.
+
+## 2027-01-02 · Informàtica i Okio
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-ifc-okio.md). Deu proves noves sobre FP, 61 relacions estatals i 10 de catalanes contrastades a l’APK. Okio revisat en setze versions. Cap alta. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i radi parcial de 480,81 km.

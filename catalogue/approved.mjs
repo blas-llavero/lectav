@@ -28,6 +28,37 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-fp-informatica') {
+      // RD 499/2024 VIII and RD 500/2024 XV, XVII, XIX. No regional hours.
+      const reason='Unexpected national IFC reference'
+      assert.equal(country,'ES',reason)
+      assert(!Object.hasOwn(pack,'region'),reason)
+      assert.equal(version,1,reason)
+      const urls=['10684','10685'].map(n=>'https://www.boe.es/buscar/doc.php?id=BOE-A-2024-'+n)
+      assert.deepEqual(sources.map(s=>s.source_url),urls,reason)
+      const specific={
+        smr:'0221 0222 0223 0224 0225 0226 0227 0228 1713',
+        asir:'0369 0370 0371 0372 0373 0374 0375 0376 0377 0378 0379',
+        dam:'0373 0483 0484 0485 0486 0487 0488 0489 0490 0491 0492',
+        daw:'0373 0483 0484 0485 0487 0612 0613 0614 0615 0616'
+      }
+      const labels=new Map()
+      assert.deepEqual(courses.map(c=>c[1]),Object.keys(specific).map(k=>'es-fp-'+k),reason)
+      for (const [stage,code,name,url,modules] of courses) {
+        const key=code.slice(6),gm=key==='smr'
+        assert.equal(stage,gm?'cfgm':'cfgs',reason)
+        assert.equal(url,urls[gm?0:1],reason)
+        assert(name.startsWith(key.toUpperCase()+' · '),reason)
+        const codes=[...specific[key].split(' '),gm?'0156':'0179',gm?'1664':'1665','1708','1709','1710']
+        assert.deepEqual(modules.map(m=>m[3]),codes.sort(),reason)
+        for (const [label,hours,timing,mid] of modules) {
+          assert(label.startsWith(mid+' · ') && label.slice(7).trim(),reason)
+          assert.deepEqual([hours,timing],[0,{kind:'bloc',count:1,hours:0}],reason)
+          if (labels.has(mid)) assert.equal(label,labels.get(mid),reason)
+          labels.set(mid,label)
+        }
+      }
+    }
     if (id==='es-ct-itineraris-batx') {
       assert.equal(version,2)
       assert.equal(pack.region,'ES-CT')
@@ -327,6 +358,7 @@ export function reviewed(root, valid, registers) {
       assert.equal(stage==='pfi',id==='es-ct-via-pfi'||id==='es-ct-via-pfi-comu')
       assert.equal(code.startsWith('ct-pfi-'),stage==='pfi')
       assert.equal(code.startsWith('ct-pi-'),id==='es-ct-vies-projectes')
+      assert.equal(/^es-fp-(smr|asir|dam|daw)$/.test(code),id==='es-fp-informatica')
       assert.equal(code.startsWith('ct-ifc-'),id==='es-ct-vies-fp-ifc')
       assert.equal(stage==='cfgb',id==='es-ct-vies-tronc-gb')
       assert.equal(code.startsWith('ct-gb-'),stage==='cfgb')
@@ -350,7 +382,7 @@ export function reviewed(root, valid, registers) {
         assert.equal(name,(gm?'SMX':'ASIX, DAM i DAW')+' · mòduls transversals · bloc parcial')
         const codes=[gm?'0156':'0179',gm?'1664':'1665','1708','1709','1710']
         const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
-        assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]))
+        assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]),'Unexpected ES-CT IFC module')
       } else if (id==='es-ct-via-pfi-comu') {
         assert.equal(url,sources[0].source_url)
         assert.equal(name,'PFI ordinaris · PRL i Projecte · 55 h · bloc parcial')
