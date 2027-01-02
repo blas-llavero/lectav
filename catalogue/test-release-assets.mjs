@@ -93,6 +93,16 @@ try {
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
   for(const [path,error,mutations] of [
+    ['catalogue/approved/es-ct-preparacio-gs-1.json',/Unexpected ES-CT preparatory course/,[
+      c=>{c[0][2]=c[0][2].replace('594','627')},
+      c=>{c[0][3]=c[0][3].replace('Adults','FP')},
+      c=>{c[0][4][0][1]=c[0][4][0][2].hours=3},
+      c=>{c[0][4][4][0]=c[0][4][4][0].replace('tria’n 2','tria’n 3')},
+      c=>{c[0][4][7][0]=c[0][4][7][0].replace(' o D · tria’n 1','')},
+      c=>{c[0][4][13][0]=c[0][4][13][0].replace('de B','de C')},
+      c=>{c[0][4][14][0]=c[0][4][14][0].replace('no avaluable','avaluable')},
+      c=>{c[0][4].push([...c[0][4][7].slice(0,3),'ct-ps-d-2'])}
+    ]],
     ['catalogue/approved/es-ct-escola-1.json',/Unexpected ES-CT school allocation/,[
       c=>{c[0][4][0][1]=c[0][4][0][2].hours=1},
       c=>{c[2][4][0][1]=c[2][4][0][2].hours=588},
@@ -358,7 +368,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, nine school mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, eight preparatory mutations, nine school mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

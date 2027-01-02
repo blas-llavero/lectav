@@ -662,3 +662,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Hores d’etapa i classes de coroutines
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-escola-dex.md). Nou proves per a les 143 relacions escolars. Contrast dels 14 paquets ES-CT amb la 0.9.95 i dels DEX de setze APK. Cap alta. Reprendre ES-CT, URV, certificats, JAR, signatura, STAV i buits interiors fins a 508,12 km. Següent punt exterior a 512,05 km.
+
+## 2027-01-02 · Accés a grau superior i Parcelize
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-acces-parcelize.md). Opcions A i C per a Informàtica i comunicacions del curs preparatori ja integrat. Vuit proves noves i setze APK revisats. Cap alta. Reprendre ES-CT, URV, certificats, JAR, signatura, STAV i buits interiors fins a 524,85 km. Següent punt exterior a 527,38 km.

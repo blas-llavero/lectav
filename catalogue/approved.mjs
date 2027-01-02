@@ -28,6 +28,29 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-ct-preparacio-gs') {
+      // CUR_Adults 2026–27 pp. 7–9. Shared B/D choices, weekly loads only.
+      const why='Unexpected ES-CT preparatory course'
+      const guide='https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf'
+      assert.deepEqual([country,pack.region,version,courses.length,sources.map(s=>s.source_url)],
+        ['ES','ES-CT',1,1,[guide]],why)
+      const [stage,code,title,url,subjects]=courses[0]
+      assert.deepEqual([stage,code,url],['cfgs','ct-prep-gs',guide],why)
+      assert(title.endsWith('594 h + tutoria · una opció A, B, C o D'),why)
+      const expected=[]
+      function group(key,names,choice){
+        names.forEach((name,i)=>expected.push([name+' · '+choice+' · 3 h/setm.',0,
+          {kind:'bloc',count:1,hours:0},'ct-ps-'+key+'-'+(i+1)]))
+      }
+      group('co',['Comunicació en Llengua Catalana','Comunicació en Llengua Castellana',
+        'Comunicació en Llengua Estrangera','Matemàtiques'],'comuna')
+      group('a',['Dibuix Tècnic','Física','Tecnologia Industrial'],'A · tria’n 2')
+      group('b',['Biologia','Ciències de la Terra i del Medi Ambient','Química'],'B · tria’n 2 o D · tria’n 1')
+      group('c',['Economia de l’Empresa','Geografia','Psicologia i Sociologia'],'C · tria’n 2')
+      group('d',['Educació Física'],'D · obligatòria + 1 de B')
+      expected.push(['Tutoria · no avaluable · 1 h/setm.',0,{kind:'bloc',count:1,hours:0},'ct-ps-tut'])
+      assert.deepEqual(subjects,expected,why)
+    }
     if (id==='es-ct-escola') {
       // Decret 480/2024, annex 3. Stage and span totals never become annual loads.
       const why='Unexpected ES-CT school allocation'
