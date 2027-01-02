@@ -38,6 +38,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     extra = work / stage / "extra.sqlite"
     messages = "org/bouncycastle/x509/CertPathReviewerMessages.properties"
     for case, reason in [
+        ("extra-native", "Unexpected native library inventory"),
+        ("missing-native", "Unexpected native library inventory"),
+        ("changed-path", "Changed native dependency"),
+        ("changed-store", "Changed native dependency"),
+        ("wrong-abi", "Wrong voice JNI architecture"),
         ("missing-kotlin", "Unexpected Kotlin built-ins inventory"),
         ("changed-kotlin", "Unexpected Kotlin built-ins inventory"),
         ("extra-kotlin", "Unexpected Kotlin built-ins inventory"),
@@ -69,7 +74,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         ("duplicate", "Duplicate voice entry"),
     ]:
         with ZipFile(target, "w") as out:
+            if case == "extra-native":
+                out.writestr("other/extra.so", b"test")
             for name in apk.namelist():
+                if case == "missing-native" and name == "lib/x86/liblectavvoice.so":
+                    continue
                 if case == "missing-handler" and name == "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler":
                     continue
                 if case == "missing-kotlin" and name == "kotlin/kotlin.kotlin_builtins":
@@ -87,6 +96,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if ((case == "changed-path" and name == "lib/x86/libandroidx.graphics.path.so")
+                        or (case == "changed-store" and name == "lib/arm64-v8a/libdatastore_shared_counter.so")):
+                    data += b"!"
+                if case == "wrong-abi" and name == "lib/x86/liblectavvoice.so":
+                    data = apk.read("lib/armeabi-v7a/liblectavvoice.so")
                 if case == "changed-kotlin" and name == "kotlin/reflect/reflect.kotlin_builtins":
                     data += b"!"
                 if case == "changed-probe" and name == "DebugProbesKt.bin":
@@ -160,4 +174,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and thirty-two invalid cases rejected.")
+print("APK passed and thirty-seven invalid cases rejected.")

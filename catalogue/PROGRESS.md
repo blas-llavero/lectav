@@ -678,3 +678,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Administració, comerç i DataStore
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-comerc-datastore.md). Dotze casos nous per a vuit cicles estatals. Cap alta. Reprendre segona modalitat, FP, accés a grau mitjà, certificats, URV, AAR, signatura i STAV. Radi parcial de 599,80 km. Següent punt a 605,76 km.
+
+## 2027-01-02 · Inventari natiu i continuïtat de matèries
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-inventari-natiu.md). Dotze biblioteques natives, cinc proves noves, cap alta. Reprendre ES-CT, certificats, URV, contrast dels AAR i signatura. Radi parcial de 614,96 km. Següent punt exterior a 630,17 km.

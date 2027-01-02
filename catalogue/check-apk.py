@@ -29,6 +29,27 @@ def inventory(archive, paths):
     return digest.hexdigest()
 
 
+def check_native(apk):
+    # Continuity with 0.9.94 and 0.9.95, not a grant of rights.
+    machines = {"arm64-v8a": (2, 183), "armeabi-v7a": (1, 40),
+                "x86": (1, 3), "x86_64": (2, 62)}
+    dependencies = {f"lib/{abi}/lib{name}.so" for abi in machines
+                    for name in ("androidx.graphics.path", "datastore_shared_counter")}
+    voices = {f"lib/{abi}/liblectavvoice.so" for abi in machines}
+    paths = [n for n in apk.namelist() if n.lower().startswith("lib/") or n.lower().endswith(".so")]
+    if len(paths) != len(set(paths)) or set(paths) != dependencies | voices:
+        raise ValueError("Unexpected native library inventory")
+    if inventory(apk, dependencies) != "51ccb1692c995622c018da7e33524024dd119288fad5e8cdc24d4781ee0ceb1e":
+        raise ValueError("Changed native dependency")
+    # Voice JNI is built from source and may change between builds.
+    for abi, (bits, machine) in machines.items():
+        with apk.open(f"lib/{abi}/liblectavvoice.so") as lib:
+            header = lib.read(20)
+        if (header[:7] != b"\x7fELF" + bytes([bits, 1, 1])
+                or header[16:20] != bytes([3, 0, machine, 0])):
+            raise ValueError("Wrong voice JNI architecture")
+
+
 def check_androidx_licenses(apk, runtime, apache):
     # These notices live outside assets/. Match paths, versions and exact text.
     modules = {
@@ -209,6 +230,7 @@ with ZipFile(argv[1]) as apk:
     if not {"assets/territories.json", "assets/catalogue-notices.txt"} <= expected.keys():
         raise ValueError("Missing catalogue or attribution")
     # Dependency resources outside assets/. A match only establishes continuity.
+    check_native(apk)
     coroutines = [n for n in apk.namelist() if n.startswith(
         ("META-INF/kotlinx", "META-INF/services/kotlinx", "DebugProbesKt"))]
     if len(coroutines) != 5 or len(set(coroutines)) != 5 or inventory(apk, coroutines) != (
