@@ -38,6 +38,12 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     extra = work / stage / "extra.sqlite"
     messages = "org/bouncycastle/x509/CertPathReviewerMessages.properties"
     for case, reason in [
+        ("catalogue.csv", "Unexpected auxiliary APK inventory"),
+        ("META-INF/pack.json", "Unexpected auxiliary APK inventory"),
+        ("other/classes.dex", "Unexpected auxiliary APK inventory"),
+        ("res/raw/pack.xml", "Unexpected Android resource path"),
+        ("res/drawable/data.sqlite", "Unexpected Android resource path"),
+        ("res/xml/../test.xml", "Unexpected Android resource path"),
         ("extra-native", "Unexpected native library inventory"),
         ("missing-native", "Unexpected native library inventory"),
         ("changed-path", "Changed native dependency"),
@@ -74,6 +80,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
         ("duplicate", "Duplicate voice entry"),
     ]:
         with ZipFile(target, "w") as out:
+            if "." in case:
+                out.writestr(case, b"test")
             if case == "extra-native":
                 out.writestr("other/extra.so", b"test")
             for name in apk.namelist():
@@ -174,4 +182,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and thirty-seven invalid cases rejected.")
+print("APK passed and forty-three invalid cases rejected.")

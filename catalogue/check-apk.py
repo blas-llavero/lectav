@@ -1,5 +1,6 @@
 """Compare every packaged catalogue asset with its reviewed build input."""
 import io
+import re
 import os
 import hashlib
 import urllib.request
@@ -323,4 +324,21 @@ with ZipFile(argv[1]) as apk:
     for name, path in expected.items():
         if apk.read(name) != path.read_bytes():
             raise ValueError(name)
+    # Close gaps outside assets and the component-specific checks above.
+    # Only ordinary generated app files are exempt from the auxiliary digest.
+    auxiliary = []
+    for name in names:
+        if name.startswith(("assets/", "lib/")) or name in ("AndroidManifest.xml", "resources.arsc"):
+            continue
+        if re.fullmatch(r"classes(?:[2-9]|[1-9][0-9]+)?\.dex", name):
+            continue
+        if name.startswith("res/"):
+            if not re.fullmatch(
+                    r"res/(?:anim|animator|color|drawable|interpolator|layout|mipmap|xml)"
+                    r"(?:-[A-Za-z0-9+]+)*/[A-Za-z0-9_]+(?:\.9)?\.(?:xml|png|webp)", name):
+                raise ValueError("Unexpected Android resource path")
+            continue
+        auxiliary.append(name)
+    if inventory(apk, auxiliary) != "19fa6bbdfe86c1cd42cef5ca8c7fb46e6bf6616663e8ac3c7581d320c48690ed":
+        raise ValueError("Unexpected auxiliary APK inventory")
     print("Verified", len(expected), "assets. No historical packs or cache keys.")

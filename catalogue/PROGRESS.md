@@ -682,3 +682,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Inventari natiu i continuïtat de matèries
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-inventari-natiu.md). Dotze biblioteques natives, cinc proves noves, cap alta. Reprendre ES-CT, certificats, URV, contrast dels AAR i signatura. Radi parcial de 614,96 km. Següent punt exterior a 630,17 km.
+
+## 2027-01-02 · Matrícula parcial i fitxers auxiliars
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-matricula-parcial.md). Sis proves noves, 89 fitxers auxiliars contrastats, cap alta. Radi parcial de 632,12 km amb pas per Itàlia. Reprendre ES-CT, URV, certificats, arxius històrics, AAR, signatura, buits interiors i Villarodin-Bourget a 634,41 km.
