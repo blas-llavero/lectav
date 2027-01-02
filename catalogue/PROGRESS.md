@@ -686,3 +686,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Matrícula parcial i fitxers auxiliars
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-matricula-parcial.md). Sis proves noves, 89 fitxers auxiliars contrastats, cap alta. Radi parcial de 632,12 km amb pas per Itàlia. Reprendre ES-CT, URV, certificats, arxius històrics, AAR, signatura, buits interiors i Villarodin-Bourget a 634,41 km.
+
+## 2027-01-02 · Semipresencialitat i recursos Android
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-semipresencial.md). Cap alta. 353 recursos comparats i cinc proves noves. Reprendre ES-CT, annex 1 del Decret 161/2009, certificats, URV, drets gràfics, AAR i signatura. Radi parcial de 638,03 km. Següent referència municipal a 646,07 km.

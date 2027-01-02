@@ -38,6 +38,11 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     extra = work / stage / "extra.sqlite"
     messages = "org/bouncycastle/x509/CertPathReviewerMessages.properties"
     for case, reason in [
+        ("res/drawable/unreviewed.png", "Unexpected Android resource inventory"),
+        ("missing-resource", "Unexpected Android resource inventory"),
+        ("modify-xml", "Unexpected Android resource inventory"),
+        ("modify-webp", "Unexpected Android resource inventory"),
+        ("modify-png", "Unexpected Android resource inventory"),
         ("catalogue.csv", "Unexpected auxiliary APK inventory"),
         ("META-INF/pack.json", "Unexpected auxiliary APK inventory"),
         ("other/classes.dex", "Unexpected auxiliary APK inventory"),
@@ -85,6 +90,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             if case == "extra-native":
                 out.writestr("other/extra.so", b"test")
             for name in apk.namelist():
+                if case == "missing-resource" and name == "res/xml/locales_config.xml":
+                    continue
                 if case == "missing-native" and name == "lib/x86/liblectavvoice.so":
                     continue
                 if case == "missing-handler" and name == "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler":
@@ -104,6 +111,8 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
                 if case == "missing-marker" and name == browser:
                     continue
                 data = apk.read(name)
+                if name.startswith("res/") and case == "modify-" + name.rsplit(".", 1)[-1]:
+                    data += b"!"
                 if ((case == "changed-path" and name == "lib/x86/libandroidx.graphics.path.so")
                         or (case == "changed-store" and name == "lib/arm64-v8a/libdatastore_shared_counter.so")):
                     data += b"!"
@@ -182,4 +191,4 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
             notice.write_bytes(notice.read_bytes() + b"!")
             check(target, "Reviewed asset checksum mismatch", work)
             shutil.copyfile(stage / notice.name, notice)
-print("APK passed and forty-three invalid cases rejected.")
+print("APK passed and forty-eight invalid cases rejected.")

@@ -327,6 +327,7 @@ with ZipFile(argv[1]) as apk:
     # Close gaps outside assets and the component-specific checks above.
     # Only ordinary generated app files are exempt from the auxiliary digest.
     auxiliary = []
+    resources = []
     for name in names:
         if name.startswith(("assets/", "lib/")) or name in ("AndroidManifest.xml", "resources.arsc"):
             continue
@@ -337,8 +338,12 @@ with ZipFile(argv[1]) as apk:
                     r"res/(?:anim|animator|color|drawable|interpolator|layout|mipmap|xml)"
                     r"(?:-[A-Za-z0-9+]+)*/[A-Za-z0-9_]+(?:\.9)?\.(?:xml|png|webp)", name):
                 raise ValueError("Unexpected Android resource path")
+            resources.append(name)
             continue
         auxiliary.append(name)
+    # Byte continuity with 0.9.94 and 0.9.95. Review resource changes before updating.
+    if inventory(apk, resources) != "0b76428333fd25e9a2e4228ab58c67542fc0c0c0a6f7c71f9d5104f335c7c040":
+        raise ValueError("Unexpected Android resource inventory")
     if inventory(apk, auxiliary) != "19fa6bbdfe86c1cd42cef5ca8c7fb46e6bf6616663e8ac3c7581d320c48690ed":
         raise ValueError("Unexpected auxiliary APK inventory")
     print("Verified", len(expected), "assets. No historical packs or cache keys.")

@@ -1,0 +1,45 @@
+# 2 de gener de 2027 · Semipresencialitat i recursos Android
+
+[Lot anterior](2027-01-02-matricula-parcial.md) · [Base revisada](https://github.com/blas-llavero/lectav/tree/3037c8c876dc79619cdc073be63965447fe04fa0). Aportacions originals sota [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Codi GPL-3.0-or-later. La llicència de l’informe no cobreix les fonts.
+
+## Tarragona (0 km) i Reus (uns 12 km)
+
+**Cap alta.** Propostes de validació per al selector ES-CT a partir de les guies 2026–27 del Departament d’Educació i Formació Professional de la Generalitat de Catalunya. Cada guia indica CC BY 4.0 a la p. 2. Síntesi adaptada amb exemples propis. Les [seccions 2–4](https://creativecommons.org/licenses/by/4.0/legalcode.en) permeten adaptar i redistribuir amb ús comercial, reconeixement i indicació dels canvis, inclosos els drets de base de dades que pugui concedir el titular.
+
+- [Batxillerat, 6 de juliol de 2026, p. 13](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Batxillerat.pdf#page=13). La distribució sol·licitada en tres anys requereix pla de suport individualitzat com a màxim el 30 d’abril i autorització del representant legal per als menors. Representar-la com una planificació sobre les matèries de primer i segon de la modalitat, sense generar un tercer curs curricular ni repartir hores automàticament.
+- [FP, 10 de juny de 2026, pp. 31–32](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=31). A SMX, ASIX, DAM i DAW, separar la matrícula parcial de la semipresencial per incompatibilitat acreditada. En aquesta última, el mínim presencial és la meitat de les hores lectives de cada mòdul. Exemple sintètic amb dos mòduls de 100 hores lectives cadascun. Assistir a 40 i 60 hores suma el 50 % global però incompleix el mínim del primer. Sense hores lectives catalanes verificades, deixar el càlcul pendent. No sumar-hi automàticament l’estada a l’empresa.
+- [Adults, 10 de juny de 2026, p. 5](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=5). Els [dos nivells GESO](../../catalogue/approved/es-ct-via-geso-1.json) de l’APK coincideixen amb 17 mòduls trimestrals de 35 h per nivell, 595 h cadascun. Evitar duplicar els blocs quan es desglossin. Separar titulació i equivalència C1 de català. En cas de titulació excepcional amb un mòdul de llengua catalana no superat, no atribuir aquesta equivalència.
+
+## Revisió retroactiva
+
+El [control d’APK](../../catalogue/check-apk.py) ara compara les rutes i els bytes descomprimits de res/ amb l’inventari de referència. Les versions 0.9.94 i 0.9.95 coincideixen en 185 XML compilats, 166 PNG i 2 WebP. SHA-256 agregat per la funció inventory `0b76428333fd25e9a2e4228ab58c67542fc0c0c0a6f7c71f9d5104f335c7c040`. Les [cinc proves noves](../../catalogue/test-apk-inventory.py) rebutgen una alta en ruta vàlida, una baixa i alteracions dels tres formats. Cal revisar els canvis legítims de recursos abans d’actualitzar l’empremta. Aquesta comprovació no acredita permisos.
+
+## Pendents i exclusions
+
+| Enllaç | Motiu | Pas pendent |
+|---|---|---|
+| [lectav_logo_approved.webp](../../app/src/main/res/drawable-nodpi/lectav_logo_approved.webp) · [còpia de marca](../../assets/branding/lectav-logo-approved.webp) · [README](../../README.md) | Coincidència de l’objecte Git 605e0c41ed7458ce8fa352573b6a08da72bebf6f amb el recurs de l’APK. L’aprovació visual no concreta la llicència de la il·lustració. | Acreditar autoria i permís de redistribució, adaptació i ús comercial. Coordinar qualsevol retirada amb desenvolupament i el xat. |
+| [lectav_launcher_foreground.webp](../../app/src/main/res/drawable-nodpi/lectav_launcher_foreground.webp) | Coincidència de l’objecte Git fdfbe74c83745c40f8a416dae289962cf58ca241 amb l’APK. Drets de la derivació sense verificar. | Contrastar l’original i la llicència específica abans de decidir amb desenvolupament. |
+| [GESO, art. 7 i annex 1](https://portaljuridic.gencat.cat/eli/es-ct/d/2009/10/27/161) | La guia no identifica per si sola tots els mòduls. | Contrastar text consolidat, opcionals, codis i règim de reutilització. |
+| [Okio](https://github.com/square/okio) | No s’ha recuperat la font exacta de 3.4.0 en aquesta consulta. | Contrastar JAR, etiqueta, llicència i avisos. |
+| [Graphics Path](https://developer.android.com/jetpack/androidx/releases/graphics) | No està acreditada la correspondència exacta entre la revisió i els binaris. | Contrastar AAR 1.0.1, fonts de la versió i avisos abans de coordinar possibles retirades amb desenvolupament i el xat. |
+| [DataStore](https://developer.android.com/jetpack/androidx/releases/datastore) | Procedència exacta dels binaris i avisos específics sense verificar. | Comparar amb AAR, JAR, NOTICE i versions històriques. Coordinar qualsevol retirada amb desenvolupament i el xat. |
+| [Accés a grau mitjà, Adults p. 6](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=6) · [FP p. 57](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_FP.pdf#page=57) · [RD 659/2023, art. 109.2](https://www.boe.es/eli/es/rd/2023/07/18/659/con#a109) | Les dues guies indiquen 429 h més tutoria davant un màxim estatal de 400 h. | Verificar el còmput i les possibles excepcions a la Resolució EDU/1855/2024 i les modificacions vigents. No extrapolar a grau superior, art. 113. |
+| [AndroidX Core](https://developer.android.com/jetpack/androidx/releases/core) | Marcadors insuficients per identificar els AAR i els avisos específics, especialment .50–55. | Contrastar binaris i NOTICE abans de coordinar possibles retirades amb desenvolupament i el xat. |
+| [6102 i 6109](2027-01-01-convalidacions-browser.md) | NC-ND confirmada. | Cercar alternativa oberta. |
+| [XTEC](https://xtec.gencat.cat/ca/curriculum/professionals/fp/titolsloe/infcomunicacions/) | Altres drets incerts. | Verificar hores i RA per perfil. |
+| [COMPETIC 3](https://gencat.cat/ensenyament/eac/pdf/FANR____COM3_ES.pdf) | Sense permís específic verificat per a la fitxa. | Verificar drets, codis i hores per competència amb la [guia vigent](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/CUR_Adults.pdf#page=13). |
+| [CIFO Tarragona](https://serveiocupacio.gencat.cat/es/soc/com-ens-organitzem/centres-propis-formacio-cifo-cfpa/centres-dinnovacio-i-formacio-ocupacional-cifo/cifo-tarragona/cifo-tarragona-oferta-formativa/) | Oferta de 2026. | Contrastar certificats de 2027 i drets. |
+| [URV](https://www.urv.cat/media/upload/arxius/gestio_academica/correspondencies-cfgs-grau/CURS%202025%202026/CFGS%20curs%202025-26.pdf#page=95) | Taula antiga. | Verificar 1723, RUCT 2501674, màsters de Reus i drets de 2026–27. |
+| [URV Reus](https://catalegestudis.urv.cat/es/centres/facultad-de-economia-y-empresa/) | El directori no acredita drets dels plans. | Verificar pla vigent i RUCT per màster. |
+| [URV Tarragona](https://catalegestudis.urv.cat/grau/grau-denginyeria-informatica/) | Drets del pla sense verificar. | Confirmar 1723, RUCT i versió docent vigent. |
+| [STAV](https://chlorofil.fr/diplomes/secondaire/bac-techno) | [Avís](https://chlorofil.fr/mentions-legales) insuficient per validar tots els components. | Contrastar annexos normatius i drets per versió. |
+| [Saint-André, 629,07 km](https://www.voldoiseau.com/commune/saint-andre-73/) · [0731023R](https://www1.ac-grenoble.fr/media/16912/download#page=8) | Registre de La Praz, possible duplicat FR. | Confirmar vigència, etapa i drets. |
+| [Villarodin-Bourget, 634,41 km](https://www.voldoiseau.com/commune/villarodin-bourget/) · [Avrieux, 635,86 km](https://www.voldoiseau.com/commune/avrieux/) · [agrupació municipal](https://avrieux.com/scolarite/) · [0730483D](https://www1.ac-grenoble.fr/media/16912/download#page=8) | Possible doble recompte per agrupació pedagògica. | Verificar seus, etapes i diferències respecte de FR abans de valorar drets. |
+| [Aussois, 638,03 km](https://www.voldoiseau.com/commune/aussois/) · [0730482C](https://www1.ac-grenoble.fr/media/16912/download#page=8) | Possible duplicat FR. | Confirmar oferta, vigència i drets. |
+
+## Proves i represa
+
+[Actions de 0.9.95 (113)](https://github.com/blas-llavero/lectav/actions/runs/53203082401) correcta. APK SHA-256 `5b505360c2760092047404bc2683ea4a87a00dabaa9cdd5d4b187992a817690b`. Han passat check-data-rights.mjs, release-assets.mjs, test-release-assets.mjs, check-apk.py i test-apk-inventory.py. 81 recursos de distribució i 48 casos negatius d’APK. Cada fila aprovada apareix una sola vegada al seu territori. 282 ES, 73 ES-CT i 35 FR. Sense recompilació ni canvis funcionals. Pendents prova física i continuïtat de signatura amb .94.
+
+Radi parcial de 632,12 a 638,03 km amb revisió interior de Saint-André. Haversine amb R de 6.371 km des de 41,1189 N i 1,2445 E fins als punts municipals. Reprendre ES-CT, certificats, URV, STAV i buits interiors i transfronterers abans de [Val Cenis, 646,07 km](https://www.voldoiseau.com/commune/val-cenis/). Cal distingir el punt municipal de la ubicació de cada escola.
