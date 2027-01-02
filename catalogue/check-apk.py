@@ -149,6 +149,8 @@ with ZipFile(argv[1]) as apk:
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     metadata.append(response.read(1048576))
             for data in metadata:
+                if module.endswith("-core-jvm"):
+                    check_maven_input(f"{module}-{version}.module", data)
                 model = json.loads(data)
                 component = model["component"]
                 if module.endswith("-core-jvm"):

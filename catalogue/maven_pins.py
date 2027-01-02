@@ -3,6 +3,8 @@
 import hashlib
 
 REVIEWED = {
+    "kotlinx-coroutines-core-jvm-1.8.1.module": "09b81c9d11c2deebf133ad87b707927c1f04099cb611ef008c7725b3eb308329",
+    "kotlinx-serialization-core-jvm-1.7.3.module": "73bb4c02793f87c29ef64bea4ba0258076f4d4c963fcda633d1248ef24b4b4ef",
     "kotlinx-coroutines-android-1.8.1.pom": "88e8c7ede4d29b8027a2da6ea9e3ce550c556a4213633f8f6de28bb9fb201c90",
     "kotlinx-coroutines-android-1.8.1.jar": "a134dacf4e6578b29b32e97aa50548d09cb45e3cb3551ce77ac27e55e265d8f5",
     "kotlinx-coroutines-core-jvm-1.8.1.pom": "47c6a50b14151e8faf7f350a95235c37d12abc38bfb055b668974293172daf2c",

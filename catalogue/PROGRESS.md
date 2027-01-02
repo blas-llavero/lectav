@@ -718,3 +718,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Dependències i Léman
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-maven-leman.md). 14 empremtes de dependències i 15 casos negatius nous. Cap alta. Radi parcial de 736,64 km. Reprendre ES-CT, certificats, URV, arxius i buits interiors i transfronterers abans d’Aigle a 738,32 km.
+
+## 2027-01-02 · Aigle i metadades Gradle
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-aigle-gradle.md). 16 empremtes coincidents entre les compilacions .94 i .95, dos descriptors nous al control. Cap alta. Radi parcial de 744,95 km. Reprendre ES-CT, ASIX 6111, certificats, URV, arxius i buits interiors i transfronterers abans de Montreux a 745,26 km.

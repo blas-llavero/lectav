@@ -21,6 +21,11 @@ def check(path, error=None, cwd=None):
     return run.stdout
 
 
+for key in ("kotlinx-coroutines-core-jvm-1.8.1", "kotlinx-serialization-core-jvm-1.7.3"):
+    for extension in ("jar", "pom", "module"):
+        if key + "." + extension not in REVIEWED:
+            raise AssertionError("Missing build input: " + key + "." + extension)
+
 for name in [*REVIEWED, "unlisted-1.0.jar"]:
     try:
         check_maven_input(name, b"changed")
