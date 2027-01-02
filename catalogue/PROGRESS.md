@@ -714,3 +714,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Grau bàsic i evidències Maven
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-fpgb-maven.md). Vuit proves de grau bàsic, cap alta. Empremtes de tres JAR i dels POM de la 0.9.95. Radi parcial de 727,75 km amb Finhaut a 719,11 km. Reprendre ES-CT, certificats, URV, arxius i buits transfronterers abans de Thollon-les-Mémises a 731,36 km.
+
+## 2027-01-02 · Dependències i Léman
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-maven-leman.md). 14 empremtes de dependències i 15 casos negatius nous. Cap alta. Radi parcial de 736,64 km. Reprendre ES-CT, certificats, URV, arxius i buits interiors i transfronterers abans d’Aigle a 738,32 km.

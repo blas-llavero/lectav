@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from sys import argv
 from zipfile import ZipFile
+from maven_pins import check_maven_input
 
 # SHA-256 over sorted UTF-8 paths, space, uncompressed SHA-256 hex and LF.
 # See docs/catalogue-proposals/2026-12-31-0423-inventari-apk.md.
@@ -131,6 +132,7 @@ with ZipFile(argv[1]) as apk:
             if not metadata_only:
                 jar, = folder.glob(f"*/{module}-{version}.jar")
                 verify_maven_file(jar)
+                check_maven_input(jar.name, jar.read_bytes())
                 if module == "kotlinx-coroutines-core-jvm":
                     with ZipFile(jar) as core_jar:
                         if core_jar.namelist().count("DebugProbesKt.bin") != 1:
@@ -168,6 +170,7 @@ with ZipFile(argv[1]) as apk:
                        f"{module}/{version}/{module}-{version}.pom")
                 with urllib.request.urlopen(uri, timeout=30) as response:
                     xml = response.read(262144)
+            check_maven_input(f"{module}-{version}.pom", xml)
             meta = ET.fromstring(xml)
             if [meta.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [
                     group, module, version]:
@@ -197,6 +200,8 @@ with ZipFile(argv[1]) as apk:
                    "core-runtime/2.2.0/core-runtime-2.2.0.pom")
             with urllib.request.urlopen(url, timeout=30) as response:
                 xml = response.read(262144)
+        check_maven_input(aar.name, aar.read_bytes())
+        check_maven_input("core-runtime-2.2.0.pom", xml)
         print("core-runtime POM SHA256", hashlib.sha256(xml).hexdigest())
         metadata = ET.fromstring(xml)
         if [metadata.findtext("{*}" + k) for k in ("groupId", "artifactId", "version")] != [

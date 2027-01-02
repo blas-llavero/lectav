@@ -8,6 +8,7 @@ import tempfile
 import warnings
 from pathlib import Path
 from zipfile import ZipFile
+from maven_pins import REVIEWED, check_maven_input
 
 
 def check(path, error=None, cwd=None):
@@ -19,6 +20,16 @@ def check(path, error=None, cwd=None):
         raise AssertionError((error, run.stderr))
     return run.stdout
 
+
+for name in [*REVIEWED, "unlisted-1.0.jar"]:
+    try:
+        check_maven_input(name, b"changed")
+    except ValueError as exc:
+        if str(exc) != "Unreviewed Maven input: " + name:
+            raise
+    else:
+        raise AssertionError(name)
+print(len(REVIEWED) + 1, "invalid Maven inputs rejected")
 
 source = Path(sys.argv[1])
 check(source)
@@ -32,7 +43,7 @@ with tempfile.TemporaryDirectory() as folder, ZipFile(source) as apk:
     stage = Path("app/build/reviewedAssets")
     work = Path(folder)
     (work / "catalogue").mkdir()
-    for item in ("check-apk.py", "release-pins.json"):
+    for item in ("check-apk.py", "maven_pins.py", "release-pins.json"):
         shutil.copyfile(Path("catalogue") / item, work / "catalogue" / item)
     shutil.copytree(stage, work / stage)
     extra = work / stage / "extra.sqlite"
