@@ -9842,6 +9842,12 @@
         "https://xtec.gencat.cat/ca/curriculum/professionals/fp/titolsloe/moduls-prof-hores-optatius/"
       ],
       "release_hold": "No release. Confirm version, content, access, attribution and client handling separately."
+    },
+    {
+      "source_url": "https://repositori.educacio.gencat.cat/handle/20.500.12694/6111",
+      "status": "pending",
+      "reviewed_on": "2027-01-02",
+      "release_hold": "Cal verificar la llicència del document i dels components, els drets de base de dades i la vigència curricular."
     }
   ]
 }

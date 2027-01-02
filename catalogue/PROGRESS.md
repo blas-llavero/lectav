@@ -722,3 +722,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Aigle i metadades Gradle
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-aigle-gradle.md). 16 empremtes coincidents entre les compilacions .94 i .95, dos descriptors nous al control. Cap alta. Radi parcial de 744,95 km. Reprendre ES-CT, ASIX 6111, certificats, URV, arxius i buits interiors i transfronterers abans de Montreux a 745,26 km.
+
+## 2027-01-02 · Montreux, Blonay i ASIX
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-montreux-asix.md). 6111 pendent amb quatre proves, 4764 continua bloquejat. 16 empremtes contrastades a .92 i .93. Cap alta. Radi parcial de 747,31 km. Reprendre ES-CT, certificats, URV, .91 i buits interiors i transfronterers abans de Château-d’Œx a 759,61 km.

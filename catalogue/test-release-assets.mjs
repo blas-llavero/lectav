@@ -36,6 +36,19 @@ try {
   fs.writeFileSync(holdPath,holdOriginal)
   const registry=join(cwd,'catalogue/countries/ES/sources.json')
   const original=fs.readFileSync(registry,'utf8')
+  for(const alias of [null,'https://hdl.handle.net/20.500.12694/6111',
+    'https://repositori.educacio.gencat.cat/handle/20.500.12694/6111?show=full',
+    'https://repositori.educacio.gencat.cat/bitstream/handle/20.500.12694/6111/file.pdf']){
+    const data=JSON.parse(original)
+    const item=data.sources.find(s=>s.source_url.endsWith('/6111'))
+    if(alias)data.sources.push({source_url:alias,status:'verified'})
+    else item.status='verified'
+    fs.writeFileSync(registry,JSON.stringify(data))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Unverified RDE item: 6111/)
+    if(!alias)assert.match(result.stderr,/Missing pending RDE hold: 6111/)
+  }
   for(const alias of [null,'handle/20.500.12694/6109?show=full','bitstream/handle/20.500.12694/6109/file.pdf#page=2']){
     const data=JSON.parse(original)
     if(alias)data.sources.push({source_url:'https://repositori.educacio.gencat.cat/'+alias,status:'verified'})
@@ -460,7 +473,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, eight FPGB mutations, ten CFA mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, four pending RDE mutations, eight preparatory mutations, nine school mutations, eight FPGB mutations, ten CFA mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

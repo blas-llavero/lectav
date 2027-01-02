@@ -29,6 +29,13 @@ for(const {c} of geo.countries){
 // Bind these exclusions to the repository item, including its PDF and locale URLs.
 const restrictedItems=new Set(['2691','2933','4758','4764','6102','6109','6296']);
 const rde='repositori.educacio.gencat.cat';
+// Unknown rights must stay distinct from confirmed NC-ND restrictions.
+const pendingItems=new Set(['6111']);
+for(const id of pendingItems){
+  const item=records.get('ES')?.get('https://'+rde+'/handle/20.500.12694/'+id);
+  if(item?.status!=='pending'||typeof item.release_hold!=='string'||!item.release_hold.trim())
+    errors.push('Missing pending RDE hold: '+id);
+}
 for(const id of restrictedItems){
   const item=records.get('ES')?.get('https://'+rde+'/handle/20.500.12694/'+id);
   // A metadata link may select a language or the full record, never another item.
@@ -68,6 +75,7 @@ for(const map of records.values()) for(const [address,record] of map){
     errors.push('Restricted XTEC page: '+address);
   if(![rde,'hdl.handle.net','handle.net'].includes(host)) continue;
   const id=decodeURIComponent(u.pathname).match(/\/20\.500\.12694\/(\d+)(?:\/|$)/)?.[1];
+  if(pendingItems.has(id)) errors.push('Unverified RDE item: '+id);
   if(restrictedItems.has(id)) errors.push('Restricted RDE item: '+id);
 }
 const valid=s=>s?.status==='verified' && !s.release_hold && required.every(k=>typeof s[k]==='string'&&s[k].trim()&&!/^(unknown|pending|n\/a|tbd)$/i.test(s[k].trim())) && url(s.license_url)&&url(s.evidence_url)&&/^\d{4}-\d{2}-\d{2}$/.test(s.last_verified)&&s.redistribution_allowed===true&&s.adaptation_allowed===true&&s.commercial_use_allowed===true&&!/\b(?:NC|ND)\b/i.test(s.license);
