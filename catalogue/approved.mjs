@@ -525,18 +525,18 @@ export function reviewed(root, valid, registers) {
       } else if (id==='es-ct-via-geso') {
         const title='GESO · nivell '+(code.endsWith('-1')?'I':'II')
         const hours=17*35
-        assert.equal(url,sources[0].source_url)
-        assert.equal(name,title+' · 595 h')
-        assert.deepEqual(modules,[[title+' · conjunt de 17 mòduls trimestrals de 35 h',hours,{kind:'bloc',count:1,hours},code+'-bloc']])
+        assert.equal(url,sources[0].source_url,'Unexpected ES-CT pathway source')
+        assert.equal(name,title+' · 595 h','Unexpected GESO level')
+        assert.deepEqual(modules,[[title+' · conjunt de 17 mòduls trimestrals de 35 h',hours,{kind:'bloc',count:1,hours},code+'-bloc']],'Unexpected GESO modules')
       } else if (id==='es-ct-via-batxibac') {
         const year=code.slice(-1)
         assert.equal(stage,'batx')
-        assert.equal(url,sources[0].source_url)
-        assert.equal(name,'Batxibac · '+(year==='1'?'1r':'2n')+' · matèries específiques · 2026–27')
+        assert.equal(url,sources[0].source_url,'Unexpected ES-CT pathway source')
+        assert.equal(name,'Batxibac · '+(year==='1'?'1r':'2n')+' · matèries específiques · 2026–27','Unexpected Batxibac level')
         assert.deepEqual(modules,[
           ['Llengua i Literatura Franceses · Langue et littérature françaises',0,{kind:'bloc',count:1,hours:0},'ct-bac-llf-'+year],
           ['Història de França · Histoire de France',0,{kind:'bloc',count:1,hours:0},'ct-bac-hist-'+year]
-        ])
+        ],'Unexpected Batxibac subjects')
       } else if (id==='es-ct-transversal-instrumental') {
         const n=Number(code.slice(-1)), hours=[280,210,210,280][n-1]
         const title='Formació instrumental · nivell '+n

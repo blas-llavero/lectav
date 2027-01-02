@@ -690,3 +690,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Semipresencialitat i recursos Android
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-semipresencial.md). Cap alta. 353 recursos comparats i cinc proves noves. Reprendre ES-CT, annex 1 del Decret 161/2009, certificats, URV, drets gràfics, AAR i signatura. Radi parcial de 638,03 km. Següent referència municipal a 646,07 km.
+
+## 2027-01-02 · GESO, Batxibac i Kotlin Serialization
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-geso-batxibac.md). Dotze proves noves, cap alta. Radi parcial de 666,90 km. Reprendre ES-CT, annex 1 del Decret 161/2009, FP, certificats, URV, gràfics, signatura, AAR i JAR, buits interiors i Val-d’Isère a 668,56 km.
