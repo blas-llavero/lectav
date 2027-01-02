@@ -31,7 +31,13 @@ const restrictedItems=new Set(['2691','2933','4758','4764','6102','6109','6296']
 const rde='repositori.educacio.gencat.cat';
 for(const id of restrictedItems){
   const item=records.get('ES')?.get('https://'+rde+'/handle/20.500.12694/'+id);
-  if(item?.status!=='blocked'||item.license!=='CC BY-NC-ND 4.0'||!item.release_hold)
+  // A metadata link may select a language or the full record, never another item.
+  if(item?.status!=='blocked'||item.license!=='CC BY-NC-ND 4.0'||
+     item.license_url!=='https://creativecommons.org/licenses/by-nc-nd/4.0/'||
+     typeof item.release_hold!=='string'||!item.release_hold.trim()||
+     item.adaptation_allowed!==false||item.commercial_use_allowed!==false||
+     (Object.hasOwn(item,'redistribution_allowed')&&item.redistribution_allowed!==false)||
+     !url(item.evidence_url)||item.evidence_url.split(/[?#]/,1)[0]!==item.source_url)
     errors.push('Missing RDE exclusion: '+id);
 }
 // Limit exclusions to reviewed pages, leaving separately licensed documents independent.

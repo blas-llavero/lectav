@@ -46,6 +46,23 @@ try {
     assert.match(result.stderr,alias?/Restricted RDE item: 6109/:/Missing RDE exclusion: 6109/)
   }
   fs.writeFileSync(registry,original)
+  for(const [id,field,value] of [
+    ['2691','release_hold','  '],
+    ['2933','license_url','https://creativecommons.org/licenses/by/4.0/'],
+    ['4758','adaptation_allowed',true],
+    ['4764','commercial_use_allowed',true],
+    ['6102','evidence_url','https://repositori.educacio.gencat.cat/handle/20.500.12694/6109'],
+    ['6109','redistribution_allowed',true],
+    ['6296','evidence_url','']
+  ]){
+    const data=JSON.parse(original)
+    data.sources.find(s=>s.source_url.endsWith('/'+id)&&s.status==='blocked')[field]=value
+    fs.writeFileSync(registry,JSON.stringify(data))
+    const result=run()
+    assert.equal(result.status,1)
+    assert(result.stderr.includes('Missing RDE exclusion: '+id),result.stderr)
+  }
+  fs.writeFileSync(registry,original)
   for(const id of ['2933','6102','6296']){
     for(const host of ['repositori.educacio.gencat.cat/bitstream/handle','hdl.handle.net']){
       const data=JSON.parse(original)
@@ -378,7 +395,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, eight preparatory mutations, nine school mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-two register mutations, eight preparatory mutations, nine school mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

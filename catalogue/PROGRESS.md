@@ -670,3 +670,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Certificats IFC i AndroidX Core
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-ifc-core.md). Contrast de 14 certificats i 56 relacions, vuit proves noves, cap alta. Resoldre primer la discrepància entre l’art. 109.2 i les guies catalanes d’accés a grau mitjà. Reprendre ES-CT, URV, JAR i AAR, signatura, STAV i buits interiors fins a 546,90 km. Següent punt exterior a 549,11 km.
+
+## 2027-01-02 · Exclusions del repositori educatiu i avisos de Kotlin
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-exclusions-rde.md). Set proves noves, 36 paquets contrastats amb la 0.9.95. Cap alta. Reprendre còmput de grau mitjà, ES-CT, URV, certificats, signatura, arxius històrics i STAV. Radi parcial de 574,27 km. Següent punt exterior a 590,53 km.
