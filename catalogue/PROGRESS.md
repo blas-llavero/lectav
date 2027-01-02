@@ -654,3 +654,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Informàtica i Okio
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-ifc-okio.md). Deu proves noves sobre FP, 61 relacions estatals i 10 de catalanes contrastades a l’APK. Okio revisat en setze versions. Cap alta. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i radi parcial de 480,81 km.
+
+## 2027-01-02 · Canvis de via i Kotlin Serialization
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-canvis-serialization.md). Nou proves noves per a vuit coordenades. Setze APK revisats. Cap alta. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i buits interiors fins a 496,59 km. Següent punt exterior a 500,94 km.

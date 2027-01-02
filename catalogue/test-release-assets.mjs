@@ -239,6 +239,27 @@ try {
     assert.equal(result.status,1)
     assert.match(result.stderr,error)
   }
+  for(const [from,to] of [
+    ['com.google.guava:listenablefuture:1.0','com.google.guava:guava:1.0'],
+    ['okio:okio:3.4.0','okio:okio:3.5.0'],
+    ['okio:okio-jvm:3.4.0 Apache-2.0','okio:okio-jvm:3.4.0 MIT'],
+    ['org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3 Apache-2.0\n',''],
+    ['serialization-core:1.7.3','serialization-core:1.7.2'],
+    ['serialization-core-jvm:1.7.3','serialization-core-jvm:1.8.0'],
+    ['org.jetbrains:annotations:23.0.0','org.jetbrains:annotations:24.0.0'],
+    ['org.jspecify:jspecify:1.0.0 Apache-2.0','org.jspecify:jspecify:1.0.0 MIT'],
+    ['org.jspecify:', 'org.jspecify:extra:1.0 Apache-2.0\norg.jspecify:']
+  ]){
+    const bytes=notices.replace(from,to)
+    assert.notEqual(bytes,notices)
+    const pins=JSON.parse(pinBytes)
+    pins[runtime]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(file,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Unexpected reviewed runtime attribution/)
+  }
   const provider='org.bouncycastle:bcprov-jdk15to18:1.72 MIT'
   assert(notices.includes(provider+'\n'))
   for(const [replacement,error] of [
@@ -326,7 +347,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, ten IFC mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

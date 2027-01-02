@@ -97,6 +97,18 @@ for(const [module,version] of Object.entries({
   'androidx.lifecycle:lifecycle-common':'2.9.0',
   'androidx.lifecycle:lifecycle-common-java8':'2.9.0'
 }))assert.equal(runtime.get(module),version+' Apache-2.0','Unexpected AndroidX attribution')
+// Audit these families as sets, including multiplatform metadata and the BOM.
+const reviewedFamilies=/^(com\.google\.guava:|com\.squareup\.okio:|org\.jetbrains:annotations$|org\.jspecify:|org\.jetbrains\.kotlinx:kotlinx-serialization-)/
+assert.deepEqual([...runtime].filter(([name])=>reviewedFamilies.test(name)).sort(),[
+  ['com.google.guava:listenablefuture','1.0 Apache-2.0'],
+  ['com.squareup.okio:okio','3.4.0 Apache-2.0'],
+  ['com.squareup.okio:okio-jvm','3.4.0 Apache-2.0'],
+  ['org.jetbrains.kotlinx:kotlinx-serialization-bom','1.7.3 Apache-2.0'],
+  ['org.jetbrains.kotlinx:kotlinx-serialization-core','1.7.3 Apache-2.0'],
+  ['org.jetbrains.kotlinx:kotlinx-serialization-core-jvm','1.7.3 Apache-2.0'],
+  ['org.jetbrains:annotations','23.0.0 Apache-2.0'],
+  ['org.jspecify:jspecify','1.0.0 Apache-2.0']
+].sort(),'Unexpected reviewed runtime attribution')
 // The reviewed MIT notice covers these three coordinates as a set.
 const bcModules=[...runtime.keys()].filter(name=>name.startsWith('org.bouncycastle:')).sort()
 assert.deepEqual(bcModules,[
