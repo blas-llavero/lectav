@@ -698,3 +698,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · PFI, optatives i JetBrains Annotations
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-pfi-optatives.md). Dotze proves noves, cap alta. Radi parcial de 674,17 km. Reprendre ES-CT, llicències individuals de les optatives, GESO, certificats, URV, gràfics, signatura, arxius i buits interiors abans de Les Contamines-Montjoie a 684,68 km.
+
+## 2027-01-02 · Exempcions i AndroidX Lifecycle
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-exempcions-lifecycle.md). Exclusió específica d’optatives XTEC i tres proves. Cap alta. Radi parcial de 689,68 km. Reprendre ES-CT, drets per document, certificats, URV, arxius i buits interiors i transfronterers abans de Passy a 690,89 km.

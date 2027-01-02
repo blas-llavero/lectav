@@ -9818,6 +9818,30 @@
       "redistribution_allowed": true,
       "adaptation_allowed": true,
       "commercial_use_allowed": true
+    },
+    {
+      "source_url": "https://xtec.gencat.cat/ca/curriculum/professionals/fp/titolsloe/moduls-prof-hores-optatius/",
+      "status": "blocked",
+      "origin": "docs/catalogue-proposals/2027-01-02-pfi-optatives.md",
+      "rights_holder": "Generalitat de Catalunya / related bodies or third-party holders",
+      "jurisdiction": "ES / EU",
+      "license": "XTEC personal noncommercial use only",
+      "license_url": "https://xtec.gencat.cat/ca/avis-legal/",
+      "scope": "XTEC optatives web page only. Check separately licensed documents independently.",
+      "legal_basis": "Site-specific Avís legal limits use to personal noncommercial purposes and bars modification. No separate authorisation demonstrated for this reuse.",
+      "access_terms": "No reliance on more general portal terms.",
+      "database_rights": "No database grant or permission for compiled redistribution identified.",
+      "attribution": "Credit does not resolve the restrictions.",
+      "evidence_url": "https://xtec.gencat.cat/ca/avis-legal/",
+      "last_verified": null,
+      "reviewed_on": "2027-01-02",
+      "redistribution_allowed": false,
+      "adaptation_allowed": false,
+      "commercial_use_allowed": false,
+      "support": [
+        "https://xtec.gencat.cat/ca/curriculum/professionals/fp/titolsloe/moduls-prof-hores-optatius/"
+      ],
+      "release_hold": "No release. Confirm version, content, access, attribution and client handling separately."
     }
   ]
 }

@@ -74,7 +74,7 @@ try {
     }
   }
   fs.writeFileSync(registry,original)
-  for(const page of ['batxillerat/estadaempresa','professionals/fp/cursos-despecialitzacio']){
+  for(const page of ['batxillerat/estadaempresa','professionals/fp/cursos-despecialitzacio','professionals/fp/titolsloe/moduls-prof-hores-optatius']){
     const base='https://xtec.gencat.cat/ca/curriculum/'+page
     for(const alias of [null,'?lang=ca','/#top']){
       const data=JSON.parse(original)
@@ -431,7 +431,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirty-two register mutations, eight preparatory mutations, nine school mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

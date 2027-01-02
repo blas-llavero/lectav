@@ -42,6 +42,7 @@ for(const id of restrictedItems){
 }
 // Limit exclusions to reviewed pages, leaving separately licensed documents independent.
 const xtecPages=[
+  'professionals/fp/titolsloe/moduls-prof-hores-optatius/',
   'batxillerat/estadaempresa/',
   'professionals/fp/cursos-despecialitzacio/',
   'infantil/decret-21-2023',
