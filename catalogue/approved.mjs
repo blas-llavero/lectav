@@ -39,6 +39,30 @@ export function reviewed(root, valid, registers) {
         'batx','ct-bat-'+track+'-2',
         ['Treball de Recerca · 70 h totals · inici de la tria al 2n semestre de 1r i avaluació a 2n',0,{kind:'bloc',count:1,hours:0},'ct-bat-17']
       ]),'Unexpected research hours or placement')
+      // Section 1.3.1. A pair is a choice within one four-hour slot.
+      const options={
+        ct:[[[7,'Matemàtiques I']],[[18,'Matemàtiques II'],[19,'Matemàtiques Aplicades a les Ciències Socials II']]],
+        hs:[[[26,'Llatí I'],[27,'Matemàtiques Aplicades a les Ciències Socials I']],
+            [[32,'Llengua i Cultura Llatines II'],[19,'Matemàtiques Aplicades a les Ciències Socials II']]],
+        ap:[[[39,'Dibuix Artístic I']],[[44,'Dibuix Artístic II']]],
+        mu:[[[49,'Anàlisi Musical I'],[50,'Arts Escèniques I']],[[53,'Anàlisi Musical II'],[54,'Arts Escèniques II']]],
+        ge:[[[58,'Matemàtiques Generals']],[[60,'Ciències Generals']]]
+      }
+      const reason='Unexpected compulsory pathway choice'
+      const choiceIds=new Set(Object.values(options).flat(2).map(([n])=>'ct-bat-'+n))
+      assert.deepEqual(courses.map(c=>c[1]),Object.keys(options).flatMap(track=>
+        [1,2].map(year=>'ct-bat-'+track+'-'+year)),reason)
+      for (const [stage,code,,,modules] of courses) {
+        const [,,track,year]=code.split('-')
+        const choices=options[track][Number(year)-1]
+        const role=choices.length===1?'obligatòria de modalitat':
+          track==='ct'?'tria’n una':'tria’n una, l’altra pot ser de modalitat'
+        assert.equal(stage,'batx',reason)
+        assert.deepEqual(modules.filter(m=>choiceIds.has(m[3]) ||
+          / · (obligatòria de modalitat|tria’n una)/.test(m[0])),
+          choices.map(([n,title])=>[title+' · 4 h/setm. · '+role,0,
+            {kind:'bloc',count:1,hours:0},'ct-bat-'+n]),reason)
+      }
     }
     if (id==='es-ct-nocturn') {
       assert.equal(version,1)

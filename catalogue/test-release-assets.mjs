@@ -116,6 +116,28 @@ try {
   }
   fs.writeFileSync(researchFile,researchBytes)
   fs.writeFileSync(pinFile,pinBytes)
+  // Re-pin only in the temporary sandbox. Curriculum checks must still reject changes.
+  for(const mutate of [
+    get=>get('ct-2').splice(8,1),
+    get=>{get('mu-1')[6][0]=get('mu-1')[6][0].replace('4 h','8 h')},
+    get=>{get('hs-2')[8][3]='ct-bat-99'},
+    get=>{get('ge-2')[7][1]=get('ge-2')[7][2].hours=4},
+    get=>{get('ap-1')[6]=get('ap-2')[7]},
+    get=>{get('ct-1')[7][0]+=' · obligatòria de modalitat'}
+  ]){
+    const pack=JSON.parse(researchBytes)
+    mutate(suffix=>pack.courses.find(c=>c[1]==='ct-bat-'+suffix)[4])
+    const bytes=JSON.stringify(pack)
+    const pins=JSON.parse(pinBytes)
+    pins[research]=createHash('sha256').update(bytes).digest('hex')
+    fs.writeFileSync(researchFile,bytes)
+    fs.writeFileSync(pinFile,JSON.stringify(pins))
+    const result=run()
+    assert.equal(result.status,1)
+    assert.match(result.stderr,/Unexpected compulsory pathway choice/)
+  }
+  fs.writeFileSync(researchFile,researchBytes)
+  fs.writeFileSync(pinFile,pinBytes)
   const night='catalogue/approved/es-ct-nocturn-1.json'
   const nightFile=join(cwd,night)
   const nightBytes=fs.readFileSync(nightFile)
@@ -271,7 +293,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, twenty-five register mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, nine runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

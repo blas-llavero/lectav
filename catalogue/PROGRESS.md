@@ -646,3 +646,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Blocs de nocturn i anotacions
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-blocs-annotations.md). Sis proves noves, contrast de nou matèries amb cinc vies diürnes i revisió de JetBrains Annotations en setze APK. Cap alta. Reprendre ES-CT, COMPETIC 3, JAR, signatura i radi parcial de 461,87 km.
+
+## 2027-01-02 · Modalitats i Guava
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-modalitats-guava.md). Deu combinacions de via i curs, sis proves noves i setze APK contrastats. Sense altes. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i radi parcial de 468,94 km.
