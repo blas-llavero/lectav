@@ -506,22 +506,23 @@ export function reviewed(root, valid, registers) {
         const names=["Anglès professional","Digitalització aplicada als sectors productius","Sostenibilitat aplicada al sistema productiu","Itinerari personal per a l’ocupabilitat I · RA2 de PRL bàsica abans de l’estada · 1r curs","Itinerari personal per a l’ocupabilitat II · 2n curs"]
         assert.deepEqual(modules,codes.map((mid,i)=>[mid+' · '+names[i],0,{kind:'bloc',count:1,hours:0},mid]),'Unexpected ES-CT IFC module')
       } else if (id==='es-ct-via-pfi-comu') {
-        assert.equal(url,sources[0].source_url)
-        assert.equal(name,'PFI ordinaris · PRL i Projecte · 55 h · bloc parcial')
+        assert.equal(url,sources[0].source_url,'Unexpected PFI source')
+        assert.equal(name,'PFI ordinaris · PRL i Projecte · 55 h · bloc parcial','Unexpected PFI scope')
         assert.deepEqual(modules,[
           ['Prevenció de Riscos Laborals',30,{kind:'bloc',count:1,hours:30},'ct-pfi-prl'],
           ['Projecte',25,{kind:'bloc',count:1,hours:25},'ct-pfi-projecte']
-        ])
+        ],'Unexpected PFI modules')
       } else if (stage==='pfi') {
-        assert.equal(url,sources[0].source_url)
-        assert.equal(name,'PFI · formació general · 315 h · bloc parcial')
+        assert.equal(url,sources[0].source_url,'Unexpected PFI source')
+        assert.equal(name,'PFI · formació general · 315 h · bloc parcial','Unexpected PFI scope')
         assert.deepEqual(modules.map(m=>[m[0],m[1]]),[
           ["Estratègies i eines de comunicació",110],
           ["Entorn social i territorial",45],
           ["Estratègies i eines matemàtiques",110],
           ["Incorporació al món professional",50]
-        ])
-        assert.deepEqual(modules.map(m=>m[3]),[1,2,3,4].map(n=>code+'-'+n))
+        ],'Unexpected PFI modules')
+        assert.deepEqual(modules.map(m=>m[3]),[1,2,3,4].map(n=>code+'-'+n),'Unexpected PFI codes')
+        assert(modules.every(m=>m.length===4 && m[2]?.kind==='bloc' && m[2].count===1 && m[2].hours===m[1]),'Unexpected PFI timing')
       } else if (id==='es-ct-via-geso') {
         const title='GESO · nivell '+(code.endsWith('-1')?'I':'II')
         const hours=17*35

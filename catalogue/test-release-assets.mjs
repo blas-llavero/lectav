@@ -110,6 +110,16 @@ try {
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
   for(const [path,error,mutations] of [
+    ...['pfi','pfi-comu'].map(key=>[
+      'catalogue/approved/es-ct-via-'+key+'-1.json',/Unexpected PFI/,[
+        c=>{c[0][3]+='0'},
+        c=>{c[0][2]=c[0][2].replace('bloc parcial','cicle complet')},
+        c=>{c[0][4][0][1]=c[0][4][0][2].hours=595},
+        c=>{c[0][4][0][2].count=3},
+        c=>{c[0][4][1][3]=c[0][4][0][3]},
+        c=>{c[0][4].push(['Estada',200,{kind:'bloc',count:1,hours:200},'ct-pfi-extra'])}
+      ]
+    ]),
     ['catalogue/approved/es-ct-via-geso-1.json',/Unexpected (GESO|ES-CT pathway source)/,[
       c=>{c[0][3]=c[0][3].replace('page=5','page=6')},
       c=>{c[0][2]=c[1][2]},
@@ -421,7 +431,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirty-two register mutations, eight preparatory mutations, nine school mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-two register mutations, eight preparatory mutations, nine school mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

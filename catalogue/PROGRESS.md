@@ -694,3 +694,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · GESO, Batxibac i Kotlin Serialization
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-geso-batxibac.md). Dotze proves noves, cap alta. Radi parcial de 666,90 km. Reprendre ES-CT, annex 1 del Decret 161/2009, FP, certificats, URV, gràfics, signatura, AAR i JAR, buits interiors i Val-d’Isère a 668,56 km.
+
+## 2027-01-02 · PFI, optatives i JetBrains Annotations
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-pfi-optatives.md). Dotze proves noves, cap alta. Radi parcial de 674,17 km. Reprendre ES-CT, llicències individuals de les optatives, GESO, certificats, URV, gràfics, signatura, arxius i buits interiors abans de Les Contamines-Montjoie a 684,68 km.
