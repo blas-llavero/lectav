@@ -115,6 +115,41 @@ export function reviewed(root, valid, registers) {
         }
       }
     }
+    if (id==='es-fp-gestion-comercio' || id==='es-fp-ventas-logistica') {
+      const reason='Unexpected national business FP reference'
+      assert.equal(country,'ES',reason)
+      assert(!Object.hasOwn(pack,'region'),reason)
+      assert.equal(version,1,reason)
+      const management=id==='es-fp-gestion-comercio'
+      const urls=management
+        ? ['499','500'].map(n=>'https://www.boe.es/eli/es/rd/2024/05/21/'+n)
+        : ['10684','10685'].map(n=>'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-'+n)
+      assert.deepEqual(sources.map(s=>s.source_url),urls,reason)
+      const specific=management ? {
+        ga:'0437 0438 0439 0440 0441 0442 0443 0446 0448',
+        ci:'0622 0623 0625 0627 0822 0823 0824 0825 0826 0827 0828',
+        ad:'0180 0647 0648 0649 0650 0651 0661 0662 0663 0664',
+        af:'0647 0648 0649 0650 0651 0652 0653 0654 0655 0656 0657'
+      } : {
+        ac:'1226 1227 1228 1229 1230 1231 1232 1233 1234 1235',
+        mp:'0623 0930 0931 1007 1008 1009 1010 1011 1012 1109 1110',
+        tl:'0621 0622 0623 0624 0625 0626 0627 0628 0629 0630',
+        gvec:'0623 0625 0626 0926 0927 0928 0929 0930 0931 0932 1010'
+      }
+      assert.deepEqual(courses.map(c=>c[1]),Object.keys(specific).map(k=>'es-fp-'+k),reason)
+      for (const [stage,code,name,url,modules] of courses) {
+        const key=code.slice(6),gm=key==='ga'||key==='ac'
+        assert.equal(stage,gm?'cfgm':'cfgs',reason)
+        assert.equal(url,urls[gm?0:1],reason)
+        assert.match(name,/ · módulos estatales sin optativas$/,reason)
+        const common=gm?'0156 1664 1708 1709 1710 1713':'0179 1665 1708 1709 1710'
+        assert.deepEqual(modules.map(m=>m[3]),(specific[key]+' '+common).split(' ').sort(),reason)
+        for(const [label,hours,timing,mid] of modules){
+          assert(label.startsWith(mid+' · ') && label.slice(7).trim(),reason)
+          assert.deepEqual([hours,timing],[0,{kind:'bloc',count:1,hours:0}],reason)
+        }
+      }
+    }
     if (id==='es-fp-informatica') {
       // RD 499/2024 VIII and RD 500/2024 XV, XVII, XIX. No regional hours.
       const reason='Unexpected national IFC reference'
