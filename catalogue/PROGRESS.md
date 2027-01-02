@@ -706,3 +706,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Projectes intermodulars i signatura
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-projectes-signatura.md). Vuit proves noves, cap alta. Certificats diferents a .94 i .95, sense rotació observada. Reprendre ES-CT, certificats professionals, URV, revisió històrica i buits interiors i transfronterers. Radi parcial de 700,43 km. Següent punt identificat a Vallorcine, 712,73 km.
+
+## 2027-01-02 · CFA i Coroutines
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-cfa-coroutines.md). Deu proves noves, cap alta. Clau temporal confirmada al flux de proves. Radi parcial de 714,52 km amb revisió interior de Courmayeur. Reprendre ES-CT, certificats, URV, arxius, buits interiors i transfronterers abans de Châtel a 727,75 km.

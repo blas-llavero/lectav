@@ -110,6 +110,15 @@ try {
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
   for(const [path,error,mutations] of [
+    ...['instrumental','cfa'].map(key=>[
+      'catalogue/approved/es-ct-transversal-'+key+'-1.json',/Unexpected CFA/,[
+        c=>{c.at(-1)[3]+='0'},
+        c=>{c.at(-1)[4][0][1]=c.at(-1)[4][0][2].hours=35},
+        c=>{c[1][4][0][2].count=3},
+        c=>{c[2][4][0][3]=c[1][4][0][3]},
+        c=>{c[0][4][0][0]=c[0][4][0][0].replace('35 setmanes','30 setmanes')}
+      ]
+    ]),
     ['catalogue/approved/es-ct-vies-projectes-1.json',/Unexpected intermodular project/,[
       c=>{c[0][2]=c[0][2].replace('2n','1r')},
       c=>{c[1][4].push(...c[1][4])},
@@ -441,7 +450,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, ten CFA mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }

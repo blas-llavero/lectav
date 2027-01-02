@@ -541,17 +541,18 @@ export function reviewed(root, valid, registers) {
       } else if (id==='es-ct-transversal-instrumental') {
         const n=Number(code.slice(-1)), hours=[280,210,210,280][n-1]
         const title='Formació instrumental · nivell '+n
-        assert.equal(url,sources[0].source_url)
+        assert.equal(url,sources[0].source_url,'Unexpected CFA source')
         assert.equal(name,title+' · '+hours+' h')
-        assert.deepEqual(modules,[[title+' · '+hours/35+' h/setm. · 35 setmanes',hours,{kind:'bloc',count:1,hours},code+'-bloc']])
+        assert.deepEqual(modules,[[title+' · '+hours/35+' h/setm. · 35 setmanes',hours,{kind:'bloc',count:1,hours},code+'-bloc']],'Unexpected CFA module')
       } else if (stage==='adults') {
+        assert.equal(url,sources[0].source_url,'Unexpected CFA source')
         const [,,lang,n]=code.split('-')
         const hours=(lang==='tic'?n!=='2':n==='1')?105:140
         const title={ca:'Llengua catalana',es:'Llengua castellana',oc:'Llengua occitana',en:'Anglès',fr:'Francès',tic:'COMPETIC'}[lang]
         const levels=['en','fr'].includes(lang)?['A1','A2.1','A2.2']:['A1','A2','B1']
         const label=title+(lang==='tic'?' '+(n==='0'?'inicial':n):' · nivell '+n+' · '+levels[n-1])
         assert.equal(name,label+' · '+hours+' h')
-        assert.deepEqual(modules,[[label+' · '+hours/35+' h/setm. · 35 setmanes',hours,{kind:'bloc',count:1,hours},code+'-bloc']])
+        assert.deepEqual(modules,[[label+' · '+hours/35+' h/setm. · 35 setmanes',hours,{kind:'bloc',count:1,hours},code+'-bloc']],'Unexpected CFA module')
       } else if (id==='fr-cycle1-maternelle') {
         assert.equal(stage,'infantil')
         assert.equal(name,["Petite section · 24 h/semaine au total (aménagement possible)","Moyenne section · 24 h/semaine au total","Grande section · 24 h/semaine au total"][courses.indexOf(row)])
