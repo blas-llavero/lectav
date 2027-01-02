@@ -485,9 +485,10 @@ export function reviewed(root, valid, registers) {
       assert.equal(stage==='cfgb',id==='es-ct-vies-tronc-gb')
       assert.equal(code.startsWith('ct-gb-'),stage==='cfgb')
       if (stage==='cfgb') {
+        assert.equal(url,sources[0].source_url,'Unexpected FPGB source')
         if (code==='ct-gb-ef') {
-          assert.equal(name,'Grau bàsic · detall de ciències aplicades · conjunt del cicle')
-          assert.deepEqual(modules,[["Educació física · 66 h totals de cicle · distribució del centre",66,{"kind":"bloc","count":1,"hours":66},"ct-gb-ef-total"]])
+          assert.equal(name,'Grau bàsic · detall de ciències aplicades · conjunt del cicle','Unexpected FPGB scope')
+          assert.deepEqual(modules,[["Educació física · 66 h totals de cicle · distribució del centre",66,{"kind":"bloc","count":1,"hours":66},"ct-gb-ef-total"]],'Unexpected FPGB cycle hours')
         } else {
           const first=code==='ct-gb-1'
           const level=first?'I':'II'
@@ -496,7 +497,7 @@ export function reviewed(root, valid, registers) {
             ['Comunicació i ciències socials '+level,'ccs'],
             ['Ciències aplicades '+level,'ca'],
             ['Tutoria '+level+' · no avaluable','tut']
-          ].map(([label,key])=>[label,0,{kind:'bloc',count:1,hours:0},code+'-'+key]))
+          ].map(([label,key])=>[label,0,{kind:'bloc',count:1,hours:0},code+'-'+key]),'Unexpected FPGB annual block')
         }
       } else if (id==='es-ct-vies-fp-ifc') {
         const gm=code==='ct-ifc-gm'

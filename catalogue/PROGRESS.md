@@ -710,3 +710,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · CFA i Coroutines
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-cfa-coroutines.md). Deu proves noves, cap alta. Clau temporal confirmada al flux de proves. Radi parcial de 714,52 km amb revisió interior de Courmayeur. Reprendre ES-CT, certificats, URV, arxius, buits interiors i transfronterers abans de Châtel a 727,75 km.
+
+## 2027-01-02 · Grau bàsic i evidències Maven
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-fpgb-maven.md). Vuit proves de grau bàsic, cap alta. Empremtes de tres JAR i dels POM de la 0.9.95. Radi parcial de 727,75 km amb Finhaut a 719,11 km. Reprendre ES-CT, certificats, URV, arxius i buits transfronterers abans de Thollon-les-Mémises a 731,36 km.

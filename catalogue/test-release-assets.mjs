@@ -110,6 +110,16 @@ try {
   const pinFile=join(cwd,'catalogue/release-pins.json')
   const pinBytes=fs.readFileSync(pinFile)
   for(const [path,error,mutations] of [
+    ['catalogue/approved/es-ct-vies-tronc-gb-1.json',/Unexpected FPGB/,[
+      c=>{c[0][3]+='0'},
+      c=>{c[2][2]=c[2][2].replace('conjunt del cicle','1r')},
+      c=>{c[2][4][0][1]=c[2][4][0][2].hours=132},
+      c=>{c[2][4][0][2].count=2},
+      c=>{c[0][4].push(...c[2][4])},
+      c=>{c[1][4][1][1]=c[1][4][1][2].hours=33},
+      c=>{c[1][4][2][0]=c[1][4][2][0].replace('no avaluable','avaluable')},
+      c=>{c[1][4][0][3]=c[0][4][0][3]}
+    ]],
     ...['instrumental','cfa'].map(key=>[
       'catalogue/approved/es-ct-transversal-'+key+'-1.json',/Unexpected CFA/,[
         c=>{c.at(-1)[3]+='0'},
@@ -450,7 +460,7 @@ try {
   const missing=run()
   assert.equal(missing.status,1)
   assert.match(missing.stderr,/ENOENT/)
-  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, ten CFA mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
+  console.log('Clean export passed, hold deletion rejected by both gates, thirty-five register mutations, eight preparatory mutations, nine school mutations, eight FPGB mutations, ten CFA mutations, eight intermodular project mutations, twelve PFI mutations, six GESO mutations, six Batxibac mutations, twelve business FP mutations, ten IFC cycle mutations, eight IFC certificate mutations, six pathway mutations, six nocturn mutations, four research mutations, four elective mutations, eighteen runtime mutations, nine removed attributions, five truncated licenses, four Markdown mutations and six invalid asset trees rejected.')
 } finally {
   fs.rmSync(cwd,{recursive:true,force:true})
 }
