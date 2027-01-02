@@ -658,3 +658,7 @@ Cobertura parcial. Pendent la distribució específica de l’Aran, les opcions 
 ## 2027-01-02 · Canvis de via i Kotlin Serialization
 
 [Informe i represa](../docs/catalogue-proposals/2027-01-02-canvis-serialization.md). Nou proves noves per a vuit coordenades. Setze APK revisats. Cap alta. Reprendre ES-CT, URV, JAR, signatura, COMPETIC 3, STAV i buits interiors fins a 496,59 km. Següent punt exterior a 500,94 km.
+
+## 2027-01-02 · Hores d’etapa i classes de coroutines
+
+[Informe i represa](../docs/catalogue-proposals/2027-01-02-escola-dex.md). Nou proves per a les 143 relacions escolars. Contrast dels 14 paquets ES-CT amb la 0.9.95 i dels DEX de setze APK. Cap alta. Reprendre ES-CT, URV, certificats, JAR, signatura, STAV i buits interiors fins a 508,12 km. Següent punt exterior a 512,05 km.

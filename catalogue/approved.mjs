@@ -28,6 +28,31 @@ export function reviewed(root, valid, registers) {
     ids.add(id)
     assert(Number.isSafeInteger(version) && version>0 && p==='catalogue/approved/'+id+'-'+version+'.json')
     assert(/^[A-Z]{2}$/.test(country) && registers.has(country) && label(scope))
+    if (id==='es-ct-escola') {
+      // Decret 480/2024, annex 3. Stage and span totals never become annual loads.
+      const why='Unexpected ES-CT school allocation'
+      assert.deepEqual([country,pack.region,version,courses.length],['ES','ES-CT',1,12],why)
+      const urls=['2023/02/07/21','2022/09/27/175','2024/12/17/480'].map(s=>'https://portaljuridic.gencat.cat/eli/es-ct/d/'+s)
+      assert.deepEqual(sources.map(s=>s.source_url),urls,why)
+      const fourth='cat cast le mat ef geo val tut religio rec dans bio cient class dig eco emp exp fil fq fopp llati mus le2 tec'.split(' ')
+      const hours=[105,105,105,140,70,70,35,35,35,0,...Array(15).fill(70)]
+      for(const [i,[stage,code,title,url,subjects]] of courses.entries()){
+        const group=i<2?'infantil':i<8?'primaria':'eso'
+        const expected=i<2?'ct-ei-'+(i+1):i<8?'ct-ep-'+(i-1):'ct-eso-'+(i-7)
+        assert.deepEqual([stage,code,url],[group,expected,urls[i<2?0:i===11?2:1]],why)
+        const keys=i<2?'autonomia comunicacio entorn diversitat':
+          i<8?'cat cast le mat ef medi art '+(i>=6?'val ':'')+'religio le2':
+          'cat cast le mat ef geo bio fq mus plast tec tut religio le2 class emp rob sintesi'
+        assert.deepEqual(subjects.map(s=>s[3]),(i===11?fourth:keys.split(' ')).map(k=>'ct-'+k),why)
+        if(i===11)assert.match(title,/tria tres optatives/,why)
+        for(const [j,[name,annual,period]] of subjects.entries()){
+          const h=i===11?hours[j]:0
+          assert.deepEqual([annual,period],[h,{kind:'bloc',count:1,hours:h}],why)
+          if(i>=2 && i<8 && /\d+ h/.test(name))assert.match(name,/a tota primària|entre 5è i 6è/,why)
+          if(i>=8 && i<11 && j<13)assert.match(name,/h entre 1r i 3r$/,why)
+        }
+      }
+    }
     if (id==='es-fp-informatica') {
       // RD 499/2024 VIII and RD 500/2024 XV, XVII, XIX. No regional hours.
       const reason='Unexpected national IFC reference'
