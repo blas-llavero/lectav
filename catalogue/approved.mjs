@@ -315,7 +315,7 @@ export function reviewed(root, valid, registers) {
       assert.deepEqual(courses,titles.map(([key,mid,title])=>[
         mid==='1713'?'cfgm':'cfgs','ct-pi-'+key,title+' · 2n · només Projecte Intermodular',
         source.source_url,[[mid+' · Projecte Intermodular · '+title,0,{kind:'bloc',count:1,hours:0},mid]]
-      ]))
+      ]),'Unexpected intermodular project')
     } else if (id==='es-ct-vies-fp-ifc') {
       assert.equal(country,'ES')
       assert.equal(pack.region,'ES-CT')
